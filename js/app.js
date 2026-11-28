@@ -5155,13 +5155,10 @@ function initStoneShopApp() {
         }
       });
 
-      // Calcula combinações reais de SKU (ex: 3 cores x 2 memórias = 6 opções)
-      const gruposVar = Object.values(PRODUTO_ATUAL.variacoes);
+      // Monta contagem limpa por grupo (ex: "3 cores · 4 tamanhos") sem multiplicar 3x4=12
+      const gruposVar = Object.entries(PRODUTO_ATUAL.variacoes).filter(([, g]) => g && Array.isArray(g.opcoes) && g.opcoes.length > 0);
       if (gruposVar.length > 0) {
-        opcoesCount = gruposVar.reduce((acc, g) => {
-          const len = Array.isArray(g && g.opcoes) && g.opcoes.length > 0 ? g.opcoes.length : 1;
-          return acc * len;
-        }, 1);
+        opcoesCount = gruposVar[0][1].opcoes.length;
       } else {
         opcoesCount = imgsReais.length || 1;
       }
@@ -5195,12 +5192,36 @@ function initStoneShopApp() {
       thumbnailsHtml += `<div style="width:34px; height:34px; border-radius:4px; border:1px solid #e8e8e8; background:#f0f0f0; overflow:hidden; flex-shrink:0;"><img src="${img}" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.src='${fallback}'"></div>`;
     });
 
-    const varGroupLabels = (temVariacoes && Object.keys(PRODUTO_ATUAL.variacoes).length > 1)
-      ? Object.values(PRODUTO_ATUAL.variacoes).map(g => String((g && g.label) || '').split('/')[0].trim()).filter(Boolean).join(' · ')
-      : '';
-    const opcoesCountText = opcoesCount === 1
-      ? '1 opção disponível'
-      : (varGroupLabels ? `${opcoesCount} opções (${varGroupLabels})` : `${opcoesCount} opções disponíveis`);
+    function formatVarGroupCount(key, grp) {
+      const len = Array.isArray(grp && grp.opcoes) ? grp.opcoes.length : 0;
+      if (!len) return '';
+      const ref = `${key || ''} ${(grp && grp.label) || ''}`.toLowerCase();
+      if (/cor/.test(ref)) return len === 1 ? '1 cor' : `${len} cores`;
+      if (/numera/.test(ref)) return len === 1 ? '1 numeração' : `${len} numerações`;
+      if (/tamanh/.test(ref)) return len === 1 ? '1 tamanho' : `${len} tamanhos`;
+      if (/voltag/.test(ref)) return len === 1 ? '1 voltagem' : `${len} voltagens`;
+      if (/mem[oó]r|armazen/.test(ref)) return len === 1 ? '1 versão' : `${len} versões`;
+      return len === 1 ? '1 opção' : `${len} opções`;
+    }
+
+    let opcoesCountText = opcoesCount === 1 ? '1 opção disponível' : `${opcoesCount} opções disponíveis`;
+    if (temVariacoes) {
+      const entries = Object.entries(PRODUTO_ATUAL.variacoes).filter(([, g]) => g && Array.isArray(g.opcoes) && g.opcoes.length > 0);
+      if (entries.length > 1) {
+        const relevantes = entries.filter(([, g]) => g.opcoes.length > 1);
+        const usar = relevantes.length > 0 ? relevantes : [entries[0]];
+        if (usar.length === 1) {
+          const [k, g] = usar[0];
+          const txt = formatVarGroupCount(k, g);
+          opcoesCountText = g.opcoes.length === 1 ? `${txt} disponível` : `${txt} disponíveis`;
+        } else {
+          opcoesCountText = usar.map(([k, g]) => formatVarGroupCount(k, g)).filter(Boolean).join(' · ');
+        }
+      } else if (entries.length === 1) {
+        const len = entries[0][1].opcoes.length;
+        opcoesCountText = len === 1 ? '1 opção disponível' : `${len} opções disponíveis`;
+      }
+    }
 
     // Se o contêiner já existe (renderizado estaticamente no HTML), hidrata a linha de opções para 100% dos produtos
     if (container) {
