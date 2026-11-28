@@ -1,24 +1,36 @@
 {
   "id": 119,
-  "title": "Combo Fardo Mega Fraldas Huggies Supreme Care & Pampers Pants + 4 Lenços Umedecidos - Stone Shop",
-  "meta_description": "Combo Fardo Mega Fraldas Huggies Supreme Care & Pampers Pants + 4 Lenços Umedecidos com 62% OFF. Apenas R$ 69,90. Frete grátis Stone Shop.",
-  "product_title": "Combo Fardo Mega Fraldas Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
+  "title": "Combo Fardo Mega Fraldas Huggies Supreme Care + 4 Lenços Umedecidos - Stone Shop",
+  "meta_description": "Combo Fardo Mega Fraldas Huggies Supreme Care + 4 Pacotes Lenços Umedecidos com 75% OFF. Apenas R$ 69,90. Frete grátis Stone Shop.",
+  "product_title": "Combo Fardo Mega Fraldas Huggies Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
   "slider_imgs": [
     {
-      "src": "../img/fraldas-slide-2.webp",
-      "alt": "Combo Fardo Mega Fraldas Huggies Supreme Care & Pampers Pants - 2"
+      "src": "../img/fraldas-119-slide-1.webp?v=20261128",
+      "alt": "Fardo Mega Fralda Huggies Supreme Care Máxima Proteção"
     },
     {
-      "src": "../img/fraldas-slide-3.webp",
-      "alt": "Combo Fardo Mega Fraldas Huggies Supreme Care & Pampers Pants - 3"
+      "src": "../img/fraldas-119-slide-2.webp?v=20261128",
+      "alt": "Nova Huggies Supreme Care Aberta agora é Máxima Proteção"
     },
     {
-      "src": "../img/fraldas-slide-4.webp",
-      "alt": "Combo Fardo Mega Fraldas Huggies Supreme Care & Pampers Pants - 4"
+      "src": "../img/fraldas-119-slide-3.webp?v=20261128",
+      "alt": "Kit 4 Pacotes Lenços Umedecidos Huggies 48un (192 toalhas)"
     },
     {
-      "src": "../img/fraldas-slide-5.webp",
-      "alt": "Combo Fardo Mega Fraldas Huggies Supreme Care & Pampers Pants - 5"
+      "src": "../img/fraldas-119-slide-4.webp?v=20261128",
+      "alt": "Tecnologia Huggies Absorção 5x mais rápida"
+    },
+    {
+      "src": "../img/fraldas-119-slide-5.webp?v=20261128",
+      "alt": "Ajuste anatômico Huggies — seu bebê em movimento, fralda no lugar"
+    },
+    {
+      "src": "../img/fraldas-119-slide-6.webp?v=20261128",
+      "alt": "Lenços Huggies Supreme Care Hidratação e Nutrição até 8h"
+    },
+    {
+      "src": "../img/fraldas-119-slide-7.webp?v=20261128",
+      "alt": "Lenços com Manteiga de Karité e Cacau — limpeza suave"
     }
   ],
   "discount_badge": "-75%",
@@ -267,8 +279,8 @@
   ],
   "produto_atual": {
     "id": 119,
-    "nome": "Combo Fardo Mega Fraldas Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
-    "name": "Combo Fardo Mega Fraldas Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
+    "nome": "Combo Fardo Mega Fraldas Huggies Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
+    "name": "Combo Fardo Mega Fraldas Huggies Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
     "preco": 69.9,
     "price": "R$ 69,90",
     "preco_antigo": 279.9,
@@ -280,39 +292,44 @@
     "desconto": 52,
     "installmentText": "3x R$ 23,30 sem juros",
     "parcelamento": "3x de R$ 49,67 sem juros",
-    "img": "../img/fraldas-slide-2.webp",
-    "image": "../img/fraldas-slide-2.webp",
+    "img": "../img/fraldas-119-slide-1.webp?v=20261128",
+    "image": "../img/fraldas-119-slide-1.webp?v=20261128",
     "imagens": [
-      "../img/fraldas-slide-2.webp",
-      "../img/fraldas-slide-3.webp",
-      "../img/fraldas-slide-4.webp",
-      "../img/fraldas-slide-5.webp"
+      "../img/fraldas-119-slide-1.webp?v=20261128",
+      "../img/fraldas-119-slide-2.webp?v=20261128",
+      "../img/fraldas-119-slide-3.webp?v=20261128",
+      "../img/fraldas-119-slide-4.webp?v=20261128",
+      "../img/fraldas-119-slide-5.webp?v=20261128",
+      "../img/fraldas-119-slide-6.webp?v=20261128",
+      "../img/fraldas-119-slide-7.webp?v=20261128"
     ],
     "variacoes": {
+      "modelo": {
+        "com_imagem": true,
+        "label": "Linha / Modelo",
+        "opcoes": [
+          {
+            "nome": "Huggies Supreme Care + 4 Lenços",
+            "imagem": "../img/fraldas-119-slide-1.webp?v=20261128",
+            "preco": 69.9,
+            "preco_antigo": 279.9
+          },
+          {
+            "nome": "Huggies Natural Care + 4 Lenços",
+            "imagem": "../img/fraldas-119-var-natural.webp?v=20261128",
+            "preco": 69.9,
+            "preco_antigo": 279.9
+          }
+        ]
+      },
       "tamanho": {
         "com_imagem": false,
         "label": "Tamanho da Fralda",
         "opcoes": [
-          {
-            "nome": "Tamanho M (5,5 a 9,5kg)",
-            "preco": 69.9,
-            "preco_antigo": 279.9
-          },
-          {
-            "nome": "Tamanho G (9 a 12,5kg)",
-            "preco": 69.9,
-            "preco_antigo": 279.9
-          },
-          {
-            "nome": "Tamanho XG (12 a 15kg)",
-            "preco": 69.9,
-            "preco_antigo": 279.9
-          },
-          {
-            "nome": "Tamanho XXG (+14kg)",
-            "preco": 69.9,
-            "preco_antigo": 279.9
-          }
+          "Tamanho M (5,5 a 9,5kg)",
+          "Tamanho G (9 a 12,5kg)",
+          "Tamanho XG (12 a 15kg)",
+          "Tamanho XXG (+14kg)"
         ]
       }
     },

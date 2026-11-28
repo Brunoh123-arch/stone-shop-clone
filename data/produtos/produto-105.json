@@ -13,10 +13,6 @@
       "alt": "Projetor HY300 no Teto - 2"
     },
     {
-      "src": "../img/projetor-slide-3.webp?v=1795147990000",
-      "alt": "Projetor HY300 Rotação 180 Graus - 3"
-    },
-    {
       "src": "../img/projetor-slide-4.webp",
       "alt": "Projetor HY300 Tela Gigante 130 Pol - 4"
     }
@@ -286,22 +282,24 @@
     "imagens": [
       "../img/prod-105-local-1.webp",
       "../img/projetor-slide-2.webp",
-      "../img/projetor-slide-3.webp?v=1795147990000",
       "../img/projetor-slide-4.webp"
     ],
     "variacoes": {
-      "modelo": {
+      "cor": {
         "com_imagem": true,
         "label": "Cor",
         "opcoes": [
           {
             "nome": "Branco Smart Android 11",
             "imagem": "../img/prod-105-local-1.webp"
-          },
-          {
-            "nome": "Preto Smart Android 11",
-            "imagem": "../img/projetor-hy300-1.webp"
           }
+        ]
+      },
+      "voltagem": {
+        "com_imagem": false,
+        "label": "Voltagem",
+        "opcoes": [
+          "Bivolt (110V/220V)"
         ]
       }
     },

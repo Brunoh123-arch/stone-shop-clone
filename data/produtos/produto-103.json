@@ -315,26 +315,36 @@
       "../img/prod-103-local-18.webp"
     ],
     "variacoes": {
-      "modelo": {
+      "cor": {
         "com_imagem": true,
-        "label": "Cor e Tamanho",
+        "label": "Cor",
         "opcoes": [
           {
-            "nome": "Preto P",
-            "imagem": "../img/prod-103-local-19.webp"
+            "nome": "Marrom Café",
+            "imagem": "../img/prod-103-local-1.webp"
           },
           {
-            "nome": "Preto M",
-            "imagem": "../img/prod-103-local-19.webp"
+            "nome": "Verde Militar",
+            "imagem": "../img/prod-103-local-2.webp"
           },
           {
-            "nome": "Preto G",
-            "imagem": "../img/prod-103-local-19.webp"
+            "nome": "Marsala Vinho",
+            "imagem": "../img/prod-103-local-3.webp"
           },
           {
-            "nome": "Vermelho M",
-            "imagem": "../img/prod-103-local-19.webp"
+            "nome": "Vermelho",
+            "imagem": "../img/prod-103-local-4.webp"
           }
+        ]
+      },
+      "tamanho": {
+        "com_imagem": false,
+        "label": "Tamanho",
+        "opcoes": [
+          "P",
+          "M",
+          "G",
+          "GG"
         ]
       }
     },

@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "updated_at": "2026-11-28T19:46:42.223Z",
+  "updated_at": "2026-11-28T20:39:15.737Z",
   "description": "Livro-Razão Oficial Anti-Conflito Catbox — Gerado diretamente de data/produtos/*.json.",
   "videos": {
     "https://files.catbox.moe/a8zjrb.mp4": {
@@ -3418,18 +3418,18 @@
     "https://files.catbox.moe/qfao5v.mp4": {
       "catbox_id": "qfao5v.mp4",
       "base_url": "https://files.catbox.moe/qfao5v.mp4",
-      "tagged_url": "https://files.catbox.moe/qfao5v.mp4#prod=119&slot=descricao&slug=combo-fardo-mega-fraldas-supreme",
+      "tagged_url": "https://files.catbox.moe/qfao5v.mp4#prod=119&slot=descricao&slug=combo-fardo-mega-fraldas-huggies",
       "owner_product_id": 119,
-      "owner_product_title": "Combo Fardo Mega Fraldas Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
+      "owner_product_title": "Combo Fardo Mega Fraldas Huggies Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
       "slot": "descricao",
       "poster": "img/posters-desc/poster-desc-119.jpg"
     },
     "https://files.catbox.moe/fz7mye.mp4": {
       "catbox_id": "fz7mye.mp4",
       "base_url": "https://files.catbox.moe/fz7mye.mp4",
-      "tagged_url": "https://files.catbox.moe/fz7mye.mp4#prod=119&slot=criador_1&slug=combo-fardo-mega-fraldas-supreme",
+      "tagged_url": "https://files.catbox.moe/fz7mye.mp4#prod=119&slot=criador_1&slug=combo-fardo-mega-fraldas-huggies",
       "owner_product_id": 119,
-      "owner_product_title": "Combo Fardo Mega Fraldas Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
+      "owner_product_title": "Combo Fardo Mega Fraldas Huggies Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
       "slot": "criador_1",
       "creator_username": "adriagalvao7",
       "poster": "videosprodutos/posters/poster-produto-119-c3.jpg"
@@ -3437,9 +3437,9 @@
     "https://files.catbox.moe/664mdu.mp4": {
       "catbox_id": "664mdu.mp4",
       "base_url": "https://files.catbox.moe/664mdu.mp4",
-      "tagged_url": "https://files.catbox.moe/664mdu.mp4#prod=119&slot=criador_2&slug=combo-fardo-mega-fraldas-supreme",
+      "tagged_url": "https://files.catbox.moe/664mdu.mp4#prod=119&slot=criador_2&slug=combo-fardo-mega-fraldas-huggies",
       "owner_product_id": 119,
-      "owner_product_title": "Combo Fardo Mega Fraldas Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
+      "owner_product_title": "Combo Fardo Mega Fraldas Huggies Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
       "slot": "criador_2",
       "creator_username": "lidianecastros1",
       "poster": "videosprodutos/posters/poster-produto-119-c4.jpg"

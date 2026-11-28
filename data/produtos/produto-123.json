@@ -290,13 +290,14 @@
     ],
     "variacoes": {
       "modelo": {
-        "com_imagem": false,
+        "com_imagem": true,
         "label": "Modelo / Kit",
         "opcoes": [
           {
-            "nome": "Kit Completo 48V (2 Baterias + Maleta + Bico Snow Foam)",
+            "nome": "Kit Completo 48V (2 Baterias + Maleta + Snow Foam)",
+            "imagem": "../img/lavadora-slide-1.webp",
             "preco": 79.9,
-            "preco_antigo": 399
+            "preco_antigo": 399.0
           }
         ]
       }

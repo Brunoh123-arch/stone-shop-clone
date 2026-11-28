@@ -286,20 +286,22 @@
       "../img/panela-pressao-slide-4.webp?v=1795147990000"
     ],
     "variacoes": {
+      "cor": {
+        "com_imagem": true,
+        "label": "Cor / Capacidade",
+        "opcoes": [
+          {
+            "nome": "Inox Preto 5L Digital",
+            "imagem": "../img/panela-pressao-slide-1.webp?v=1795147990000"
+          }
+        ]
+      },
       "voltagem": {
         "com_imagem": false,
         "label": "Voltagem",
         "opcoes": [
-          {
-            "nome": "110V (127V)",
-            "preco": 139.9,
-            "preco_antigo": 449.9
-          },
-          {
-            "nome": "220V",
-            "preco": 139.9,
-            "preco_antigo": 449.9
-          }
+          "110V (127V)",
+          "220V"
         ]
       }
     },

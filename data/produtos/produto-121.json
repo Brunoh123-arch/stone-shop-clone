@@ -316,18 +316,20 @@
     ],
     "variacoes": {
       "unidades": {
-        "com_imagem": false,
+        "com_imagem": true,
         "label": "Quantidade",
         "opcoes": [
           {
             "nome": "1 Unidade - Travesseiro Abranuv Pro 2.0",
+            "imagem": "../img/travesseiro-slide-1.webp",
             "preco": 39.9,
             "preco_antigo": 159.9
           },
           {
-            "nome": "Combo 2 Unidades - Leve 2 com Super Desconto",
-            "preco": 39.9,
-            "preco_antigo": 159.9
+            "nome": "Combo 2 Unidades - Leve 2",
+            "imagem": "../img/travesseiro-slide-2.webp",
+            "preco": 59.9,
+            "preco_antigo": 279.9
           }
         ]
       }
