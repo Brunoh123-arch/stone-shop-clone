@@ -321,20 +321,5 @@
   },
   "extra_scripts": [],
   "creator_context": "ar_hq_9",
-  "creators": [
-    {
-      "name": "Tech Casa Brasil",
-      "username": "techcasabr",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_16.jpg",
-      "poster": "../img/posters-ar-portatil/poster-1.jpg",
-      "video": "https://files.catbox.moe/mr2lij.mp4#prod=9&slot=criador_1&slug=ar-condicionado-portatil-hq-",
-      "catbox_id": "mr2lij.mp4",
-      "startTime": 0.2,
-      "likes": 14200,
-      "commentsCount": 38,
-      "saves": 1200,
-      "shares": 180,
-      "description": "Ar Condicionado Portátil HQ 8.500 BTUs: perfeito pra quartos de até 12m², gela super rápido sem quebradeira!"
-    }
-  ]
+  "creators": []
 }

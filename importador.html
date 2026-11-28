@@ -10,7 +10,7 @@
   <link rel="preload" as="font" type="font/ttf" href="/fonts/tt-pro-500.ttf" crossorigin />
   <link rel="preload" as="font" type="font/ttf" href="/fonts/tt-pro-600.ttf" crossorigin />
   <link rel="preload" as="font" type="font/otf" href="/fonts/SF-Pro-Display-Bold.otf" crossorigin />
-  <link rel="stylesheet" href="/css/studio-importador.css?v=20261128_live_timer_v3" />
+  <link rel="stylesheet" href="/css/studio-importador.css?v=20261128_v4" />
 </head>
 <body>
   <!-- RAIL LATERAL APENAS DESKTOP (>= 1080px) -->
@@ -129,7 +129,7 @@
       </div>
     </section>
 
-    <!-- 4 CARDS BENTO COMPACTOS + BOTÕES 0ms DA RESERVA -->
+    <!-- 6 CARDS BENTO COMPACTOS (2x3 NO CELULAR · 6x1 NO PC) -->
     <section class="st-bento-kpis">
       <div class="st-pastel-card" onclick="window.openTabAndEdit('fotos')">
         <div class="st-pastel-cap cap-blue">
@@ -181,6 +181,28 @@
             <button type="button" class="st-instant-add-btn" onclick="event.stopPropagation(); window.popMore('reviews', 5)">+5</button>
           </div>
           <span class="st-pastel-sub">Textos PT-BR</span>
+        </div>
+      </div>
+
+      <div class="st-pastel-card" onclick="window.openSectionInDados('cardVariacoes')">
+        <div class="st-pastel-cap cap-violet">
+          <span>Opções</span>
+          <span class="st-cap-tag" id="kpiOptionsPill">Grade</span>
+        </div>
+        <div class="st-pastel-body">
+          <span class="st-pastel-num st-tabular" id="kpiOptionsNum">0</span>
+          <span class="st-pastel-sub" id="kpiOptionsSub">Cores e modelos</span>
+        </div>
+      </div>
+
+      <div class="st-pastel-card" onclick="window.openSectionInDados('cardDetalhesDesc')">
+        <div class="st-pastel-cap cap-cyan">
+          <span>Detalhes</span>
+          <span class="st-cap-tag" id="kpiDetailsPill">PT-BR</span>
+        </div>
+        <div class="st-pastel-body">
+          <span class="st-pastel-num st-tabular" id="kpiDetailsNum">0</span>
+          <span class="st-pastel-sub" id="kpiDetailsSub">Descrição e specs</span>
         </div>
       </div>
     </section>
@@ -285,11 +307,11 @@
             </div>
           </div>
 
-          <div class="st-bento-card">
+          <div class="st-bento-card" id="cardVariacoes">
             <div class="st-card-head">
               <div>
-                <h2 class="st-card-title">Variações do Produto</h2>
-                <p class="st-card-desc">Adicione grades rápidas de tamanho ou voltagem em 1 toque</p>
+                <h2 class="st-card-title">Variações & Opções do Produto</h2>
+                <p class="st-card-desc">Adicione grades rápidas de cor, tamanho ou voltagem em 1 toque</p>
               </div>
               <div class="st-preset-bar">
                 <button type="button" class="st-chip-action" onclick="window.addPresetSecondGroup('tamanho_roupa')">+ P ao GG</button>
@@ -298,6 +320,26 @@
               </div>
             </div>
             <div id="variationsHost" class="st-vars-host"></div>
+          </div>
+
+          <div class="st-bento-card" id="cardDetalhesDesc">
+            <div class="st-card-head">
+              <div>
+                <h2 class="st-card-title">Detalhes & Descrição</h2>
+                <p class="st-card-desc">Ficha técnica em PT-BR e texto completo "Sobre este produto"</p>
+              </div>
+              <button type="button" class="st-chip-action" onclick="window.addDetailRow()">+ Detalhe</button>
+            </div>
+
+            <div class="st-field-block" style="margin-bottom:10px;">
+              <label class="st-field-label" for="editDescriptionText">Descrição do Produto (1 parágrafo por linha)</label>
+              <textarea id="editDescriptionText" class="st-ios-textarea" rows="5" placeholder="Escreva os benefícios e especificações principais..." oninput="window.onLiveDescriptionInput()"></textarea>
+            </div>
+
+            <div class="st-field-block">
+              <label class="st-field-label">Detalhes Técnicos (Tabela da Página)</label>
+              <div id="detailsHost" class="st-details-list"></div>
+            </div>
           </div>
         </div>
 
@@ -428,6 +470,6 @@
   </div>
 
   <div id="stToast" class="st-toast"></div>
-  <script src="/js/studio-importador.js?v=20261128_live_timer_v3"></script>
+  <script src="/js/studio-importador.js?v=20261128_v4"></script>
 </body>
 </html>

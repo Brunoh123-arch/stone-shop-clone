@@ -44,9 +44,7 @@
       "variation": "110V (127V)",
       "date_line": "08/08 · 110V (127V)",
       "comment": "A panela mais segura e prática da vida! Faço feijão em 25 minutos e carne de panela derretendo em meia hora sem nenhum chiado ou medo de estourar. O painel digital touch é intuitivo demais, apaixonado!",
-      "photos": [
-        "../img/review-46-real-1.jpg?v=1795146590497"
-      ]
+      "photos": []
     },
     {
       "name": "L**a G.",
@@ -56,9 +54,7 @@
       "variation": "220V",
       "date_line": "24/08 · 220V",
       "comment": "Acabamento lindo em inox escovado. A tigela antiaderente não gruda nada e lava em segundos. Desliga sozinha e mantém aquecido por até 12 horas. Vale cada centavo investido!",
-      "photos": [
-        "../img/review-46-real-2.jpg?v=1795146590497"
-      ]
+      "photos": []
     },
     {
       "name": "M**o T.",
@@ -70,21 +66,7 @@
       "comment": "Panela fantástica! Feijão fica pronto e derretendo em 20 minutos com total silêncio e segurança.",
       "photos": [
         "../img/reviews/review-122-1.webp",
-        "../img/reviews/review-122-2.webp",
-        "../img/review-46-real-3.jpg?v=1795146590497",
-        "../img/review-46-real-4.jpg?v=1795146590497"
-      ]
-    },
-    {
-      "name": "M**a S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_170.jpg",
-      "stars": 5,
-      "date": "14/02",
-      "variation": "110V (127V)",
-      "date_line": "14/02 · 110V (127V)",
-      "comment": "Panela fantástica! Feijão fica pronto e derretendo em 20 minutos com total silêncio e segurança.",
-      "photos": [
-        "../img/reviews/review-122-1.webp"
+        "../img/reviews/review-122-2.webp"
       ]
     },
     {
@@ -95,9 +77,7 @@
       "variation": "220V",
       "date_line": "12/02 · 220V",
       "comment": "O painel digital touch tem funções pré-programadas para carne, arroz, feijão e sopa. Muito intuitiva de usar.",
-      "photos": [
-        "../img/reviews/review-122-2.webp"
-      ]
+      "photos": []
     },
     {
       "name": "C**a P**o",

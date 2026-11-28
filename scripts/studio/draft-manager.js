@@ -619,8 +619,15 @@ function applyDaemonPatch(draftId, body = {}) {
       draft.price_original_num = sweet.orig;
     }
     if (Array.isArray(body.slides) && body.slides.length) draft.slides = body.slides;
-    if (body.description_html) draft.description_html = sanitizeDescriptionHtml(body.description_html, draft.product_title, draft.details);
+    if (body.description_html) {
+      draft.description_html = sanitizeDescriptionHtml(body.description_html, draft.product_title, draft.details);
+    } else if (/Extraindo dados do an[uú]ncio/i.test(draft.description_html || '') && draft.product_title && !/Extraindo/i.test(draft.product_title)) {
+      draft.description_html = sanitizeDescriptionHtml('', draft.product_title, draft.details);
+    }
     draft.status = 'enriching';
+    draft.stage_msg = 'Título e capa 1:1 prontos · Puxando galeria, reviews e vídeos em paralelo...';
+    draft.stage_pct = 28;
+    draft.stage_done = false;
   } else if (op === 'extract_full') {
     if (body.title) {
       draft.product_title = String(body.title).trim();
@@ -638,11 +645,20 @@ function applyDaemonPatch(draftId, body = {}) {
     if (Array.isArray(body.details) && body.details.length) draft.details = body.details;
     if (body.description_html) {
       draft.description_html = sanitizeDescriptionHtml(body.description_html, draft.product_title, draft.details);
+    } else if (/Extraindo dados do an[uú]ncio/i.test(draft.description_html || '') && draft.product_title && !/Extraindo/i.test(draft.product_title)) {
+      draft.description_html = sanitizeDescriptionHtml('', draft.product_title, draft.details);
     }
     if (Array.isArray(body.reviews) && body.reviews.length) draft.reviews = body.reviews;
     if (Array.isArray(body.reserve_unboxings)) draft.reserve_unboxings = body.reserve_unboxings;
     if (Array.isArray(body.reserve_reviews)) draft.reserve_reviews = body.reserve_reviews;
     draft.status = 'ready';
+    draft.stage_msg = 'Galeria e avaliações atualizadas · Finalizando vídeos no Catbox...';
+    draft.stage_pct = Math.max(Number(draft.stage_pct || 0), 68);
+  } else if (op === 'status_update') {
+    if (body.message) draft.stage_msg = String(body.message);
+    if (typeof body.pct === 'number') draft.stage_pct = body.pct;
+    if (typeof body.done === 'boolean') draft.stage_done = body.done;
+    if (typeof body.warn === 'boolean') draft.stage_warn = body.warn;
   } else if (op === 'videos_merge') {
     const incoming = (Array.isArray(body.videos) ? body.videos : []).map((v, i) => sanitizeCreatorObj(v, i));
     const existingIds = new Set();

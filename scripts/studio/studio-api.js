@@ -349,15 +349,17 @@ function handleStudioRequest(req, res) {
     return true;
   }
 
-  // 6. SSE real-time stream (pushes immediate snapshot on connect to prevent fast_preview race)
+  // 6. SSE real-time stream (pushes immediate snapshot on connect + disables proxy buffering for Cloudflare Tunnel)
   const streamMatch = pathname.match(/^\/api\/studio\/stream\/([a-zA-Z0-9_-]+)$/);
   if (req.method === 'GET' && streamMatch) {
     const draftId = streamMatch[1];
     res.writeHead(200, {
       'Content-Type': 'text/event-stream; charset=utf-8',
-      'Cache-Control': 'no-cache, no-transform',
+      'Cache-Control': 'no-cache, no-store, no-transform',
       Connection: 'keep-alive',
+      'X-Accel-Buffering': 'no',
     });
+    if (typeof res.flushHeaders === 'function') res.flushHeaders();
     res.write(': connected\n\n');
     const curDraft = loadDraft(draftId);
     if (curDraft) {

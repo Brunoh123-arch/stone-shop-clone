@@ -1,13 +1,9 @@
 {
   "id": 119,
   "title": "Combo Fardo Mega Fraldas Huggies Supreme Care & Pampers Pants + 4 Lenços Umedecidos - Stone Shop",
-  "meta_description": "Combo Fardo Mega Fraldas Huggies Supreme Care & Pampers Pants + 4 Lenços Umedecidos com 62% OFF. Apenas R$ 139,90. Frete grátis Stone Shop.",
+  "meta_description": "Combo Fardo Mega Fraldas Huggies Supreme Care & Pampers Pants + 4 Lenços Umedecidos com 62% OFF. Apenas R$ 69,90. Frete grátis Stone Shop.",
   "product_title": "Combo Fardo Mega Fraldas Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
   "slider_imgs": [
-    {
-      "src": "../img/fraldas-slide-1.webp",
-      "alt": "Combo Fardo Mega Fraldas Huggies Supreme Care & Pampers Pants - 1"
-    },
     {
       "src": "../img/fraldas-slide-2.webp",
       "alt": "Combo Fardo Mega Fraldas Huggies Supreme Care & Pampers Pants - 2"
@@ -73,20 +69,7 @@
       "date_line": "10/09 · Tamanho XG (12 a 15kg)",
       "comment": "Fralda maravilhosa! Segura a noite todinha sem vazar e os lenços são super cheirosos e grossinhos.",
       "photos": [
-        "../img/reviews/review-119-4.webp",
         "../img/reviews/review-119-3.webp?v=1795147990000"
-      ]
-    },
-    {
-      "name": "M**a S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_128.jpg",
-      "stars": 5,
-      "date": "15/02",
-      "variation": "Tamanho M (5,5 a 9,5kg)",
-      "date_line": "15/02 · Tamanho M (5,5 a 9,5kg)",
-      "comment": "Fralda maravilhosa! Segura a noite todinha sem vazar e os lenços são super cheirosos e grossinhos.",
-      "photos": [
-        "../img/reviews/review-119-4.webp"
       ]
     },
     {
@@ -262,24 +245,24 @@
   "description_html": "<strong>👶 Combo Fardo Mega Fraldas de Alta Absorção + 4 Pacotes de Lenços Umedecidos</strong><br/><br/>\n              O combo definitivo que todas as mães e pais procuram para garantir conforto, proteção noturna de 12 horas e economia real no orçamento da família!<br/><br/>\n<strong>Destaques Principais:</strong><br/>\n              • <strong>Proteção Noturna Anti-Vazamento:</strong> Canais de fluxo rápido que distribuem o líquido uniformemente, impedindo a fralda de ficar pesada entre as pernas.<br/>• <strong>Pele Sequinha e Arejada:</strong> Camada microporosa que permite a pele respirar livremente, prevenindo assaduras e irritações.<br/>• <strong>Lenços Grossos e Macios:</strong> Toalhinhas umedecidas com 99% de água pura e extrato de camomila para uma limpeza suave e cheirosa.<br/>• <strong>Fecho Reposicionável:</strong> Ajuste perfeito quantas vezes precisar sem perder a aderência da fita.<br/><br/>\n<strong>Especificações Técnicas:</strong><br/>\n              • Linha: Supreme Care Baby Comfort<br/>• Quantidade de Fraldas: Fardo Mega Econômico (conforme tamanho selecionado)<br/>• Quantidade de Lenços: 4 pacotes com 48 toalhas cada (total 192 unidades)<br/>• Validade: 36 meses a partir da data de fabricação<br/>• Envio: Embalagem discreta e reforçada Stone Shop",
   "related": [
     {
-      "href": "produto-106.html",
-      "img": "../img/produto-106-1.jpg",
-      "alt": "Body Modelador Efeito Lipo",
-      "name": "Body Modelador Feminino Efeito Lipo Invisível Compressão",
-      "price": "R$ 16,89",
-      "price_original": "R$ 89,90",
-      "discount": "-81%",
-      "sold": "23451 vendidos"
+      "href": "produto-26.html",
+      "img": "../img/produto-26-1.jpg",
+      "alt": "Carrinho de Bebê Guarda Chuva Passeio Leve",
+      "name": "Carrinho de Bebê Guarda Chuva Passeio Leve e Dobrável Mega Compras",
+      "price": "R$ 69,90",
+      "price_original": "R$ 249,90",
+      "discount": "-72%",
+      "sold": "3420 vendidos"
     },
     {
-      "href": "produto-114.html",
-      "img": "../img/produto-114-1.jpg",
-      "alt": "Controle Arcade 7 em 1",
-      "name": "Controle Arcade 7 em 1 Stick Retrô Multiplataforma PS4 PS3 Xbox PC Switch",
-      "price": "R$ 89,90",
-      "price_original": "R$ 349,90",
-      "discount": "74% OFF",
-      "sold": "2965 vendidos"
+      "href": "produto-167.html",
+      "img": "../img/redutor-167-slide-1.webp",
+      "alt": "Redutor de Assento Sanitário Infantil c/ Escada",
+      "name": "Redutor de Assento Sanitário Infantil c/ Escada Dobrável e Alças Antiderrapantes",
+      "price": "R$ 29,89",
+      "price_original": "R$ 109,90",
+      "discount": "-73%",
+      "sold": "4890 vendidos"
     }
   ],
   "produto_atual": {
@@ -297,10 +280,9 @@
     "desconto": 52,
     "installmentText": "3x R$ 23,30 sem juros",
     "parcelamento": "3x de R$ 49,67 sem juros",
-    "img": "../img/fraldas-slide-1.webp",
-    "image": "../img/fraldas-slide-1.webp",
+    "img": "../img/fraldas-slide-2.webp",
+    "image": "../img/fraldas-slide-2.webp",
     "imagens": [
-      "../img/fraldas-slide-1.webp",
       "../img/fraldas-slide-2.webp",
       "../img/fraldas-slide-3.webp",
       "../img/fraldas-slide-4.webp",
@@ -342,20 +324,6 @@
   "extra_scripts": [],
   "creator_context": "fraldas119",
   "creators": [
-    {
-      "name": "Mamãe Recomenda",
-      "username": "mamae_recomenda_oficial",
-      "avatar": "../img/avatars-fraldas/creator-mamae.jpg",
-      "poster": "../videosprodutos/posters/poster-produto-119.jpg",
-      "video": "https://files.catbox.moe/sfr3li.mp4#prod=119&slot=criador_1&slug=combo-fardo-mega-fraldas-sup",
-      "catbox_id": "sfr3li.mp4",
-      "startTime": 0.2,
-      "likes": 31200,
-      "commentsCount": 280,
-      "saves": 2450,
-      "shares": 110,
-      "description": "Meninas, olha esse lote promocional de Fraldas Huggies Máxima Proteção e Pampers com frete grátis na Stone Shop! O custo por tira tá inacreditável! 👶🍼 #maternidade #fraldashuggies #enxovalbebe"
-    },
     {
       "name": "Ádria Galvão",
       "username": "adriagalvao7",

@@ -177,16 +177,6 @@
       "photos": []
     },
     {
-      "name": "K**s M**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_48.jpg",
-      "stars": 5,
-      "date": "15/02",
-      "variation": "Arcade Stick Retrô 7 em 1",
-      "date_line": "15/02 · Arcade Stick Retrô 7 em 1",
-      "comment": "Sensibilidade do manche absurda de boa! Conectei no PC e no PS4 de primeira, sem input lag nenhum nos jogos de luta.",
-      "photos": []
-    },
-    {
       "name": "V**r H**o",
       "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_63.jpg",
       "stars": 5,
@@ -349,20 +339,5 @@
   },
   "extra_scripts": [],
   "creator_context": "arcade_114",
-  "creators": [
-    {
-      "name": "Leonardo Rocha",
-      "username": "leo_fightsticks",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_3.jpg",
-      "poster": "../videosprodutos/posters/poster-produto-114-criadora3.jpg",
-      "video": "https://files.catbox.moe/fbfkzs.mp4#prod=114&slot=criador_1&slug=controle-arcade-7-em-1-stick",
-      "catbox_id": "fbfkzs.mp4",
-      "startTime": 0.2,
-      "likes": 18810,
-      "commentsCount": 112,
-      "saves": 1590,
-      "shares": 51,
-      "description": "Testei no PS4 e PC jogando Street Fighter 6! Os combos saem limpíssimos e a resposta dos 8 botões é imediata! 🎮✨ #streetfighter #fightstick"
-    }
-  ]
+  "creators": []
 }

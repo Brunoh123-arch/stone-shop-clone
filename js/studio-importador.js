@@ -297,37 +297,113 @@
     }
   };
 
+  let pollTimerId = null;
+  let lastSyncedUpdatedAt = '';
+  let lastIframeSlideCount = -1;
+
+  function stopDraftPolling() {
+    if (pollTimerId) {
+      clearInterval(pollTimerId);
+      pollTimerId = null;
+    }
+  }
+
+  function applyDraftProgressToBanner(d) {
+    if (!d) return;
+    const allVids = [...(d.video && d.video.src ? [d.video] : []), ...(d.creators || [])];
+    const readyVids = allVids.filter((v) => /catbox\.moe\//i.test(v.src || v.video || '')).length;
+
+    if (d.stage_done) {
+      finishBannerJob(d.stage_msg || `Extração pronta! (${readyVids}/${allVids.length} vídeos no Catbox)`, Boolean(d.stage_warn));
+      stopDraftPolling();
+      return;
+    }
+    if (d.status === 'ready' && allVids.length > 0 && readyVids >= allVids.length) {
+      finishBannerJob(`Página 100% pronta! (${readyVids}/${allVids.length} vídeos no Catbox ✓)`, false);
+      stopDraftPolling();
+      return;
+    }
+    if (d.stage_msg) {
+      const pct = Math.max(18, Math.min(96, Number(d.stage_pct || 35)));
+      const rem = d.status === 'ready' ? Math.max(4, (allVids.length - readyVids) * 4) : 14;
+      updateBannerStage(d.stage_msg, pct, Math.min(99, pct + 18), rem);
+    }
+  }
+
+  function startDraftPolling(draftId) {
+    stopDraftPolling();
+    let ticks = 0;
+    pollTimerId = setInterval(async () => {
+      ticks += 1;
+      if (!currentDraft || currentDraft.draftId !== draftId || ticks > 55) {
+        stopDraftPolling();
+        return;
+      }
+      const res = await api(`/api/studio/draft/${draftId}`);
+      if (!res.ok || !res.data || !res.data.draft) return;
+      const d = res.data.draft;
+      if (d.updatedAt !== lastSyncedUpdatedAt) {
+        lastSyncedUpdatedAt = d.updatedAt || '';
+        const prevSlides = (currentDraft.slides || []).length;
+        const prevRevs = (currentDraft.reviews || []).length;
+        const prevVids = (currentDraft.creators || []).length + (currentDraft.video && currentDraft.video.src ? 1 : 0);
+        currentDraft = d;
+        renderDraftPanels(false);
+        const newSlides = (d.slides || []).length;
+        const newRevs = (d.reviews || []).length;
+        const newVids = (d.creators || []).length + (d.video && d.video.src ? 1 : 0);
+        if (newSlides !== prevSlides || newRevs !== prevRevs || newVids !== prevVids || lastIframeSlideCount !== newSlides) {
+          lastIframeSlideCount = newSlides;
+          window.reloadPreviewIframe();
+        }
+        applyDraftProgressToBanner(d);
+      }
+    }, 1500);
+  }
+
   function connectStream(draftId) {
     if (sseSource) sseSource.close();
     const k = encodeURIComponent(getStudioKey());
     sseSource = new EventSource(`/api/studio/stream/${draftId}?key=${k}`);
+    startDraftPolling(draftId);
 
     const onStage = (ev) => {
       try {
         const data = JSON.parse(ev.data);
         if (data.draft) {
+          lastSyncedUpdatedAt = data.draft.updatedAt || lastSyncedUpdatedAt;
           currentDraft = data.draft;
           renderDraftPanels(false);
         }
         if (data.livePatch) postLiveToPhone(data.livePatch);
-        if (data.event === 'fast_preview') {
-          updateBannerStage('Título e capa 1:1 prontos · Puxando galeria HD e avaliações...', 22, 58, 19);
+        if (data.event === 'sync_state' && data.draft) {
+          applyDraftProgressToBanner(data.draft);
+        } else if (data.event === 'fast_preview') {
+          updateBannerStage('Título e capa 1:1 prontos · Puxando galeria, reviews e vídeos em paralelo...', 26, 58, 14);
           window.reloadPreviewIframe();
           if (window.innerWidth < 1080) window.setMobilePane('preview');
         } else if (data.event === 'status_info' && data.extra && data.extra.message) {
-          updateBannerStage(data.extra.message, 38, 62, 15);
+          if (data.extra.done) {
+            finishBannerJob(data.extra.message, Boolean(data.extra.warn));
+            stopDraftPolling();
+          } else {
+            const pct = Number(data.extra.pct || 45);
+            updateBannerStage(data.extra.message, pct, Math.min(98, pct + 20), 12);
+          }
         } else if (data.event === 'reviews_pool_ready') {
-          updateBannerStage('Galeria 1:1 e avaliações prontas · Buscando vídeos TikTok...', 62, 78, 12);
+          updateBannerStage('Galeria 1:1 e avaliações prontas · Finalizando vídeos TikTok...', 65, 84, 10);
           window.reloadPreviewIframe();
         } else if (data.event === 'videos_preview_ready') {
           const d = currentDraft || {};
           const allVids = [...(d.video && d.video.src ? [d.video] : []), ...(d.creators || [])];
           const total = allVids.length;
           if (total > 0) {
-            const estCatboxSec = Math.max(8, Math.ceil(total / 4) * 12);
-            updateBannerStage(`Subindo ${total} vídeo(s) pro Catbox (0/${total} prontos)...`, 78, 98, estCatboxSec);
-          } else {
+            const readyNow = allVids.filter((v) => /catbox\.moe\//i.test(v.src || v.video || '')).length;
+            const estCatboxSec = Math.max(6, Math.ceil((total - readyNow) / 4) * 9);
+            updateBannerStage(`Subindo ${total} vídeo(s) pro Catbox (${readyNow}/${total} prontos)...`, 78, 98, estCatboxSec);
+          } else if (d.status === 'ready') {
             finishBannerJob('Galeria e avaliações prontas! (Cole links na aba Vídeos se desejar mais)', false);
+            stopDraftPolling();
           }
           window.reloadPreviewIframe();
         } else if (data.event === 'video_catbox_done') {
@@ -335,15 +411,17 @@
           const allVids = [...(d.video && d.video.src ? [d.video] : []), ...(d.creators || [])];
           const ready = allVids.filter((v) => /catbox\.moe\//i.test(v.src || v.video || '')).length;
           const pending = Math.max(0, allVids.length - ready);
-          if (allVids.length > 0 && ready >= allVids.length) {
+          if (allVids.length > 0 && ready >= allVids.length && d.status === 'ready') {
             finishBannerJob(`Página 100% pronta! (${ready}/${allVids.length} vídeos no Catbox ✓)`, false);
+            stopDraftPolling();
           } else if (allVids.length > 0) {
             const pctNow = Math.round(78 + (ready / allVids.length) * 20);
-            const remSec = Math.max(4, Math.ceil(pending / 4) * 11);
+            const remSec = Math.max(4, Math.ceil(pending / 4) * 8);
             updateBannerStage(`Subindo vídeos pro Catbox (${ready}/${allVids.length} prontos)...`, pctNow, 99, remSec);
           }
         } else if (data.event === 'warning' && data.extra && data.extra.message) {
           finishBannerJob(data.extra.message, true);
+          stopDraftPolling();
         }
       } catch (_) {}
     };
@@ -366,7 +444,9 @@
     const origHtml = btn.innerHTML;
     btn.disabled = true;
     btn.innerHTML = '<span>Lendo link...</span>';
-    startBannerJob('Lendo anúncio e decodificando capa 1:1...', 26, 22);
+    lastSyncedUpdatedAt = '';
+    lastIframeSlideCount = -1;
+    startBannerJob('Lendo anúncio e decodificando capa 1:1...', 12, 26);
 
     const res = await api('/api/studio/extract', 'POST', {
       url1,
@@ -446,6 +526,24 @@
     const descVid = d.video && d.video.src ? d.video : null;
     const totalVids = (descVid ? 1 : 0) + creators.length;
     const catboxReadyCount = [...(descVid ? [descVid] : []), ...creators].filter((v) => /catbox\.moe\//i.test(v.src || v.video || '')).length;
+    const vars = d.variations || {};
+    const varGroups = Object.values(vars);
+    const totalOptions = varGroups.reduce((acc, g) => acc + ((g && Array.isArray(g.opcoes)) ? g.opcoes.length : 0), 0);
+    const detailsArr = Array.isArray(d.details) ? d.details : [];
+    const descPlain = String(d.description_html || '')
+      .replace(/<\/p>\s*/gi, '\n\n')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/li>\s*/gi, '\n')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+
+    if (!skipTextInputs) {
+      const descEl = document.getElementById('editDescriptionText');
+      if (descEl && document.activeElement !== descEl) {
+        descEl.value = descPlain;
+      }
+    }
 
     document.getElementById('kpiSlidesNum').textContent = String(slides.length);
     document.getElementById('kpiSlidesPill').textContent = slides.length >= 4 ? 'OK' : 'Mín. 4';
@@ -460,6 +558,23 @@
     document.getElementById('kpiReviewsNum').textContent = String(reviews.length);
     document.getElementById('resReviewsCount').textContent = `${(d.reserve_reviews || []).length} res`;
 
+    const kpiOptNum = document.getElementById('kpiOptionsNum');
+    const kpiOptSub = document.getElementById('kpiOptionsSub');
+    const kpiOptPill = document.getElementById('kpiOptionsPill');
+    if (kpiOptNum) kpiOptNum.textContent = String(totalOptions);
+    if (kpiOptPill) kpiOptPill.textContent = `${varGroups.length || 1} grp`;
+    if (kpiOptSub) {
+      const grpLabels = varGroups.map((g) => g.label || 'Opção').filter(Boolean);
+      kpiOptSub.textContent = grpLabels.length ? grpLabels.join(' · ') : 'Cores e modelos';
+    }
+
+    const kpiDetNum = document.getElementById('kpiDetailsNum');
+    const kpiDetSub = document.getElementById('kpiDetailsSub');
+    const kpiDetPill = document.getElementById('kpiDetailsPill');
+    if (kpiDetNum) kpiDetNum.textContent = String(detailsArr.length);
+    if (kpiDetPill) kpiDetPill.textContent = descPlain.length >= 120 ? 'OK' : 'Editar';
+    if (kpiDetSub) kpiDetSub.textContent = descPlain.length >= 120 ? `${detailsArr.length} specs · Desc OK` : 'Descrição e specs';
+
     setChipState('gateSlides', `Fotos ${slides.length}/4`, slides.length >= 4);
     setChipState('gateUnbox', `Unbox ${unboxings.length}/6`, unboxings.length >= 6);
     setChipState('gateReviews', `Reviews ${reviews.length}/20`, reviews.length >= 20);
@@ -473,7 +588,6 @@
 
     // Variations
     const vHost = document.getElementById('variationsHost');
-    const vars = d.variations || {};
     vHost.innerHTML = Object.entries(vars).map(([gKey, grp]) => `
       <div class="st-var-group">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -489,6 +603,18 @@
         </div>
       </div>
     `).join('');
+
+    // Details specs editor
+    const dHost = document.getElementById('detailsHost');
+    if (dHost) {
+      dHost.innerHTML = detailsArr.length ? detailsArr.map((det, dIdx) => `
+        <div class="st-detail-row">
+          <input type="text" class="st-ios-input" value="${esc(det.label || '')}" placeholder="Campo" onchange="window.updateDetailField(${dIdx}, 'label', this.value)" />
+          <input type="text" class="st-ios-input" value="${esc(det.value || '')}" placeholder="Valor" onchange="window.updateDetailField(${dIdx}, 'value', this.value)" />
+          <button type="button" class="st-var-del" onclick="window.removeDetailRow(${dIdx})">✕</button>
+        </div>
+      `).join('') : '<div class="st-empty-state">Clique em "+ Detalhe" para adicionar especificações técnicas.</div>';
+    }
 
     // Slides Grid
     const sPill = document.getElementById('slidesCounterPill');
@@ -569,6 +695,54 @@
   window.openTabAndEdit = function (tabName) {
     if (window.innerWidth < 1080) window.setMobilePane('curadoria');
     window.switchSubtab(tabName);
+  };
+
+  window.openSectionInDados = function (cardId) {
+    if (window.innerWidth < 1080) window.setMobilePane('curadoria');
+    window.switchSubtab('dados');
+    setTimeout(() => {
+      const el = document.getElementById(cardId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
+  let descSaveTimer = null;
+  window.onLiveDescriptionInput = function () {
+    if (!currentDraft) return;
+    const raw = (document.getElementById('editDescriptionText')?.value || '').trim();
+    const html = raw
+      .split(/\n+/)
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((l) => `<p>${esc(l)}</p>`)
+      .join('\n');
+    postLiveToPhone({ description_html: html });
+    clearTimeout(descSaveTimer);
+    descSaveTimer = setTimeout(() => {
+      window.saveDraftPatch({ description_html: html }, true);
+    }, 350);
+  };
+
+  window.addDetailRow = function () {
+    if (!currentDraft) return toast('Cole um link primeiro');
+    const dets = Array.isArray(currentDraft.details) ? JSON.parse(JSON.stringify(currentDraft.details)) : [];
+    dets.push({ label: 'Destaque', value: 'Alta durabilidade', hidden: dets.length >= 5 });
+    window.saveDraftPatch({ details: dets });
+  };
+
+  window.updateDetailField = function (idx, field, val) {
+    if (!currentDraft) return;
+    const dets = Array.isArray(currentDraft.details) ? JSON.parse(JSON.stringify(currentDraft.details)) : [];
+    if (!dets[idx]) return;
+    dets[idx][field] = String(val || '').trim();
+    window.saveDraftPatch({ details: dets }, true);
+  };
+
+  window.removeDetailRow = function (idx) {
+    if (!currentDraft) return;
+    const dets = Array.isArray(currentDraft.details) ? JSON.parse(JSON.stringify(currentDraft.details)) : [];
+    dets.splice(idx, 1);
+    window.saveDraftPatch({ details: dets });
   };
 
   window.addPresetSecondGroup = function (preset) {

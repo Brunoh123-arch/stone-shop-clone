@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "updated_at": "2026-11-28T03:23:38.414Z",
+  "updated_at": "2026-11-28T19:46:42.223Z",
   "description": "Livro-Razão Oficial Anti-Conflito Catbox — Gerado diretamente de data/produtos/*.json.",
   "videos": {
     "https://files.catbox.moe/a8zjrb.mp4": {
@@ -90,44 +90,43 @@
       "slot": "descricao",
       "poster": "img/posters-ar-portatil/poster-1.jpg"
     },
-    "https://files.catbox.moe/h5x3n6.mp4": {
-      "catbox_id": "h5x3n6.mp4",
-      "base_url": "https://files.catbox.moe/h5x3n6.mp4",
-      "tagged_url": "https://files.catbox.moe/h5x3n6.mp4#prod=12&slot=descricao&slug=piscina-splash-fun-redonda-infla",
-      "owner_product_id": 12,
-      "owner_product_title": "Piscina Splash Fun Redonda Inflável 2400 Litros - Mor",
-      "slot": "descricao",
-      "poster": "img/posters-desc/poster-desc-12.jpg"
-    },
-    "https://files.catbox.moe/ak8ypl.mp4": {
-      "catbox_id": "ak8ypl.mp4",
-      "base_url": "https://files.catbox.moe/ak8ypl.mp4",
-      "tagged_url": "https://files.catbox.moe/ak8ypl.mp4#prod=12&slot=criador_1&slug=piscina-splash-fun-redonda-infla",
-      "owner_product_id": 12,
-      "owner_product_title": "Piscina Splash Fun Redonda Inflável 2400 Litros - Mor",
-      "slot": "criador_1",
-      "creator_username": "damiris.oliveira",
-      "poster": "videosprodutos/posters/poster-criador-12-1.jpg"
-    },
     "https://files.catbox.moe/09o5ip.mp4": {
       "catbox_id": "09o5ip.mp4",
       "base_url": "https://files.catbox.moe/09o5ip.mp4",
-      "tagged_url": "https://files.catbox.moe/09o5ip.mp4#prod=12&slot=criador_2&slug=piscina-splash-fun-redonda-infla",
+      "tagged_url": "https://files.catbox.moe/09o5ip.mp4#prod=12&slot=descricao&slug=piscina-splash-fun-redonda-infla",
       "owner_product_id": 12,
       "owner_product_title": "Piscina Splash Fun Redonda Inflável 2400 Litros - Mor",
-      "slot": "criador_2",
-      "creator_username": "thaynacolsani",
+      "slot": "descricao",
       "poster": "videosprodutos/posters/poster-criador-12-2.jpg"
     },
     "https://files.catbox.moe/zg8pnv.mp4": {
       "catbox_id": "zg8pnv.mp4",
       "base_url": "https://files.catbox.moe/zg8pnv.mp4",
-      "tagged_url": "https://files.catbox.moe/zg8pnv.mp4#prod=12&slot=criador_3&slug=piscina-splash-fun-redonda-infla",
+      "tagged_url": "https://files.catbox.moe/zg8pnv.mp4#prod=12&slot=criador_1&slug=piscina-splash-fun-redonda-infla",
       "owner_product_id": 12,
       "owner_product_title": "Piscina Splash Fun Redonda Inflável 2400 Litros - Mor",
-      "slot": "criador_3",
+      "slot": "criador_1",
       "creator_username": "duardolops",
       "poster": "videosprodutos/posters/poster-criador-12-3.jpg"
+    },
+    "https://files.catbox.moe/ak8ypl.mp4": {
+      "catbox_id": "ak8ypl.mp4",
+      "base_url": "https://files.catbox.moe/ak8ypl.mp4",
+      "tagged_url": "https://files.catbox.moe/ak8ypl.mp4#prod=13&slot=descricao&slug=piscina-inflavel-redonda-mor-100",
+      "owner_product_id": 13,
+      "owner_product_title": "Piscina Inflável Redonda Mor 1000 Litros Splash Fun Azul",
+      "slot": "descricao",
+      "poster": "img/posters-piscina/poster-piscina-01.jpg"
+    },
+    "https://files.catbox.moe/h5x3n6.mp4": {
+      "catbox_id": "h5x3n6.mp4",
+      "base_url": "https://files.catbox.moe/h5x3n6.mp4",
+      "tagged_url": "https://files.catbox.moe/h5x3n6.mp4#prod=13&slot=criador_1&slug=piscina-inflavel-redonda-mor-100",
+      "owner_product_id": 13,
+      "owner_product_title": "Piscina Inflável Redonda Mor 1000 Litros Splash Fun Azul",
+      "slot": "criador_1",
+      "creator_username": "renatasilveira.lar",
+      "poster": "img/posters-piscina/poster-piscina-01.jpg"
     },
     "https://files.catbox.moe/ibv6vn.mp4": {
       "catbox_id": "ibv6vn.mp4",
@@ -962,62 +961,52 @@
       "creator_username": "mocadosperfumescba",
       "poster": "img/produto-38-1.jpg"
     },
-    "https://files.catbox.moe/e7z9vc.mp4": {
-      "catbox_id": "e7z9vc.mp4",
-      "base_url": "https://files.catbox.moe/e7z9vc.mp4",
-      "tagged_url": "https://files.catbox.moe/e7z9vc.mp4#prod=39&slot=descricao&slug=secador-de-cabelos-philco-psc350",
-      "owner_product_id": 39,
-      "owner_product_title": "Secador de Cabelos Philco PSC3500 4 em 1 Dobrável 1450W",
-      "slot": "descricao",
-      "poster": "img/posters-desc/poster-desc-39.jpg"
-    },
     "https://files.catbox.moe/36o9s0.mp4": {
       "catbox_id": "36o9s0.mp4",
       "base_url": "https://files.catbox.moe/36o9s0.mp4",
-      "tagged_url": "https://files.catbox.moe/36o9s0.mp4#prod=39&slot=criador_1&slug=secador-de-cabelos-philco-psc350",
+      "tagged_url": "https://files.catbox.moe/36o9s0.mp4#prod=39&slot=descricao&slug=secador-de-cabelos-philco-psc350",
       "owner_product_id": 39,
       "owner_product_title": "Secador de Cabelos Philco PSC3500 4 em 1 Dobrável 1450W",
-      "slot": "criador_1",
-      "creator_username": "mandasoaris",
+      "slot": "descricao",
       "poster": "img/produto-39-1.jpg"
     },
     "https://files.catbox.moe/ybjva3.mp4": {
       "catbox_id": "ybjva3.mp4",
       "base_url": "https://files.catbox.moe/ybjva3.mp4",
-      "tagged_url": "https://files.catbox.moe/ybjva3.mp4#prod=39&slot=criador_2&slug=secador-de-cabelos-philco-psc350",
+      "tagged_url": "https://files.catbox.moe/ybjva3.mp4#prod=39&slot=criador_1&slug=secador-de-cabelos-philco-psc350",
       "owner_product_id": 39,
       "owner_product_title": "Secador de Cabelos Philco PSC3500 4 em 1 Dobrável 1450W",
-      "slot": "criador_2",
+      "slot": "criador_1",
       "creator_username": "dailykarenm",
       "poster": "img/produto-39-2.jpg"
     },
     "https://files.catbox.moe/ynj6md.mp4": {
       "catbox_id": "ynj6md.mp4",
       "base_url": "https://files.catbox.moe/ynj6md.mp4",
-      "tagged_url": "https://files.catbox.moe/ynj6md.mp4#prod=39&slot=criador_3&slug=secador-de-cabelos-philco-psc350",
+      "tagged_url": "https://files.catbox.moe/ynj6md.mp4#prod=39&slot=criador_2&slug=secador-de-cabelos-philco-psc350",
       "owner_product_id": 39,
       "owner_product_title": "Secador de Cabelos Philco PSC3500 4 em 1 Dobrável 1450W",
-      "slot": "criador_3",
+      "slot": "criador_2",
       "creator_username": "lilianmaurente",
       "poster": "img/produto-39-3.jpg"
     },
     "https://files.catbox.moe/m38pfu.mp4": {
       "catbox_id": "m38pfu.mp4",
       "base_url": "https://files.catbox.moe/m38pfu.mp4",
-      "tagged_url": "https://files.catbox.moe/m38pfu.mp4#prod=39&slot=criador_4&slug=secador-de-cabelos-philco-psc350",
+      "tagged_url": "https://files.catbox.moe/m38pfu.mp4#prod=39&slot=criador_3&slug=secador-de-cabelos-philco-psc350",
       "owner_product_id": 39,
       "owner_product_title": "Secador de Cabelos Philco PSC3500 4 em 1 Dobrável 1450W",
-      "slot": "criador_4",
+      "slot": "criador_3",
       "creator_username": "favoritosdadaii",
       "poster": "img/produto-39-1.jpg"
     },
     "https://files.catbox.moe/3el0vq.mp4": {
       "catbox_id": "3el0vq.mp4",
       "base_url": "https://files.catbox.moe/3el0vq.mp4",
-      "tagged_url": "https://files.catbox.moe/3el0vq.mp4#prod=39&slot=criador_5&slug=secador-de-cabelos-philco-psc350",
+      "tagged_url": "https://files.catbox.moe/3el0vq.mp4#prod=39&slot=criador_4&slug=secador-de-cabelos-philco-psc350",
       "owner_product_id": 39,
       "owner_product_title": "Secador de Cabelos Philco PSC3500 4 em 1 Dobrável 1450W",
-      "slot": "criador_5",
+      "slot": "criador_4",
       "creator_username": "leandraklisievicz",
       "poster": "img/produto-39-2.jpg"
     },
@@ -1129,62 +1118,52 @@
       "creator_username": "patriciadias804",
       "poster": "img/produto-41-2.jpg"
     },
-    "https://files.catbox.moe/bjcwqr.mp4": {
-      "catbox_id": "bjcwqr.mp4",
-      "base_url": "https://files.catbox.moe/bjcwqr.mp4",
-      "tagged_url": "https://files.catbox.moe/bjcwqr.mp4#prod=45&slot=descricao&slug=prancha-pro-480-turbo-mq-profess",
-      "owner_product_id": 45,
-      "owner_product_title": "Prancha Pro 480 Turbo MQ Professional Bivolt",
-      "slot": "descricao",
-      "poster": "img/posters-desc/poster-desc-45.jpg"
-    },
     "https://files.catbox.moe/v900zz.mp4": {
       "catbox_id": "v900zz.mp4",
       "base_url": "https://files.catbox.moe/v900zz.mp4",
-      "tagged_url": "https://files.catbox.moe/v900zz.mp4#prod=45&slot=criador_1&slug=prancha-pro-480-turbo-mq-profess",
+      "tagged_url": "https://files.catbox.moe/v900zz.mp4#prod=45&slot=descricao&slug=prancha-pro-480-turbo-mq-profess",
       "owner_product_id": 45,
       "owner_product_title": "Prancha Pro 480 Turbo MQ Professional Bivolt",
-      "slot": "criador_1",
-      "creator_username": "dicasclaub",
+      "slot": "descricao",
       "poster": "img/produto-45-1.jpg"
     },
     "https://files.catbox.moe/ppsl9u.mp4": {
       "catbox_id": "ppsl9u.mp4",
       "base_url": "https://files.catbox.moe/ppsl9u.mp4",
-      "tagged_url": "https://files.catbox.moe/ppsl9u.mp4#prod=45&slot=criador_2&slug=prancha-pro-480-turbo-mq-profess",
+      "tagged_url": "https://files.catbox.moe/ppsl9u.mp4#prod=45&slot=criador_1&slug=prancha-pro-480-turbo-mq-profess",
       "owner_product_id": 45,
       "owner_product_title": "Prancha Pro 480 Turbo MQ Professional Bivolt",
-      "slot": "criador_2",
+      "slot": "criador_1",
       "creator_username": "sheilagimenezz",
       "poster": "img/produto-45-2.jpg"
     },
     "https://files.catbox.moe/jb8mrw.mp4": {
       "catbox_id": "jb8mrw.mp4",
       "base_url": "https://files.catbox.moe/jb8mrw.mp4",
-      "tagged_url": "https://files.catbox.moe/jb8mrw.mp4#prod=45&slot=criador_3&slug=prancha-pro-480-turbo-mq-profess",
+      "tagged_url": "https://files.catbox.moe/jb8mrw.mp4#prod=45&slot=criador_2&slug=prancha-pro-480-turbo-mq-profess",
       "owner_product_id": 45,
       "owner_product_title": "Prancha Pro 480 Turbo MQ Professional Bivolt",
-      "slot": "criador_3",
+      "slot": "criador_2",
       "creator_username": "greysilvahelena",
       "poster": "img/produto-45-3.jpg"
     },
     "https://files.catbox.moe/6a95oa.mp4": {
       "catbox_id": "6a95oa.mp4",
       "base_url": "https://files.catbox.moe/6a95oa.mp4",
-      "tagged_url": "https://files.catbox.moe/6a95oa.mp4#prod=45&slot=criador_4&slug=prancha-pro-480-turbo-mq-profess",
+      "tagged_url": "https://files.catbox.moe/6a95oa.mp4#prod=45&slot=criador_3&slug=prancha-pro-480-turbo-mq-profess",
       "owner_product_id": 45,
       "owner_product_title": "Prancha Pro 480 Turbo MQ Professional Bivolt",
-      "slot": "criador_4",
+      "slot": "criador_3",
       "creator_username": "_eujapaoficial",
       "poster": "img/produto-45-1.jpg"
     },
     "https://files.catbox.moe/npls76.mp4": {
       "catbox_id": "npls76.mp4",
       "base_url": "https://files.catbox.moe/npls76.mp4",
-      "tagged_url": "https://files.catbox.moe/npls76.mp4#prod=45&slot=criador_5&slug=prancha-pro-480-turbo-mq-profess",
+      "tagged_url": "https://files.catbox.moe/npls76.mp4#prod=45&slot=criador_4&slug=prancha-pro-480-turbo-mq-profess",
       "owner_product_id": 45,
       "owner_product_title": "Prancha Pro 480 Turbo MQ Professional Bivolt",
-      "slot": "criador_5",
+      "slot": "criador_4",
       "creator_username": "jesslopesoficial1",
       "poster": "img/produto-45-2.jpg"
     },
@@ -1973,20 +1952,20 @@
     "https://files.catbox.moe/0ei6gj.mp4": {
       "catbox_id": "0ei6gj.mp4",
       "base_url": "https://files.catbox.moe/0ei6gj.mp4",
-      "tagged_url": "https://files.catbox.moe/0ei6gj.mp4#prod=97&slot=criador_2&slug=jogo-de-jantar-canyon-porcelana-",
+      "tagged_url": "https://files.catbox.moe/0ei6gj.mp4#prod=97&slot=criador_1&slug=jogo-de-jantar-canyon-porcelana-",
       "owner_product_id": 97,
       "owner_product_title": "Jogo de Jantar Canyon Porcelana Decorada 20 Peças Tramontina",
-      "slot": "criador_2",
+      "slot": "criador_1",
       "creator_username": "casa.ruas.br",
       "poster": "videosprodutos/posters/poster-criador-97-2.jpg"
     },
     "https://files.catbox.moe/t0kd18.mp4": {
       "catbox_id": "t0kd18.mp4",
       "base_url": "https://files.catbox.moe/t0kd18.mp4",
-      "tagged_url": "https://files.catbox.moe/t0kd18.mp4#prod=97&slot=criador_3&slug=jogo-de-jantar-canyon-porcelana-",
+      "tagged_url": "https://files.catbox.moe/t0kd18.mp4#prod=97&slot=criador_2&slug=jogo-de-jantar-canyon-porcelana-",
       "owner_product_id": 97,
       "owner_product_title": "Jogo de Jantar Canyon Porcelana Decorada 20 Peças Tramontina",
-      "slot": "criador_3",
+      "slot": "criador_2",
       "creator_username": "laryfsln_",
       "poster": "videosprodutos/posters/poster-criador-97-3.jpg"
     },
@@ -2632,6 +2611,16 @@
       "slot": "descricao",
       "poster": "videosprodutos/posters/poster-produto-108.jpg"
     },
+    "https://files.catbox.moe/e7z9vc.mp4": {
+      "catbox_id": "e7z9vc.mp4",
+      "base_url": "https://files.catbox.moe/e7z9vc.mp4",
+      "tagged_url": "https://files.catbox.moe/e7z9vc.mp4#prod=108&slot=criador_1&slug=escova-secadora-e-modeladora-5-e",
+      "owner_product_id": 108,
+      "owner_product_title": "Escova Secadora e Modeladora 5 em 1 Multifuncional Efeito Coanda Bivolt",
+      "slot": "criador_1",
+      "creator_username": "dailykarenm",
+      "poster": "videosprodutos/posters/poster-produto-108.jpg"
+    },
     "https://files.catbox.moe/o5zg5j.mp4": {
       "catbox_id": "o5zg5j.mp4",
       "base_url": "https://files.catbox.moe/o5zg5j.mp4",
@@ -2939,6 +2928,16 @@
       "owner_product_id": 109,
       "owner_product_title": "Modelador de Cachos Automático Sem Fio Portátil Cerâmica Bateria USB",
       "slot": "descricao",
+      "poster": "videosprodutos/posters/poster-produto-109.jpg"
+    },
+    "https://files.catbox.moe/bjcwqr.mp4": {
+      "catbox_id": "bjcwqr.mp4",
+      "base_url": "https://files.catbox.moe/bjcwqr.mp4",
+      "tagged_url": "https://files.catbox.moe/bjcwqr.mp4#prod=109&slot=criador_1&slug=modelador-de-cachos-automatico-s",
+      "owner_product_id": 109,
+      "owner_product_title": "Modelador de Cachos Automático Sem Fio Portátil Cerâmica Bateria USB",
+      "slot": "criador_1",
+      "creator_username": "gabimodestoo",
       "poster": "videosprodutos/posters/poster-produto-109.jpg"
     },
     "https://files.catbox.moe/xrh3lz.mp4": {
@@ -3428,20 +3427,20 @@
     "https://files.catbox.moe/fz7mye.mp4": {
       "catbox_id": "fz7mye.mp4",
       "base_url": "https://files.catbox.moe/fz7mye.mp4",
-      "tagged_url": "https://files.catbox.moe/fz7mye.mp4#prod=119&slot=criador_2&slug=combo-fardo-mega-fraldas-supreme",
+      "tagged_url": "https://files.catbox.moe/fz7mye.mp4#prod=119&slot=criador_1&slug=combo-fardo-mega-fraldas-supreme",
       "owner_product_id": 119,
       "owner_product_title": "Combo Fardo Mega Fraldas Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
-      "slot": "criador_2",
+      "slot": "criador_1",
       "creator_username": "adriagalvao7",
       "poster": "videosprodutos/posters/poster-produto-119-c3.jpg"
     },
     "https://files.catbox.moe/664mdu.mp4": {
       "catbox_id": "664mdu.mp4",
       "base_url": "https://files.catbox.moe/664mdu.mp4",
-      "tagged_url": "https://files.catbox.moe/664mdu.mp4#prod=119&slot=criador_3&slug=combo-fardo-mega-fraldas-supreme",
+      "tagged_url": "https://files.catbox.moe/664mdu.mp4#prod=119&slot=criador_2&slug=combo-fardo-mega-fraldas-supreme",
       "owner_product_id": 119,
       "owner_product_title": "Combo Fardo Mega Fraldas Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",
-      "slot": "criador_3",
+      "slot": "criador_2",
       "creator_username": "lidianecastros1",
       "poster": "videosprodutos/posters/poster-produto-119-c4.jpg"
     },
@@ -5936,79 +5935,12 @@
       "poster": "videosprodutos/posters/poster-prod-168-c3.jpg?v=20261127"
     }
   },
-  "conflicts_detected": [
-    {
-      "url": "https://files.catbox.moe/ak8ypl.mp4",
-      "first_owner": 12,
-      "also_used_in": 13,
-      "slot": "descricao"
-    },
-    {
-      "url": "https://files.catbox.moe/h5x3n6.mp4",
-      "first_owner": 12,
-      "also_used_in": 13,
-      "slot": "criador_1"
-    },
-    {
-      "url": "https://files.catbox.moe/jwkiqt.mp4",
-      "first_owner": 14,
-      "also_used_in": 16,
-      "slot": "criador_1"
-    },
-    {
-      "url": "https://files.catbox.moe/dpa885.mp4",
-      "first_owner": 15,
-      "also_used_in": 16,
-      "slot": "criador_2"
-    },
-    {
-      "url": "https://files.catbox.moe/qmv0y6.mp4",
-      "first_owner": 14,
-      "also_used_in": 16,
-      "slot": "criador_3"
-    },
-    {
-      "url": "https://files.catbox.moe/ymfpap.mp4",
-      "first_owner": 15,
-      "also_used_in": 16,
-      "slot": "criador_4"
-    },
-    {
-      "url": "https://files.catbox.moe/0hhasi.mp4",
-      "first_owner": 76,
-      "also_used_in": 97,
-      "slot": "criador_1"
-    },
-    {
-      "url": "https://files.catbox.moe/e7z9vc.mp4",
-      "first_owner": 39,
-      "also_used_in": 108,
-      "slot": "criador_1"
-    },
-    {
-      "url": "https://files.catbox.moe/bjcwqr.mp4",
-      "first_owner": 45,
-      "also_used_in": 109,
-      "slot": "criador_1"
-    },
-    {
-      "url": "https://files.catbox.moe/fbfkzs.mp4",
-      "first_owner": 64,
-      "also_used_in": 114,
-      "slot": "criador_1"
-    },
-    {
-      "url": "https://files.catbox.moe/sfr3li.mp4",
-      "first_owner": 26,
-      "also_used_in": 119,
-      "slot": "criador_1"
-    }
-  ],
+  "conflicts_detected": [],
   "stats": {
     "total_unique_catbox_videos": 603,
     "total_desc_videos": 99,
-    "total_creator_videos_slots": 516,
-    "products_with_creators": 99,
-    "conflicts_count": 11
+    "total_creator_videos_slots": 504,
+    "products_with_creators": 96,
+    "conflicts_count": 0
   }
 }

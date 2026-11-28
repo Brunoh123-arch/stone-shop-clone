@@ -69,20 +69,7 @@
       "date_line": "09/09 · Branco 110V",
       "comment": "Pressão excelente para lavar o carro e calçadas! O bico snow foam faz aquela espuma densa de lava-rápido profissional.",
       "photos": [
-        "../img/reviews/review-123-3.webp",
         "../img/reviews/review-123-4.webp"
-      ]
-    },
-    {
-      "name": "M**a S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_184.jpg",
-      "stars": 5,
-      "date": "14/02",
-      "variation": "Branco 220V",
-      "date_line": "14/02 · Branco 220V",
-      "comment": "Pressão excelente para lavar o carro e calçadas! O bico snow foam faz aquela espuma densa de lava-rápido profissional.",
-      "photos": [
-        "../img/reviews/review-123-3.webp"
       ]
     },
     {
@@ -93,9 +80,7 @@
       "variation": "Titanium 110V",
       "date_line": "12/02 · Titanium 110V",
       "comment": "As duas baterias duram bastante, deu pra lavar dois carros com folga sem precisar recarregar.",
-      "photos": [
-        "../img/reviews/review-123-4.webp"
-      ]
+      "photos": []
     },
     {
       "name": "D**o M**s",

@@ -100,9 +100,10 @@ try {
     Start-Sleep -Milliseconds 750
     foreach ($lf in @($CfErr, $CfLog)) {
       if (Test-Path $lf) {
-        $raw = Get-Content $lf -Raw -ErrorAction SilentlyContinue
-        if ($raw -match '(https://[a-z0-9-]+\.trycloudflare\.com)') {
-          $TunnelBase = $Matches[1]
+        $raw = [string](Get-Content $lf -Raw -ErrorAction SilentlyContinue)
+        $m = [regex]::Match($raw, '(https://[a-z0-9-]+\.trycloudflare\.com)')
+        if ($m.Success) {
+          $TunnelBase = $m.Groups[1].Value
           break
         }
       }

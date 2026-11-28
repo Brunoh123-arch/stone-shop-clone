@@ -56,6 +56,8 @@
   --cap-peach: #f69d72;
   --cap-yellow: #fde068;
   --cap-mint: #6ee7a8;
+  --cap-violet: #c4b5fd;
+  --cap-cyan: #67e8f9;
 
   --tt-pink: #fe2c55;
   --mint: #6ee7a8;
@@ -493,6 +495,22 @@ input, button, select, textarea {
 .st-pastel-cap.cap-peach { background: var(--cap-peach); }
 .st-pastel-cap.cap-yellow { background: var(--cap-yellow); }
 .st-pastel-cap.cap-mint { background: var(--cap-mint); }
+.st-pastel-cap.cap-violet { background: var(--cap-violet); }
+.st-pastel-cap.cap-cyan { background: var(--cap-cyan); }
+
+.st-detail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr) auto;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.st-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
 
 .st-cap-tag {
   background: rgba(9, 9, 11, 0.14);
@@ -998,7 +1016,7 @@ input, button, select, textarea {
   .st-extra-drawer { width: 100%; grid-template-columns: 2fr 1fr 1.2fr 0.8fr; }
   .st-extra-wide { grid-column: auto; }
 
-  .st-bento-kpis { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .st-bento-kpis { grid-template-columns: repeat(6, 1fr); gap: 10px; }
   .st-pastel-num { font-size: 26px; }
 
   .st-workspace {

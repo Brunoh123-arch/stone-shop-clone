@@ -1241,6 +1241,12 @@
                 liked: false
               }
             ];
+          } else if (contextType === 'fraldas119') {
+            return [
+              { avatar: originalItem.avatar, user: originalItem.username, isCreator: true, text: 'Meninas, esse fardo Mega Huggies Supreme Care + 4 pacotes de lenços sai muito mais barato que farmácia! Segura 12h à noite 👶🍼', date: 'Há 18 min', likes: 176, liked: false },
+              { avatar: isPagesDir ? '../img/reviews-avatars/mulheres_validadas/mulher_41.jpg' : 'img/reviews-avatars/mulheres_validadas/mulher_41.jpg', user: 'mari.maedobento', text: 'Já garanti 2 fardos tamanho G! Não vaza nada de madrugada e os lenços são bem grossinhos e cheirosos 😍', date: 'Há 11 min', likes: 89, liked: false },
+              { avatar: isPagesDir ? '../img/reviews-avatars/mulheres_validadas/mulher_42.jpg' : 'img/reviews-avatars/mulheres_validadas/mulher_42.jpg', user: 'paula_enxoval', text: 'Chegou lacradinho com validade longa pra 2027, economia absurda pro mês todo 👏', date: 'Há 5 min', likes: 54, liked: false }
+            ];
           } else if (contextType === 'jipe160') {
             return [
               { avatar: originalItem.avatar, user: originalItem.username, isCreator: true, text: 'Ele vem com controle remoto pros pais guiarem, pedal acelerador, farol LED e toca música pelo Bluetooth! 🚙⚡', date: 'Há 22 min', likes: 164, liked: false },
