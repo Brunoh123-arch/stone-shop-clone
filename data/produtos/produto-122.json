@@ -6,19 +6,23 @@
   "slider_imgs": [
     {
       "src": "../img/panela-pressao-slide-1.webp?v=1795147990000",
-      "alt": "Panela de Pressão Elétrica Digital 5L Painel Touch Multifunções Inox - 1"
+      "alt": "Panela de Pressão Elétrica Digital 5L Painel Touch Inox - Frontal"
     },
     {
-      "src": "../img/panela-pressao-slide-2.webp?v=1795147990000",
-      "alt": "Panela de Pressão Elétrica Digital 5L Painel Touch Multifunções Inox - 2"
+      "src": "../img/panela-pressao-oficial-2.webp",
+      "alt": "Panela de Pressão Elétrica Digital 5L Inox - Tampa Superior com Trava"
     },
     {
-      "src": "../img/panela-pressao-slide-3.webp?v=1795147990000",
-      "alt": "Panela de Pressão Elétrica Digital 5L Painel Touch Multifunções Inox - 3"
+      "src": "../img/panela-pressao-oficial-3.webp",
+      "alt": "Panela de Pressão Elétrica Digital 5L Inox - Cuba Antiaderente 5 Litros"
     },
     {
-      "src": "../img/panela-pressao-slide-4.webp?v=1795147990000",
-      "alt": "Panela de Pressão Elétrica Digital 5L Painel Touch Multifunções Inox - 4"
+      "src": "../img/panela-pressao-oficial-4.webp",
+      "alt": "Panela de Pressão Elétrica Digital 5L Inox - Concha e Copo Medidor Inclusos"
+    },
+    {
+      "src": "../img/panela-pressao-oficial-5.webp",
+      "alt": "Panela de Pressão Elétrica Digital 5L Inox - Válvula de Segurança de Pressão"
     }
   ],
   "discount_badge": "-69%",
@@ -281,9 +285,10 @@
     "image": "../img/panela-pressao-slide-1.webp?v=1795147990000",
     "imagens": [
       "../img/panela-pressao-slide-1.webp?v=1795147990000",
-      "../img/panela-pressao-slide-2.webp?v=1795147990000",
-      "../img/panela-pressao-slide-3.webp?v=1795147990000",
-      "../img/panela-pressao-slide-4.webp?v=1795147990000"
+      "../img/panela-pressao-oficial-2.webp",
+      "../img/panela-pressao-oficial-3.webp",
+      "../img/panela-pressao-oficial-4.webp",
+      "../img/panela-pressao-oficial-5.webp"
     ],
     "variacoes": {
       "cor": {

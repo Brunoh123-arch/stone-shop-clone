@@ -56,7 +56,7 @@ const CATALOGO_PRODUTOS = [
   {id:12,nome:"Piscina Splash Fun Redonda Inflável 2400 Litros - Mor",preco:89.9,precoOrig:"399,00",desc:78,vendidos:9899,img:"../img/produto-12-1.jpg"},
   {id:13,nome:"Piscina Inflável Redonda Mor 1000 Litros Splash Fun Azul",preco:49.9,precoOrig:"169,90",desc:71,vendidos:10004,img:"../img/produtos/local/ext_a6bef056a3b5aa.webp"},
   {id:14,nome:"Churrasqueira Assador a Gás GLP Rotativo Arke 5 Espetos AGR-05 Bivolt",preco:189.9,precoOrig:'749,90',desc:75,vendidos:9874,img:"../img/produto-14-1.jpg"},
-  {id:15,nome:"Churrasqueira Portátil A Carvão Biscuitt Steak Master Smoke & Fire USB Com Bag",preco:69.9,precoOrig:"349,90",desc:80,vendidos:7543,img:"../img/produto-15-1.jpg"},
+  {id:15,nome:"Churrasqueira Portátil A Carvão Biscuitt Steak Master Smoke & Fire USB Com Bag",preco:69.9,precoOrig:"349,90",desc:80,vendidos:7543,img:"../img/produto-15-2.jpg"},
   {id:16,nome:"Churrasqueira Resistente Modelo Rodeio Bacia Esmaltada Casa Praia Piscina Verão Lazer Preta - Mor",preco:64.9,precoOrig:"299,90",desc:78,vendidos:7548,img:"../img/produtos/local/ext_8ec0b5955ed9bf.webp"},
   {id:17,nome:"Kit 6 Cadeira de Praia Aço Mor 110kg Resistente CORES SORTIDAS Oferta",preco:89,precoOrig:"399,90",desc:78,vendidos:5668,img:"../img/stone-asset-17-1.jpg"},
   {id:18,nome:"Kit Praia 4 Cadeiras Sortidas Reclinável + Guarda Sol Fashion + Saca Areia+ Carrinho+ Coller 18 Lts",preco:84.9,precoOrig:"499,00",desc:83,vendidos:10706,img:"../img/stone-asset-18-1.jpg"},
@@ -80,7 +80,7 @@ const CATALOGO_PRODUTOS = [
   {id:47,nome:"Extratora e Higienizadora Portátil WAP Spot Cleaner 1400W Borrifa Esfrega e Extrai Sujeira",preco:169.9,precoOrig:'699,90',desc:76,vendidos:9314,img:"../img/produtos/local/ext_a56c5c78e7f2eb.webp"},
   {id:53,nome:"Starlink V4 Internet Satélite Wi-fi 6 Alta Velocidade Nacional Homologada Anatel (Starlink Padrão)",preco:347.9,precoOrig:'1.899,00',desc:82,vendidos:5801,img:"../img/produtos/local/ext_31ef18af8e14d1.webp"},
   {id:54,nome:"Purificador Eletrônico Compacto Efficient Painel Digital Bivolt Cinza (PE11X)",preco:169.9,precoOrig:'649,90',desc:74,vendidos:9876,img:"../img/produtos/local/ext_7f3b92c0ec6446.webp"},
-  {id:55,nome:"SWITCH  DESBLOQUEADO + 10 JOGOS DA SUA ESCOLHA COM CARTÃO DE MEMORIA 128 GB",preco:289.9,precoOrig:'1.599,00',desc:82,vendidos:5462,img:"../img/produtos/local/ext_4d5418ef22e80f.webp"},
+  {id:55,nome:"SWITCH  DESBLOQUEADO + 10 JOGOS DA SUA ESCOLHA COM CARTÃO DE MEMORIA 128 GB",preco:289.9,precoOrig:'1.599,00',desc:82,vendidos:5462,img:"../img/produto-55-oficial-1.webp"},
   {id:58,nome:"Caixa de som original Alaxe Echo Dot 5 geração com envio imediato e melhor preço",preco:69.9,precoOrig:"397,90",desc:82,vendidos:9876,img:"../img/produtos/local/ext_664ccedde4b336.webp"},
   {id:63,nome:"Smartwatch Redmi Watch 5 Lite GPS Preto Pulseira",preco:69.9,precoOrig:"397,90",desc:82,vendidos:9853,img:"../img/produtos/local/ext_68475e5e216508.webp"},
   {id:64,nome:"Bateria Auxiliar De Partida Portátil Com Bomba De Ar de Rosquear",preco:69.9,precoOrig:"397,90",desc:82,vendidos:8765,img:"../img/produtos/local/ext_ba41d760d89c04.webp"},
@@ -97,7 +97,7 @@ const CATALOGO_PRODUTOS = [
   {id:119,nome:"Combo Fardo Mega Fraldas Supreme Care + 4 Pacotes Lenços Umedecidos Toque Suave",preco:69.9,precoOrig:"279,90",desc:75,vendidos:8964,img:"../img/fraldas-119-slide-1.webp","variacoes":{"tamanho":{"com_imagem":false,"label":"Tamanho da Fralda","opcoes":[{"nome":"Tamanho M (5,5 a 9,5kg)","preco":69.9,"preco_antigo":279.9},{"nome":"Tamanho G (9 a 12,5kg)","preco":69.9,"preco_antigo":279.9},{"nome":"Tamanho XG (12 a 15kg)","preco":69.9,"preco_antigo":279.9},{"nome":"Tamanho XXG (+14kg)","preco":69.9,"preco_antigo":279.9}]}}},
   {id:121,nome:"Travesseiro Cervical Ortopédico Abranuv Pro 2.0 Espuma de Memória Viscoelástica",preco:39.9,precoOrig:"159,90",desc:75,vendidos:6765,img:"../img/travesseiro-slide-1.webp"},
   {id:122,nome:"Panela de Pressão Elétrica Digital 5L Painel Touch Inox com 10 Travas de Segurança",preco:139.9,precoOrig:'449,90',desc:69,vendidos:4842,img:"../img/panela-pressao-slide-1.webp?v=1795147990000"},
-  {id:123,nome:"Lavadora de Alta Pressão Portátil Sem Fio 48V com Maleta, 2 Baterias e Canhão de Espuma",preco:79.9,precoOrig:"399,00",desc:80,vendidos:5506,img:"../img/lavadora-slide-1.webp"},
+  {id:123,nome:"Lavadora de Alta Pressão Portátil Sem Fio 48V com Maleta, 2 Baterias e Canhão de Espuma",preco:79.9,precoOrig:"399,00",desc:80,vendidos:5506,img:"../img/lavadora-48v-oficial-1.webp"},
   {id:124,nome:"Livro Infantil Interativo Bilíngue Falante com Som ao Toque - Português e Inglês com Caneta Tátil",preco:21.89,precoOrig:'99,90',desc:78,vendidos:4953,img:"../img/livro-interativo-slide-1.webp","variacoes":{"idioma":{"label":"Edição","opcoes":[{"nome":"Bilíngue Português / Inglês","imagem":"../img/livro-interativo-slide-1.webp","preco":21.89}]}}},
 ];
 

@@ -15,30 +15,6 @@
     {
       "src": "../img/prod-104-local-3.webp",
       "alt": "Chinelo Feminino Luxo Strass - 3"
-    },
-    {
-      "src": "../img/prod-104-local-4.webp",
-      "alt": "Chinelo Feminino Luxo Strass - 4"
-    },
-    {
-      "src": "../img/prod-104-local-5.webp",
-      "alt": "Chinelo Feminino Luxo Strass - 5"
-    },
-    {
-      "src": "../img/prod-104-local-6.webp",
-      "alt": "Chinelo Feminino Luxo Strass - 6"
-    },
-    {
-      "src": "../img/prod-104-local-7.webp",
-      "alt": "Chinelo Feminino Luxo Strass - 7"
-    },
-    {
-      "src": "../img/prod-104-local-8.webp",
-      "alt": "Chinelo Feminino Luxo Strass - 8"
-    },
-    {
-      "src": "../img/prod-104-local-9.webp",
-      "alt": "Chinelo Feminino Luxo Strass - 9"
     }
   ],
   "discount_badge": "-81%",
@@ -351,13 +327,7 @@
     "imagens": [
       "../img/prod-104-local-1.webp",
       "../img/prod-104-local-2.webp",
-      "../img/prod-104-local-3.webp",
-      "../img/prod-104-local-4.webp",
-      "../img/prod-104-local-5.webp",
-      "../img/prod-104-local-6.webp",
-      "../img/prod-104-local-7.webp",
-      "../img/prod-104-local-8.webp",
-      "../img/prod-104-local-9.webp"
+      "../img/prod-104-local-3.webp"
     ],
     "variacoes": {
       "cor": {
@@ -365,15 +335,15 @@
         "label": "Cor",
         "opcoes": [
           {
-            "imagem": "../img/prod-104-local-10.webp",
+            "imagem": "../img/prod-104-local-1.webp",
             "nome": "BRANCO"
           },
           {
-            "imagem": "../img/prod-104-local-11.webp",
+            "imagem": "../img/prod-104-local-2.webp",
             "nome": "PRETO"
           },
           {
-            "imagem": "../img/prod-104-local-12.webp",
+            "imagem": "../img/prod-104-local-3.webp",
             "nome": "CARAMELO"
           }
         ]

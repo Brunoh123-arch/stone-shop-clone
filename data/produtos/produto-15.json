@@ -5,20 +5,16 @@
   "product_title": "Churrasqueira Portátil A Carvão Biscuitt Steak Master Smoke & Fire USB Com Bag",
   "slider_imgs": [
     {
-      "src": "../img/produto-15-1.jpg",
-      "alt": "Churrasqueira Portátil A Carvão Biscuitt Steak Master Smoke & Fire USB Com Bag - 1"
-    },
-    {
       "src": "../img/produto-15-2.jpg",
-      "alt": "Churrasqueira Portátil A Carvão Biscuitt Steak Master Smoke & Fire USB Com Bag - 2"
+      "alt": "Churrasqueira Portátil A Carvão Biscuitt Steak Master - Vista Frontal"
     },
     {
       "src": "../img/produto-15-3.jpg",
-      "alt": "Churrasqueira Portátil A Carvão Biscuitt Steak Master Smoke & Fire USB Com Bag - 3"
+      "alt": "Churrasqueira Portátil A Carvão Biscuitt Steak Master - Peças e Bag"
     },
     {
       "src": "../img/produto-15-4.jpg",
-      "alt": "Churrasqueira Portátil A Carvão Biscuitt Steak Master Smoke & Fire USB Com Bag - 4"
+      "alt": "Churrasqueira Portátil A Carvão Biscuitt Steak Master - Cuba Interna Inox"
     }
   ],
   "discount_badge": "-80%",
@@ -281,10 +277,8 @@
     "id": 15,
     "nome": "Churrasqueira Portátil A Carvão Biscuitt Steak Master Smoke & Fire USB Com Bag",
     "preco": 69.9,
-    "img": "../img/produto-15-1.jpg",
+    "img": "../img/produto-15-2.jpg",
     "imagens": [
-      "../img/produto-15-1.jpg",
-      "../img/produto-15-1.jpg",
       "../img/produto-15-2.jpg",
       "../img/produto-15-3.jpg",
       "../img/produto-15-4.jpg"
@@ -296,7 +290,7 @@
         "opcoes": [
           {
             "nome": "Inox Escovado",
-            "imagem": "../img/produto-15-1.jpg"
+            "imagem": "../img/produto-15-4.jpg"
           },
           {
             "nome": "Preto Esmaltado",

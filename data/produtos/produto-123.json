@@ -5,20 +5,24 @@
   "product_title": "Lavadora de Alta Pressão Portátil Sem Fio 48V com Maleta, 2 Baterias e Canhão de Espuma",
   "slider_imgs": [
     {
-      "src": "../img/lavadora-slide-1.webp",
-      "alt": "Lavadora de Alta Pressão Portátil Sem Fio 48V com Maleta - 1"
+      "src": "../img/lavadora-48v-oficial-1.webp",
+      "alt": "Lavadora de Alta Pressão Portátil Sem Fio 48V Kit Completo com Maleta e 2 Baterias"
     },
     {
-      "src": "../img/lavadora-slide-2.webp",
-      "alt": "Lavadora de Alta Pressão Portátil Sem Fio 48V com Maleta - 2"
+      "src": "../img/lavadora-48v-oficial-2.webp",
+      "alt": "Lavadora Portátil 48V - Encaixe Rápido da Bateria e Bicos"
     },
     {
-      "src": "../img/lavadora-slide-3.webp",
-      "alt": "Lavadora de Alta Pressão Portátil Sem Fio 48V com Maleta - 3"
+      "src": "../img/lavadora-48v-oficial-3.webp",
+      "alt": "Lavadora de Alta Pressão Portátil 48V em Uso na Lavagem Automotiva"
     },
     {
-      "src": "../img/lavadora-slide-4.webp",
-      "alt": "Lavadora de Alta Pressão Portátil Sem Fio 48V com Maleta - 4"
+      "src": "../img/lavadora-48v-oficial-4.webp",
+      "alt": "Lavadora Portátil 48V - Três Modos de Jato Regulável"
+    },
+    {
+      "src": "../img/lavadora-48v-oficial-5.webp",
+      "alt": "Lavadora Portátil 48V - Limpeza de Carros, Quintal e Jardim"
     }
   ],
   "discount_badge": "-80%",
@@ -280,13 +284,14 @@
     "desconto": 61,
     "installmentText": "3x R$ 26,63 sem juros",
     "parcelamento": "3x de R$ 65,67 sem juros",
-    "img": "../img/lavadora-slide-1.webp",
-    "image": "../img/lavadora-slide-1.webp",
+    "img": "../img/lavadora-48v-oficial-1.webp",
+    "image": "../img/lavadora-48v-oficial-1.webp",
     "imagens": [
-      "../img/lavadora-slide-1.webp",
-      "../img/lavadora-slide-2.webp",
-      "../img/lavadora-slide-3.webp",
-      "../img/lavadora-slide-4.webp"
+      "../img/lavadora-48v-oficial-1.webp",
+      "../img/lavadora-48v-oficial-2.webp",
+      "../img/lavadora-48v-oficial-3.webp",
+      "../img/lavadora-48v-oficial-4.webp",
+      "../img/lavadora-48v-oficial-5.webp"
     ],
     "variacoes": {
       "modelo": {
@@ -295,7 +300,7 @@
         "opcoes": [
           {
             "nome": "Kit Completo 48V (2 Baterias + Maleta + Snow Foam)",
-            "imagem": "../img/lavadora-slide-1.webp",
+            "imagem": "../img/lavadora-48v-oficial-1.webp",
             "preco": 79.9,
             "preco_antigo": 399.0
           }

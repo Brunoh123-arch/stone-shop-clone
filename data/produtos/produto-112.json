@@ -15,14 +15,6 @@
     {
       "src": "../img/produto-112-patinho-3.webp",
       "alt": "Brinquedo Pista Patinhos Escada Musical 3"
-    },
-    {
-      "src": "../img/produto-112-patinho-4.webp",
-      "alt": "Brinquedo Pista Patinhos Escada Musical 4"
-    },
-    {
-      "src": "../img/produto-112-patinho-5.webp",
-      "alt": "Brinquedo Pista Patinhos Escada Musical 5"
     }
   ],
   "discount_badge": "-81%",
@@ -242,7 +234,7 @@
     },
     {
       "href": "produto-15.html",
-      "img": "../img/produto-15-1.jpg",
+      "img": "../img/produto-15-2.jpg",
       "alt": "Churrasqueira Portátil A Carvão Biscuitt Steak Master Smoke & Fire USB Com Bag",
       "name": "Churrasqueira Portátil A Carvão Biscuitt Steak Master Smoke & Fire USB Com Bag",
       "price": "R$ 69,90",
@@ -290,9 +282,7 @@
     "imagens": [
       "../img/produto-112-patinho-1.webp",
       "../img/produto-112-patinho-2.webp",
-      "../img/produto-112-patinho-3.webp",
-      "../img/produto-112-patinho-4.webp",
-      "../img/produto-112-patinho-5.webp"
+      "../img/produto-112-patinho-3.webp"
     ],
     "variacoes": {
       "modelo": {

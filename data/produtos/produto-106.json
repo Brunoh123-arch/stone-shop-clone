@@ -264,7 +264,7 @@
     },
     {
       "href": "produto-15.html",
-      "img": "../img/produto-15-1.jpg",
+      "img": "../img/produto-15-2.jpg",
       "alt": "Churrasqueira Portátil A Carvão Biscuitt Steak Master Smoke & Fire USB Com Bag",
       "name": "Churrasqueira Portátil A Carvão Biscuitt Steak Master Smoke & Fire USB Com Bag",
       "price": "R$ 69,90",
@@ -323,7 +323,7 @@
         "opcoes": [
           {
             "nome": "Preto P/M",
-            "imagem": "../img/produto-106-1.jpg"
+            "imagem": "../img/produto-106-2.jpg"
           },
           {
             "nome": "Preto G/GG",
@@ -335,7 +335,7 @@
           },
           {
             "nome": "Bege G/GG",
-            "imagem": "../img/produto-106-4.jpg"
+            "imagem": "../img/produto-106-3.jpg"
           }
         ]
       }

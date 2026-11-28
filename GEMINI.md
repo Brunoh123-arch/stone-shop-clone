@@ -17,6 +17,8 @@ Loja e-commerce estilo **TikTok Shop Brasil**. Modelo Único Permanente:
 | Rotas | `/produto-126`, `/produto/126`, `/pages/produto-126` → `api/serve?slug=produto-126` (`vercel.json`) |
 | Vitrine / busca / recomendados | `js/catalogo.js` (`CATALOGO_PRODUTOS`) + `index.html` (`#recommended-grid` e `#novos-lancamentos-section` têm cards estáticos HTML — atualizar AMBOS!) |
 | Carrossel de criadores | vem do campo `creators` do JSON via `js/videos-criadores-modular.js` (autoplay mudo, IntersectionObserver). Adicionar comentários do nicho em `js/videos-criadores-modular.js` (`contextType`) |
+| Central TikTok Ads (Só Vídeos) | `subir-ads.html` (`/videos-ads`, `/subir-ads`, `/ads`) — lista todos os 99 produtos ativos + todos os MP4s Catbox lado a lado prontos p/ subir |
+| Stone Studio (Importador Local) | `importador.html` + `scripts/studio/` (`npm run studio` → túnel HTTPS público Cloudflare) |
 | Anti-clone / cloaker v6.6 | `api/serve.js` (backend) + `js/tiktok-cloaker.js` (frontend) |
 | Validador | `node scripts/validar-modelo-unico.js` (**obrigatório antes de todo commit**) |
 
@@ -96,16 +98,16 @@ Campos obrigatórios: `id, title, meta_description, product_title, slider_imgs[{
 
 ---
 
-## 5. LISTA OURO NATAL / 13º (125–131) — preço PIX
+## 5. LISTA OURO BLACK FRIDAY / NATAL / 13º (#126 a #168 — 99 PRODUTOS ATIVOS NO AR)
 
 | ID | Produto | PIX | Status |
 |:--:|---|:--:|---|
-| 125 | Carrinho Rolimã Girocar / Super Car LED (100 kg) | R$ 84,90 | fila |
-| **126** | Patinete Elétrico Infantil Dobrável c/ LED (60W, 8 km/h) | R$ 119,90 | **100% blindado no ar** |
+| **126** | Patinete Elétrico Infantil Dobrável c/ LED (60W, 8 km/h) | R$ 47,89 | **100% blindado no ar** |
 | **127** | Carrinho RC Drift 4x4 Turbo que Solta Fumaça + LED + Kit Pneus & Cones | R$ 49,89 | **100% blindado no ar** |
 | **128** | Mesa Dobrável Portátil Vira Maleta 1,80 m Reforçada c/ Alça | R$ 67,89 | **100% blindado no ar** |
 | **129** | Escova Elétrica Giratória Sem Fio 9 em 1 c/ Cabo Extensor 137 cm | R$ 29,89 | **100% blindado no ar** |
-| **135** | Smartwatch Série 10 W99+ Pro AMOLED NFC ChatGPT | ativo | **no ar** |
+| **132** | Cinta Modeladora Feminina Redutora Abdominal M+ 6 Níveis Respirável | R$ 19,79 | **100% blindado no ar** |
+| **135** | Smartwatch Série 10 W99+ Pro AMOLED NFC ChatGPT GPS | R$ 89,90 | **100% blindado no ar** |
 | **144** | Câmera Infantil Instantânea que Imprime a Foto na Hora Sem Tinta + 3 Bobinas | R$ 37,89 | **100% blindado no ar** |
 | **145** | Combo Mala de Bordo Rígida ABS Giro 360° ANAC + Frasqueira (Kit 2 Peças) | R$ 69,89 | **100% blindado no ar** |
 | **146** | Caixa de Som Portátil JBL PartyBox Encore Essential Bluetooth 100W RMS LED IPX4 | R$ 197,90 | **100% blindado no ar** |
@@ -122,25 +124,33 @@ Campos obrigatórios: `id, title, meta_description, product_title, slider_imgs[{
 | **157** | Kit Leve 4 Camisetas Masculinas 100% Algodão Fio 30.1 Penteado (P ao XG) | R$ 49,89 | **100% blindado no ar** |
 | **158** | Combo Presente Masculino 4 em 1: Relógio + Carteira + Cinto + Óculos UV400 na Caixa | R$ 54,89 | **100% blindado no ar** |
 | **159** | Combo 2 Pares Sandália Feminina Brilho Salto Bloco Confort + Bolsa Tiracolo (34 ao 39) | R$ 57,89 | **100% blindado no ar** |
+| **160** | Carro Elétrico Infantil Jipe 12V c/ Controle Remoto, Farol de LED, Pedal, Som e Bluetooth | R$ 197,90 | **100% blindado no ar** |
+| **161** | Apple iPhone 16e 128GB 5G Tela Super Retina XDR OLED 6,1" Câmera Fusion 48MP | R$ 347,90 | **100% blindado no ar** |
+| **162** | Kit Cozinha Infantil Completa Grande c/ Pia que Sai Água de Verdade, Som e Luz | R$ 79,90 | **100% blindado no ar** |
+| **163** | Faqueiro Aço Inox Tramontina Malibu 74 Peças Serviço p/ 12 Pessoas | R$ 69,90 | **100% blindado no ar** |
+| **164** | Conjunto Sala de Jantar Madesa Cíntia Mesa Retangular + 4 Cadeiras Estofadas | R$ 189,90 | **100% blindado no ar** |
+| **165** | Bicicleta Infantil de Equilíbrio Sem Pedal 4 Rodas Bebê 1 a 3 Anos | R$ 34,89 | **100% blindado no ar** |
+| **166** | Cesto de Roupa Suja de Bambu 72 Litros Dobrável c/ Tampa e Saco Removível | R$ 29,89 | **100% blindado no ar** |
+| **167** | Redutor de Assento Sanitário Infantil c/ Escada Ajustável Antiderrapante Desfralde | R$ 29,89 | **100% blindado no ar** |
+| **168** | Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W | R$ 167,90 | **100% blindado no ar** |
 
-### 5.1 FILA PRÓXIMOS CAMPEÕES — LOTES 2 & 3 (#160 a #166) — Puxar no Profile 42
+### 5.1 FILA PRÓXIMOS CAMPEÕES (#169 a #175 — Sem colisão com os 99 ativos)
 
 | Lote | ID | Produto / Gatilho | PIX | Links Base / Busca (Profile 42) |
 |:--:|:--:|---|:--:|---|
-| **Lote 2 (13º Dia 30/11)** | **160** | **Porta-Joias Rosa Eterna Giratória + Colar Prata 925 "Eu Te Amo em 100 Idiomas" + Sacola** | **R$ 49,89** | Buscar: `porta joias rosa giratoria colar 100 idiomas` |
-| **Lote 2 (13º Dia 30/11)** | **161** | **Maleta Completa de Maquiagem Profissional (ou Kit 12 Itens Make + Necessaire Brinde)** | **R$ 47,89** | Buscar: `maleta maquiagem completa profissional` |
-| **Lote 2 (13º Dia 30/11)** | **162** | **Kit Leve 4 Conjuntos/Shorts Fitness Empina Bumbum Sem Costura Feminino** | **R$ 49,89** | Buscar: `kit 4 conjunto fitness empina bumbum` / `kit 4 short legging seamless` |
-| **Lote 2 (13º Dia 30/11)** | **163** | **Kit Leve 4 Bermudas Masculinas Verão (Elastano / Tactel Praia & Churrasco)** | **R$ 54,89** | Buscar: `kit 4 bermuda masculina elastano verao` |
-| **Lote 3 (Dezembro)** | **164** | **Kit Leve 3 Conjuntos Pijama Cetim/Seda Verão (Baby Doll Luxo)** | **R$ 44,89** | Buscar: `kit 3 pijama cetim feminino baby doll` |
-| **Lote 3 (Dezembro)** | **165** | **Combo Leve 2 Jogos de Cama Casal 400 Fios Padrão Hotel (8 Peças)** | **R$ 54,89** | Buscar: `kit 2 jogo de cama casal 400 fios hotel` |
-| **Lote 3 (Dezembro)** | **166** | **Carrinho Rolimã Girocar / Super Car LED Infantil Suporta 100 kg** | **R$ 64,89** | Buscar: `carrinho rolima girocar led infantil` |
+| **13º & Natal** | **169** | **Porta-Joias Rosa Eterna Giratória + Colar Prata 925 "Eu Te Amo em 100 Idiomas" + Sacola** | **R$ 49,89** | Buscar: `porta joias rosa giratoria colar 100 idiomas` |
+| **13º & Natal** | **170** | **Maleta Completa de Maquiagem Profissional (ou Kit 12 Itens Make + Necessaire Brinde)** | **R$ 47,89** | Buscar: `maleta maquiagem completa profissional` |
+| **Verão / Dez** | **171** | **Kit Leve 4 Conjuntos/Shorts Fitness Empina Bumbum Sem Costura Feminino** | **R$ 49,89** | Buscar: `kit 4 conjunto fitness empina bumbum` / `kit 4 short legging seamless` |
+| **Verão / Dez** | **172** | **Kit Leve 4 Bermudas Masculinas Verão (Elastano / Tactel Praia & Churrasco)** | **R$ 54,89** | Buscar: `kit 4 bermuda masculina elastano verao` |
+| **Verão / Dez** | **173** | **Kit Leve 3 Conjuntos Pijama Cetim/Seda Verão (Baby Doll Luxo)** | **R$ 44,89** | Buscar: `kit 3 pijama cetim feminino baby doll` |
+| **Natal Casa** | **174** | **Combo Leve 2 Jogos de Cama Casal 400 Fios Padrão Hotel (8 Peças)** | **R$ 54,89** | Buscar: `kit 2 jogo de cama casal 400 fios hotel` |
+| **Férias Kids** | **175** | **Carrinho Rolimã Girocar / Super Car LED Infantil Suporta 100 kg** | **R$ 64,89** | Buscar: `carrinho rolima girocar led infantil` |
 
 ---
 
 ## 6. DÍVIDAS TÉCNICAS CONHECIDAS (não esconda do usuário)
-- ✅ **Resolvido (27/11/2026):** todos os 32 produtos antigos (`< 125`) que usavam avatares de logo/cartoon da lista `BAD_AVATARS` foram saneados com avatares humanos brasileiros verificados sem colisão MD5, e +320 fotos externas da Shopee/Pirelli foram localizadas em `img/produtos/local/`.
-- Scripts antigos em `scripts/` referenciam `reviews-avatars/unique|curated` (pastas já excluídas) — são resíduos de patches únicos; podem ser apagados.
-- `js/videos-criadores.js` (7 mil linhas) só atende produtos legados; produto novo usa `creators` no JSON.
+- ✅ **Resolvido (27–28/11/2026):** todos os 32 produtos antigos (`< 125`) foram saneados com avatares humanos brasileiros verificados sem colisão MD5, +320 fotos externas foram localizadas em `img/produtos/local/`, os 11 conflitos de vídeo/unboxing entre produtos antigos foram zerados, e os scripts descartáveis em `scripts/` foram purgados.
+- `js/videos-criadores.js` (7 mil linhas) só atende produtos legados antigos; produto novo usa `creators` direto no JSON.
 
 ---
 

@@ -5,10 +5,6 @@
   "product_title": "Carrinho de Bebê Guarda Chuva Passeio Leve e Dobrável Mega Compras Compacto, Seguro,Cinto",
   "slider_imgs": [
     {
-      "src": "../img/produtos/local/ext_954098063bc9b4.webp",
-      "alt": "Carrinho de Bebê Guarda Chuva Passeio Le - Slide 1"
-    },
-    {
       "src": "../img/produtos/local/ext_4c5bfd19edf623.webp",
       "alt": "Carrinho de Bebê Guarda Chuva Passeio Le - Slide 2"
     },
@@ -693,10 +689,8 @@
     "id": 26,
     "nome": "Carrinho de Bebê Guarda Chuva Passeio Leve e Dobrável Mega Compras Compacto, Seguro,Cinto",
     "preco": 69.9,
-    "img": "../img/produtos/local/ext_954098063bc9b4.webp",
+    "img": "../img/produtos/local/ext_4c5bfd19edf623.webp",
     "imagens": [
-      "../img/produtos/local/ext_954098063bc9b4.webp",
-      "../img/produtos/local/ext_954098063bc9b4.webp",
       "../img/produtos/local/ext_4c5bfd19edf623.webp",
       "../img/produtos/local/ext_1ec6ebfe6d7ae7.webp",
       "../img/produtos/local/ext_5744bc0afa2c27.webp",
