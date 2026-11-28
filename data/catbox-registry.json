@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "updated_at": "2026-11-28T21:44:47.321Z",
+  "updated_at": "2026-11-28T22:16:39.059Z",
   "description": "Livro-Razão Oficial Anti-Conflito Catbox — Gerado diretamente de data/produtos/*.json.",
   "videos": {
     "https://files.catbox.moe/a8zjrb.mp4": {
@@ -4172,6 +4172,26 @@
       "creator_username": "brcamarg0",
       "poster": "videosprodutos/posters/poster-smartwatch-135-c4.jpg?v=20261127"
     },
+    "https://files.catbox.moe/vsdr8a.mp4": {
+      "catbox_id": "vsdr8a.mp4",
+      "base_url": "https://files.catbox.moe/vsdr8a.mp4",
+      "tagged_url": "https://files.catbox.moe/vsdr8a.mp4#prod=135&slot=criador_4&slug=smartwatch-serie-10-w99-pro-tela",
+      "owner_product_id": 135,
+      "owner_product_title": "Smartwatch Série 10 W99+ Pro Tela Super AMOLED NFC ChatGPT GPS Faz e Recebe Ligações",
+      "slot": "criador_4",
+      "creator_username": "lucastavares.sp",
+      "poster": "videosprodutos/posters/poster-prod-135-c5.jpg?v=20261128"
+    },
+    "https://files.catbox.moe/fwag02.mp4": {
+      "catbox_id": "fwag02.mp4",
+      "base_url": "https://files.catbox.moe/fwag02.mp4",
+      "tagged_url": "https://files.catbox.moe/fwag02.mp4#prod=135&slot=criador_5&slug=smartwatch-serie-10-w99-pro-tela",
+      "owner_product_id": 135,
+      "owner_product_title": "Smartwatch Série 10 W99+ Pro Tela Super AMOLED NFC ChatGPT GPS Faz e Recebe Ligações",
+      "slot": "criador_5",
+      "creator_username": "luizagalvao.fit",
+      "poster": "videosprodutos/posters/poster-prod-135-c6.jpg?v=20261128"
+    },
     "https://files.catbox.moe/q6815f.mp4": {
       "catbox_id": "q6815f.mp4",
       "base_url": "https://files.catbox.moe/q6815f.mp4",
@@ -4509,13 +4529,12 @@
     "https://files.catbox.moe/3o4tox.mp4": {
       "catbox_id": "3o4tox.mp4",
       "base_url": "https://files.catbox.moe/3o4tox.mp4",
-      "tagged_url": "https://files.catbox.moe/3o4tox.mp4#prod=146&slot=criador_5&slug=caixa-de-som-portatil-jbl-pa",
-      "sha256": "6162d4c7753d174f57861abd34a72eec7eeee9ef8a26de1f412b78ecb694792a",
+      "tagged_url": "https://files.catbox.moe/3o4tox.mp4#prod=146&slot=criador_1&slug=caixa-de-som-portatil-jbl-partyb",
       "owner_product_id": 146,
       "owner_product_title": "Caixa de Som Portátil JBL PartyBox Encore Essential Bluetooth 100W RMS Show de Luzes LED IPX4",
-      "slot": "criador_5",
-      "creator_username": "danilocosta.audio",
-      "uploaded_at": "2026-11-28T21:43:02.986Z"
+      "slot": "criador_1",
+      "creator_username": "lucas.somautomotivo",
+      "poster": "videosprodutos/posters/poster-prod-146-c1.jpg?v=20261127"
     },
     "https://files.catbox.moe/wkpe9n.mp4": {
       "catbox_id": "wkpe9n.mp4",
@@ -4536,6 +4555,26 @@
       "slot": "criador_3",
       "creator_username": "wellington.rocha92",
       "poster": "videosprodutos/posters/poster-prod-146-c3.jpg?v=20261127"
+    },
+    "https://files.catbox.moe/lpkaff.mp4": {
+      "catbox_id": "lpkaff.mp4",
+      "base_url": "https://files.catbox.moe/lpkaff.mp4",
+      "tagged_url": "https://files.catbox.moe/lpkaff.mp4#prod=146&slot=criador_4&slug=caixa-de-som-portatil-jbl-partyb",
+      "owner_product_id": 146,
+      "owner_product_title": "Caixa de Som Portátil JBL PartyBox Encore Essential Bluetooth 100W RMS Show de Luzes LED IPX4",
+      "slot": "criador_4",
+      "creator_username": "clara.ribeiro.som",
+      "poster": "videosprodutos/posters/poster-prod-146-c4.jpg?v=20261128"
+    },
+    "https://files.catbox.moe/unhh30.mp4": {
+      "catbox_id": "unhh30.mp4",
+      "base_url": "https://files.catbox.moe/unhh30.mp4",
+      "tagged_url": "https://files.catbox.moe/unhh30.mp4#prod=146&slot=criador_5&slug=caixa-de-som-portatil-jbl-partyb",
+      "owner_product_id": 146,
+      "owner_product_title": "Caixa de Som Portátil JBL PartyBox Encore Essential Bluetooth 100W RMS Show de Luzes LED IPX4",
+      "slot": "criador_5",
+      "creator_username": "natalia.borges94",
+      "poster": "videosprodutos/posters/poster-prod-146-c6.jpg?v=20261128"
     },
     "https://files.catbox.moe/0awd2c.mp4": {
       "catbox_id": "0awd2c.mp4",
@@ -4756,13 +4795,12 @@
     "https://files.catbox.moe/62a1wm.mp4": {
       "catbox_id": "62a1wm.mp4",
       "base_url": "https://files.catbox.moe/62a1wm.mp4",
-      "tagged_url": "https://files.catbox.moe/62a1wm.mp4#prod=150&slot=criador_5&slug=fogao-4-bocas-esmaltec-ideal",
-      "sha256": "e3344638530f2f932a86542a14a65249df723cb2b466c8c64125200b73dece96",
+      "tagged_url": "https://files.catbox.moe/62a1wm.mp4#prod=150&slot=criador_1&slug=fogao-4-bocas-esmaltec-ideal-sup",
       "owner_product_id": 150,
       "owner_product_title": "Fogão 4 Bocas Esmaltec Ideal Super Mesa Inox Acendimento Automático Forno Limpa Fácil 50L Bivolt",
-      "slot": "criador_5",
-      "creator_username": "larissa.almeida77",
-      "uploaded_at": "2026-11-28T21:42:35.779Z"
+      "slot": "criador_1",
+      "creator_username": "juliana.casanova",
+      "poster": "videosprodutos/posters/poster-prod-150-c1.jpg?v=20261127"
     },
     "https://files.catbox.moe/rn5g1u.mp4": {
       "catbox_id": "rn5g1u.mp4",
@@ -4773,6 +4811,26 @@
       "slot": "criador_2",
       "creator_username": "vanessa.donadecasa",
       "poster": "videosprodutos/posters/poster-prod-150-c3.jpg?v=20261127"
+    },
+    "https://files.catbox.moe/vgezvd.mp4": {
+      "catbox_id": "vgezvd.mp4",
+      "base_url": "https://files.catbox.moe/vgezvd.mp4",
+      "tagged_url": "https://files.catbox.moe/vgezvd.mp4#prod=150&slot=criador_3&slug=fogao-4-bocas-esmaltec-ideal-sup",
+      "owner_product_id": 150,
+      "owner_product_title": "Fogão 4 Bocas Esmaltec Ideal Super Mesa Inox Acendimento Automático Forno Limpa Fácil 50L Bivolt",
+      "slot": "criador_3",
+      "creator_username": "sergio_silva46",
+      "poster": "videosprodutos/posters/poster-prod-150-c4.jpg?v=20261128"
+    },
+    "https://files.catbox.moe/8iab4d.mp4": {
+      "catbox_id": "8iab4d.mp4",
+      "base_url": "https://files.catbox.moe/8iab4d.mp4",
+      "tagged_url": "https://files.catbox.moe/8iab4d.mp4#prod=150&slot=criador_4&slug=fogao-4-bocas-esmaltec-ideal-sup",
+      "owner_product_id": 150,
+      "owner_product_title": "Fogão 4 Bocas Esmaltec Ideal Super Mesa Inox Acendimento Automático Forno Limpa Fácil 50L Bivolt",
+      "slot": "criador_4",
+      "creator_username": "anaclara.casa",
+      "poster": "videosprodutos/posters/poster-prod-150-c5.jpg?v=20261128"
     },
     "https://files.catbox.moe/u456rt.mp4": {
       "catbox_id": "u456rt.mp4",
@@ -4865,24 +4923,42 @@
     "https://files.catbox.moe/okkwbj.mp4": {
       "catbox_id": "okkwbj.mp4",
       "base_url": "https://files.catbox.moe/okkwbj.mp4",
-      "tagged_url": "https://files.catbox.moe/okkwbj.mp4#prod=152&slot=criador_4&slug=smartphone-samsung-galaxy-a1",
-      "sha256": "7b5ec74a502992b28323e2ce2c847f741a9d47362ba3f2f677a3485350bb4ac0",
+      "tagged_url": "https://files.catbox.moe/okkwbj.mp4#prod=152&slot=criador_2&slug=smartphone-samsung-galaxy-a17-5g",
       "owner_product_id": 152,
       "owner_product_title": "Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",
-      "slot": "criador_4",
-      "creator_username": "andrebatista.sp",
-      "uploaded_at": "2026-11-28T21:43:08.809Z"
+      "slot": "criador_2",
+      "creator_username": "matheus.oliveirasp",
+      "poster": "videosprodutos/posters/poster-prod-152-c2.jpg?v=20261127"
     },
     "https://files.catbox.moe/asq1ww.mp4": {
       "catbox_id": "asq1ww.mp4",
       "base_url": "https://files.catbox.moe/asq1ww.mp4",
-      "tagged_url": "https://files.catbox.moe/asq1ww.mp4#prod=152&slot=criador_7&slug=smartphone-samsung-galaxy-a1",
-      "sha256": "35e9fb895b09221d343713bfd9bb3dcdf933f9482fe69904e09aad31d3fa47f5",
+      "tagged_url": "https://files.catbox.moe/asq1ww.mp4#prod=152&slot=criador_3&slug=smartphone-samsung-galaxy-a17-5g",
       "owner_product_id": 152,
       "owner_product_title": "Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",
-      "slot": "criador_7",
-      "creator_username": "biancamoreira.sp",
-      "uploaded_at": "2026-11-28T21:43:15.370Z"
+      "slot": "criador_3",
+      "creator_username": "larissa.souza.real",
+      "poster": "videosprodutos/posters/poster-prod-152-c3.jpg?v=20261127"
+    },
+    "https://files.catbox.moe/poa242.mp4": {
+      "catbox_id": "poa242.mp4",
+      "base_url": "https://files.catbox.moe/poa242.mp4",
+      "tagged_url": "https://files.catbox.moe/poa242.mp4#prod=152&slot=criador_4&slug=smartphone-samsung-galaxy-a17-5g",
+      "owner_product_id": 152,
+      "owner_product_title": "Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",
+      "slot": "criador_4",
+      "creator_username": "gabrielnunes.cel",
+      "poster": "videosprodutos/posters/poster-prod-152-c4.jpg?v=20261128"
+    },
+    "https://files.catbox.moe/hy81nv.mp4": {
+      "catbox_id": "hy81nv.mp4",
+      "base_url": "https://files.catbox.moe/hy81nv.mp4",
+      "tagged_url": "https://files.catbox.moe/hy81nv.mp4#prod=152&slot=criador_5&slug=smartphone-samsung-galaxy-a17-5g",
+      "owner_product_id": 152,
+      "owner_product_title": "Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",
+      "slot": "criador_5",
+      "creator_username": "vitoriaassuncao10",
+      "poster": "videosprodutos/posters/poster-prod-152-c5.jpg?v=20261128"
     },
     "https://files.catbox.moe/7v2xrd.mp4": {
       "catbox_id": "7v2xrd.mp4",
@@ -5660,7 +5736,7 @@
       "owner_product_id": 163,
       "owner_product_title": "Faqueiro Aço Inox Tramontina Malibu 74 Peças Serviço para 12 Pessoas c/ Facas de Churrasco",
       "slot": "criador_1",
-      "creator_username": "achadosdolar.ana",
+      "creator_username": "annacarolina.casa",
       "poster": "videosprodutos/posters/poster-prod-163-c1.jpg?v=20261127"
     },
     "https://files.catbox.moe/k6873y.mp4": {
@@ -5670,8 +5746,38 @@
       "owner_product_id": 163,
       "owner_product_title": "Faqueiro Aço Inox Tramontina Malibu 74 Peças Serviço para 12 Pessoas c/ Facas de Churrasco",
       "slot": "criador_2",
-      "creator_username": "montareplantar",
+      "creator_username": "camilamonteiro.casa",
       "poster": "videosprodutos/posters/poster-prod-163-c2.jpg?v=20261127"
+    },
+    "https://files.catbox.moe/979qeb.mp4": {
+      "catbox_id": "979qeb.mp4",
+      "base_url": "https://files.catbox.moe/979qeb.mp4",
+      "tagged_url": "https://files.catbox.moe/979qeb.mp4#prod=163&slot=criador_3&slug=faqueiro-aco-inox-tramontina-mal",
+      "owner_product_id": 163,
+      "owner_product_title": "Faqueiro Aço Inox Tramontina Malibu 74 Peças Serviço para 12 Pessoas c/ Facas de Churrasco",
+      "slot": "criador_3",
+      "creator_username": "helena.tavares",
+      "poster": "videosprodutos/posters/poster-prod-163-c3.jpg?v=20261128"
+    },
+    "https://files.catbox.moe/9bbvkq.mp4": {
+      "catbox_id": "9bbvkq.mp4",
+      "base_url": "https://files.catbox.moe/9bbvkq.mp4",
+      "tagged_url": "https://files.catbox.moe/9bbvkq.mp4#prod=163&slot=criador_4&slug=faqueiro-aco-inox-tramontina-mal",
+      "owner_product_id": 163,
+      "owner_product_title": "Faqueiro Aço Inox Tramontina Malibu 74 Peças Serviço para 12 Pessoas c/ Facas de Churrasco",
+      "slot": "criador_4",
+      "creator_username": "poliane374",
+      "poster": "videosprodutos/posters/poster-prod-163-c4.jpg?v=20261128"
+    },
+    "https://files.catbox.moe/5x9rkt.mp4": {
+      "catbox_id": "5x9rkt.mp4",
+      "base_url": "https://files.catbox.moe/5x9rkt.mp4",
+      "tagged_url": "https://files.catbox.moe/5x9rkt.mp4#prod=163&slot=criador_5&slug=faqueiro-aco-inox-tramontina-mal",
+      "owner_product_id": 163,
+      "owner_product_title": "Faqueiro Aço Inox Tramontina Malibu 74 Peças Serviço para 12 Pessoas c/ Facas de Churrasco",
+      "slot": "criador_5",
+      "creator_username": "casal.macedos",
+      "poster": "videosprodutos/posters/poster-prod-163-c5.jpg?v=20261128"
     },
     "https://files.catbox.moe/vj6tzr.mp4": {
       "catbox_id": "vj6tzr.mp4",
@@ -5915,7 +6021,7 @@
       "owner_product_id": 168,
       "owner_product_title": "Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W — Limpeza Pesada Sem Químicos",
       "slot": "criador_1",
-      "creator_username": "charlohome",
+      "creator_username": "carolinarocha.casa",
       "poster": "videosprodutos/posters/poster-prod-168-c1.jpg?v=20261127"
     },
     "https://files.catbox.moe/u8zk29.mp4": {
@@ -5938,367 +6044,43 @@
       "creator_username": "jhennifervargass",
       "poster": "videosprodutos/posters/poster-prod-168-c3.jpg?v=20261127"
     },
-    "https://files.catbox.moe/vgezvd.mp4": {
-      "catbox_id": "vgezvd.mp4",
-      "base_url": "https://files.catbox.moe/vgezvd.mp4",
-      "tagged_url": "https://files.catbox.moe/vgezvd.mp4#prod=150&slot=criador_3&slug=fogao-4-bocas-esmaltec-ideal",
-      "sha256": "5f430bc83820cd517b9add06de06e73afc1271e6a8e99351038740fa721f06c8",
-      "owner_product_id": 150,
-      "owner_product_title": "Fogão 4 Bocas Esmaltec Ideal Super Mesa Inox Acendimento Automático Forno Limpa Fácil 50L Bivolt",
-      "slot": "criador_3",
-      "creator_username": "sergio_silva46",
-      "uploaded_at": "2026-11-28T21:42:33.295Z"
-    },
-    "https://files.catbox.moe/8iab4d.mp4": {
-      "catbox_id": "8iab4d.mp4",
-      "base_url": "https://files.catbox.moe/8iab4d.mp4",
-      "tagged_url": "https://files.catbox.moe/8iab4d.mp4#prod=150&slot=criador_4&slug=fogao-4-bocas-esmaltec-ideal",
-      "sha256": "344089d6447d163e7014360beb7b9fcb241ff2663a3752f54be4c478f237da5e",
-      "owner_product_id": 150,
-      "owner_product_title": "Fogão 4 Bocas Esmaltec Ideal Super Mesa Inox Acendimento Automático Forno Limpa Fácil 50L Bivolt",
-      "slot": "criador_4",
-      "creator_username": "anaclara.casa",
-      "uploaded_at": "2026-11-28T21:42:33.948Z"
-    },
-    "https://files.catbox.moe/979qeb.mp4": {
-      "catbox_id": "979qeb.mp4",
-      "base_url": "https://files.catbox.moe/979qeb.mp4",
-      "tagged_url": "https://files.catbox.moe/979qeb.mp4#prod=163&slot=criador_3&slug=faqueiro-aco-inox-tramontina",
-      "sha256": "c642c14c8ad28200144471b40503c938db8f079ce85758325381fdf404a09cee",
-      "owner_product_id": 163,
-      "owner_product_title": "Faqueiro Aço Inox Tramontina Malibu 74 Peças Serviço para 12 Pessoas c/ Facas de Churrasco",
-      "slot": "criador_3",
-      "creator_username": "helena.tavares",
-      "uploaded_at": "2026-11-28T21:42:37.014Z"
-    },
-    "https://files.catbox.moe/9bbvkq.mp4": {
-      "catbox_id": "9bbvkq.mp4",
-      "base_url": "https://files.catbox.moe/9bbvkq.mp4",
-      "tagged_url": "https://files.catbox.moe/9bbvkq.mp4#prod=163&slot=criador_4&slug=faqueiro-aco-inox-tramontina",
-      "sha256": "22e106548e770e16eb5e1ab1f9d268d4b6221ddcede8c164ecd94295c6d2cf27",
-      "owner_product_id": 163,
-      "owner_product_title": "Faqueiro Aço Inox Tramontina Malibu 74 Peças Serviço para 12 Pessoas c/ Facas de Churrasco",
-      "slot": "criador_4",
-      "creator_username": "poliane374",
-      "uploaded_at": "2026-11-28T21:42:42.650Z"
-    },
-    "https://files.catbox.moe/5x9rkt.mp4": {
-      "catbox_id": "5x9rkt.mp4",
-      "base_url": "https://files.catbox.moe/5x9rkt.mp4",
-      "tagged_url": "https://files.catbox.moe/5x9rkt.mp4#prod=163&slot=criador_5&slug=faqueiro-aco-inox-tramontina",
-      "sha256": "e249979699c8bf39b7f0af5a493f97a13cf1072f970da367e72d9d55e05ec489",
-      "owner_product_id": 163,
-      "owner_product_title": "Faqueiro Aço Inox Tramontina Malibu 74 Peças Serviço para 12 Pessoas c/ Facas de Churrasco",
-      "slot": "criador_5",
-      "creator_username": "casal.macedos",
-      "uploaded_at": "2026-11-28T21:42:49.460Z"
-    },
-    "https://files.catbox.moe/vsdr8a.mp4": {
-      "catbox_id": "vsdr8a.mp4",
-      "base_url": "https://files.catbox.moe/vsdr8a.mp4",
-      "tagged_url": "https://files.catbox.moe/vsdr8a.mp4#prod=135&slot=criador_5&slug=smartwatch-serie-10-w99-pro-",
-      "sha256": "6441014d15c01aefd9e909ec2166b733947e6313c0e093daae12f46243804bd3",
-      "owner_product_id": 135,
-      "owner_product_title": "Smartwatch Série 10 W99+ Pro Tela Super AMOLED NFC ChatGPT GPS Faz e Recebe Ligações",
-      "slot": "criador_5",
-      "creator_username": "lucastavares.sp",
-      "uploaded_at": "2026-11-28T21:42:52.064Z"
-    },
-    "https://files.catbox.moe/fwag02.mp4": {
-      "catbox_id": "fwag02.mp4",
-      "base_url": "https://files.catbox.moe/fwag02.mp4",
-      "tagged_url": "https://files.catbox.moe/fwag02.mp4#prod=135&slot=criador_6&slug=smartwatch-serie-10-w99-pro-",
-      "sha256": "efa9f2af6b3df7e1cd6a304c33534b797a57288cd865c197e3f44cc90df3f397",
-      "owner_product_id": 135,
-      "owner_product_title": "Smartwatch Série 10 W99+ Pro Tela Super AMOLED NFC ChatGPT GPS Faz e Recebe Ligações",
-      "slot": "criador_6",
-      "creator_username": "luizagalvao.fit",
-      "uploaded_at": "2026-11-28T21:42:55.029Z"
-    },
-    "https://files.catbox.moe/lpkaff.mp4": {
-      "catbox_id": "lpkaff.mp4",
-      "base_url": "https://files.catbox.moe/lpkaff.mp4",
-      "tagged_url": "https://files.catbox.moe/lpkaff.mp4#prod=146&slot=criador_4&slug=caixa-de-som-portatil-jbl-pa",
-      "sha256": "ed1444aa7a636d77f4741787f5f8f3dc1deb260b92b6a4888b3c4f15e44fc5c7",
-      "owner_product_id": 146,
-      "owner_product_title": "Caixa de Som Portátil JBL PartyBox Encore Essential Bluetooth 100W RMS Show de Luzes LED IPX4",
-      "slot": "criador_4",
-      "creator_username": "clara.ribeiro.som",
-      "uploaded_at": "2026-11-28T21:42:56.600Z"
-    },
-    "https://files.catbox.moe/unhh30.mp4": {
-      "catbox_id": "unhh30.mp4",
-      "base_url": "https://files.catbox.moe/unhh30.mp4",
-      "tagged_url": "https://files.catbox.moe/unhh30.mp4#prod=146&slot=criador_6&slug=caixa-de-som-portatil-jbl-pa",
-      "sha256": "f4390d93b492149fbfbae8f3a16518e4529fed3a9a397ccba2a7dca63bb7001d",
-      "owner_product_id": 146,
-      "owner_product_title": "Caixa de Som Portátil JBL PartyBox Encore Essential Bluetooth 100W RMS Show de Luzes LED IPX4",
-      "slot": "criador_6",
-      "creator_username": "natalia.borges94",
-      "uploaded_at": "2026-11-28T21:43:07.367Z"
-    },
-    "https://files.catbox.moe/poa242.mp4": {
-      "catbox_id": "poa242.mp4",
-      "base_url": "https://files.catbox.moe/poa242.mp4",
-      "tagged_url": "https://files.catbox.moe/poa242.mp4#prod=152&slot=criador_5&slug=smartphone-samsung-galaxy-a1",
-      "sha256": "81550fc94cc068b2f88bfb6370dae1e8e1ec76eb9d94e47d310d9871f1f798f5",
-      "owner_product_id": 152,
-      "owner_product_title": "Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",
-      "slot": "criador_5",
-      "creator_username": "gabrielnunes.cel",
-      "uploaded_at": "2026-11-28T21:43:10.087Z"
-    },
-    "https://files.catbox.moe/hy81nv.mp4": {
-      "catbox_id": "hy81nv.mp4",
-      "base_url": "https://files.catbox.moe/hy81nv.mp4",
-      "tagged_url": "https://files.catbox.moe/hy81nv.mp4#prod=152&slot=criador_6&slug=smartphone-samsung-galaxy-a1",
-      "sha256": "2374d191d1072f5b9c07ed4fe612692f5f2a4b61ff9c6be823818303dbef4be0",
-      "owner_product_id": 152,
-      "owner_product_title": "Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",
-      "slot": "criador_6",
-      "creator_username": "vitoriaassuncao10",
-      "uploaded_at": "2026-11-28T21:43:11.549Z"
-    },
     "https://files.catbox.moe/c02tvm.mp4": {
       "catbox_id": "c02tvm.mp4",
       "base_url": "https://files.catbox.moe/c02tvm.mp4",
-      "tagged_url": "https://files.catbox.moe/c02tvm.mp4#prod=168&slot=criador_4&slug=higienizadora-e-limpadora-a-",
-      "sha256": "80cba90fd8525d1264a4a3943793a4fb08302312af4519ad6ae4a2b95634b4fb",
+      "tagged_url": "https://files.catbox.moe/c02tvm.mp4#prod=168&slot=criador_4&slug=higienizadora-e-limpadora-a-vapo",
       "owner_product_id": 168,
       "owner_product_title": "Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W — Limpeza Pesada Sem Químicos",
       "slot": "criador_4",
       "creator_username": "renata.limpeza",
-      "uploaded_at": "2026-11-28T21:43:19.939Z"
+      "poster": "videosprodutos/posters/poster-prod-168-c4.jpg?v=20261128"
     },
     "https://files.catbox.moe/3xyjpz.mp4": {
       "catbox_id": "3xyjpz.mp4",
       "base_url": "https://files.catbox.moe/3xyjpz.mp4",
-      "tagged_url": "https://files.catbox.moe/3xyjpz.mp4#prod=168&slot=criador_5&slug=higienizadora-e-limpadora-a-",
-      "sha256": "53f1471fcd1b98aed8fd2411aa6cc6cca0ca23d1b900abcb703d184b606a9eb9",
+      "tagged_url": "https://files.catbox.moe/3xyjpz.mp4#prod=168&slot=criador_5&slug=higienizadora-e-limpadora-a-vapo",
       "owner_product_id": 168,
       "owner_product_title": "Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W — Limpeza Pesada Sem Químicos",
       "slot": "criador_5",
       "creator_username": "camila.faxina",
-      "uploaded_at": "2026-11-28T21:44:45.908Z"
+      "poster": "videosprodutos/posters/poster-prod-168-c5.jpg?v=20261128"
     },
     "https://files.catbox.moe/ffymyj.mp4": {
       "catbox_id": "ffymyj.mp4",
       "base_url": "https://files.catbox.moe/ffymyj.mp4",
-      "tagged_url": "https://files.catbox.moe/ffymyj.mp4#prod=168&slot=criador_6&slug=higienizadora-e-limpadora-a-",
-      "sha256": "b27e0825676c94bdf355285bf1747eb07718819bab4e0b6fec030745993c96b7",
+      "tagged_url": "https://files.catbox.moe/ffymyj.mp4#prod=168&slot=criador_6&slug=higienizadora-e-limpadora-a-vapo",
       "owner_product_id": 168,
       "owner_product_title": "Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W — Limpeza Pesada Sem Químicos",
       "slot": "criador_6",
       "creator_username": "rodrigo.detalhamento",
-      "uploaded_at": "2026-11-28T21:44:47.321Z"
+      "poster": "videosprodutos/posters/poster-prod-168-c6.jpg?v=20261128"
     }
   },
   "conflicts_detected": [],
   "stats": {
-    "total_unique_catbox_videos": 603,
+    "total_unique_catbox_videos": 617,
     "total_desc_videos": 99,
-    "total_creator_videos_slots": 504,
+    "total_creator_videos_slots": 518,
     "products_with_creators": 96,
     "conflicts_count": 0
-  },
-  "hashes": {
-    "5f430bc83820cd517b9add06de06e73afc1271e6a8e99351038740fa721f06c8": {
-      "catbox_id": "vgezvd.mp4",
-      "base_url": "https://files.catbox.moe/vgezvd.mp4",
-      "tagged_url": "https://files.catbox.moe/vgezvd.mp4#prod=150&slot=criador_3&slug=fogao-4-bocas-esmaltec-ideal",
-      "sha256": "5f430bc83820cd517b9add06de06e73afc1271e6a8e99351038740fa721f06c8",
-      "owner_product_id": 150,
-      "owner_product_title": "Fogão 4 Bocas Esmaltec Ideal Super Mesa Inox Acendimento Automático Forno Limpa Fácil 50L Bivolt",
-      "slot": "criador_3",
-      "creator_username": "sergio_silva46",
-      "uploaded_at": "2026-11-28T21:42:33.295Z"
-    },
-    "344089d6447d163e7014360beb7b9fcb241ff2663a3752f54be4c478f237da5e": {
-      "catbox_id": "8iab4d.mp4",
-      "base_url": "https://files.catbox.moe/8iab4d.mp4",
-      "tagged_url": "https://files.catbox.moe/8iab4d.mp4#prod=150&slot=criador_4&slug=fogao-4-bocas-esmaltec-ideal",
-      "sha256": "344089d6447d163e7014360beb7b9fcb241ff2663a3752f54be4c478f237da5e",
-      "owner_product_id": 150,
-      "owner_product_title": "Fogão 4 Bocas Esmaltec Ideal Super Mesa Inox Acendimento Automático Forno Limpa Fácil 50L Bivolt",
-      "slot": "criador_4",
-      "creator_username": "anaclara.casa",
-      "uploaded_at": "2026-11-28T21:42:33.948Z"
-    },
-    "e3344638530f2f932a86542a14a65249df723cb2b466c8c64125200b73dece96": {
-      "catbox_id": "62a1wm.mp4",
-      "base_url": "https://files.catbox.moe/62a1wm.mp4",
-      "tagged_url": "https://files.catbox.moe/62a1wm.mp4#prod=150&slot=criador_5&slug=fogao-4-bocas-esmaltec-ideal",
-      "sha256": "e3344638530f2f932a86542a14a65249df723cb2b466c8c64125200b73dece96",
-      "owner_product_id": 150,
-      "owner_product_title": "Fogão 4 Bocas Esmaltec Ideal Super Mesa Inox Acendimento Automático Forno Limpa Fácil 50L Bivolt",
-      "slot": "criador_5",
-      "creator_username": "larissa.almeida77",
-      "uploaded_at": "2026-11-28T21:42:35.779Z"
-    },
-    "c642c14c8ad28200144471b40503c938db8f079ce85758325381fdf404a09cee": {
-      "catbox_id": "979qeb.mp4",
-      "base_url": "https://files.catbox.moe/979qeb.mp4",
-      "tagged_url": "https://files.catbox.moe/979qeb.mp4#prod=163&slot=criador_3&slug=faqueiro-aco-inox-tramontina",
-      "sha256": "c642c14c8ad28200144471b40503c938db8f079ce85758325381fdf404a09cee",
-      "owner_product_id": 163,
-      "owner_product_title": "Faqueiro Aço Inox Tramontina Malibu 74 Peças Serviço para 12 Pessoas c/ Facas de Churrasco",
-      "slot": "criador_3",
-      "creator_username": "helena.tavares",
-      "uploaded_at": "2026-11-28T21:42:37.014Z"
-    },
-    "22e106548e770e16eb5e1ab1f9d268d4b6221ddcede8c164ecd94295c6d2cf27": {
-      "catbox_id": "9bbvkq.mp4",
-      "base_url": "https://files.catbox.moe/9bbvkq.mp4",
-      "tagged_url": "https://files.catbox.moe/9bbvkq.mp4#prod=163&slot=criador_4&slug=faqueiro-aco-inox-tramontina",
-      "sha256": "22e106548e770e16eb5e1ab1f9d268d4b6221ddcede8c164ecd94295c6d2cf27",
-      "owner_product_id": 163,
-      "owner_product_title": "Faqueiro Aço Inox Tramontina Malibu 74 Peças Serviço para 12 Pessoas c/ Facas de Churrasco",
-      "slot": "criador_4",
-      "creator_username": "poliane374",
-      "uploaded_at": "2026-11-28T21:42:42.650Z"
-    },
-    "e249979699c8bf39b7f0af5a493f97a13cf1072f970da367e72d9d55e05ec489": {
-      "catbox_id": "5x9rkt.mp4",
-      "base_url": "https://files.catbox.moe/5x9rkt.mp4",
-      "tagged_url": "https://files.catbox.moe/5x9rkt.mp4#prod=163&slot=criador_5&slug=faqueiro-aco-inox-tramontina",
-      "sha256": "e249979699c8bf39b7f0af5a493f97a13cf1072f970da367e72d9d55e05ec489",
-      "owner_product_id": 163,
-      "owner_product_title": "Faqueiro Aço Inox Tramontina Malibu 74 Peças Serviço para 12 Pessoas c/ Facas de Churrasco",
-      "slot": "criador_5",
-      "creator_username": "casal.macedos",
-      "uploaded_at": "2026-11-28T21:42:49.460Z"
-    },
-    "6441014d15c01aefd9e909ec2166b733947e6313c0e093daae12f46243804bd3": {
-      "catbox_id": "vsdr8a.mp4",
-      "base_url": "https://files.catbox.moe/vsdr8a.mp4",
-      "tagged_url": "https://files.catbox.moe/vsdr8a.mp4#prod=135&slot=criador_5&slug=smartwatch-serie-10-w99-pro-",
-      "sha256": "6441014d15c01aefd9e909ec2166b733947e6313c0e093daae12f46243804bd3",
-      "owner_product_id": 135,
-      "owner_product_title": "Smartwatch Série 10 W99+ Pro Tela Super AMOLED NFC ChatGPT GPS Faz e Recebe Ligações",
-      "slot": "criador_5",
-      "creator_username": "lucastavares.sp",
-      "uploaded_at": "2026-11-28T21:42:52.064Z"
-    },
-    "efa9f2af6b3df7e1cd6a304c33534b797a57288cd865c197e3f44cc90df3f397": {
-      "catbox_id": "fwag02.mp4",
-      "base_url": "https://files.catbox.moe/fwag02.mp4",
-      "tagged_url": "https://files.catbox.moe/fwag02.mp4#prod=135&slot=criador_6&slug=smartwatch-serie-10-w99-pro-",
-      "sha256": "efa9f2af6b3df7e1cd6a304c33534b797a57288cd865c197e3f44cc90df3f397",
-      "owner_product_id": 135,
-      "owner_product_title": "Smartwatch Série 10 W99+ Pro Tela Super AMOLED NFC ChatGPT GPS Faz e Recebe Ligações",
-      "slot": "criador_6",
-      "creator_username": "luizagalvao.fit",
-      "uploaded_at": "2026-11-28T21:42:55.029Z"
-    },
-    "ed1444aa7a636d77f4741787f5f8f3dc1deb260b92b6a4888b3c4f15e44fc5c7": {
-      "catbox_id": "lpkaff.mp4",
-      "base_url": "https://files.catbox.moe/lpkaff.mp4",
-      "tagged_url": "https://files.catbox.moe/lpkaff.mp4#prod=146&slot=criador_4&slug=caixa-de-som-portatil-jbl-pa",
-      "sha256": "ed1444aa7a636d77f4741787f5f8f3dc1deb260b92b6a4888b3c4f15e44fc5c7",
-      "owner_product_id": 146,
-      "owner_product_title": "Caixa de Som Portátil JBL PartyBox Encore Essential Bluetooth 100W RMS Show de Luzes LED IPX4",
-      "slot": "criador_4",
-      "creator_username": "clara.ribeiro.som",
-      "uploaded_at": "2026-11-28T21:42:56.600Z"
-    },
-    "6162d4c7753d174f57861abd34a72eec7eeee9ef8a26de1f412b78ecb694792a": {
-      "catbox_id": "3o4tox.mp4",
-      "base_url": "https://files.catbox.moe/3o4tox.mp4",
-      "tagged_url": "https://files.catbox.moe/3o4tox.mp4#prod=146&slot=criador_5&slug=caixa-de-som-portatil-jbl-pa",
-      "sha256": "6162d4c7753d174f57861abd34a72eec7eeee9ef8a26de1f412b78ecb694792a",
-      "owner_product_id": 146,
-      "owner_product_title": "Caixa de Som Portátil JBL PartyBox Encore Essential Bluetooth 100W RMS Show de Luzes LED IPX4",
-      "slot": "criador_5",
-      "creator_username": "danilocosta.audio",
-      "uploaded_at": "2026-11-28T21:43:02.986Z"
-    },
-    "f4390d93b492149fbfbae8f3a16518e4529fed3a9a397ccba2a7dca63bb7001d": {
-      "catbox_id": "unhh30.mp4",
-      "base_url": "https://files.catbox.moe/unhh30.mp4",
-      "tagged_url": "https://files.catbox.moe/unhh30.mp4#prod=146&slot=criador_6&slug=caixa-de-som-portatil-jbl-pa",
-      "sha256": "f4390d93b492149fbfbae8f3a16518e4529fed3a9a397ccba2a7dca63bb7001d",
-      "owner_product_id": 146,
-      "owner_product_title": "Caixa de Som Portátil JBL PartyBox Encore Essential Bluetooth 100W RMS Show de Luzes LED IPX4",
-      "slot": "criador_6",
-      "creator_username": "natalia.borges94",
-      "uploaded_at": "2026-11-28T21:43:07.367Z"
-    },
-    "7b5ec74a502992b28323e2ce2c847f741a9d47362ba3f2f677a3485350bb4ac0": {
-      "catbox_id": "okkwbj.mp4",
-      "base_url": "https://files.catbox.moe/okkwbj.mp4",
-      "tagged_url": "https://files.catbox.moe/okkwbj.mp4#prod=152&slot=criador_4&slug=smartphone-samsung-galaxy-a1",
-      "sha256": "7b5ec74a502992b28323e2ce2c847f741a9d47362ba3f2f677a3485350bb4ac0",
-      "owner_product_id": 152,
-      "owner_product_title": "Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",
-      "slot": "criador_4",
-      "creator_username": "andrebatista.sp",
-      "uploaded_at": "2026-11-28T21:43:08.809Z"
-    },
-    "81550fc94cc068b2f88bfb6370dae1e8e1ec76eb9d94e47d310d9871f1f798f5": {
-      "catbox_id": "poa242.mp4",
-      "base_url": "https://files.catbox.moe/poa242.mp4",
-      "tagged_url": "https://files.catbox.moe/poa242.mp4#prod=152&slot=criador_5&slug=smartphone-samsung-galaxy-a1",
-      "sha256": "81550fc94cc068b2f88bfb6370dae1e8e1ec76eb9d94e47d310d9871f1f798f5",
-      "owner_product_id": 152,
-      "owner_product_title": "Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",
-      "slot": "criador_5",
-      "creator_username": "gabrielnunes.cel",
-      "uploaded_at": "2026-11-28T21:43:10.087Z"
-    },
-    "2374d191d1072f5b9c07ed4fe612692f5f2a4b61ff9c6be823818303dbef4be0": {
-      "catbox_id": "hy81nv.mp4",
-      "base_url": "https://files.catbox.moe/hy81nv.mp4",
-      "tagged_url": "https://files.catbox.moe/hy81nv.mp4#prod=152&slot=criador_6&slug=smartphone-samsung-galaxy-a1",
-      "sha256": "2374d191d1072f5b9c07ed4fe612692f5f2a4b61ff9c6be823818303dbef4be0",
-      "owner_product_id": 152,
-      "owner_product_title": "Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",
-      "slot": "criador_6",
-      "creator_username": "vitoriaassuncao10",
-      "uploaded_at": "2026-11-28T21:43:11.549Z"
-    },
-    "35e9fb895b09221d343713bfd9bb3dcdf933f9482fe69904e09aad31d3fa47f5": {
-      "catbox_id": "asq1ww.mp4",
-      "base_url": "https://files.catbox.moe/asq1ww.mp4",
-      "tagged_url": "https://files.catbox.moe/asq1ww.mp4#prod=152&slot=criador_7&slug=smartphone-samsung-galaxy-a1",
-      "sha256": "35e9fb895b09221d343713bfd9bb3dcdf933f9482fe69904e09aad31d3fa47f5",
-      "owner_product_id": 152,
-      "owner_product_title": "Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",
-      "slot": "criador_7",
-      "creator_username": "biancamoreira.sp",
-      "uploaded_at": "2026-11-28T21:43:15.370Z"
-    },
-    "80cba90fd8525d1264a4a3943793a4fb08302312af4519ad6ae4a2b95634b4fb": {
-      "catbox_id": "c02tvm.mp4",
-      "base_url": "https://files.catbox.moe/c02tvm.mp4",
-      "tagged_url": "https://files.catbox.moe/c02tvm.mp4#prod=168&slot=criador_4&slug=higienizadora-e-limpadora-a-",
-      "sha256": "80cba90fd8525d1264a4a3943793a4fb08302312af4519ad6ae4a2b95634b4fb",
-      "owner_product_id": 168,
-      "owner_product_title": "Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W — Limpeza Pesada Sem Químicos",
-      "slot": "criador_4",
-      "creator_username": "renata.limpeza",
-      "uploaded_at": "2026-11-28T21:43:19.939Z"
-    },
-    "53f1471fcd1b98aed8fd2411aa6cc6cca0ca23d1b900abcb703d184b606a9eb9": {
-      "catbox_id": "3xyjpz.mp4",
-      "base_url": "https://files.catbox.moe/3xyjpz.mp4",
-      "tagged_url": "https://files.catbox.moe/3xyjpz.mp4#prod=168&slot=criador_5&slug=higienizadora-e-limpadora-a-",
-      "sha256": "53f1471fcd1b98aed8fd2411aa6cc6cca0ca23d1b900abcb703d184b606a9eb9",
-      "owner_product_id": 168,
-      "owner_product_title": "Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W — Limpeza Pesada Sem Químicos",
-      "slot": "criador_5",
-      "creator_username": "camila.faxina",
-      "uploaded_at": "2026-11-28T21:44:45.908Z"
-    },
-    "b27e0825676c94bdf355285bf1747eb07718819bab4e0b6fec030745993c96b7": {
-      "catbox_id": "ffymyj.mp4",
-      "base_url": "https://files.catbox.moe/ffymyj.mp4",
-      "tagged_url": "https://files.catbox.moe/ffymyj.mp4#prod=168&slot=criador_6&slug=higienizadora-e-limpadora-a-",
-      "sha256": "b27e0825676c94bdf355285bf1747eb07718819bab4e0b6fec030745993c96b7",
-      "owner_product_id": 168,
-      "owner_product_title": "Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W — Limpeza Pesada Sem Químicos",
-      "slot": "criador_6",
-      "creator_username": "rodrigo.detalhamento",
-      "uploaded_at": "2026-11-28T21:44:47.321Z"
-    }
   }
 }

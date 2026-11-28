@@ -73,6 +73,20 @@
       ]
     },
     {
+      "name": "P**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_47.jpg",
+      "stars": 5,
+      "date": "26/11",
+      "variation": "Rosa",
+      "date_line": "26/11 · Rosa",
+      "comment": "Vale a pena! Chegou certinho, muito bom o carrinho! Minha filha ficou encantada com a cor rosa e os faróis acesos.",
+      "photos": [
+        "../img/review-160-b3-1.webp",
+        "../img/review-160-b3-2.webp",
+        "../img/review-160-b3-3.webp"
+      ]
+    },
+    {
       "name": "R**e M**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_14.jpg",
       "stars": 5,
@@ -259,6 +273,56 @@
       "variation": "Cinza",
       "date_line": "11/11 · Cinza",
       "comment": "Comprei para o aniversário de 4 anos do meu neto, foi a atração da festa inteira. Recomendo demais a Stone Shop!",
+      "photos": []
+    },
+    {
+      "name": "F**a L**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_48.jpg",
+      "stars": 5,
+      "date": "10/11",
+      "variation": "Vermelho",
+      "date_line": "10/11 · Vermelho",
+      "comment": "Comprei! Chegou certinho! Muito bom, amamos aqui em casa.",
+      "photos": []
+    },
+    {
+      "name": "C**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_49.jpg",
+      "stars": 5,
+      "date": "10/11",
+      "variation": "Rosa",
+      "date_line": "10/11 · Rosa",
+      "comment": "Eu comprei pra minha filha um desse, veio completo com carregador e controle remoto funcionando perfeitamente!",
+      "photos": []
+    },
+    {
+      "name": "A**a R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_50.jpg",
+      "stars": 5,
+      "date": "09/11",
+      "variation": "Laranja",
+      "date_line": "09/11 · Laranja",
+      "comment": "Muito top demais! Tem bastante força na subida e toca música pelo Bluetooth do celular.",
+      "photos": []
+    },
+    {
+      "name": "B**z O**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_51.jpg",
+      "stars": 5,
+      "date": "08/11",
+      "variation": "Cinza",
+      "date_line": "08/11 · Cinza",
+      "comment": "Top demais pelo valor! Acabamento firme, portas abrem de verdade e tem cinto de segurança.",
+      "photos": []
+    },
+    {
+      "name": "M**e A**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_52.jpg",
+      "stars": 5,
+      "date": "07/11",
+      "variation": "Vermelho",
+      "date_line": "07/11 · Vermelho",
+      "comment": "Entrega super rápida e bem protegida na caixa. Meu pequeno brinca todo fim de tarde!",
       "photos": []
     }
   ],
