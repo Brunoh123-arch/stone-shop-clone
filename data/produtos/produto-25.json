@@ -648,14 +648,14 @@
       "sold": "9876 vendidos"
     },
     {
-      "href": "produto-29.html",
-      "img": "https://hotsite.fun/images/f93e5c8b5c0e1c88aa1d26864c13975d_1769059149.webp",
-      "alt": "EUHOMY Ar Condicionado Portátil 10.500 BTU/h Frio",
-      "name": "EUHOMY Ar Condicionado Portátil 10.500 BTU/h Frio",
-      "price": "R$ 92,80",
-      "price_original": "R$ 497,90",
-      "discount": "81% OFF",
-      "sold": "9578 vendidos"
+      "href": "produto-126.html",
+      "img": "../img/patinete-126-slide-1.webp",
+      "alt": "Patinete Elétrico Infantil Dobrável com Luzes LED nas Rodas ",
+      "name": "Patinete Elétrico Infantil Dobrável com Luzes LED nas Rodas e Guidão",
+      "price": "R$ 119,90",
+      "price_original": "R$ 499,90",
+      "discount": "-76%",
+      "sold": "3842 vendidos on-line"
     },
     {
       "href": "produto-12.html",
@@ -765,10 +765,10 @@
   "creator_context": "bmx_25",
   "creators": [
     {
-      "name": "Story Ofertas BR",
-      "username": "storyofertasbr",
+      "name": "Lucas Andrade",
+      "username": "lucasandrade.bike",
       "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_58.jpg",
-      "poster": "../img/produto-25-1.jpg",
+      "poster": "../videosprodutos/posters/poster-real-25-c1.jpg?v=20261128",
       "video": "https://files.catbox.moe/eym6k1.mp4#prod=25&slot=criador_1&slug=bicicleta-aro-20-bmx-infanti",
       "catbox_id": "eym6k1.mp4",
       "startTime": 0.2,
@@ -779,10 +779,10 @@
       "description": "Bicicleta Aro 20 BMX Infantil - Quadro reforçado em aço carbono e freios V-Brake precisos! 🚲🔥"
     },
     {
-      "name": "Shop da Bike",
-      "username": "shopdabike",
+      "name": "Rafael Costa",
+      "username": "rafaelcosta.pedal",
       "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_60.jpg",
-      "poster": "../img/produto-25-2.jpg",
+      "poster": "../videosprodutos/posters/poster-real-25-c2.jpg?v=20261128",
       "video": "https://files.catbox.moe/s61az3.mp4#prod=25&slot=criador_2&slug=bicicleta-aro-20-bmx-infanti",
       "catbox_id": "s61az3.mp4",
       "startTime": 0.2,

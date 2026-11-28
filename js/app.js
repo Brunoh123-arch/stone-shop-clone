@@ -1373,7 +1373,14 @@ function renderRelacionados() {
     }
   };
 
-  const outros = CATALOGO_PRODUTOS.filter(p => Number(p.id) !== idAtual);
+  const seenRelIds = new Set([idAtual]);
+  const outros = [];
+  CATALOGO_PRODUTOS.forEach(p => {
+    const pid = Number(p && p.id);
+    if (!pid || seenRelIds.has(pid)) return;
+    seenRelIds.add(pid);
+    outros.push(p);
+  });
   const cardsData = [];
 
   // Exatamente 2 cards de vídeo no feed inteiro, bem espaçados
@@ -1381,7 +1388,7 @@ function renderRelacionados() {
   // Bruno CTO: ZERO vídeos de outros produtos tocando em feed de páginas individuais
   const maxVideoSlots = 0;
 
-  outros.slice(0, 16).forEach((p, idx) => {
+  outros.forEach((p, idx) => {
     const pPrecoNum = typeof p.preco === 'number' ? p.preco : parseFloat(String(p.preco).replace(',', '.')) || 39.90;
     const pPreco = pPrecoNum.toFixed(2).replace('.', ',');
     const pPrecoOrig = p.precoOrig ? String(p.precoOrig) : (pPrecoNum * 2.5).toFixed(2).replace('.', ',');
@@ -1521,33 +1528,52 @@ function renderRelacionados() {
     `;
   }
 
-  // Divisão balanceada em 2 colunas para efeito Masonry fluido
-  const colLeft = [];
-  const colRight = [];
-
-  cardsData.forEach((item, i) => {
-    if (i % 2 === 0) {
-      colLeft.push(buildCardHtml(item, i));
-    } else {
-      colRight.push(buildCardHtml(item, i));
-    }
-  });
-
-  const finalMasonryHtml = `
-    <div class="masonry-column" style="display:flex; flex-direction:column; flex:1; min-width:0;">
-      ${colLeft.join('')}
-    </div>
-    <div class="masonry-column" style="display:flex; flex-direction:column; flex:1; min-width:0;">
-      ${colRight.join('')}
-    </div>
-  `;
+  // Divisão balanceada em 2 colunas com Infinite Scroll progressivo (zero limite — passa 100% do catálogo)
+  const REL_BATCH_SIZE = 20;
+  let relRenderedCount = 0;
 
   const relSection = grid.closest('.related-section');
   const relTitle = relSection ? relSection.querySelector('.related-title') : null;
 
-  // Inicializa com o Skeleton oficial 1:1 (igual à print) abaixo do "Ver mais ⌄" e carrega os produtos ao entrar na tela
   if (relTitle) relTitle.style.display = 'none';
   grid.innerHTML = getRelatedSkeletonHtml();
+
+  function appendNextRelatedBatch() {
+    if (relRenderedCount >= cardsData.length) return false;
+    const colLeftEl = grid.querySelector('.masonry-column-left');
+    const colRightEl = grid.querySelector('.masonry-column-right');
+    if (!colLeftEl || !colRightEl) return false;
+
+    const end = Math.min(relRenderedCount + REL_BATCH_SIZE, cardsData.length);
+    let leftChunk = '';
+    let rightChunk = '';
+    for (let i = relRenderedCount; i < end; i++) {
+      if (i % 2 === 0) {
+        leftChunk += buildCardHtml(cardsData[i], i);
+      } else {
+        rightChunk += buildCardHtml(cardsData[i], i);
+      }
+    }
+    relRenderedCount = end;
+    if (leftChunk) colLeftEl.insertAdjacentHTML('beforeend', leftChunk);
+    if (rightChunk) colRightEl.insertAdjacentHTML('beforeend', rightChunk);
+
+    const sentinel = relSection ? relSection.querySelector('.tt-related-sentinel') : null;
+    if (sentinel) {
+      if (relRenderedCount >= cardsData.length) {
+        sentinel.style.display = 'none';
+      } else {
+        sentinel.style.display = 'flex';
+        requestAnimationFrame(() => {
+          if (relRenderedCount < cardsData.length && sentinel.getBoundingClientRect().top <= (window.innerHeight || 800) + 800) {
+            appendNextRelatedBatch();
+          }
+        });
+      }
+    }
+    bindRelatedVideos();
+    return relRenderedCount < cardsData.length;
+  }
 
   let hasRevealedRel = false;
   function revealRelatedProducts() {
@@ -1557,12 +1583,49 @@ function renderRelacionados() {
       if (relTitle) relTitle.style.display = '';
       grid.style.opacity = '0';
       grid.style.transition = 'opacity 0.22s ease';
-      grid.innerHTML = finalMasonryHtml;
+      grid.innerHTML = `
+        <div class="masonry-column masonry-column-left" style="display:flex; flex-direction:column; flex:1; min-width:0;"></div>
+        <div class="masonry-column masonry-column-right" style="display:flex; flex-direction:column; flex:1; min-width:0;"></div>
+      `;
+
+      if (relSection && !relSection.querySelector('.tt-related-sentinel')) {
+        const sentinelEl = document.createElement('div');
+        sentinelEl.className = 'tt-related-sentinel';
+        sentinelEl.style.cssText = 'width:100%; padding:14px 0 22px; display:flex; align-items:center; justify-content:center; color:#8a8b91; font-size:12px; font-weight:500; cursor:pointer; user-select:none;';
+        sentinelEl.innerHTML = '<span>Carregando mais ofertas...</span>';
+        sentinelEl.onclick = () => appendNextRelatedBatch();
+        relSection.appendChild(sentinelEl);
+
+        if (typeof IntersectionObserver !== 'undefined') {
+          const infObs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const hasMore = appendNextRelatedBatch();
+                if (!hasMore) infObs.disconnect();
+              }
+            });
+          }, { rootMargin: '800px 0px', threshold: 0.01 });
+          infObs.observe(sentinelEl);
+        }
+
+        const onScrollMore = () => {
+          if (relRenderedCount >= cardsData.length) {
+            window.removeEventListener('scroll', onScrollMore);
+            return;
+          }
+          const rect = sentinelEl.getBoundingClientRect();
+          if (rect.top <= (window.innerHeight || 800) + 800) {
+            appendNextRelatedBatch();
+          }
+        };
+        window.addEventListener('scroll', onScrollMore, { passive: true });
+      }
+
+      appendNextRelatedBatch();
       requestAnimationFrame(() => {
         grid.style.opacity = '1';
       });
-      bindRelatedVideos();
-    }, 680);
+    }, 320);
   }
 
   if (typeof IntersectionObserver !== 'undefined' && (relSection || grid)) {

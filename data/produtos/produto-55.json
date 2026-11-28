@@ -312,9 +312,9 @@
       "../img/produto-55-oficial-oled.webp"
     ],
     "variacoes": {
-      "v2": {
+      "cor": {
         "com_imagem": true,
-        "label": "V2",
+        "label": "Cor / Edição",
         "opcoes": [
           {
             "imagem": "../img/produto-55-oficial-1.webp",
@@ -345,7 +345,7 @@
     {
       "name": "Bianca",
       "username": "bpolivier",
-      "avatar": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/fc3d81fc66638c531bc2defb33ee5a56~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&refresh_token=f2d8e123&x-expires=1795464000&x-signature=i9idibxYhgo7fLwOMt3RpvCjlBY%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=my2",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_28.jpg?v=20261128",
       "poster": "../videosprodutos/posters/poster-criador-55-1.jpg",
       "video": "https://files.catbox.moe/8u8s3m.mp4#prod=55&slot=criador_1&slug=switch-desbloqueado-10-jogos",
       "catbox_id": "8u8s3m.mp4",
@@ -359,7 +359,7 @@
     {
       "name": "Lana",
       "username": "lanasier",
-      "avatar": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/f7bac7fe3873ed4de87ade8cd81ca8f7~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&refresh_token=97ff013a&x-expires=1795464000&x-signature=Ky6G5%2Bmh0o2m3ikyWVdIWDNJnQE%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=my2",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_29.jpg?v=20261128",
       "poster": "../videosprodutos/posters/poster-criador-55-2.jpg",
       "video": "https://files.catbox.moe/wy3j0m.mp4#prod=55&slot=criador_2&slug=switch-desbloqueado-10-jogos",
       "catbox_id": "wy3j0m.mp4",
@@ -373,7 +373,7 @@
     {
       "name": "Finishherbr",
       "username": "finishherbr",
-      "avatar": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/de2eccf6d155f258f9c374cd8fd40abe~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&refresh_token=23ba7ff7&x-expires=1795464000&x-signature=GT3qdIjEZm9ua7TlGxJREW3%2BImQ%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=my2",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_30.jpg?v=20261128",
       "poster": "../videosprodutos/posters/poster-criador-55-3.jpg",
       "video": "https://files.catbox.moe/ufjswe.mp4#prod=55&slot=criador_3&slug=switch-desbloqueado-10-jogos",
       "catbox_id": "ufjswe.mp4",

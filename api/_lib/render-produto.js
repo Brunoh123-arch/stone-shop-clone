@@ -3,7 +3,7 @@ const path = require('path');
 const produtosRegistry = require('../../data/produtos/index');
 const { getOfficialProduct } = require('./store-state');
 
-const ASSET_VERSION = '20261128_tt_oficial_1to1_v47';
+const ASSET_VERSION = '20261128_tt_oficial_1to1_v48';
 const TEMPLATE_PATH = path.join(__dirname, '..', '..', 'templates', 'produto-modelo.html');
 
 let cachedTemplate = null;
@@ -210,8 +210,8 @@ function renderVideo(video) {
 }
 
 function renderRelated(related) {
-  if (!Array.isArray(related) || related.length === 0) return '';
-  const cards = related.map((r) => `<a class="related-card" href="${escapeHtml(r.href)}">
+  const safeList = Array.isArray(related) ? related : [];
+  const cards = safeList.map((r) => `<a class="related-card" href="${escapeHtml(r.href)}">
           <img alt="${escapeHtml(r.alt || r.name)}" class="related-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="${escapeHtml(r.img)}"/>
           <div class="related-info">
             <div class="related-name">${escapeHtml(r.name)}</div>

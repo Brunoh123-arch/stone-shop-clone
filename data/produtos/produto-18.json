@@ -255,14 +255,14 @@
       "sold": "9052 vendidos"
     },
     {
-      "href": "produto-11.html",
-      "img": "../img/stone-asset-18-12.jpg",
-      "alt": "Climatizador de Ar 5,3L Oster Portátil 4 em 1",
-      "name": "Climatizador de Ar 5,3L Oster Portátil 4 em 1",
-      "price": "R$ 149,90",
-      "price_original": "R$ 649,00",
-      "discount": "77% OFF",
-      "sold": "341 vendidos"
+      "href": "produto-13.html",
+      "img": "../img/produtos/p13/mor_slide_1.jpg",
+      "alt": "Piscina Inflável Redonda Mor 1000 Litros Splash Fun Azul",
+      "name": "Piscina Inflável Redonda Mor 1000 Litros Splash Fun Azul",
+      "price": "R$ 49,90",
+      "price_original": "R$ 169,90",
+      "discount": "-71%",
+      "sold": "10004 vendidos on-line"
     },
     {
       "href": "produto-41.html",

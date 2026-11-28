@@ -537,7 +537,7 @@
   ],
   "video": {
     "src": "https://files.catbox.moe/xzwsy6.mp4#prod=40&slot=descricao&slug=micro-ondas-mondial-mo-01-21",
-    "poster": "../img/produto-40-1.jpg",
+    "poster": "../img/posters-desc/poster-real-desc-40.jpg?v=20261128",
     "duration": "0:30",
     "catbox_id": "xzwsy6.mp4"
   },
@@ -652,9 +652,9 @@
   "creators": [
     {
       "name": "Wesley Machado",
-      "username": "wesleymachadoshop",
+      "username": "wesleymachado.casa",
       "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_21.jpg",
-      "poster": "../img/produto-40-2.jpg",
+      "poster": "../videosprodutos/posters/poster-real-40-c1.jpg?v=20261128",
       "video": "https://files.catbox.moe/shmn9s.mp4#prod=40&slot=criador_1&slug=micro-ondas-mondial-mo-01-21",
       "catbox_id": "shmn9s.mp4",
       "startTime": 0.2,
@@ -668,7 +668,7 @@
       "name": "Garcia Indica",
       "username": "garcia_indica",
       "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_22.jpg",
-      "poster": "../img/produto-40-3.jpg",
+      "poster": "../videosprodutos/posters/poster-real-40-c2.jpg?v=20261128",
       "video": "https://files.catbox.moe/dzhghs.mp4#prod=40&slot=criador_2&slug=micro-ondas-mondial-mo-01-21",
       "catbox_id": "dzhghs.mp4",
       "startTime": 0.2,
@@ -682,7 +682,7 @@
       "name": "Analice Salles",
       "username": "analicepitrez",
       "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_23.jpg",
-      "poster": "../img/produto-40-1.jpg",
+      "poster": "../videosprodutos/posters/poster-real-40-c3.jpg?v=20261128",
       "video": "https://files.catbox.moe/8mh69y.mp4#prod=40&slot=criador_3&slug=micro-ondas-mondial-mo-01-21",
       "catbox_id": "8mh69y.mp4",
       "startTime": 0.2,
@@ -696,7 +696,7 @@
       "name": "Sara Koniczna",
       "username": "sarakoniczna2025",
       "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_24.jpg",
-      "poster": "../img/produto-40-2.jpg",
+      "poster": "../videosprodutos/posters/poster-real-40-c4.jpg?v=20261128",
       "video": "https://files.catbox.moe/wcs86f.mp4#prod=40&slot=criador_4&slug=micro-ondas-mondial-mo-01-21",
       "catbox_id": "wcs86f.mp4",
       "startTime": 0.2,

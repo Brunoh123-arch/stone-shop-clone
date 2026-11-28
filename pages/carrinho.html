@@ -1135,8 +1135,8 @@
 
   </div><!-- fim app-container -->
 
-  <script src="/js/catalogo.js?v=20261126_tt_oficial_1to1_v29"></script>
-  <script src="/js/app.js?v=20261126_tt_oficial_1to1_v29"></script>
+  <script src="/js/catalogo.js?v=20261128_tt_oficial_1to1_v48"></script>
+  <script src="/js/app.js?v=20261128_tt_oficial_1to1_v48"></script>
   <script>
     function parseSafeFloat(val) {
       if (typeof val === 'number') return val;
@@ -1678,10 +1678,18 @@
       const grid = document.getElementById('cart-related-grid');
       if (!grid || typeof CATALOGO_PRODUTOS === 'undefined') return;
 
-      const listCopy = [...CATALOGO_PRODUTOS].slice(0, 24);
-      let cardsHtml = '';
+      const seenIds = new Set();
+      const listCopy = CATALOGO_PRODUTOS.filter(p => {
+        const pid = Number(p && p.id);
+        if (!pid || seenIds.has(pid)) return false;
+        seenIds.add(pid);
+        return true;
+      });
+      let rendered = 0;
+      const BATCH = 24;
+      grid.innerHTML = '';
 
-      listCopy.forEach((p, idx) => {
+      function buildCartCard(p, idx) {
         const curVal = parseSafeFloat(p.preco);
         const origVal = p.precoOrig ? parseSafeFloat(p.precoOrig) : Math.round(curVal * 1.65 * 100) / 100;
         const parts = formatarMoeda(curVal).split(',');
@@ -1695,7 +1703,7 @@
           : rawVendas + ' vendidos';
         const nota = (4.7 + (p.id % 3) * 0.1).toFixed(1).replace('.', ',');
 
-        cardsHtml += `
+        return `
           <a class="tt-rec-card" href="/pages/produto-${p.id}.html">
             <img class="rec-thumb" src="${escapeHtmlCart(imgSrc)}" alt="${escapeHtmlCart(p.nome)}" loading="lazy" onerror="this.style.background='#eeeeee'">
             <div class="tt-rec-body">
@@ -1720,9 +1728,45 @@
               </div>
             </div>
           </a>`;
-      });
+      }
 
-      grid.innerHTML = cardsHtml;
+      function appendBatch() {
+        if (rendered >= listCopy.length) return false;
+        const end = Math.min(rendered + BATCH, listCopy.length);
+        let chunk = '';
+        for (let i = rendered; i < end; i++) chunk += buildCartCard(listCopy[i], i);
+        rendered = end;
+        grid.insertAdjacentHTML('beforeend', chunk);
+        return rendered < listCopy.length;
+      }
+
+      appendBatch();
+      if (rendered < listCopy.length) {
+        let sentinel = document.getElementById('cart-related-sentinel');
+        if (!sentinel) {
+          sentinel = document.createElement('div');
+          sentinel.id = 'cart-related-sentinel';
+          sentinel.style.cssText = 'width:100%; height:32px;';
+          grid.parentNode.appendChild(sentinel);
+        }
+        const checkMoreCart = () => {
+          if (rendered < listCopy.length && sentinel.getBoundingClientRect().top <= (window.innerHeight || 800) + 800) {
+            if (appendBatch()) requestAnimationFrame(checkMoreCart);
+          }
+        };
+        window.addEventListener('scroll', checkMoreCart, { passive: true });
+        if (typeof IntersectionObserver !== 'undefined') {
+          const obs = new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) {
+              if (!appendBatch()) obs.disconnect();
+              else requestAnimationFrame(checkMoreCart);
+            }
+          }, { rootMargin: '800px 0px' });
+          obs.observe(sentinel);
+        } else {
+          while (appendBatch()) {}
+        }
+      }
     }
 
     function showNativeAddressAlert() {
