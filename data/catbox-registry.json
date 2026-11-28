@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "updated_at": "2026-11-28T21:43:19.939Z",
+  "updated_at": "2026-11-28T21:44:47.321Z",
   "description": "Livro-Razão Oficial Anti-Conflito Catbox — Gerado diretamente de data/produtos/*.json.",
   "videos": {
     "https://files.catbox.moe/a8zjrb.mp4": {
@@ -6069,6 +6069,28 @@
       "slot": "criador_4",
       "creator_username": "renata.limpeza",
       "uploaded_at": "2026-11-28T21:43:19.939Z"
+    },
+    "https://files.catbox.moe/3xyjpz.mp4": {
+      "catbox_id": "3xyjpz.mp4",
+      "base_url": "https://files.catbox.moe/3xyjpz.mp4",
+      "tagged_url": "https://files.catbox.moe/3xyjpz.mp4#prod=168&slot=criador_5&slug=higienizadora-e-limpadora-a-",
+      "sha256": "53f1471fcd1b98aed8fd2411aa6cc6cca0ca23d1b900abcb703d184b606a9eb9",
+      "owner_product_id": 168,
+      "owner_product_title": "Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W — Limpeza Pesada Sem Químicos",
+      "slot": "criador_5",
+      "creator_username": "camila.faxina",
+      "uploaded_at": "2026-11-28T21:44:45.908Z"
+    },
+    "https://files.catbox.moe/ffymyj.mp4": {
+      "catbox_id": "ffymyj.mp4",
+      "base_url": "https://files.catbox.moe/ffymyj.mp4",
+      "tagged_url": "https://files.catbox.moe/ffymyj.mp4#prod=168&slot=criador_6&slug=higienizadora-e-limpadora-a-",
+      "sha256": "b27e0825676c94bdf355285bf1747eb07718819bab4e0b6fec030745993c96b7",
+      "owner_product_id": 168,
+      "owner_product_title": "Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W — Limpeza Pesada Sem Químicos",
+      "slot": "criador_6",
+      "creator_username": "rodrigo.detalhamento",
+      "uploaded_at": "2026-11-28T21:44:47.321Z"
     }
   },
   "conflicts_detected": [],
@@ -6255,6 +6277,28 @@
       "slot": "criador_4",
       "creator_username": "renata.limpeza",
       "uploaded_at": "2026-11-28T21:43:19.939Z"
+    },
+    "53f1471fcd1b98aed8fd2411aa6cc6cca0ca23d1b900abcb703d184b606a9eb9": {
+      "catbox_id": "3xyjpz.mp4",
+      "base_url": "https://files.catbox.moe/3xyjpz.mp4",
+      "tagged_url": "https://files.catbox.moe/3xyjpz.mp4#prod=168&slot=criador_5&slug=higienizadora-e-limpadora-a-",
+      "sha256": "53f1471fcd1b98aed8fd2411aa6cc6cca0ca23d1b900abcb703d184b606a9eb9",
+      "owner_product_id": 168,
+      "owner_product_title": "Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W — Limpeza Pesada Sem Químicos",
+      "slot": "criador_5",
+      "creator_username": "camila.faxina",
+      "uploaded_at": "2026-11-28T21:44:45.908Z"
+    },
+    "b27e0825676c94bdf355285bf1747eb07718819bab4e0b6fec030745993c96b7": {
+      "catbox_id": "ffymyj.mp4",
+      "base_url": "https://files.catbox.moe/ffymyj.mp4",
+      "tagged_url": "https://files.catbox.moe/ffymyj.mp4#prod=168&slot=criador_6&slug=higienizadora-e-limpadora-a-",
+      "sha256": "b27e0825676c94bdf355285bf1747eb07718819bab4e0b6fec030745993c96b7",
+      "owner_product_id": 168,
+      "owner_product_title": "Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W — Limpeza Pesada Sem Químicos",
+      "slot": "criador_6",
+      "creator_username": "rodrigo.detalhamento",
+      "uploaded_at": "2026-11-28T21:44:47.321Z"
     }
   }
 }

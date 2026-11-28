@@ -54,7 +54,7 @@ const CATALOGO_PRODUTOS = [
   {id:7,nome:"Caixa de Som AIWA",preco:69.9,precoOrig:"597,00",desc:88,vendidos:7894,img:"../img/produtos/local/ext_4fa0c8f575ed16.webp"},
   {id:9,nome:"Ar Condicionado Portátil HQ 8.500 BTU/h Frio Monofásico Branco HQ-AP8500FW",preco:349.9,precoOrig:'1.799,00',desc:81,vendidos:10241,img:"../img/produtos/local/ext_87369898964782.webp"},
   {id:12,nome:"Piscina Splash Fun Redonda Inflável 2400 Litros - Mor",preco:89.9,precoOrig:"399,00",desc:78,vendidos:9899,img:"../img/produto-12-1.jpg"},
-  {id:13,nome:"Piscina Inflável Redonda Mor 1000 Litros Splash Fun Azul",preco:49.9,precoOrig:"169,90",desc:71,vendidos:10004,img:"../img/produtos/local/ext_a6bef056a3b5aa.webp"},
+  {id:13,nome:"Piscina Inflável Redonda Mor 1000 Litros Splash Fun Azul",preco:49.9,precoOrig:"169,90",desc:71,vendidos:10004,img:"../img/produtos/p13/mor_slide_1.jpg"},
   {id:14,nome:"Churrasqueira Assador a Gás GLP Rotativo Arke 5 Espetos AGR-05 Bivolt",preco:189.9,precoOrig:'749,90',desc:75,vendidos:9874,img:"../img/produto-14-1.jpg"},
   {id:15,nome:"Churrasqueira Portátil A Carvão Biscuitt Steak Master Smoke & Fire USB Com Bag",preco:69.9,precoOrig:"349,90",desc:80,vendidos:7543,img:"../img/produto-15-2.jpg"},
   {id:16,nome:"Churrasqueira Resistente Modelo Rodeio Bacia Esmaltada Casa Praia Piscina Verão Lazer Preta - Mor",preco:64.9,precoOrig:"299,90",desc:78,vendidos:7548,img:"../img/produtos/local/ext_8ec0b5955ed9bf.webp"},

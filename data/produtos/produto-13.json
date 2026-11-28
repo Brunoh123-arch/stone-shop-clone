@@ -317,15 +317,13 @@
     "id": 13,
     "nome": "Piscina Inflável Redonda Mor 1000 Litros Splash Fun Azul",
     "preco": 49.9,
-    "img": "../img/produtos/local/ext_a6bef056a3b5aa.webp",
+    "img": "../img/produtos/p13/mor_slide_1.jpg",
     "imagens": [
-      "../img/produtos/local/ext_a6bef056a3b5aa.webp",
-      "../img/produtos/local/ext_b058cde51a46ae.webp",
-      "../img/produtos/local/ext_6ee681f249b924.webp",
-      "../img/produtos/local/ext_c57f0c0d2b8edc.webp",
-      "../img/produtos/local/ext_90be5df64b98fa.webp",
-      "../img/produtos/local/ext_7b5de5609c3926.webp",
-      "../img/produtos/local/ext_91088421f9d138.webp"
+      "../img/produtos/p13/mor_slide_1.jpg",
+      "../img/produtos/p13/mor_slide_2.jpg",
+      "../img/produtos/p13/mor_slide_3.jpg",
+      "../img/produtos/p13/mor_slide_4.jpg",
+      "../img/produtos/p13/mor_slide_5.jpg"
     ],
     "variacoes": {
       "modelo": {
