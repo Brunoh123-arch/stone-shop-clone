@@ -1513,7 +1513,7 @@
   margin-right: -16px !important;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
-  padding: 14px 0 16px 0 !important;
+  padding: 14px 16px 16px 16px !important;
   background: #ffffff !important;
   border-bottom: 8px solid #f5f5f5 !important;
   box-sizing: border-box !important;
@@ -1524,7 +1524,6 @@
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 0 16px !important;
   margin: 0 0 12px 0 !important;
   cursor: pointer !important;
 }
@@ -1537,31 +1536,11 @@
   letter-spacing: -0.1px !important;
 }
 
-.product-info .tt-ofertas-track {
-  display: flex !important;
-  align-items: stretch !important;
-  gap: 9px !important;
-  padding: 6px 16px !important;
-  margin-top: -6px !important;
-  margin-bottom: -6px !important;
-  overflow-x: auto !important;
-  overflow-y: hidden !important;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-  -webkit-overflow-scrolling: touch !important;
-  box-sizing: border-box !important;
-}
-
-.product-info .tt-ofertas-track::-webkit-scrollbar {
-  display: none !important;
-}
-
 .product-info .tt-ofertas-card {
   position: relative !important;
   display: flex !important;
   align-items: stretch !important;
-  flex: 0 0 calc(100% - 11px) !important;
-  width: calc(100% - 11px) !important;
+  width: 100% !important;
   height: 68px !important;
   min-height: 68px !important;
   max-height: 68px !important;
@@ -1727,39 +1706,7 @@
   font-weight: 500 !important;
   cursor: default !important;
   transform: none !important;
-}
-
-/* Segundo card (Envio / Frete grátis) espiando na borda direita igual app nativo */
-.product-info .tt-ofertas-card-envio {
-  background: #f1fbfc !important;
-  border-color: #dcf2f4 !important;
-}
-
-.product-info .tt-ofertas-card-envio .tt-ofertas-stub {
-  border-right-color: #cde9ec !important;
-}
-
-.product-info .tt-ofertas-card-envio .tt-ofertas-stub::before {
-  border-bottom-color: #dcf2f4 !important;
-  border-left-color: #dcf2f4 !important;
-}
-
-.product-info .tt-ofertas-card-envio .tt-ofertas-stub::after {
-  border-top-color: #dcf2f4 !important;
-  border-left-color: #dcf2f4 !important;
-}
-
-.product-info .tt-ofertas-card-envio .tt-ofertas-stub-text,
-.product-info .tt-ofertas-card-envio .tt-ofertas-discount {
-  color: #008a8e !important;
-}
-
-.product-info .tt-ofertas-claim-btn-envio {
-  background: #00a8a8 !important;
-}
-
-.product-info .tt-ofertas-claim-btn-envio.is-claimed {
-  color: #6ab9bc !important;
+  opacity: 1 !important;
 }
 
 /* Notificação oficial TikTok Shop "Cupom resgatado" (1:1 pixel-accurate) */
