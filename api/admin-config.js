@@ -30,6 +30,7 @@ let configStore = {
   tiktok_access_token: "5d6d02037cf86209372b4d1748ed7eba24158030",
   tiktok_test_code: "TEST96518",
   meta_pixel_id: "",
+  studio_url: "https://retailers-reg-page-cheapest.trycloudflare.com/importador?key=e5a96ab16de4649e33f75461",
   catbox_custom_locks: {},
   atualizado_em: new Date().toISOString()
 };
