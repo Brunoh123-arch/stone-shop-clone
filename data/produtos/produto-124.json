@@ -41,6 +41,165 @@
   "reviews_avg": "5,0",
   "reviews": [
     {
+      "name": "P**a S**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_15.jpg?v=20261128",
+      "stars": 5,
+      "date": "12/02",
+      "variation": "Bilíngue Português / Inglês",
+      "date_line": "12/02 · Bilíngue Português / Inglês",
+      "comment": "Comprei de presente para minha afilhada e os pais dela amaram. Muito interativo e estimula a curiosidade da criança sem precisar de tela de celular!",
+      "photos": [
+        "../img/review-124-real-3.jpg?v=1795146590497"
+      ]
+    },
+    {
+      "name": "M**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_10.jpg",
+      "stars": 5,
+      "date": "26/11",
+      "variation": "Bilíngue Português / Inglês",
+      "date_line": "26/11 · Bilíngue Português / Inglês",
+      "comment": "Muito bom ensina e é divertido.",
+      "photos": [
+        "../img/reviews/review-124-b3-c1-1.webp",
+        "../img/reviews/review-124-b3-c1-2.webp",
+        "../img/reviews/review-124-b3-c1-3.webp"
+      ]
+    },
+    {
+      "name": "A**a C**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_11.jpg",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Bilíngue Português / Inglês",
+      "date_line": "23/11 · Bilíngue Português / Inglês",
+      "comment": "Muito bom produto.",
+      "photos": [
+        "../img/reviews/review-124-b3-c2-1.webp"
+      ]
+    },
+    {
+      "name": "J**a O**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_12.jpg",
+      "stars": 5,
+      "date": "20/11",
+      "variation": "Bilíngue Português / Inglês",
+      "date_line": "20/11 · Bilíngue Português / Inglês",
+      "comment": "Trama: ok. Escrita: ok. Muito legal.",
+      "photos": [
+        "../img/reviews/review-124-b3-c3-1.webp"
+      ]
+    },
+    {
+      "name": "F**a L**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_17.jpg",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Bilíngue Português / Inglês",
+      "date_line": "17/11 · Bilíngue Português / Inglês",
+      "comment": "Ótimo produto.",
+      "photos": [
+        "../img/reviews/review-124-b3-c4-1.webp"
+      ]
+    },
+    {
+      "name": "B**a R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_18.jpg",
+      "stars": 5,
+      "date": "14/11",
+      "variation": "Bilíngue Português / Inglês",
+      "date_line": "14/11 · Bilíngue Português / Inglês",
+      "comment": "Pode comprar super legal para o aprendizado 👏.",
+      "photos": [
+        "../img/reviews/review-124-b3-c5-1.webp"
+      ]
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_19.jpg",
+      "stars": 5,
+      "date": "11/11",
+      "variation": "Bilíngue Português / Inglês",
+      "date_line": "11/11 · Bilíngue Português / Inglês",
+      "comment": "E interessante ajunda bastante no aprendizado da criança. Meu filho amou e está aprendendo com esse livro.",
+      "photos": [
+        "../img/reviews/review-124-b3-c6-1.webp"
+      ]
+    },
+    {
+      "name": "P**a G**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_20.jpg",
+      "stars": 5,
+      "date": "08/11",
+      "variation": "Bilíngue Português / Inglês",
+      "date_line": "08/11 · Bilíngue Português / Inglês",
+      "comment": "Comprei para presentear minha sobrinha de ,02 aninhos, espero que ela goste.",
+      "photos": [
+        "../img/reviews/review-124-b3-c7-1.webp"
+      ]
+    },
+    {
+      "name": "L**a F**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_21.jpg",
+      "stars": 5,
+      "date": "05/11",
+      "variation": "Bilíngue Português / Inglês",
+      "date_line": "05/11 · Bilíngue Português / Inglês",
+      "comment": "Otimo adoramos.",
+      "photos": [
+        "../img/reviews/review-124-b3-c8-1.webp"
+      ]
+    },
+    {
+      "name": "R**a A**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_22.jpg",
+      "stars": 5,
+      "date": "24/11",
+      "variation": "Bilíngue Português / Inglês",
+      "date_line": "24/11 · Bilíngue Português / Inglês",
+      "comment": "Excelente, chegou certinho e minha filha já está brincando e aprendendo!",
+      "photos": [
+        "../img/reviews/review-124-b3-extra3-1.webp",
+        "../img/reviews/review-124-b3-extra3-2.webp"
+      ]
+    },
+    {
+      "name": "V**a D**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_23.jpg",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Bilíngue Português / Inglês",
+      "date_line": "19/11 · Bilíngue Português / Inglês",
+      "comment": "Foi muito útil, adorei! Som nítido e páginas bem coloridas.",
+      "photos": [
+        "../img/reviews/review-124-b3-extra7-1.webp"
+      ]
+    },
+    {
+      "name": "T**a P**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_24.jpg",
+      "stars": 5,
+      "date": "14/11",
+      "variation": "Bilíngue Português / Inglês",
+      "date_line": "14/11 · Bilíngue Português / Inglês",
+      "comment": "Chegou tudo certo e a criança interage muito com o livro, vale muito a pena.",
+      "photos": [
+        "../img/reviews/review-124-b3-extra10-1.webp"
+      ]
+    },
+    {
+      "name": "D**a B**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_25.jpg",
+      "stars": 5,
+      "date": "09/11",
+      "variation": "Bilíngue Português / Inglês",
+      "date_line": "09/11 · Bilíngue Português / Inglês",
+      "comment": "Muito bom, chegou bem embalado e as crianças adoraram os sons bilíngues.",
+      "photos": [
+        "../img/reviews/review-124-b3-extra11-1.webp"
+      ]
+    },
+    {
       "name": "F**a B**a",
       "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_30.jpg?v=20261128",
       "stars": 4,
@@ -59,18 +218,6 @@
       "date_line": "14/02 · Bilíngue Português / Inglês",
       "comment": "Excelente para o desenvolvimento da fala e vocabulário bilíngue. Páginas resistentes e ilustrações muito coloridas que prendem a atenção.",
       "photos": []
-    },
-    {
-      "name": "P**a S**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_15.jpg?v=20261128",
-      "stars": 5,
-      "date": "12/02",
-      "variation": "Bilíngue Português / Inglês",
-      "date_line": "12/02 · Bilíngue Português / Inglês",
-      "comment": "Comprei de presente para minha afilhada e os pais dela amaram. Muito interativo e estimula a curiosidade da criança sem precisar de tela de celular!",
-      "photos": [
-        "../img/review-124-real-3.jpg?v=1795146590497"
-      ]
     },
     {
       "name": "R**n O**a",
