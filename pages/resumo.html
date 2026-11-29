@@ -2952,6 +2952,18 @@ input:checked + .tiktok-toggle-slider:before {
     }
 
         let isTogglingBonus = false;
+        let _bonusRainBytes = null;
+
+        (function preloadBonusRainInRam() {
+          try {
+            fetch('../img/tiktok-bonus-rain.webp?v=20261129_38f', { cache: 'force-cache' })
+              .then(function(r) { return r.ok ? r.arrayBuffer() : null; })
+              .then(function(buf) {
+                if (buf && buf.byteLength > 10000) _bonusRainBytes = buf;
+              })
+              .catch(function() {});
+          } catch (e) {}
+        })();
 
         function triggerTikTokBonusMoneyAnimation() {
       const sw = document.getElementById('bonus-switch');
@@ -2966,7 +2978,13 @@ input:checked + .tiktok-toggle-slider:before {
       const posY = rect.bottom - 4;
 
       const animEl = document.createElement('img');
-      animEl.src = '../img/tiktok-bonus-rain.webp?t=' + Date.now();
+      let blobUrl = null;
+      if (_bonusRainBytes) {
+        try {
+          blobUrl = URL.createObjectURL(new Blob([_bonusRainBytes], { type: 'image/webp' }));
+        } catch (e) {}
+      }
+      animEl.src = blobUrl || ('../img/tiktok-bonus-rain.webp?v=20261129_38f&t=' + Date.now());
       animEl.alt = 'Bônus TikTok';
       animEl.style.cssText = 'position:fixed;left:' + posX + 'px;top:' + posY + 'px;width:' + animWidth + 'px;height:' + animHeight + 'px;object-fit:contain;pointer-events:none;z-index:9999999;';
 
@@ -2976,7 +2994,10 @@ input:checked + .tiktok-toggle-slider:before {
         if (animEl && animEl.parentNode) {
           animEl.parentNode.removeChild(animEl);
         }
-      }, 1000);
+        if (blobUrl) {
+          try { URL.revokeObjectURL(blobUrl); } catch (e) {}
+        }
+      }, 1250);
     }
 
     function showLocalTikTokHUD(text, duration) {

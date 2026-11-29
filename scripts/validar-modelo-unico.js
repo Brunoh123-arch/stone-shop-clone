@@ -336,6 +336,12 @@ if (warnings.length) {
 const minExpectedReviews = ok200 * 25;
 if (totalReviews < minExpectedReviews) errors.push(`Total de avaliações caiu para ${totalReviews} (< ${minExpectedReviews} para ${ok200} produtos ativos) — algo foi apagado`);
 
+// Trava permanente contra esmagamento do WebP animado de chuva de dinheirinho do Bônus TikTok Shop
+const bonusRainPath = path.join(ROOT, 'img', 'tiktok-bonus-rain.webp');
+if (!fs.existsSync(bonusRainPath) || fs.statSync(bonusRainPath).size < 50000) {
+  errors.push('img/tiktok-bonus-rain.webp ausente ou corrompido (< 50 KB — animação de 38 frames do Bônus TikTok Shop foi esmagada!)');
+}
+
 if (errors.length > 0) {
   console.error(`\n❌ ${errors.length} ERRO(S) ENCONTRADO(S):`);
   errors.forEach((e) => console.error('  -', e));
