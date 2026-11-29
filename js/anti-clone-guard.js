@@ -6,7 +6,7 @@
 (function() {
   'use strict';
 
-  var ALLOWED_HOSTS = ['stoneshopclone.vercel.app', 'localhost', '127.0.0.1'];
+  var ALLOWED_HOSTS = ['stoneshop-oficial.vercel.app', 'stoneshopclone.vercel.app', 'localhost', '127.0.0.1'];
 
   // 1. Checagem de Domínio (Domain Lock: Garante que só roda no domínio oficial)
   function isAllowedHost() {

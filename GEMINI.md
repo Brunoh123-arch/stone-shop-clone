@@ -1,7 +1,7 @@
 # Stone Shop — Manual Mestre (Bruno CTO) — leia INTEIRO antes de mexer em qualquer coisa
 
 > Sempre ativo na pasta `c:\Users\Dell\Downloads\ds`. Única fonte de verdade para qualquer chat novo.
-> Site: `https://stoneshopclone.vercel.app` (Vercel) · Repo: GitHub `Brunoh123-arch/stone-shop-clone` (branch `main`).
+> Site: `https://stoneshop-oficial.vercel.app` (Vercel — conta `helobet7-5645` / `kaiobrunocs-projects`) · Repo: GitHub `Brunoh123-arch/stone-shop-clone` (branch `main`).
 
 ---
 
@@ -86,7 +86,7 @@ Só vestuário/calçado: imagem gráfica oficial do vendedor (nunca tabela HTML)
 6. **Registrar:** `data/produtos/index.js` e `js/catalogo.js`.
 7. **Validar:** `node scripts/validar-modelo-unico.js` → zero erros; ler os AVISOS e contar ao usuário.
 8. **Conferir no navegador do usuário** (celular) antes de dizer “pronto”.
-9. **Deploy:** `git add -A; git commit -m "..."; git push origin main; npx vercel --prod --yes` + `npx vercel alias set <url> stoneshopclone.vercel.app`.
+9. **Deploy:** `git add -A; git commit -m "..."; git push origin main; npx vercel --prod --yes` + `npx vercel alias set <url> stoneshop-oficial.vercel.app`.
 
 ---
 
@@ -159,6 +159,6 @@ Campos obrigatórios: `id, title, meta_description, product_title, slider_imgs[{
 node scripts/validar-modelo-unico.js
 git add -A; git commit -m "feat/fix: ..."; git push origin main
 npx vercel --prod --yes
-npx vercel alias set <deployment-url> stoneshopclone.vercel.app
+npx vercel alias set <deployment-url> stoneshop-oficial.vercel.app
 ```
 (PowerShell: não use `&&`; use `;`.)

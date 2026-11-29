@@ -770,7 +770,7 @@
     if (currentModalTab === 'config') {
       const ov = serverOverrides[String(p.id)] || {};
       const bump = ov.order_bump || { title: 'Garantia Estendida + Envio Prioritário', price: 9.90, enabled: true };
-      const utmUrl = `https://stoneshopclone.vercel.app/produto-${p.id}?utm_source=tiktok&utm_medium=cpc&utm_campaign=bf_stoneshop&utm_content=prod_${p.id}`;
+      const utmUrl = `https://stoneshop-oficial.vercel.app/produto-${p.id}?utm_source=tiktok&utm_medium=cpc&utm_campaign=bf_stoneshop&utm_content=prod_${p.id}`;
       box.innerHTML = `
         <div style="background:#131b2e; border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:16px; margin-bottom:16px;">
           <div style="font-size:14px; font-weight:800; color:#f8fafc; margin-bottom:8px;">🎯 Link Oficial de Campanha TikTok Ads (Produto #${p.id})</div>

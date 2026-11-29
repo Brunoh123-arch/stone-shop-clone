@@ -47,7 +47,7 @@ function sendTikTokServerEvent({ event, event_id, event_time, user = {}, page = 
             event_id: String(event_id || 'evt_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7)),
             user: userData,
             page: {
-              url: page.url || 'https://stoneshopclone.vercel.app/'
+              url: page.url || 'https://stoneshop-oficial.vercel.app/'
             },
             properties: properties
           }
@@ -121,7 +121,7 @@ module.exports = async function handler(req, res) {
       event_id: body.event_id,
       event_time: body.event_time,
       user: user,
-      page: body.page || { url: req.headers.referer || 'https://stoneshopclone.vercel.app/' },
+      page: body.page || { url: req.headers.referer || 'https://stoneshop-oficial.vercel.app/' },
       properties: body.properties || {}
     });
 

@@ -139,7 +139,7 @@
 
   function buildUtmUrl(prod, videoIdx = 0) {
     const slug = (prod.slug || `prod${prod.id}`).replace(/[^a-z0-9-]/gi, '').slice(0, 22);
-    return `https://stoneshopclone.vercel.app/produto-${prod.id}?utm_source=tiktok&utm_medium=cpc&utm_campaign=bf_${prod.id}_${slug}&utm_content=vid_${videoIdx + 1}`;
+    return `https://stoneshop-oficial.vercel.app/produto-${prod.id}?utm_source=tiktok&utm_medium=cpc&utm_campaign=bf_${prod.id}_${slug}&utm_content=vid_${videoIdx + 1}`;
   }
 
   function buildAdCopy(prod, videoIdx = 0) {
@@ -1170,7 +1170,7 @@
           <p class="ads-bento-sub">Nome do produto, preço PIX, criativos MP4 sem marca d'água e links UTM prontos para subir.</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="bento-dark-pill-btn" onclick="window.copyAdsText('https://stoneshopclone.vercel.app/videos-ads', 'Link direto /videos-ads copiado!')">🔗 /videos-ads</button>
+          <button type="button" class="bento-dark-pill-btn" onclick="window.copyAdsText('https://stoneshop-oficial.vercel.app/videos-ads', 'Link direto /videos-ads copiado!')">🔗 /videos-ads</button>
           <a href="/catalogo-ads" target="_blank" class="bento-dark-pill-btn">Lab Ads ↗</a>
           <button type="button" class="bento-white-pill-btn" onclick="window.exportarPacoteAds()">+ Exportar Pacote Ads</button>
         </div>

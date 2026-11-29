@@ -142,7 +142,7 @@ module.exports = async function handler(req, res) {
               ttclid: trk.ttclid || "",
               ttp: trk.ttp || "",
             },
-            page: { url: (record && record.pageUrl) || "https://stoneshopclone.vercel.app/pages/pix" },
+            page: { url: (record && record.pageUrl) || "https://stoneshop-oficial.vercel.app/pages/pix" },
             properties: {
               value: paidVal,
               currency: "BRL",

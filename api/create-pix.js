@@ -158,7 +158,7 @@ module.exports = async function handler(req, res) {
         ttclid: trackingObj.ttclid || '',
         ttp: trackingObj.ttp || '',
       },
-      pageUrl: req.headers.referer || 'https://stoneshopclone.vercel.app/pages/pix',
+      pageUrl: req.headers.referer || 'https://stoneshop-oficial.vercel.app/pages/pix',
     });
 
     try {
@@ -174,7 +174,7 @@ module.exports = async function handler(req, res) {
           ttclid: trackingObj.ttclid,
           ttp: trackingObj.ttp
         },
-        page: { url: req.headers.referer || 'https://stoneshopclone.vercel.app/pages/resumo' },
+        page: { url: req.headers.referer || 'https://stoneshop-oficial.vercel.app/pages/resumo' },
         properties: {
           value: valorFinal,
           currency: 'BRL',
