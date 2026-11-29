@@ -624,20 +624,32 @@
     @keyframes tiktokMoneyDrop {
       0% {
         opacity: 0;
-        transform: translate3d(0, -6px, 0) scale(0.65) rotate(0deg);
+        transform: translate3d(0, -10px, 0) scale(0.72) rotate(var(--rot-start, -5deg));
       }
-      20% {
+      18% {
         opacity: 1;
-        transform: translate3d(0, 16px, 0) scale(1) rotate(calc(var(--rot-end, 10deg) * 0.3));
+        transform: translate3d(var(--mid-x, -4px), 26px, 0) scale(1) rotate(var(--rot-mid, 2deg));
       }
-      70% {
-        opacity: 0.95;
-        transform: translate3d(0, calc(var(--end-y, 80px) * 0.75), 0) scale(0.98) rotate(calc(var(--rot-end, 10deg) * 0.8));
+      72% {
+        opacity: 1;
+        transform: translate3d(var(--end-x, 3px), 108px, 0) scale(0.98) rotate(var(--rot-end, -4deg));
       }
       100% {
         opacity: 0;
-        transform: translate3d(0, var(--end-y, 80px), 0) scale(0.88) rotate(var(--rot-end, 10deg));
+        transform: translate3d(var(--end-x, 3px), 146px, 0) scale(0.84) rotate(var(--rot-end, -4deg));
       }
+    }
+
+    .tiktok-bonus-bill-drop {
+      position: fixed;
+      width: 44px;
+      height: 45px;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 9999999;
+      will-change: transform, opacity;
+      animation: tiktokMoneyDrop 680ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+      filter: drop-shadow(0 3px 5px rgba(212, 148, 0, 0.22));
     }
     .bonus-switch.active.old {
       background: #2ea84f;
@@ -3054,16 +3066,12 @@ input:checked + .tiktok-toggle-slider:before {
     }
 
         let isTogglingBonus = false;
-        let _bonusRainBytes = null;
+        const _BONUS_BILL_SRC = '../img/tiktok-bonus-bill.webp?v=20261129_clean';
 
-        (function preloadBonusRainInRam() {
+        (function preloadBonusBill() {
           try {
-            fetch('../img/tiktok-bonus-rain.webp?v=20261129_38f', { cache: 'force-cache' })
-              .then(function(r) { return r.ok ? r.arrayBuffer() : null; })
-              .then(function(buf) {
-                if (buf && buf.byteLength > 10000) _bonusRainBytes = buf;
-              })
-              .catch(function() {});
+            var pre = new Image();
+            pre.src = _BONUS_BILL_SRC;
           } catch (e) {}
         })();
 
@@ -3072,34 +3080,37 @@ input:checked + .tiktok-toggle-slider:before {
       if (!sw) return;
 
       const rect = sw.getBoundingClientRect();
-      const animWidth = 72;
-      const animHeight = 155;
+      const baseLeft = rect.right - 46;
+      const baseTop = rect.bottom - 6;
 
-      // Alinha a lateral direita com o switch do bônus
-      const posX = rect.right - animWidth + 4;
-      const posY = rect.bottom - 4;
+      // 4 maços limpos caindo em cascata 60/120fps (GPU-only, fade suave, zero corte e zero congelamento)
+      const drops = [
+        { delay: 0,   dx: 0,  midX: -5, endX: 2,  rs: '-4deg', rm: '3deg',  re: '-5deg' },
+        { delay: 135, dx: -7, midX: 4,  endX: -4, rs: '5deg',  rm: '-4deg', re: '4deg'  },
+        { delay: 270, dx: 2,  midX: -6, endX: 3,  rs: '-6deg', rm: '2deg',  re: '-3deg' },
+        { delay: 405, dx: -5, midX: 3,  endX: -2, rs: '3deg',  rm: '-3deg', re: '5deg'  }
+      ];
 
-      const animEl = document.createElement('img');
-      let blobUrl = null;
-      if (_bonusRainBytes) {
-        try {
-          blobUrl = URL.createObjectURL(new Blob([_bonusRainBytes], { type: 'image/webp' }));
-        } catch (e) {}
-      }
-      animEl.src = blobUrl || ('../img/tiktok-bonus-rain.webp?v=20261129_38f&t=' + Date.now());
-      animEl.alt = 'Bônus TikTok';
-      animEl.style.cssText = 'position:fixed;left:' + posX + 'px;top:' + posY + 'px;width:' + animWidth + 'px;height:' + animHeight + 'px;object-fit:contain;pointer-events:none;z-index:9999999;';
+      drops.forEach(function(cfg) {
+        const el = document.createElement('img');
+        el.src = _BONUS_BILL_SRC;
+        el.alt = '';
+        el.setAttribute('aria-hidden', 'true');
+        el.className = 'tiktok-bonus-bill-drop';
+        el.style.left = (baseLeft + cfg.dx) + 'px';
+        el.style.top = baseTop + 'px';
+        el.style.animationDelay = cfg.delay + 'ms';
+        el.style.setProperty('--mid-x', cfg.midX + 'px');
+        el.style.setProperty('--end-x', cfg.endX + 'px');
+        el.style.setProperty('--rot-start', cfg.rs);
+        el.style.setProperty('--rot-mid', cfg.rm);
+        el.style.setProperty('--rot-end', cfg.re);
+        document.body.appendChild(el);
 
-      document.body.appendChild(animEl);
-
-      setTimeout(function() {
-        if (animEl && animEl.parentNode) {
-          animEl.parentNode.removeChild(animEl);
-        }
-        if (blobUrl) {
-          try { URL.revokeObjectURL(blobUrl); } catch (e) {}
-        }
-      }, 1250);
+        setTimeout(function() {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }, cfg.delay + 720);
+      });
     }
 
     function showLocalTikTokHUD(text, duration) {
