@@ -1,5 +1,6 @@
 // Catálogo gerado automaticamente — usa apenas imagens estáticas (não vídeo)
 const CATALOGO_PRODUTOS = [
+  {id:169,nome:"Smartphone Hotwav A17 Pro Max 256GB 16GB RAM (4+12GB) Tela 6,75\" 120Hz Android 15 Bateria 5160mAh",preco:197.9,precoOrig:'1.169,00',desc:83,vendidos:4820,img:"../img/a17-169-slide-1.webp"},
   {id:168,nome:"Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W — Limpeza Pesada Sem Químicos",preco:167.9,precoOrig:'899,90',desc:81,vendidos:4380,img:"../img/karcher-168-slide-1.webp"},
   {id:167,nome:"Redutor de Assento Sanitário Infantil c/ Escada Dobrável, Alças de Apoio e Pés Antiderrapantes",preco:29.89,precoOrig:'109,90',desc:73,vendidos:6810,img:"../img/redutor-167-slide-1.webp"},
   {id:166,nome:"Cesto de Roupa Suja de Bambu 72 Litros Dobrável Retangular c/ Tampa, Forro Removível e Alças",preco:29.89,precoOrig:'99,90',desc:70,vendidos:11480,img:"../img/cesto-166-slide-1.webp"},

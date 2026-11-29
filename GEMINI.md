@@ -98,7 +98,7 @@ Campos obrigatórios: `id, title, meta_description, product_title, slider_imgs[{
 
 ---
 
-## 5. LISTA OURO BLACK FRIDAY / NATAL / 13º (#126 a #168 — 99 PRODUTOS ATIVOS NO AR)
+## 5. LISTA OURO BLACK FRIDAY / NATAL / 13º (#126 a #169 — 100 PRODUTOS ATIVOS NO AR)
 
 | ID | Produto | PIX | Status |
 |:--:|---|:--:|---|
@@ -133,6 +133,7 @@ Campos obrigatórios: `id, title, meta_description, product_title, slider_imgs[{
 | **166** | Cesto de Roupa Suja de Bambu 72 Litros Dobrável c/ Tampa e Saco Removível | R$ 29,89 | **100% blindado no ar** |
 | **167** | Redutor de Assento Sanitário Infantil c/ Escada Ajustável Antiderrapante Desfralde | R$ 29,89 | **100% blindado no ar** |
 | **168** | Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W | R$ 167,90 | **100% blindado no ar** |
+| **169** | Smartphone Hotwav A17 Pro Max 256GB 16GB RAM (4+12GB) Tela 6,75" 120Hz Android 15 5160mAh | R$ 197,90 | **100% blindado no ar** |
 
 ### 5.1 FILA PRÓXIMOS CAMPEÕES (#169 a #175 — Sem colisão com os 99 ativos)
 

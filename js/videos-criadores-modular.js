@@ -1301,6 +1301,12 @@
               { avatar: isPagesDir ? '../img/reviews-avatars/mulheres_validadas/mulher_28.jpg' : 'img/reviews-avatars/mulheres_validadas/mulher_28.jpg', user: 'amanda.faxina', text: 'Passei no box e nos rejuntes do banheiro e ficou branco igual novo! Vale cada centavo 😍', date: 'Há 10 min', likes: 103, liked: false },
               { avatar: isPagesDir ? '../img/avatars-churras/creator-rodrigo.jpg' : 'img/avatars-churras/creator-rodrigo.jpg', user: 'rodrigo_detail', text: 'Usei até nos bancos do carro e na grelha da churrasqueira, pressão de vapor absurda 👏', date: 'Há 5 min', likes: 61, liked: false }
             ];
+          } else if (contextType === 'hotwav169') {
+            return [
+              { avatar: originalItem.avatar, user: originalItem.username, isCreator: true, text: 'Hotwav A17 Pro Max com 256GB de memória, tela 6,75" 120Hz, Android 15 e bateria de 5160mAh! Acabamento lindo demais 📱🔥', date: 'Há 26 min', likes: 184, liked: false },
+              { avatar: isPagesDir ? '../img/reviews-avatars/mulheres_validadas/mulher_33.jpg' : 'img/reviews-avatars/mulheres_validadas/mulher_33.jpg', user: 'carol.mendes', text: 'Peguei o laranja e todo mundo na rua pergunta qual celular é! Chegou rapidinho e bem embalado 😍', date: 'Há 14 min', likes: 89, liked: false },
+              { avatar: isPagesDir ? '../img/avatars-churras/creator-marcos.jpg' : 'img/avatars-churras/creator-marcos.jpg', user: 'rafael_silva', text: '256GB e tela de 120Hz por esse valor não existe igual, bateria dura o dia inteiro tranquilo 👏', date: 'Há 6 min', likes: 53, liked: false }
+            ];
           } else if (contextType === 'bolsa155') {
             return [
               { avatar: originalItem.avatar, user: originalItem.username, isCreator: true, text: 'Meninas, vem o kit completinho na caixa: bolsa matelassê, carteira, relógio dourado e pulseira! 👜✨', date: 'Há 24 min', likes: 148, liked: false },
