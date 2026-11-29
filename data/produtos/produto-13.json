@@ -42,7 +42,7 @@
   "reviews": [
     {
       "name": "E**e S**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_120.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
       "stars": 5,
       "date": "15/02",
       "variation": "Azul 1000 Litros Oficial Mor",
@@ -90,7 +90,7 @@
     },
     {
       "name": "V**a F**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_124.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg",
       "stars": 5,
       "date": "10/02",
       "variation": "Azul 1000 Litros Oficial Mor",
@@ -108,9 +108,7 @@
       "variation": "Azul 1000 Litros Oficial Mor",
       "date_line": "08/02 · Azul 1000 Litros Oficial Mor",
       "comment": "Melhor aquisição pro verão da criançada. Cabe duas crianças e dois adultos sentados tranquilamente curtindo uma água gelada.",
-      "photos": [
-        "../img/reviews-unboxing/piscina_13/unboxing_1.jpg"
-      ]
+      "photos": []
     },
     {
       "name": "N**a R**o",
@@ -120,9 +118,7 @@
       "variation": "Azul 1000 Litros Oficial Mor",
       "date_line": "07/02 · Azul 1000 Litros Oficial Mor",
       "comment": "A lona é grossa e resistente. Coloquei uma lona embaixo no chão pra proteger e ficou perfeita. Diversão garantida pra família toda!",
-      "photos": [
-        "../img/reviews-unboxing/piscina_13/unboxing_2.jpg"
-      ]
+      "photos": []
     },
     {
       "name": "H**o C**a",
@@ -132,21 +128,17 @@
       "variation": "Azul 1000 Litros Oficial Mor",
       "date_line": "05/02 · Azul 1000 Litros Oficial Mor",
       "comment": "Super recomendo a loja, envio no mesmo dia e produto 100% original com nota fiscal e garantia. Atendimento nota 10.",
-      "photos": [
-        "../img/reviews-unboxing/piscina_13/unboxing_3.jpg"
-      ]
+      "photos": []
     },
     {
       "name": "A**e M**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_128.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
       "stars": 5,
       "date": "04/02",
       "variation": "Azul 1000 Litros Oficial Mor",
       "date_line": "04/02 · Azul 1000 Litros Oficial Mor",
       "comment": "Piscina maravilhosa! Cor azul brilhante muito bonita e tamanho ideal pra quem tem pouco espaço no quintal ou laje.",
-      "photos": [
-        "../img/reviews-unboxing/piscina_13/unboxing_4.jpg"
-      ]
+      "photos": []
     },
     {
       "name": "K**s M**o",
@@ -156,13 +148,11 @@
       "variation": "Azul 1000 Litros Oficial Mor",
       "date_line": "02/02 · Azul 1000 Litros Oficial Mor",
       "comment": "Enche rápido e não gasta tanta água quanto as piscinas gigantes. Dá pra trocar e manter sempre limpinha gastando pouco.",
-      "photos": [
-        "../img/reviews-unboxing/piscina_13/unboxing_5.jpg"
-      ]
+      "photos": []
     },
     {
       "name": "C**e B**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_130.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg",
       "stars": 5,
       "date": "01/02",
       "variation": "Azul 1000 Litros Oficial Mor",
@@ -202,7 +192,7 @@
     },
     {
       "name": "M**a S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_134.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg",
       "stars": 4,
       "date": "25/01",
       "variation": "Azul 1000 Litros Oficial Mor",

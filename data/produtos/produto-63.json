@@ -42,7 +42,7 @@
   "reviews": [
     {
       "name": "L**a M**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_100.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
       "stars": 4,
       "date": "15/02",
       "variation": "Preto com GPS",
@@ -55,7 +55,7 @@
     },
     {
       "name": "Y**a C**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_163.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg",
       "stars": 5,
       "date": "14/02",
       "variation": "Cinza Claro com GPS",
@@ -68,7 +68,7 @@
     },
     {
       "name": "F**a B**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_102.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
       "stars": 5,
       "date": "12/02",
       "variation": "Preto com GPS",
@@ -88,7 +88,7 @@
     },
     {
       "name": "P**a S**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_104.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg",
       "stars": 5,
       "date": "10/02",
       "variation": "Preto com GPS",
@@ -98,7 +98,7 @@
     },
     {
       "name": "L**s F**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_167.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_6.jpg",
       "stars": 5,
       "date": "08/02",
       "variation": "Cinza Claro com GPS",
@@ -108,7 +108,7 @@
     },
     {
       "name": "B**z L**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_106.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg",
       "stars": 5,
       "date": "07/02",
       "variation": "Preto com GPS",
@@ -118,7 +118,7 @@
     },
     {
       "name": "D**a G**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_169.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_6.jpg",
       "stars": 4,
       "date": "05/02",
       "variation": "Cinza Claro com GPS",
@@ -128,7 +128,7 @@
     },
     {
       "name": "J**o P**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_173.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg",
       "stars": 5,
       "date": "29/01",
       "variation": "Cinza Claro com GPS",

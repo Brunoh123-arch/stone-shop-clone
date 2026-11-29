@@ -73,7 +73,7 @@
     },
     {
       "name": "G**l S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_135.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_6.jpg",
       "stars": 5,
       "date": "14/02",
       "variation": "CINTURATO P7",
@@ -83,7 +83,7 @@
     },
     {
       "name": "K**a L**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_210.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
       "stars": 5,
       "date": "12/02",
       "variation": "CINTURATO P1",
@@ -113,7 +113,7 @@
     },
     {
       "name": "F**o P**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_139.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg",
       "stars": 5,
       "date": "08/02",
       "variation": "POWERGY",
@@ -123,7 +123,7 @@
     },
     {
       "name": "N**a R**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_214.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg",
       "stars": 5,
       "date": "07/02",
       "variation": "P400 EVO",
@@ -133,7 +133,7 @@
     },
     {
       "name": "I**r D**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_141.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
       "stars": 5,
       "date": "05/02",
       "variation": "SCORPION VERDE",
@@ -153,7 +153,7 @@
     },
     {
       "name": "H**a N**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_143.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg",
       "stars": 5,
       "date": "02/02",
       "variation": "CINTURATO P7 (P7C2)",
@@ -173,7 +173,7 @@
     },
     {
       "name": "M**l G**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_145.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_39.jpg",
       "stars": 5,
       "date": "29/01",
       "variation": "CINTURATO P1",
@@ -193,7 +193,7 @@
     },
     {
       "name": "Y**r S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_147.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg",
       "stars": 5,
       "date": "26/01",
       "variation": "P ZERO (PZ4)",
@@ -353,9 +353,9 @@
     "sales": "13488 vendidos on-line",
     "installmentText": "3x R$ 63,30 sem juros",
     "price": 189.9,
-    "preco_antigo": 599.0,
-    "precoOrig": 599.0,
-    "originalPrice": 599.0,
+    "preco_antigo": 599,
+    "precoOrig": 599,
+    "originalPrice": 599,
     "cupomPreco": 189.9,
     "couponPrice": 189.9,
     "desc": 68,

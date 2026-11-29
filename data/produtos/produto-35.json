@@ -50,7 +50,7 @@
   "reviews": [
     {
       "name": "E**e S**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_32.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
       "stars": 4,
       "date": "15/02",
       "variation": "Preto",
@@ -62,7 +62,7 @@
     },
     {
       "name": "V**r H**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_91.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg",
       "stars": 5,
       "date": "14/02",
       "variation": "Camuflado",
@@ -88,7 +88,7 @@
     },
     {
       "name": "L**s F**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_93.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_6.jpg",
       "stars": 5,
       "date": "11/02",
       "variation": "Preto",
@@ -110,7 +110,7 @@
     },
     {
       "name": "D**a G**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_95.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
       "stars": 5,
       "date": "08/02",
       "variation": "Azul",
@@ -130,7 +130,7 @@
     },
     {
       "name": "M**o B**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_97.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg",
       "stars": 4,
       "date": "05/02",
       "variation": "Camuflado",
@@ -150,7 +150,7 @@
     },
     {
       "name": "J**o P**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_99.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_39.jpg",
       "stars": 5,
       "date": "02/02",
       "variation": "Preto",
@@ -170,7 +170,7 @@
     },
     {
       "name": "C**s E**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_101.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_46.jpg",
       "stars": 5,
       "date": "29/01",
       "variation": "Azul",
@@ -180,7 +180,7 @@
     },
     {
       "name": "T**a L**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_44.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg",
       "stars": 5,
       "date": "28/01",
       "variation": "Preto",
@@ -190,7 +190,7 @@
     },
     {
       "name": "R**a G**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_103.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg",
       "stars": 5,
       "date": "26/01",
       "variation": "Camuflado",
@@ -200,7 +200,7 @@
     },
     {
       "name": "M**a S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_46.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_6.jpg",
       "stars": 4,
       "date": "25/01",
       "variation": "Azul",
@@ -210,7 +210,7 @@
     },
     {
       "name": "T**s A**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_105.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_123.jpg",
       "stars": 5,
       "date": "23/01",
       "variation": "Preto",
@@ -230,7 +230,7 @@
     },
     {
       "name": "A**r C**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_107.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_7.jpg",
       "stars": 5,
       "date": "20/01",
       "variation": "Azul",
@@ -250,7 +250,7 @@
     },
     {
       "name": "F**e M**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_109.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_8.jpg",
       "stars": 5,
       "date": "17/01",
       "variation": "Camuflado",
@@ -379,9 +379,9 @@
     "sales": "8569 vendidos on-line",
     "installmentText": "3x R$ 99,30 sem juros",
     "price": 297.9,
-    "preco_antigo": 1899.0,
-    "precoOrig": 1899.0,
-    "originalPrice": 1899.0,
+    "preco_antigo": 1899,
+    "precoOrig": 1899,
+    "originalPrice": 1899,
     "cupomPreco": 297.9,
     "couponPrice": 297.9,
     "desc": 84,

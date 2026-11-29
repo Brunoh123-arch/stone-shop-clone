@@ -6,14 +6,26 @@ const { renderProdutoHtml, listProductIds } = require('../api/_lib/render-produt
 const ROOT = path.join(__dirname, '..');
 const NEW_MIN_ID = 125; // produtos >= 125 passam pelas travas ESTRITAS de mídia
 const BAD_AVATAR_DIRS = ['reviews-avatars/unique', 'reviews-avatars/curated'];
-// Avatares inspecionados no olho: logos de loja / desenho / cartoon (PROIBIDO em produto novo)
+// Avatares inspecionados no olho: logos de loja / desenho / cartoon / bebê / stock gringo (PROIBIDO em QUALQUER produto)
 const BAD_AVATARS = new Set([
-  'tt_avatar_5', 'tt_avatar_9', 'tt_avatar_11', 'tt_avatar_12', 'tt_avatar_13', 'tt_avatar_17', 'tt_avatar_19',
-  'tt_avatar_29', 'tt_avatar_31', 'tt_avatar_37', 'tt_avatar_39', 'tt_avatar_43', 'tt_avatar_57',
+  'tt_avatar_4', 'tt_avatar_5', 'tt_avatar_8', 'tt_avatar_9', 'tt_avatar_11', 'tt_avatar_12', 'tt_avatar_13',
+  'tt_avatar_17', 'tt_avatar_19', 'tt_avatar_20', 'tt_avatar_21', 'tt_avatar_23', 'tt_avatar_24', 'tt_avatar_27',
+  'tt_avatar_29', 'tt_avatar_31', 'tt_avatar_32', 'tt_avatar_37', 'tt_avatar_39', 'tt_avatar_43', 'tt_avatar_44',
+  'tt_avatar_46', 'tt_avatar_52', 'tt_avatar_54', 'tt_avatar_55', 'tt_avatar_56', 'tt_avatar_57',
+  ...Array.from({ length: 121 - 61 + 1 }, (_, i) => `tt_avatar_${61 + i}`),
+  'tt_avatar_124', 'tt_avatar_125', 'tt_avatar_127', 'tt_avatar_128', 'tt_avatar_129', 'tt_avatar_130',
+  'tt_avatar_134', 'tt_avatar_135',
+  ...Array.from({ length: 150 - 138 + 1 }, (_, i) => `tt_avatar_${138 + i}`),
+  'tt_avatar_155', 'tt_avatar_156', 'tt_avatar_160', 'tt_avatar_162', 'tt_avatar_163', 'tt_avatar_164',
+  'tt_avatar_166', 'tt_avatar_167', 'tt_avatar_168', 'tt_avatar_169', 'tt_avatar_170',
+  'tt_avatar_172', 'tt_avatar_173', 'tt_avatar_174', 'tt_avatar_175', 'tt_avatar_176', 'tt_avatar_177', 'tt_avatar_178', 'tt_avatar_179',
+  'tt_avatar_180', 'tt_avatar_181', 'tt_avatar_182', 'tt_avatar_183', 'tt_avatar_184', 'tt_avatar_185', 'tt_avatar_186',
+  'tt_avatar_201', 'tt_avatar_202', 'tt_avatar_206', 'tt_avatar_210', 'tt_avatar_214', 'tt_avatar_217',
   'tt_cdn_2', 'tt_cdn_3', 'tt_cdn_4', 'tt_cdn_5', 'tt_cdn_10', 'tt_cdn_13', 'tt_cdn_14', 'tt_cdn_15',
   'tt_cdn_19', 'tt_cdn_21', 'tt_cdn_22', 'tt_cdn_23', 'tt_cdn_27', 'tt_cdn_30',
   'tt_cdn_28', 'tt_cdn_34', 'tt_cdn_35', 'tt_cdn_41', 'tt_cdn_44', 'tt_cdn_45',
   'tt_cdn_51', 'tt_cdn_58', 'tt_cdn_66', 'tt_cdn_68', 'tt_cdn_69', 'tt_cdn_70',
+  'mulher_54', 'mulher_55', 'mulher_60', 'mulher_61', 'mulher_62',
 ]);
 const COMMERCIAL_CREATOR = /(shop|store|loja|oficial|official|ofertas|achadinhos|outlet|magazine|brasil|brazil|tech)/i;
 
@@ -134,6 +146,39 @@ for (const id of ids) {
   new Set(vids.filter(Boolean)).forEach((v) => {
     if (!owners.has(v)) owners.set(v, []);
     owners.get(v).push(id);
+  });
+}
+
+// Trava GLOBAL em TODOS os 99 produtos ativos (ids >= 1): zero avatar de logo/cartoon, zero MD5 repetido na mesma página e zero foto de review repetida!
+for (const id of ids) {
+  const d = products[id];
+  if (!d || Number(id) >= NEW_MIN_ID) continue;
+  const E = (msg) => errors.push(`produto-${id}: ${msg}`);
+  const cFps = new Set();
+  (d.creators || []).forEach((c, i) => {
+    if (COMMERCIAL_CREATOR.test(`${c.name || ''} ${c.username || ''}`)) E(`criador ${i + 1} (@${c.username}): perfil comercial/loja proibido`);
+    const fp = avatarFingerprint(c.avatar);
+    if (fp) cFps.add(fp);
+  });
+  const avSeenLegacy = new Set();
+  const phSeenLegacy = new Set();
+  (d.reviews || []).forEach((r, i) => {
+    const tag = `avaliação ${i + 1} (${r.name})`;
+    const av = clean(r.avatar);
+    const base = path.basename(av, path.extname(av));
+    if (!onDisk(av)) E(`${tag}: avatar não existe ${r.avatar}`);
+    if (BAD_AVATAR_DIRS.some((b) => av.includes(b))) E(`${tag}: avatar em pasta banida: ${av}`);
+    if (BAD_AVATARS.has(base)) E(`${tag}: avatar ${base} é logo/cartoon/banido (proibido em qualquer produto)`);
+    const avFp = avatarFingerprint(r.avatar);
+    if (avFp && cFps.has(avFp)) E(`${tag}: avatar colide (MD5) com criador (${av})`);
+    if (avFp && avSeenLegacy.has(avFp)) E(`${tag}: avatar repetido (MD5) dentro das avaliações (${av})`);
+    if (avFp) avSeenLegacy.add(avFp);
+    (r.photos || []).forEach((p) => {
+      if (!onDisk(p)) E(`${tag}: foto não existe ${p}`);
+      const pFp = avatarFingerprint(p);
+      if (phSeenLegacy.has(pFp)) E(`${tag}: foto de unboxing repetida (mesmo MD5) ${p}`);
+      phSeenLegacy.add(pFp);
+    });
   });
 }
 

@@ -58,7 +58,7 @@
   "reviews": [
     {
       "name": "J**e F**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_145.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
       "stars": 4,
       "date": "15/02",
       "variation": "Preto 127V",
@@ -94,7 +94,7 @@
     },
     {
       "name": "T**o A**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_183.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_6.jpg",
       "stars": 5,
       "date": "11/02",
       "variation": "Prata Premium 127V",
@@ -334,8 +334,8 @@
       "description": "Máquina de gelo portátil pode comprar sem medo, chegou super rápido e muito bem embalado embalada  #foryou #maquinagelo ##gelo##Maquimade..."
     },
     {
-      "name": "Reino-Tech",
-      "username": "reinotech",
+      "name": "Renato Nogueira",
+      "username": "renato.nogueira",
       "avatar": "../img/avatars-sobrancelha/creator-134-c1.jpg?v=20261128",
       "poster": "../videosprodutos/posters/poster-criador-95-3.jpg",
       "video": "https://files.catbox.moe/dnv7y6.mp4#prod=95&slot=criador_3&slug=yesop-maquina-de-gelo-portat",

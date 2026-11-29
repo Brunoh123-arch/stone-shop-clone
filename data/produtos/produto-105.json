@@ -34,7 +34,7 @@
   "reviews": [
     {
       "name": "M**o S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_92.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_6.jpg",
       "stars": 5,
       "date": "18/11",
       "variation": "Branco Smart Android 11",
@@ -58,7 +58,7 @@
     },
     {
       "name": "C**a P**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_94.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
       "stars": 5,
       "date": "14/11",
       "variation": "Branco Smart Android 11",
@@ -82,7 +82,7 @@
     },
     {
       "name": "J**e F**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_96.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg",
       "stars": 5,
       "date": "10/02",
       "variation": "Branco Smart Android 11",
@@ -92,7 +92,7 @@
     },
     {
       "name": "P**o H**e",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_55.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg",
       "stars": 5,
       "date": "08/02",
       "variation": "Preto Smart Android 11",
@@ -102,7 +102,7 @@
     },
     {
       "name": "A**a N**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_98.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
       "stars": 5,
       "date": "07/02",
       "variation": "Branco Smart Android 11",
@@ -122,7 +122,7 @@
     },
     {
       "name": "L**a M**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_100.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg",
       "stars": 5,
       "date": "04/02",
       "variation": "Branco Smart Android 11",
@@ -142,7 +142,7 @@
     },
     {
       "name": "F**a B**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_102.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg",
       "stars": 5,
       "date": "01/02",
       "variation": "Branco Smart Android 11",
@@ -152,7 +152,7 @@
     },
     {
       "name": "G**l S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_61.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_39.jpg",
       "stars": 5,
       "date": "29/01",
       "variation": "Preto Smart Android 11",
@@ -162,7 +162,7 @@
     },
     {
       "name": "P**a S**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_104.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_6.jpg",
       "stars": 5,
       "date": "28/01",
       "variation": "Branco Smart Android 11",
@@ -172,7 +172,7 @@
     },
     {
       "name": "L**e C**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_63.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_7.jpg",
       "stars": 5,
       "date": "26/01",
       "variation": "Preto Smart Android 11",
@@ -333,7 +333,7 @@
     },
     {
       "name": "Lucas Pixel",
-      "username": "lucaspixeltech",
+      "username": "lucaspixel.cinema",
       "avatar": "../img/avatars-studio/creator-135-c6.jpg?v=20261128",
       "poster": "../videosprodutos/posters/poster-produto-111-criadora3.jpg",
       "video": "https://files.catbox.moe/e8go2r.mp4#prod=105&slot=criador_2&slug=projetor-hy300-original-port",
