@@ -1271,7 +1271,7 @@ def _discover_and_scrape_ml_by_query(page, query: str, pre_candidates: list[str]
             agg["reviews"].extend(dom.get("reviews") or [])
 
             photo_revs = sum(1 for r in agg["reviews"] if r.get("photos"))
-            if len(agg["slides"]) >= 4 and photo_revs >= 6 and len(agg["reviews"]) >= 20:
+            if len(agg["slides"]) >= 4 and photo_revs >= 11 and len(agg["reviews"]) >= 22:
                 break
         except Exception:
             pass
@@ -1905,9 +1905,9 @@ def run_extract_pipeline(draft_id: str, draft_dir: str, url1: str, url2: str = "
         else:
             text_reviews.append(entry)
 
-    active_unbox = unboxing_cards[:8]
-    reserve_unbox = unboxing_cards[8:]
-    needed_text = max(18, 26 - len(active_unbox))
+    active_unbox = unboxing_cards[:12]
+    reserve_unbox = unboxing_cards[12:]
+    needed_text = max(14, 26 - len(active_unbox))
     active_text = text_reviews[:needed_text]
     reserve_text = text_reviews[needed_text:]
 

@@ -2932,8 +2932,8 @@ function formatCompactReviews() {
       </div>
       <div style="display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap;">
         <span style="display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0;">${starsInlineHtml}</span>
-        <span style="color: #8a8b91; font-size: 12.5px; line-height: 1; flex-shrink: 0;">·</span>
-        <span style="font-size: 12.5px; color: #73747b; font-weight: 400; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${varAttrDisplay}</span>
+        ${(varAttrDisplay || maskedName) ? `<span style="color: #8a8b91; font-size: 12.5px; line-height: 1; flex-shrink: 0;">·</span>
+        <span style="font-size: 12.5px; color: #73747b; font-weight: 400; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${varAttrDisplay || maskedName}</span>` : ''}
       </div>
     `;
     contentWrap.appendChild(compactHeader);

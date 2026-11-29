@@ -49,12 +49,12 @@ Loja e-commerce estilo **TikTok Shop Brasil**. Modelo Único Permanente:
 ### 2.4 Fotos
 - **Slider:** 4 a 8 fotos oficiais de catálogo (TikTok Shop; fallback Mercado Livre), fundo branco/arte do vendedor. **PROIBIDO frame de vídeo no slider E nas miniaturas de variação (`variacoes.*.opcoes[].imagem`).**
 - **Variações (fidelidade total ao anúncio):** cadastrar as cores/variações reais do anúncio original (se o anúncio tem 5 cores, não capar pra 2), cada cor com sua miniatura 1:1 oficial de catálogo (arquivo diferente por cor, nunca frame de vídeo), trocando o slider ao clicar.
-- **Unboxing em avaliações (OBRIGATÓRIO — BLOQUEIA DEPLOY):** mínimo **6 cards de unboxing com foto REAL de comprador** (TikTok Shop; fallback Mercado Livre), ambiente doméstico real, produto/caixa físico visível. **PROIBIDO subir produto novo com 0 ou < 6 fotos de unboxing** (o validador trava como ERRO bloqueante). Proibido: ffmpeg de vídeo, IA, foto de estúdio, foto repetida.
+- **Unboxing em avaliações (OBRIGATÓRIO — BLOQUEIA DEPLOY):** sempre **mais de 10 cards de unboxing com foto REAL de comprador (mínimo 11+ cards)** (TikTok Shop; fallback Mercado Livre), ambiente doméstico real, produto/caixa físico visível. **PROIBIDO subir produto novo com ≤ 10 cards de unboxing** (o validador trava como ERRO bloqueante). Proibido: ffmpeg de vídeo, poster de vídeo, IA, foto de estúdio, foto repetida.
   - **Um comprador = um card.** Todas as fotos do mesmo comprador (mesma sala/chão) ficam no MESMO `photos: [...]`; nunca fatiar em cards de “pessoas diferentes”.
   - **A cor em `variation` tem que bater com a cor do produto na foto.**
 
 ### 2.5 Avaliações (texto)
-- **Volume e sincronia com vendidos:** no mínimo **20–26 avaliações reais** (com **6 a 10+ cards de unboxing com foto**). **REGRA CRÍTICA:** o número dentro de `reviews_header` (ex.: `"Avaliações dos clientes (386)"`) **TEM QUE SER IDÊNTICO** ao `rating_count` (`"(386)"`), porque `js/app.js` lê `reviews_header` e sobrescreve o contador do topo ao lado de `vendido(s)`!
+- **Volume e sincronia com vendidos:** no mínimo **20–26 avaliações reais** (com **mais de 10 cards — mínimo 11+ — de unboxing com foto real de comprador**). **REGRA CRÍTICA:** o número dentro de `reviews_header` (ex.: `"Avaliações dos clientes (386)"`) **TEM QUE SER IDÊNTICO** ao `rating_count` (`"(386)"`), porque `js/app.js` lê `reviews_header` e sobrescreve o contador do topo ao lado de `vendido(s)`!
 - Texto real extraído do anúncio (PT-BR); proibido inventar em script. Sem vocabulário Shopee/AliExpress (“moedas”, “qualidade do produto:”).
 - Mix ~90% 5★ / 10% 4★. Datas dos últimos 30–45 dias (`dd/mm`). `variation` só com opções que existem na grade do produto (sem “110V” em calçado).
 - Nome mascarado (`M**a S**a`) com **gênero coerente com o avatar**. Produto feminino = 100% mulheres.

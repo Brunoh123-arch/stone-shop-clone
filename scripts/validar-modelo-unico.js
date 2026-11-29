@@ -297,9 +297,10 @@ for (const id of ids) {
     });
   });
   const withPhoto = (d.reviews || []).filter((r) => (r.photos || []).length > 0).length;
-  if (withPhoto === 0) E(`0 avaliações com foto de unboxing (PROIBIDO — obrigatório 6+ fotos reais de compradores)`);
+  if (withPhoto === 0) E(`0 avaliações com foto de unboxing (PROIBIDO — obrigatório 11+ fotos reais de compradores)`);
+  else if (Number(id) >= 169 && withPhoto <= 10) E(`apenas ${withPhoto} avaliações com foto de unboxing (mínimo obrigatório: 11+ / mais de 10 unboxings reais)`);
   else if (Number(id) >= 136 && withPhoto < 6) E(`apenas ${withPhoto} avaliações com foto de unboxing (mínimo obrigatório: 6+)`);
-  else if (withPhoto < 6) W(`apenas ${withPhoto} avaliações com foto de unboxing (meta: 6+)`);
+  else if (withPhoto <= 10) W(`apenas ${withPhoto} avaliações com foto de unboxing (meta permanente: 11+ / mais de 10 unboxings reais)`);
 
   // 2.6 catálogo
   const cat = fs.readFileSync(path.join(ROOT, 'js', 'catalogo.js'), 'utf8');
