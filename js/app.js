@@ -2002,22 +2002,28 @@ function openVariacaoModal(produto, fluxo = 'cart', onConfirm) {
       const temImagem = opcoes.some(o => typeof o === 'object' && o.imagem);
 
       if (temImagem) {
-        // Botões com imagem real (cor/modelo) - estilo oficial TikTok Shop (Print 3 - Item 5)
+        // Botões com imagem real (cor/modelo) - estilo oficial TikTok Shop 1:1
+        const hotIdx = 0;
         const btns = opcoes.map((o, i) => {
           const nome = typeof o === 'object' ? o.nome : o;
           const img = typeof o === 'object' ? o.imagem : '';
           const precoOpt = (typeof o === 'object' && o.preco !== undefined) ? o.preco : '';
           const precoOrigOpt = (typeof o === 'object' && (o.preco_antigo || o.precoOrig)) ? (o.preco_antigo || o.precoOrig) : '';
           const fallback = getImg();
+          const isHot = i === hotIdx;
           return `
-            <button class="var-color-btn" data-chave="${chave}" data-val="${nome}" data-img="${img}" data-preco="${precoOpt}" data-preco-orig="${precoOrigOpt}" onclick="varModalSelect(this)">
+            <button class="var-color-btn${isHot ? ' is-hot' : ''}" data-chave="${chave}" data-val="${nome}" data-img="${img}" data-preco="${precoOpt}" data-preco-orig="${precoOrigOpt}" onclick="varModalSelect(this)">
+               ${isHot ? `<span class="var-hot-flame" aria-hidden="true"><svg viewBox="0 0 10 13" width="11" height="14" fill="none"><path d="M4.0 0.1 C5.3 1.2 5.9 3.7 6.3 5.9 C6.7 5.2 7.3 4.5 8.0 4.5 C9.1 4.5 9.9 6.2 9.8 8.3 C9.7 11.1 7.7 13.0 5.0 13.0 C2.2 13.0 0.3 11.0 0.3 8.4 C0.3 5.6 2.2 2.6 4.0 0.1 Z" fill="#fe2c55"/></svg></span>` : ''}
                <div class="var-color-img-wrap">
                  ${img ? `<img src="${img}" alt="${nome}" onerror="this.src='${fallback}'">` : '<div class="var-color-placeholder"></div>'}
                  <div class="var-zoom-badge">
                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="#fff" stroke-width="2.5"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                  </div>
                </div>
-               <span class="var-color-name">${nome}</span>
+               <div class="var-color-meta">
+                 <span class="var-color-name">${nome}</span>
+                 ${isHot ? `<span class="var-hot-sub">Em mais de mil carrinhos</span>` : ''}
+               </div>
             </button>
           `;
         }).join('');
@@ -2112,25 +2118,26 @@ function openVariacaoModal(produto, fluxo = 'cart', onConfirm) {
     descPercent = String(descPercent).replace(/[^0-9]/g, '');
   }
 
-  const subTextoBotao = `Preço de oferta R$ <span id="var-modal-btn-preco">${preco}</span>`;
+  const subTextoBotao = `Novo cliente R$ <span id="var-modal-btn-preco">${preco}</span>`;
+  const unidadesRestantes = 3 + ((parseInt(produto.id, 10) || 0) % 6);
 
   let footerButtonHtml = fluxo === 'cart'
     ? `
     <div class="var-modal-footer">
       <button type="button" class="var-btn-cart-full" style="background:#fff0f3; color:#fe2c55; border:1px solid #ffd6df; flex:0.92;" onclick="varModalConfirm('cart')">
-        <span style="font-size:13.5px; font-weight:600; line-height:1.2;">Adicionar ao carrinho</span>
+        <span class="var-btn-cart-line">Adicionar ao carrinho</span>
       </button>
-      <button type="button" class="var-btn-buy-full" style="background:#fe2c55; color:#ffffff; flex:1.15;" onclick="varModalConfirm('buy')">
-        <span style="font-size:15px; font-weight:600; line-height:1.18;">Compre</span>
-        <span style="font-size:11px; font-weight:400; opacity:0.96; line-height:1.18;">${subTextoBotao}</span>
+      <button type="button" class="var-btn-buy-full" style="background:#fe2b54; color:#ffffff; flex:1.15;" onclick="varModalConfirm('buy')">
+        <span class="var-btn-buy-line1">Compre</span>
+        <span class="var-btn-buy-line2">${subTextoBotao}</span>
       </button>
     </div>
   `
     : `
     <div class="var-modal-footer">
-      <button type="button" class="var-btn-buy-full" style="background:#fe2c55; color:#ffffff;" onclick="varModalConfirm('buy')">
-        <span style="font-size:15px; font-weight:600; line-height:1.18;">Compre</span>
-        <span style="font-size:11.5px; font-weight:400; opacity:0.96; line-height:1.18;">${subTextoBotao}</span>
+      <button type="button" class="var-btn-buy-full" style="background:#fe2b54; color:#ffffff;" onclick="varModalConfirm('buy')">
+        <span class="var-btn-buy-line1">Compre</span>
+        <span class="var-btn-buy-line2">${subTextoBotao}</span>
       </button>
     </div>
   `;
@@ -2153,11 +2160,19 @@ function openVariacaoModal(produto, fluxo = 'cart', onConfirm) {
         width: 100%;
         max-width: 480px;
         border-radius: 16px 16px 0 0;
-        max-height: 80vh;
+        max-height: 82vh;
         overflow-y: auto;
         animation: slideUpModal 0.3s cubic-bezier(.4,0,.2,1);
         position: relative;
         padding-bottom: env(safe-area-inset-bottom, 0px);
+        font-family: 'TTProUI', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        -webkit-font-smoothing: antialiased;
+      }
+      #variacoes-modal button,
+      #variacoes-modal span,
+      #variacoes-modal div {
+        font-family: 'TTProUI', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        font-synthesis: none !important;
       }
       #variacoes-modal::-webkit-scrollbar { display: none; }
       .var-modal-header {
@@ -2260,29 +2275,51 @@ function openVariacaoModal(produto, fluxo = 'cart', onConfirm) {
       .var-color-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
+        gap: 9px;
+        padding-top: 6px;
       }
       .var-color-btn {
+        position: relative;
         background: #fff;
-        border: 1px solid #e0e0e0;
+        border: 1px solid #e4e4e7;
         border-radius: 8px;
         padding: 0;
         cursor: pointer;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        overflow: hidden;
-        transition: all 0.2s ease;
+        align-items: stretch;
+        overflow: visible;
+        transition: border-color 0.18s ease, background 0.18s ease;
+      }
+      .var-color-btn.is-hot {
+        border: 1.25px solid #f0b6c5;
       }
       .var-color-btn.selected {
-        border: 1.5px solid #fe2c55 !important;
-        box-shadow: 0 0 0 1px #fe2c55;
+        border: 1.5px solid #d91e53 !important;
+        box-shadow: none !important;
+        background: #fff;
+      }
+      .var-hot-flame {
+        position: absolute;
+        top: -8px;
+        right: -5px;
+        width: 21px;
+        height: 21px;
+        border-radius: 50%;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        z-index: 6;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
       }
       .var-color-img-wrap {
         width: 100%;
         aspect-ratio: 1/1;
         position: relative;
         overflow: hidden;
+        border-radius: 6.5px 6.5px 0 0;
         background: #f7f7f7;
       }
       .var-color-img-wrap img, .var-color-placeholder {
@@ -2293,33 +2330,51 @@ function openVariacaoModal(produto, fluxo = 'cart', onConfirm) {
       }
       .var-zoom-badge {
         position: absolute;
-        top: 3px;
-        left: 3px;
+        top: 4px;
+        left: 4px;
         width: 16px;
         height: 16px;
-        background: rgba(0, 0, 0, 0.4);
+        background: rgba(0, 0, 0, 0.42);
         border-radius: 3px;
         display: flex;
         align-items: center;
         justify-content: center;
         pointer-events: none;
       }
+      .var-color-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 4px 6px;
+        gap: 2px;
+        min-height: 36px;
+      }
       .var-color-btn span.var-color-name {
-        font-size: 11px;
+        font-size: 12px;
         color: #161823;
         text-align: center;
-        padding: 5px 2px;
+        padding: 0;
         line-height: 1.2;
         font-weight: 500;
-        white-space: nowrap;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
         overflow: hidden;
-        text-overflow: ellipsis;
         max-width: 100%;
-        display: block;
       }
-      .var-color-btn.selected span.var-color-name {
-        color: #fe2c55;
+      .var-color-btn.selected span.var-color-name,
+      .var-color-btn.is-hot span.var-color-name {
+        color: #c91d4a;
+        font-weight: 500;
+      }
+      .var-hot-sub {
+        font-size: 10.5px;
         font-weight: 600;
+        color: #c91d4a;
+        line-height: 1.18;
+        text-align: center;
+        display: block;
       }
       .var-size-options { display: flex; flex-wrap: wrap; gap: 6px; }
       .var-size-btn {
@@ -2369,8 +2424,33 @@ function openVariacaoModal(produto, fluxo = 'cart', onConfirm) {
         justify-content: center;
       }
       .var-qty-value { font-size: 14px; font-weight: 600; min-width: 16px; text-align: center; }
+      .var-qty-scarcity {
+        text-align: right;
+        font-size: 12px;
+        font-weight: 400;
+        color: #c24b5d;
+        line-height: 1.2;
+        margin-top: -8px;
+      }
+      .var-modal-coupon-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 6px;
+        padding: 3px 7px;
+        border: 1px solid #ffe4ea;
+        border-radius: 4px;
+        background: #fff2f5;
+        color: #c91d4a;
+        font-size: 11.5px;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.1px;
+        width: fit-content;
+        max-width: 100%;
+      }
       .var-modal-footer {
-        padding: 10px 16px;
+        padding: 10px 16px 12px;
         display: flex;
         gap: 8px;
         border-top: 1px solid #f2f2f2;
@@ -2381,25 +2461,43 @@ function openVariacaoModal(produto, fluxo = 'cart', onConfirm) {
       }
       .var-btn-cart-full, .var-btn-buy-full {
         flex: 1;
-        background: #FF2B56;
+        background: #fe2b54;
         color: #fff;
         border: none;
-        border-radius: 22px;
-        padding: 10px;
-        font-size: 14.5px;
-        font-weight: 700;
+        border-radius: 999px;
+        padding: 4px 14px;
         cursor: pointer;
         transition: opacity 0.2s;
-        font-family: inherit;
         width: 100%;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        min-height: 40px;
+        height: 46px;
+        min-height: 46px;
+        gap: 1px;
         box-sizing: border-box;
       }
-      .var-btn-cart-full:hover, .var-btn-buy-full:hover { opacity: 0.9; }
+      .var-btn-buy-line1 {
+        font-size: 15.5px;
+        font-weight: 600;
+        color: #ffffff;
+        line-height: 1.15;
+        letter-spacing: -0.1px;
+      }
+      .var-btn-buy-line2 {
+        font-size: 11.5px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.94);
+        line-height: 1.18;
+        letter-spacing: 0px;
+      }
+      .var-btn-cart-line {
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .var-btn-cart-full:hover, .var-btn-buy-full:hover { opacity: 0.92; }
       .var-error-msg {
         display: none !important;
       }
@@ -2415,19 +2513,19 @@ function openVariacaoModal(produto, fluxo = 'cart', onConfirm) {
               <span class="var-modal-currency">R$</span>
               <span class="var-modal-int">${precoInteiro}</span><span class="var-modal-cents">,${precoCentavos}</span>
             </div>
+            <svg viewBox="0 0 22 15" width="16" height="11" fill="none" aria-hidden="true" style="flex-shrink:0; margin-left:1px;">
+              <path d="M1.8 1H20.2C20.75 1 21.2 1.45 21.2 2V5.1C20.1 5.3 19.3 6.25 19.3 7.5C19.3 8.75 20.1 9.7 21.2 9.9V13C21.2 13.55 20.75 14 20.2 14H1.8C1.25 14 0.8 13.55 0.8 13V9.9C1.9 9.7 2.7 8.75 2.7 7.5C2.7 6.25 1.9 5.3 0.8 5.1V2C0.8 1.45 1.25 1 1.8 1Z" stroke="#d91e53" stroke-width="1.45" stroke-linejoin="round"/>
+              <path d="M8.1 7.6L10.1 9.6L14.2 5.4" stroke="#d91e53" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
           ${precoOrigFormatado ? `<div class="var-modal-preco-orig" id="var-modal-preco-orig-val">R$ ${precoOrigFormatado}</div>` : `<div class="var-modal-preco-orig" id="var-modal-preco-orig-val" style="display:none;"></div>`}
-          <div class="var-modal-frete-badge" style="display:inline-flex; align-items:center; gap:4.5px; margin-top:6px; padding:2.5px 6.5px; border:1px solid #d7ebe8; border-radius:4px; background:#ffffff; color:#007f73; font-family:'BFOnlyNumbers','Plus Jakarta Sans',sans-serif; font-size:12px; font-weight:600; line-height:1.2; width:fit-content; letter-spacing:0px;">
-            <svg viewBox="0 0 22 16" width="14" height="11" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0; display:block;">
-              <path d="M2.2 2.2C2.2 1.54 2.74 1 3.4 1H13.4C14.06 1 14.6 1.54 14.6 2.2V12.2H2.2V9.8H4.6C5.04 9.8 5.4 9.44 5.4 9C5.4 8.56 5.04 8.2 4.6 8.2H2.2V6.6H5.6C6.04 6.6 6.4 6.24 6.4 5.8C6.4 5.36 6.04 5 5.6 5H2.2V2.2Z" fill="#007f73"/>
-              <path d="M14.6 4.4H17.85C18.55 4.4 19.18 4.82 19.45 5.47L20.75 8.55C20.91 8.93 21 9.34 21 9.75V12.2H14.6V4.4Z" fill="#007f73"/>
-              <path d="M16.1 6H17.95L19.05 8.55H16.1V6Z" fill="#ffffff"/>
-              <circle cx="6.8" cy="12.6" r="2.5" fill="#007f73" stroke="#ffffff" stroke-width="1.15"/>
-              <circle cx="6.8" cy="12.6" r="0.85" fill="#ffffff"/>
-              <circle cx="17.1" cy="12.6" r="2.5" fill="#007f73" stroke="#ffffff" stroke-width="1.15"/>
-              <circle cx="17.1" cy="12.6" r="0.85" fill="#ffffff"/>
+          <div class="var-modal-coupon-badge">
+            <svg viewBox="0 0 18 13" width="13.5" height="10" fill="none" aria-hidden="true" style="flex-shrink:0; display:block;">
+              <path d="M1.5 0.5H16.5C17.05 0.5 17.5 0.95 17.5 1.5V4.4C16.55 4.55 15.85 5.38 15.85 6.5C15.85 7.62 16.55 8.45 17.5 8.6V11.5C17.5 12.05 17.05 12.5 16.5 12.5H1.5C0.95 12.5 0.5 12.05 0.5 11.5V8.6C1.45 8.45 2.15 7.62 2.15 6.5C2.15 5.38 1.45 4.55 0.5 4.4V1.5C0.5 0.95 0.95 0.5 1.5 0.5Z" fill="#d91e53"/>
+              <circle cx="6.2" cy="4.3" r="0.95" fill="#ffffff"/>
+              <circle cx="6.2" cy="8.7" r="0.95" fill="#ffffff"/>
             </svg>
-            <span>Frete grátis</span>
+            <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Desconto de 60%, máximo de R$ 20</span>
           </div>
           <div class="var-modal-preco-unit" style="display:none;" id="var-modal-preco-unit-val">${produto.preco}</div>
         </div>
@@ -2449,6 +2547,7 @@ function openVariacaoModal(produto, fluxo = 'cart', onConfirm) {
             <button class="var-qty-btn" onclick="varModalQty(+1)">+</button>
           </div>
         </div>
+        <div class="var-qty-scarcity" id="var-qty-scarcity">Apenas ${unidadesRestantes} restante(s)</div>
       </div>
 
 
