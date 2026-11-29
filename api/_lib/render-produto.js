@@ -4,7 +4,7 @@ const produtosRegistry = require('../../data/produtos/index');
 const { getOfficialProduct, getAllProductOverrides } = require('./store-state');
 const { getPublicPixelsSync, getPixelsVersion } = require('./pixels-store');
 
-const ASSET_VERSION = '20261129_tt_oficial_1to1_v55';
+const ASSET_VERSION = '20261129_tt_oficial_1to1_v56';
 const TEMPLATE_PATH = path.join(__dirname, '..', '..', 'templates', 'produto-modelo.html');
 
 let cachedTemplate = null;
@@ -391,7 +391,11 @@ function renderProdutoFromData(data, options = {}) {
   }
 
   let html = getTemplate();
-  const safeJson = JSON.stringify(data.produto_atual || {}).replace(/</g, '\\u003c');
+  const produtoAtualHydrated = Object.assign({}, data.produto_atual || {}, {
+    rating: String(data.rating_score || (data.produto_atual && data.produto_atual.rating) || '4.9').replace(',', '.'),
+    vendidos: parsePlainSoldInt(data.sold_count || (data.produto_atual && data.produto_atual.sales))
+  });
+  const safeJson = JSON.stringify(produtoAtualHydrated).replace(/</g, '\\u003c');
   const safeCreatorsJson = JSON.stringify(data.creators || []).replace(/</g, '\\u003c');
   const safeCreatorsCtx = escapeHtml(data.creator_context || 'general');
   const safePublicPixelsJson = JSON.stringify(getPublicPixelsSync()).replace(/</g, '\\u003c');

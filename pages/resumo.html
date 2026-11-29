@@ -197,7 +197,7 @@
     html, body {
       width: 100%;
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
     .app-container {
@@ -209,7 +209,7 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      overflow-x: hidden;
+      overflow-x: clip;
       box-sizing: border-box;
     }
 
@@ -249,6 +249,86 @@
     .header-spacer {
       width: 40px;
       flex-shrink: 0
+    }
+
+    /* TICKER VERTICAL ANIMADO NO HEADER DO CHECKOUT (1:1 TIKTOK SHOP) */
+    .co-ticker-viewport {
+      flex: 1;
+      height: 24px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .co-ticker-track {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .co-ticker-item {
+      height: 24px;
+      min-height: 24px;
+      max-height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: 'ResumoNumsOnly', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #323232;
+      line-height: 24px;
+      letter-spacing: -0.15px;
+      white-space: nowrap;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* BARRA COMPACTA DE ENDEREÇO FIXA AO ROLAR PRA BAIXO (1:1 TIKTOK SHOP) */
+    .sticky-address-bar {
+      position: fixed;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      padding: 8px 16px 9px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      z-index: 99;
+      cursor: pointer;
+      display: none;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sticky-address-bar.is-visible {
+      display: block;
+    }
+
+    .sticky-address-text {
+      font-family: 'ResumoNumsOnly', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: #8a8b91;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sticky-address-pin {
+      display: inline-block;
+      width: 13.5px;
+      height: 13.5px;
+      vertical-align: -2px;
+      margin-right: 3px;
     }
 
     /* CONTENT */
@@ -1094,22 +1174,41 @@ input:checked + .tiktok-toggle-slider:before {
   <div class="app-container">
 
     <!-- HEADER -->
-    <header class="page-header" style="background:#fff; height:50px; display:flex; align-items:center; justify-content:space-between; padding:0 16px; border-bottom:1px solid #f0f0f0; position:sticky; top:0; z-index:100;">
-      <a href="javascript:voltarDoResumo()" style="display:flex; align-items:center; text-decoration:none; color:#111;">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <header class="page-header" id="resumo-page-header" style="background:#fff; height:50px; display:flex; align-items:center; justify-content:space-between; padding:0 16px; border-bottom:1px solid #f0f0f0; position:sticky; top:0; z-index:100;">
+      <a href="javascript:voltarDoResumo()" style="display:flex; align-items:center; width:28px; height:40px; text-decoration:none; color:#111; flex-shrink:0;">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </a>
-      <div style="display:flex; align-items:center; gap:6px; font-size:14px; font-weight:700; color:#222;">
-        <!-- Escudo Dourado/Marrom Oficial Garantia de Entrega -->
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-          <path d="M12 2L4 5V11C4 16.5 7.4 21.6 12 22.8C16.6 21.6 20 16.5 20 11V5L12 2Z" fill="#b07d2b"/>
-          <path d="M9 11.5L11 13.5L15 9.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>Garantia de entrega</span>
+      <div class="co-ticker-viewport" aria-live="off">
+        <div class="co-ticker-track" id="co-header-ticker-track">
+          <div class="co-ticker-item">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true" style="flex-shrink:0;">
+              <path d="M11.6 21.5c-3.9 0-7.1-3.1-7.1-7.1 0-2.6 1.3-4.9 3.1-6.8 1.5-1.6 3.2-3.3 3.1-5.6 0-.5.6-.8 1-.5 3.6 2.8 7.8 7.5 7.8 12.9 0 4-3.2 7.1-7.9 7.1Z" fill="#fe2c55"/>
+            </svg>
+            <span id="co-ticker-sold-1">1245 vendidos</span>
+          </div>
+          <div class="co-ticker-item">
+            <svg viewBox="0 0 24 24" width="15.5" height="15.5" fill="#ffb800" stroke="#ffb800" stroke-width="0.9" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;">
+              <path d="M12 2l2.92 6.08 6.68.92-4.86 4.66 1.18 6.64L12 17.12 6.08 20.3l1.18-6.64L2.4 9l6.68-.92L12 2z"/>
+            </svg>
+            <span id="co-ticker-rating-1">Ótima avaliação! 4.9/5,0</span>
+          </div>
+          <div class="co-ticker-item" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" style="flex-shrink:0;">
+              <path d="M11.6 21.5c-3.9 0-7.1-3.1-7.1-7.1 0-2.6 1.3-4.9 3.1-6.8 1.5-1.6 3.2-3.3 3.1-5.6 0-.5.6-.8 1-.5 3.6 2.8 7.8 7.5 7.8 12.9 0 4-3.2 7.1-7.9 7.1Z" fill="#fe2c55"/>
+            </svg>
+            <span id="co-ticker-sold-2">1245 vendidos</span>
+          </div>
+        </div>
       </div>
-      <div style="width: 24px; height: 24px;" aria-hidden="true"></div>
+      <div style="width:28px; height:24px; flex-shrink:0;" aria-hidden="true"></div>
     </header>
+
+    <!-- BARRA FIXA DE ENDEREÇO COMPACTO (APARECE APENAS QUANDO ROLA PRA BAIXO) -->
+    <div id="sticky-address-bar" class="sticky-address-bar" onclick="handleAddressClick()" role="button" aria-label="Endereço de entrega">
+      <div id="sticky-address-text" class="sticky-address-text"></div>
+    </div>
 
     <div class="content" style="padding-bottom: 130px;">
 
@@ -1685,7 +1784,7 @@ input:checked + .tiktok-toggle-slider:before {
     </div>
   </div>
 
-  <script src="../js/catalogo.js?v=20261128_tt_oficial_1to1_v48"></script>
+  <script src="../js/catalogo.js?v=20261129_tt_oficial_1to1_v56"></script>
   <script src="../js/app.js?v=20261128_tt_oficial_1to1_v48"></script>
   <script>
     function parseSafeFloat(val) {
@@ -1883,7 +1982,9 @@ input:checked + .tiktok-toggle-slider:before {
             precoOrig: pCat ? parseSafeFloat(pCat.precoOrig) : 362.70,
             img: urlImg || (pCat ? pCat.img : ''),
             variacao: urlVar || '',
-            qty: parseInt(urlParams.get('qty'), 10) || 1
+            qty: parseInt(urlParams.get('qty'), 10) || 1,
+            rating: urlParams.get('rating') || undefined,
+            vendidos: parseInt(urlParams.get('vendidos'), 10) || (pCat && pCat.vendidos) || undefined
           };
           try { localStorage.setItem('famosinhos_checkout_cart', JSON.stringify([urlItem])); } catch (e) { }
           return [urlItem];
@@ -1981,6 +2082,7 @@ input:checked + .tiktok-toggle-slider:before {
           </div>
         `;
       }
+      if (typeof syncStickyAddressContent === 'function') syncStickyAddressContent();
     }
 
     function handleAddressClick() {
@@ -3365,16 +3467,149 @@ input:checked + .tiktok-toggle-slider:before {
       startCouponCountdown();
     }
 
+    // =========================================================================
+    // HEADER TICKER DINÂMICO (VENDIDOS + AVALIAÇÃO DO PRODUTO) + ENDEREÇO STICKY
+    // =========================================================================
+    var _PRODUCT_RATING_MAP = {
+      101:'4.7',103:'4.8',104:'4.8',109:'4.8',12:'4.8',149:'4.8',150:'4.8',
+      5:'5.0',7:'5.0',9:'5.0',13:'5.0',14:'5.0',15:'5.0',16:'5.0',17:'5.0',18:'5.0',19:'5.0',
+      20:'5.0',21:'5.0',22:'5.0',23:'5.0',24:'5.0',25:'5.0',26:'5.0',34:'5.0',35:'5.0',36:'5.0',
+      38:'5.0',39:'5.0',40:'5.0',41:'5.0',45:'5.0',46:'5.0',47:'5.0',52:'5.0',53:'5.0',54:'5.0',
+      55:'5.0',58:'5.0',63:'5.0',64:'5.0',68:'5.0',75:'5.0',76:'5.0',85:'5.0',89:'5.0',95:'5.0',
+      96:'5.0',97:'5.0',98:'5.0'
+    };
+
+    function escapeHtmlInline(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function updateCheckoutHeaderTicker() {
+      var cart = getCart();
+      var item = (cart && cart.length > 0) ? cart[0] : null;
+      var pid = item ? parseInt(item.id, 10) : 0;
+      var urlParams = null;
+      try { urlParams = new URLSearchParams(window.location.search || ''); } catch (e) {}
+
+      var pCat = (pid && typeof CATALOGO_PRODUTOS !== 'undefined')
+        ? CATALOGO_PRODUTOS.find(function (p) { return parseInt(p.id, 10) === pid; })
+        : null;
+
+      var vendidosRaw = (urlParams && urlParams.get('vendidos'))
+        || (item && (item.vendidos || item.sales))
+        || (pCat && pCat.vendidos)
+        || 1245;
+      var vendidosNum = parseInt(String(vendidosRaw).replace(/\D/g, ''), 10) || 1245;
+
+      var ratingRaw = (urlParams && urlParams.get('rating'))
+        || (item && item.rating)
+        || (pid && _PRODUCT_RATING_MAP[pid])
+        || '4.9';
+      var ratingFmt = String(ratingRaw).trim().replace(',', '.');
+      if (!/^\d(\.\d)?$/.test(ratingFmt)) ratingFmt = '4.9';
+      if (ratingFmt.length === 1) ratingFmt += '.0';
+
+      var soldText = vendidosNum + ' vendidos';
+      var ratingText = 'Ótima avaliação! ' + ratingFmt + '/5,0';
+
+      var elS1 = document.getElementById('co-ticker-sold-1');
+      var elS2 = document.getElementById('co-ticker-sold-2');
+      var elR1 = document.getElementById('co-ticker-rating-1');
+      if (elS1) elS1.textContent = soldText;
+      if (elS2) elS2.textContent = soldText;
+      if (elR1) elR1.textContent = ratingText;
+    }
+
+    var _coTickerInterval = null;
+    function startCheckoutHeaderTicker() {
+      var track = document.getElementById('co-header-ticker-track');
+      if (!track) return;
+      if (_coTickerInterval) clearInterval(_coTickerInterval);
+      var step = 0;
+      var ITEM_H = 24;
+      track.style.transition = 'none';
+      track.style.transform = 'translate3d(0, 0, 0)';
+      _coTickerInterval = setInterval(function () {
+        if (document.hidden) return;
+        step++;
+        track.style.transition = 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)';
+        track.style.transform = 'translate3d(0, -' + (step * ITEM_H) + 'px, 0)';
+        if (step >= 2) {
+          setTimeout(function () {
+            track.style.transition = 'none';
+            track.style.transform = 'translate3d(0, 0, 0)';
+            step = 0;
+          }, 410);
+        }
+      }, 2200);
+    }
+
+    function syncStickyAddressContent() {
+      var bar = document.getElementById('sticky-address-bar');
+      var txtEl = document.getElementById('sticky-address-text');
+      if (!bar || !txtEl) return;
+      var rua = localStorage.getItem('user_rua') || '';
+      if (!rua) {
+        bar.setAttribute('data-has-addr', '0');
+        bar.classList.remove('is-visible');
+        txtEl.innerHTML = '';
+        return;
+      }
+      var name = localStorage.getItem('user_nome') || 'Cliente';
+      var tel = localStorage.getItem('user_tel') || '';
+      var cep = localStorage.getItem('user_cep') || '';
+      var num = localStorage.getItem('user_numero') || 's/n';
+      var bairro = localStorage.getItem('user_bairro') || '';
+      var cidade = localStorage.getItem('user_cidade') || '';
+      var estado = localStorage.getItem('user_estado') || '';
+
+      var telCompact = tel;
+      var rawTel = String(tel || '').replace(/\D/g, '');
+      if (rawTel.length >= 10) {
+        telCompact = '(+55)' + rawTel.slice(0, 2) + '*******' + rawTel.slice(-2);
+      }
+      var parts = [name, telCompact, rua, num || 's/n', bairro, cidade, estado, cep].filter(Boolean);
+      var pinSvg = '<svg class="sticky-address-pin" viewBox="0 0 24 24" fill="none" stroke="#8a8b91" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5 7.5 12 7.5 12s7.5-7 7.5-12A7.5 7.5 0 0 0 12 2z"/><circle cx="12" cy="9.5" r="2.6"/></svg>';
+      txtEl.innerHTML = pinSvg + escapeHtmlInline(parts.join(', '));
+      bar.setAttribute('data-has-addr', '1');
+      updateStickyAddressBar();
+    }
+
+    function updateStickyAddressBar() {
+      var bar = document.getElementById('sticky-address-bar');
+      var orig = document.getElementById('address-container-box');
+      if (!bar || !orig) return;
+      if (bar.getAttribute('data-has-addr') !== '1') {
+        bar.classList.remove('is-visible');
+        return;
+      }
+      var rect = orig.getBoundingClientRect();
+      if (rect.bottom <= 52) {
+        bar.classList.add('is-visible');
+      } else {
+        bar.classList.remove('is-visible');
+      }
+    }
+
+    window.addEventListener('scroll', updateStickyAddressBar, { passive: true });
+    window.addEventListener('resize', updateStickyAddressBar, { passive: true });
+
     renderAddress();
     renderItens();
     calcTotals();
+    updateCheckoutHeaderTicker();
+    startCheckoutHeaderTicker();
     startCouponCountdown();
 
     window.addEventListener('pageshow', function (e) {
       renderAddress();
       renderItens();
       calcTotals();
+      updateCheckoutHeaderTicker();
+      updateStickyAddressBar();
       if (e.persisted) {
+        startCheckoutHeaderTicker();
         startCouponCountdown();
       }
     });
