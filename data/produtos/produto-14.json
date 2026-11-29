@@ -42,7 +42,7 @@
   "reviews": [
     {
       "name": "F**a B**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg?v=20261128",
       "stars": 5,
       "date": "15/02",
       "variation": "Inox 110V (127V)",
@@ -54,7 +54,7 @@
     },
     {
       "name": "G**o B**o",
-      "avatar": "../img/avatars-patinete/creator-rafael-muniz.jpg",
+      "avatar": "../img/avatars-patinete/creator-rafael-muniz.jpg?v=20261128",
       "stars": 5,
       "date": "14/02",
       "variation": "Inox 220V",
@@ -66,7 +66,7 @@
     },
     {
       "name": "P**a S**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg?v=20261128",
       "stars": 5,
       "date": "12/02",
       "variation": "Inox 110V (127V)",
@@ -78,7 +78,7 @@
     },
     {
       "name": "R**n O**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_71.jpg",
+      "avatar": "../img/avatars-churras/review-homem-3.jpg?v=20261128",
       "stars": 5,
       "date": "11/02",
       "variation": "Inox 220V",
@@ -90,7 +90,7 @@
     },
     {
       "name": "B**z L**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg?v=20261128",
       "stars": 5,
       "date": "10/02",
       "variation": "Inox 110V (127V)",
@@ -102,7 +102,7 @@
     },
     {
       "name": "M**s P**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_41.jpg",
+      "avatar": "../img/avatars-mix9/creator-146-c3.jpg?v=20261128",
       "stars": 5,
       "date": "08/02",
       "variation": "Inox 220V",
@@ -114,7 +114,7 @@
     },
     {
       "name": "E**a S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_152.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_152.jpg?v=20261128",
       "stars": 5,
       "date": "07/02",
       "variation": "Inox 110V (127V)",
@@ -126,7 +126,7 @@
     },
     {
       "name": "C**o L**a",
-      "avatar": "../img/avatars-smartwatch/creator-135-brcamarg0.jpg",
+      "avatar": "../img/avatars-smartwatch/creator-135-brcamarg0.jpg?v=20261128",
       "stars": 4,
       "date": "05/02",
       "variation": "Inox 220V",
@@ -138,7 +138,7 @@
     },
     {
       "name": "R**o S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_203.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_203.jpg?v=20261128",
       "stars": 5,
       "date": "12/02",
       "variation": "Inox 220V",
@@ -148,7 +148,7 @@
     },
     {
       "name": "C**a P**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg?v=20261128",
       "stars": 5,
       "date": "10/02",
       "variation": "Inox 110V (127V)",
@@ -158,7 +158,7 @@
     },
     {
       "name": "T**o A**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_215.jpg",
+      "avatar": "../img/avatars-patinete/creator-gabriel-souza.jpg?v=20261128",
       "stars": 5,
       "date": "08/02",
       "variation": "Inox 220V",
@@ -168,7 +168,7 @@
     },
     {
       "name": "J**e F**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_2.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_2.jpg?v=20261128",
       "stars": 4,
       "date": "05/02",
       "variation": "Inox 110V (127V)",
@@ -178,7 +178,7 @@
     },
     {
       "name": "G**a R**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_7.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_7.jpg?v=20261128",
       "stars": 5,
       "date": "02/02",
       "variation": "Inox 220V",
@@ -188,7 +188,7 @@
     },
     {
       "name": "A**a N**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_14.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_14.jpg?v=20261128",
       "stars": 5,
       "date": "29/01",
       "variation": "Inox 110V (127V)",
@@ -198,7 +198,7 @@
     },
     {
       "name": "H**o C**a",
-      "avatar": "../img/avatars-mix9/creator-146-c3.jpg",
+      "avatar": "../img/avatars-smartwatch/creator-135-nicolas.jpg?v=20261128",
       "stars": 5,
       "date": "26/01",
       "variation": "Inox 220V",

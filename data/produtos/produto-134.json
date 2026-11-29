@@ -50,7 +50,7 @@
   "reviews": [
     {
       "name": "M**a F**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_42.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_42.jpg?v=20261128",
       "stars": 5,
       "date": "25/11",
       "variation": "Branco Pérola",
@@ -64,7 +64,7 @@
     },
     {
       "name": "C**a L**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_43.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_43.jpg?v=20261128",
       "stars": 5,
       "date": "24/11",
       "variation": "Branco Pérola",
@@ -77,7 +77,7 @@
     },
     {
       "name": "J**a S**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_44.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_44.jpg?v=20261128",
       "stars": 5,
       "date": "24/11",
       "variation": "Rosa Quartzo",
@@ -89,7 +89,7 @@
     },
     {
       "name": "P**a C**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_45.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_45.jpg?v=20261128",
       "stars": 5,
       "date": "23/11",
       "variation": "Branco Pérola",
@@ -101,7 +101,7 @@
     },
     {
       "name": "L**a M**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_46.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_46.jpg?v=20261128",
       "stars": 5,
       "date": "22/11",
       "variation": "Branco Pérola",
@@ -113,7 +113,7 @@
     },
     {
       "name": "A**a R**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_47.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_47.jpg?v=20261128",
       "stars": 5,
       "date": "21/11",
       "variation": "Branco Pérola",
@@ -125,7 +125,7 @@
     },
     {
       "name": "B**a G**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_48.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_48.jpg?v=20261128",
       "stars": 5,
       "date": "20/11",
       "variation": "Rosa Quartzo",
@@ -135,7 +135,7 @@
     },
     {
       "name": "F**a N**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_49.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_49.jpg?v=20261128",
       "stars": 5,
       "date": "19/11",
       "variation": "Preto Ônix",
@@ -145,7 +145,7 @@
     },
     {
       "name": "R**a B**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_50.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_50.jpg?v=20261128",
       "stars": 4,
       "date": "18/11",
       "variation": "Branco Pérola",
@@ -155,7 +155,7 @@
     },
     {
       "name": "T**s V**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_51.jpg",
+      "avatar": "../img/avatars-smartwatch/creator-135-nicolas.jpg?v=20261128",
       "stars": 5,
       "date": "17/11",
       "variation": "Rosa Quartzo",
@@ -165,7 +165,7 @@
     },
     {
       "name": "D**e P**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_52.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_52.jpg?v=20261128",
       "stars": 5,
       "date": "16/11",
       "variation": "Branco Pérola",
@@ -175,7 +175,7 @@
     },
     {
       "name": "S**a O**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_53.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_53.jpg?v=20261128",
       "stars": 5,
       "date": "15/11",
       "variation": "Preto Ônix",
@@ -185,7 +185,7 @@
     },
     {
       "name": "K**n M**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg?v=20261128",
       "stars": 5,
       "date": "14/11",
       "variation": "Branco Pérola",
@@ -195,7 +195,7 @@
     },
     {
       "name": "G**a A**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg?v=20261128",
       "stars": 5,
       "date": "13/11",
       "variation": "Rosa Quartzo",
@@ -205,7 +205,7 @@
     },
     {
       "name": "V**a D**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_56.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_56.jpg?v=20261128",
       "stars": 4,
       "date": "12/11",
       "variation": "Branco Pérola",
@@ -215,7 +215,7 @@
     },
     {
       "name": "N**a T**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_57.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_57.jpg?v=20261128",
       "stars": 5,
       "date": "11/11",
       "variation": "Preto Ônix",
@@ -225,7 +225,7 @@
     },
     {
       "name": "E**a F**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_58.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_58.jpg?v=20261128",
       "stars": 5,
       "date": "10/11",
       "variation": "Branco Pérola",
@@ -235,7 +235,7 @@
     },
     {
       "name": "L**e R**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_59.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_59.jpg?v=20261128",
       "stars": 5,
       "date": "09/11",
       "variation": "Rosa Quartzo",
@@ -245,7 +245,7 @@
     },
     {
       "name": "I**s C**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg?v=20261128",
       "stars": 5,
       "date": "08/11",
       "variation": "Branco Pérola",
@@ -255,7 +255,7 @@
     },
     {
       "name": "R**e S**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg?v=20261128",
       "stars": 5,
       "date": "07/11",
       "variation": "Preto Ônix",
@@ -265,7 +265,7 @@
     },
     {
       "name": "M**e L**z",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg?v=20261128",
       "stars": 5,
       "date": "06/11",
       "variation": "Branco Pérola",
@@ -275,7 +275,7 @@
     },
     {
       "name": "J**e P**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_63.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_63.jpg?v=20261128",
       "stars": 5,
       "date": "05/11",
       "variation": "Rosa Quartzo",

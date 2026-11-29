@@ -42,7 +42,7 @@
   "reviews": [
     {
       "name": "F**o A.",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg?v=20261128",
       "stars": 5,
       "date": "08/08",
       "variation": "110V (127V)",
@@ -52,7 +52,7 @@
     },
     {
       "name": "L**a G.",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg?v=20261128",
       "stars": 5,
       "date": "24/08",
       "variation": "220V",
@@ -62,7 +62,7 @@
     },
     {
       "name": "M**o T.",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_39.jpg",
+      "avatar": "../img/avatars-churras/creator-rodrigo.jpg?v=20261128",
       "stars": 5,
       "date": "06/09",
       "variation": "110V (127V)",
@@ -75,7 +75,7 @@
     },
     {
       "name": "R**o S**a",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_6.jpg",
+      "avatar": "../img/avatars-churras/review-homem-3.jpg?v=20261128",
       "stars": 5,
       "date": "12/02",
       "variation": "220V",
@@ -85,7 +85,7 @@
     },
     {
       "name": "C**a P**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg?v=20261128",
       "stars": 5,
       "date": "10/02",
       "variation": "110V (127V)",
@@ -95,7 +95,7 @@
     },
     {
       "name": "D**o M**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_187.jpg",
+      "avatar": "../img/avatars-mix9/creator-146-c3.jpg?v=20261128",
       "stars": 5,
       "date": "08/02",
       "variation": "220V",
@@ -105,7 +105,7 @@
     },
     {
       "name": "J**e F**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_194.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_194.jpg?v=20261128",
       "stars": 4,
       "date": "06/02",
       "variation": "110V (127V)",
@@ -115,7 +115,7 @@
     },
     {
       "name": "G**a R**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_199.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_15.jpg?v=20261128",
       "stars": 5,
       "date": "04/02",
       "variation": "220V",
@@ -125,7 +125,7 @@
     },
     {
       "name": "A**a N**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg?v=20261128",
       "stars": 5,
       "date": "01/02",
       "variation": "110V (127V)",
@@ -135,7 +135,7 @@
     },
     {
       "name": "W**r P**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_211.jpg",
+      "avatar": "../img/avatars-patinete/creator-gabriel-souza.jpg?v=20261128",
       "stars": 5,
       "date": "29/01",
       "variation": "220V",
@@ -145,7 +145,7 @@
     },
     {
       "name": "L**a M**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_218.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_16.jpg?v=20261128",
       "stars": 5,
       "date": "26/01",
       "variation": "110V (127V)",
@@ -155,7 +155,7 @@
     },
     {
       "name": "T**o A**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_3.jpg",
+      "avatar": "../img/avatars-patinete/creator-rafael-muniz.jpg?v=20261128",
       "stars": 5,
       "date": "23/01",
       "variation": "220V",
@@ -165,7 +165,7 @@
     },
     {
       "name": "B**z L**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_10.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_10.jpg?v=20261128",
       "stars": 4,
       "date": "20/01",
       "variation": "110V (127V)",
@@ -175,7 +175,7 @@
     },
     {
       "name": "H**o C**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_15.jpg",
+      "avatar": "../img/avatars-smartwatch/creator-135-brcamarg0.jpg?v=20261128",
       "stars": 5,
       "date": "17/01",
       "variation": "220V",
@@ -185,7 +185,7 @@
     },
     {
       "name": "P**a S**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_22.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_22.jpg?v=20261128",
       "stars": 5,
       "date": "14/01",
       "variation": "110V (127V)",

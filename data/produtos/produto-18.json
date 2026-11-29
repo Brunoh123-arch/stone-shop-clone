@@ -58,7 +58,7 @@
   "reviews": [
     {
       "name": "B**a C**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_30.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_30.jpg?v=20261128",
       "stars": 4,
       "date": "15/02",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -71,7 +71,7 @@
     },
     {
       "name": "J**o P**o",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_6.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_203.jpg?v=20261128",
       "stars": 5,
       "date": "14/02",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -84,7 +84,7 @@
     },
     {
       "name": "E**e S**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg?v=20261128",
       "stars": 5,
       "date": "12/02",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -94,7 +94,7 @@
     },
     {
       "name": "C**s E**o",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg?v=20261128",
       "stars": 5,
       "date": "11/02",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -104,7 +104,7 @@
     },
     {
       "name": "K**a L**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_34.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_34.jpg?v=20261128",
       "stars": 5,
       "date": "10/02",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -114,7 +114,7 @@
     },
     {
       "name": "R**a G**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg?v=20261128",
       "stars": 5,
       "date": "08/02",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -124,7 +124,7 @@
     },
     {
       "name": "V**a F**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_36.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_36.jpg?v=20261128",
       "stars": 5,
       "date": "07/02",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -134,7 +134,7 @@
     },
     {
       "name": "T**s A**s",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_39.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_213.jpg?v=20261128",
       "stars": 4,
       "date": "05/02",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -144,7 +144,7 @@
     },
     {
       "name": "N**a R**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_38.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_38.jpg?v=20261128",
       "stars": 5,
       "date": "04/02",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -154,7 +154,7 @@
     },
     {
       "name": "A**r C**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_204.jpg?v=20261128",
       "stars": 5,
       "date": "02/02",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -164,7 +164,7 @@
     },
     {
       "name": "A**e M**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_40.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_40.jpg?v=20261128",
       "stars": 5,
       "date": "01/02",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -174,7 +174,7 @@
     },
     {
       "name": "F**e M**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg?v=20261128",
       "stars": 5,
       "date": "29/01",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -184,7 +184,7 @@
     },
     {
       "name": "C**e B**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_42.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_42.jpg?v=20261128",
       "stars": 5,
       "date": "28/01",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -194,7 +194,7 @@
     },
     {
       "name": "G**o B**o",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_46.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_205.jpg?v=20261128",
       "stars": 5,
       "date": "26/01",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",
@@ -204,7 +204,7 @@
     },
     {
       "name": "T**a L**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg?v=20261128",
       "stars": 4,
       "date": "25/01",
       "variation": "Kit Completo (4 Cadeiras + Guarda-Sol)",

@@ -58,7 +58,7 @@
   "reviews": [
     {
       "name": "J**e F**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg?v=20261128",
       "stars": 4,
       "date": "15/02",
       "variation": "Preto 127V",
@@ -70,7 +70,7 @@
     },
     {
       "name": "R**o S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_158.jpg",
+      "avatar": "../img/avatars-churras/creator-rodrigo.jpg?v=20261128",
       "stars": 5,
       "date": "14/02",
       "variation": "Branco 127V",
@@ -82,7 +82,7 @@
     },
     {
       "name": "A**a N**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_18.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_18.jpg?v=20261128",
       "stars": 5,
       "date": "12/02",
       "variation": "Azul Tifany 127V",
@@ -94,7 +94,7 @@
     },
     {
       "name": "T**o A**o",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_6.jpg",
+      "avatar": "../img/avatars-churras/review-homem-3.jpg?v=20261128",
       "stars": 5,
       "date": "11/02",
       "variation": "Prata Premium 127V",
@@ -106,7 +106,7 @@
     },
     {
       "name": "L**a M**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_196.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_17.jpg?v=20261128",
       "stars": 5,
       "date": "10/02",
       "variation": "Preto 127V",
@@ -116,7 +116,7 @@
     },
     {
       "name": "G**a R**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_209.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_19.jpg?v=20261128",
       "stars": 5,
       "date": "08/02",
       "variation": "Branco 127V",
@@ -126,7 +126,7 @@
     },
     {
       "name": "F**a B**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_22.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_22.jpg?v=20261128",
       "stars": 5,
       "date": "07/02",
       "variation": "Azul Tifany 127V",
@@ -136,7 +136,7 @@
     },
     {
       "name": "H**o C**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_34.jpg",
+      "avatar": "../img/avatars-mix9/creator-146-c3.jpg?v=20261128",
       "stars": 4,
       "date": "05/02",
       "variation": "Prata Premium 127V",
@@ -146,7 +146,7 @@
     },
     {
       "name": "P**a S**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_49.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_49.jpg?v=20261128",
       "stars": 5,
       "date": "04/02",
       "variation": "Preto 127V",

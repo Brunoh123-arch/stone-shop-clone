@@ -50,7 +50,7 @@
   "reviews": [
     {
       "name": "A**a C**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg?v=20261128",
       "stars": 5,
       "date": "26/11",
       "variation": "Branco Quente",
@@ -64,7 +64,7 @@
     },
     {
       "name": "M**a E**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg?v=20261128",
       "stars": 5,
       "date": "26/11",
       "variation": "Branco Quente",
@@ -77,7 +77,7 @@
     },
     {
       "name": "C**a S**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg?v=20261128",
       "stars": 5,
       "date": "25/11",
       "variation": "Branco Quente",
@@ -90,7 +90,7 @@
     },
     {
       "name": "J**a R**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg?v=20261128",
       "stars": 5,
       "date": "25/11",
       "variation": "Branco Quente",
@@ -104,7 +104,7 @@
     },
     {
       "name": "P**a M**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg?v=20261128",
       "stars": 5,
       "date": "24/11",
       "variation": "Branco Quente",
@@ -116,7 +116,7 @@
     },
     {
       "name": "L**a F**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_6.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_6.jpg?v=20261128",
       "stars": 5,
       "date": "24/11",
       "variation": "Branco Quente",
@@ -128,7 +128,7 @@
     },
     {
       "name": "F**a O**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_7.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_7.jpg?v=20261128",
       "stars": 5,
       "date": "23/11",
       "variation": "Branco Frio",
@@ -140,7 +140,7 @@
     },
     {
       "name": "B**a C**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_8.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_8.jpg?v=20261128",
       "stars": 5,
       "date": "22/11",
       "variation": "Branco Quente",
@@ -150,7 +150,7 @@
     },
     {
       "name": "R**a G**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_9.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_9.jpg?v=20261128",
       "stars": 4,
       "date": "21/11",
       "variation": "Branco Quente",
@@ -160,7 +160,7 @@
     },
     {
       "name": "T**s V**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_10.jpg",
+      "avatar": "../img/avatars-churras/creator-fernando.jpg?v=20261128",
       "stars": 5,
       "date": "20/11",
       "variation": "Branco Quente",
@@ -170,7 +170,7 @@
     },
     {
       "name": "D**e P**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_11.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_11.jpg?v=20261128",
       "stars": 5,
       "date": "19/11",
       "variation": "Branco Frio",
@@ -180,7 +180,7 @@
     },
     {
       "name": "S**e L**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_12.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_12.jpg?v=20261128",
       "stars": 5,
       "date": "18/11",
       "variation": "Branco Quente",
@@ -190,7 +190,7 @@
     },
     {
       "name": "K**a N**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_75.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_75.jpg?v=20261128",
       "stars": 5,
       "date": "17/11",
       "variation": "Branco Quente",
@@ -200,7 +200,7 @@
     },
     {
       "name": "G**a T**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_14.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_14.jpg?v=20261128",
       "stars": 5,
       "date": "16/11",
       "variation": "Branco Quente",
@@ -210,7 +210,7 @@
     },
     {
       "name": "V**a D**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_15.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_15.jpg?v=20261128",
       "stars": 4,
       "date": "15/11",
       "variation": "Branco Frio",
@@ -220,7 +220,7 @@
     },
     {
       "name": "N**a B**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_16.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_16.jpg?v=20261128",
       "stars": 5,
       "date": "14/11",
       "variation": "Branco Quente",
@@ -230,7 +230,7 @@
     },
     {
       "name": "E**a M**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_17.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_17.jpg?v=20261128",
       "stars": 5,
       "date": "13/11",
       "variation": "Branco Quente",
@@ -240,7 +240,7 @@
     },
     {
       "name": "L**e R**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_18.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_18.jpg?v=20261128",
       "stars": 5,
       "date": "12/11",
       "variation": "Branco Frio",
@@ -250,7 +250,7 @@
     },
     {
       "name": "I**s S**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_19.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_19.jpg?v=20261128",
       "stars": 5,
       "date": "11/11",
       "variation": "Branco Quente",
@@ -260,7 +260,7 @@
     },
     {
       "name": "R**e A**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_20.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_20.jpg?v=20261128",
       "stars": 5,
       "date": "10/11",
       "variation": "Branco Quente",

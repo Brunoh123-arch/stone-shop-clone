@@ -58,7 +58,7 @@
   "reviews": [
     {
       "name": "E**e S**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_208.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_208.jpg?v=20261128",
       "stars": 4,
       "date": "15/02",
       "variation": "CINTURATO P7 (P7C2)",
@@ -73,7 +73,7 @@
     },
     {
       "name": "G**l S**a",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_6.jpg",
+      "avatar": "../img/avatars-patinete/creator-gabriel-souza.jpg?v=20261128",
       "stars": 5,
       "date": "14/02",
       "variation": "CINTURATO P7",
@@ -83,7 +83,7 @@
     },
     {
       "name": "K**a L**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg?v=20261128",
       "stars": 5,
       "date": "12/02",
       "variation": "CINTURATO P1",
@@ -93,7 +93,7 @@
     },
     {
       "name": "L**e C**o",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_137.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_137.jpg?v=20261128",
       "stars": 5,
       "date": "11/02",
       "variation": "CINTURATO P6",
@@ -103,7 +103,7 @@
     },
     {
       "name": "V**a F**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_212.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_212.jpg?v=20261128",
       "stars": 5,
       "date": "10/02",
       "variation": "P ZERO (PZ4)",
@@ -113,7 +113,7 @@
     },
     {
       "name": "F**o P**a",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg?v=20261128",
       "stars": 5,
       "date": "08/02",
       "variation": "POWERGY",
@@ -123,7 +123,7 @@
     },
     {
       "name": "N**a R**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg?v=20261128",
       "stars": 5,
       "date": "07/02",
       "variation": "P400 EVO",
@@ -133,7 +133,7 @@
     },
     {
       "name": "I**r D**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
+      "avatar": "../img/avatars-patinete/creator-rafael-muniz.jpg?v=20261128",
       "stars": 5,
       "date": "05/02",
       "variation": "SCORPION VERDE",
@@ -143,7 +143,7 @@
     },
     {
       "name": "A**e M**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_216.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_65.jpg?v=20261128",
       "stars": 5,
       "date": "04/02",
       "variation": "SCORPION ATR",
@@ -153,7 +153,7 @@
     },
     {
       "name": "H**a N**o",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg?v=20261128",
       "stars": 5,
       "date": "02/02",
       "variation": "CINTURATO P7 (P7C2)",
@@ -163,7 +163,7 @@
     },
     {
       "name": "C**e B**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_218.jpg",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_66.jpg?v=20261128",
       "stars": 5,
       "date": "01/02",
       "variation": "CINTURATO P7",
@@ -173,7 +173,7 @@
     },
     {
       "name": "M**l G**o",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_39.jpg",
+      "avatar": "../img/avatars-smartwatch/creator-135-brcamarg0.jpg?v=20261128",
       "stars": 5,
       "date": "29/01",
       "variation": "CINTURATO P1",
@@ -183,7 +183,7 @@
     },
     {
       "name": "T**a L**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_220.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_220.jpg?v=20261128",
       "stars": 5,
       "date": "28/01",
       "variation": "CINTURATO P6",
@@ -193,7 +193,7 @@
     },
     {
       "name": "Y**r S**a",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg",
+      "avatar": "../img/avatars-smartwatch/creator-135-nicolas.jpg?v=20261128",
       "stars": 5,
       "date": "26/01",
       "variation": "P ZERO (PZ4)",
@@ -203,7 +203,7 @@
     },
     {
       "name": "M**a S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_2.jpg",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_2.jpg?v=20261128",
       "stars": 5,
       "date": "25/01",
       "variation": "POWERGY",
