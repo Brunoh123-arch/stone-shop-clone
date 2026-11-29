@@ -1,4 +1,5 @@
 .git
+node_modules/
 server.js
 deploy_to_vercel.js
 iniciar_loja.bat
