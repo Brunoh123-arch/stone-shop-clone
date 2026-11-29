@@ -155,14 +155,66 @@
       "date_line": "23/11 · Branco"
     },
     {
+      "name": "V**a D**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_19.jpg",
+      "stars": 5,
+      "date": "27/10",
+      "variation": "Branco",
+      "date_line": "27/10 · Branco",
+      "comment": "O produto chegou em perfeitas condições. Aberto é bem firme e grande. Gostei muito!!!.",
+      "photos": [
+        "../img/reviews/review-128-b2-c1-1.webp",
+        "../img/reviews/review-128-b2-c1-2.webp"
+      ]
+    },
+    {
+      "name": "T**a P**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_23.jpg",
+      "stars": 5,
+      "date": "24/10",
+      "variation": "Branco",
+      "date_line": "24/10 · Branco",
+      "comment": "Gostei do produto é bem resistente, pode comprar.",
+      "photos": [
+        "../img/reviews/review-128-b2-c2-1.webp"
+      ]
+    },
+    {
+      "name": "D**a B**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_27.jpg",
+      "stars": 5,
+      "date": "24/11",
+      "variation": "Branco",
+      "date_line": "24/11 · Branco",
+      "comment": "Ela é muito boa material muito bom e é muito resistente eu amei.",
+      "photos": [
+        "../img/reviews/review-128-b2-c3-1.webp",
+        "../img/reviews/review-128-b2-c3-2.webp"
+      ]
+    },
+    {
+      "name": "C**s S**a",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_6.jpg",
+      "stars": 4,
+      "date": "21/11",
+      "variation": "Branco",
+      "date_line": "21/11 · Branco",
+      "comment": "Mt bom. Parece bem reforçada.",
+      "photos": [
+        "../img/reviews/review-128-b2-c4-1.webp"
+      ]
+    },
+    {
       "name": "C**a R**s",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_36.jpg?v=20261128",
       "stars": 5,
       "date": "22/11",
-      "variation": "Marrom Amadeirado",
+      "variation": "Preto",
       "comment": "Ótima,qualidade excelente, indico. Práticas ,fácil de carregar veio bem embalada. Sem danos.",
-      "photos": [],
-      "date_line": "22/11 · Marrom Amadeirado"
+      "photos": [
+        "../img/reviews/review-128-w3-c1-1.webp"
+      ],
+      "date_line": "22/11 · Preto"
     },
     {
       "name": "F**a L**a",

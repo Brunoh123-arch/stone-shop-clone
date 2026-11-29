@@ -141,6 +141,67 @@
       ]
     },
     {
+      "name": "E**a M**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_21.jpg",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Colorido, 110V",
+      "date_line": "25/11 · Colorido, 110V",
+      "comment": "Produto excelente qualidade está de parabéns amei e recomendo.",
+      "photos": [
+        "../img/reviews/review-133-b2-c1-1.webp"
+      ]
+    },
+    {
+      "name": "S**a R**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_43.jpg",
+      "stars": 5,
+      "date": "22/11",
+      "variation": "Colorido, 110V",
+      "date_line": "22/11 · Colorido, 110V",
+      "comment": "Bonitos cores.",
+      "photos": [
+        "../img/reviews/review-133-b2-c2-1.webp"
+      ]
+    },
+    {
+      "name": "K**a S**z",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_47.jpg",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Colorido, 110V",
+      "date_line": "19/11 · Colorido, 110V",
+      "comment": "Tudo ótimo. Recomendo!.",
+      "photos": [
+        "../img/reviews/review-133-b2-c3-1.webp"
+      ]
+    },
+    {
+      "name": "G**l M**s",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg",
+      "stars": 5,
+      "date": "16/11",
+      "variation": "Colorido, 110V",
+      "date_line": "16/11 · Colorido, 110V",
+      "comment": "Atendeu bem minhas expectativas, ele é lindo e grande !.",
+      "photos": [
+        "../img/reviews/review-133-b2-c4-1.webp"
+      ]
+    },
+    {
+      "name": "L**e S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_52.jpg",
+      "stars": 5,
+      "date": "13/11",
+      "variation": "Colorido, 110V",
+      "date_line": "13/11 · Colorido, 110V",
+      "comment": "Led são muito bom.",
+      "photos": [
+        "../img/reviews/review-133-b2-c5-1.webp",
+        "../img/reviews/review-133-b2-c5-2.webp"
+      ]
+    },
+    {
       "name": "T**o M**a",
       "avatar": "../img/avatars-mix9/creator-146-c3.jpg?v=20261128",
       "stars": 5,
@@ -148,7 +209,9 @@
       "variation": "Colorido",
       "date_line": "19/11 · Colorido",
       "comment": "Ótimo custo-benefício! Comprei 3 unidades pra decorar a casa toda e todas vieram funcionando 100%.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-133-w3-c1-1.webp"
+      ]
     },
     {
       "name": "F**a R**s",

@@ -167,6 +167,43 @@
       ]
     },
     {
+      "name": "C**e O**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
+      "stars": 5,
+      "date": "25/10",
+      "variation": "Rustic / Crema Pérola (4 Lugares)",
+      "date_line": "25/10 · Rustic / Crema Pérola (4 Lugares)",
+      "comment": "Linda e delicada.",
+      "photos": [
+        "../img/reviews/review-164-b2-c1-1.webp"
+      ]
+    },
+    {
+      "name": "A**e B**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_8.jpg",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Rustic / Crema Pérola (4 Lugares)",
+      "date_line": "25/11 · Rustic / Crema Pérola (4 Lugares)",
+      "comment": "Mesa muito bonita, acabamento bom, cor bonita, cadeiras bem firmes. Para montagem recomendo usar uma parafusadeira mas consegui montar sozinha. Gostei do tecido da cadeira está sendo bem resistente pelo fato que tenho gatos. Recomendo o produto!!!.",
+      "photos": [
+        "../img/reviews/review-164-b2-c2-1.webp",
+        "../img/reviews/review-164-b2-c2-2.webp"
+      ]
+    },
+    {
+      "name": "P**e C**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_13.jpg",
+      "stars": 5,
+      "date": "22/11",
+      "variation": "Rustic / Crema Pérola (4 Lugares)",
+      "date_line": "22/11 · Rustic / Crema Pérola (4 Lugares)",
+      "comment": "Tanto a mesa quanto as cadeiras são pequenas.",
+      "photos": [
+        "../img/reviews/review-164-b2-c3-1.webp"
+      ]
+    },
+    {
       "name": "K**a L**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_44.jpg?v=20261128",
       "stars": 5,
@@ -174,7 +211,9 @@
       "variation": "Rustic / Crema Pérola (4 Lugares)",
       "date_line": "21/11 · Rustic / Crema Pérola (4 Lugares)",
       "comment": "Comprei para minha mãe, como o espaço era pequeno serviu perfeitamente, recomendo.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-164-w3-c1-1.webp"
+      ]
     },
     {
       "name": "S**a P**a",

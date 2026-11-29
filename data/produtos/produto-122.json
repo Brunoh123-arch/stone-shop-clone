@@ -41,26 +41,6 @@
   "reviews_avg": "4,9",
   "reviews": [
     {
-      "name": "F**o A.",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg?v=20261128",
-      "stars": 5,
-      "date": "08/08",
-      "variation": "110V (127V)",
-      "date_line": "08/08 · 110V (127V)",
-      "comment": "A panela mais segura e prática da vida! Faço feijão em 25 minutos e carne de panela derretendo em meia hora sem nenhum chiado ou medo de estourar. O painel digital touch é intuitivo demais, apaixonado!",
-      "photos": []
-    },
-    {
-      "name": "L**a G.",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg?v=20261128",
-      "stars": 5,
-      "date": "24/08",
-      "variation": "220V",
-      "date_line": "24/08 · 220V",
-      "comment": "Acabamento lindo em inox escovado. A tigela antiaderente não gruda nada e lava em segundos. Desliga sozinha e mantém aquecido por até 12 horas. Vale cada centavo investido!",
-      "photos": []
-    },
-    {
       "name": "M**o T.",
       "avatar": "../img/avatars-churras/creator-rodrigo.jpg?v=20261128",
       "stars": 5,
@@ -74,6 +54,131 @@
       ]
     },
     {
+      "name": "F**a L**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_55.jpg",
+      "stars": 5,
+      "date": "02/11",
+      "variation": "Inox Preto 5L Digital, 110V (127V)",
+      "date_line": "02/11 · Inox Preto 5L Digital, 110V (127V)",
+      "comment": "Eu só me arrependo de não ter comprado a muito tempo, podem comprar sem medo, já fiz muitas coisas nela, fica bem mais saboroso os alimentos,.",
+      "photos": [
+        "../img/reviews/review-122-b2-c1-1.webp",
+        "../img/reviews/review-122-b2-c1-2.webp"
+      ]
+    },
+    {
+      "name": "B**a R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_58.jpg",
+      "stars": 5,
+      "date": "30/10",
+      "variation": "Inox Preto 5L Digital, 110V (127V)",
+      "date_line": "30/10 · Inox Preto 5L Digital, 110V (127V)",
+      "comment": "Excelente testei muito bem antes de vim dar minha opinião e vou deixar aqui algo q eu queria saber muito mas não vi ninguém comentando. Cozinhei 1 kilo d feijão nela e deu super certo fiz pudim também. Ela é perfeita silenciosa e prática na limpeza. Amei super recomendo.",
+      "photos": [
+        "../img/reviews/review-122-b2-c2-1.webp",
+        "../img/reviews/review-122-b2-c2-2.webp"
+      ]
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_61.jpg",
+      "stars": 5,
+      "date": "27/10",
+      "variation": "Inox Preto 5L Digital, 110V (127V)",
+      "date_line": "27/10 · Inox Preto 5L Digital, 110V (127V)",
+      "comment": "Amei minha panela recomendo muito fácil de usa.",
+      "photos": [
+        "../img/reviews/review-122-b2-c3-1.webp",
+        "../img/reviews/review-122-b2-c3-2.webp"
+      ]
+    },
+    {
+      "name": "D**o C**a",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_6.jpg",
+      "stars": 5,
+      "date": "24/10",
+      "variation": "Inox Preto 5L Digital, 110V (127V)",
+      "date_line": "24/10 · Inox Preto 5L Digital, 110V (127V)",
+      "comment": "A panela e linda e muito boa ,quando for cozinhar carne feijão colocar menas água pq a panela não evapora água igual as panela de pressão q vai no fogo,então a água fica tudo lá dentro,colocando menos água e melhor e a panela e silenciosa,eu amei.",
+      "photos": [
+        "../img/reviews/review-122-b2-c4-1.webp"
+      ]
+    },
+    {
+      "name": "L**a F**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_65.jpg",
+      "stars": 5,
+      "date": "24/11",
+      "variation": "Inox Preto 5L Digital, 110V (127V)",
+      "date_line": "24/11 · Inox Preto 5L Digital, 110V (127V)",
+      "comment": "Maravilhosa , cozinha super bem os alimentos , ela é muito quente ferve super bem , da pra usar tanto na pressão quanto uma panela normal. Frita , cozinha , refoga , sem contar a qualidade que é surpreendente , material excelente. O único arrependimento é de não ter comprado antes !!! super satisfeita comprem sem medo.",
+      "photos": [
+        "../img/reviews/review-122-b2-c5-1.webp"
+      ]
+    },
+    {
+      "name": "R**a A**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_68.jpg",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Inox Preto 5L Digital, 110V (127V)",
+      "date_line": "21/11 · Inox Preto 5L Digital, 110V (127V)",
+      "comment": "Maravilhosa rapidez no cozimento silenciosa recomendo fácil o manuseio segura a gente tudo de bom.",
+      "photos": [
+        "../img/reviews/review-122-b2-c6-1.webp"
+      ]
+    },
+    {
+      "name": "V**a D**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_71.jpg",
+      "stars": 5,
+      "date": "18/11",
+      "variation": "Inox Preto 5L Digital, 110V (127V)",
+      "date_line": "18/11 · Inox Preto 5L Digital, 110V (127V)",
+      "comment": "Amei a panela 😍 além de ser linda e muito boa 😍super recomendo 😍😍 maravilhosa 😍🤩.",
+      "photos": [
+        "../img/reviews/review-122-b2-c7-1.webp",
+        "../img/reviews/review-122-b2-c7-2.webp"
+      ]
+    },
+    {
+      "name": "J**o P**a",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_6.jpg",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "Inox Preto 5L Digital, 110V (127V)",
+      "date_line": "15/11 · Inox Preto 5L Digital, 110V (127V)",
+      "comment": "Gente, para quem busca praticidade esta é a penela. Amei! no primeiro dia que chegou fiz uma sopa e ficou perfeita, já fiz feijão e arroz também. Tudo ficou perfeito. Super segura, silenciosa e de fácil manuseio. Recomendo. Podem comprar sem medo errar. Foi além das minhas expectativas. Perfeita!.",
+      "photos": [
+        "../img/reviews/review-122-b2-c8-1.webp",
+        "../img/reviews/review-122-b2-c8-2.webp"
+      ]
+    },
+    {
+      "name": "F**o A.",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg?v=20261128",
+      "stars": 5,
+      "date": "08/08",
+      "variation": "110V (127V)",
+      "date_line": "08/08 · 110V (127V)",
+      "comment": "A panela mais segura e prática da vida! Faço feijão em 25 minutos e carne de panela derretendo em meia hora sem nenhum chiado ou medo de estourar. O painel digital touch é intuitivo demais, apaixonado!",
+      "photos": [
+        "../img/reviews/review-122-w3-c1-1.webp"
+      ]
+    },
+    {
+      "name": "L**a G.",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg?v=20261128",
+      "stars": 5,
+      "date": "24/08",
+      "variation": "220V",
+      "date_line": "24/08 · 220V",
+      "comment": "Acabamento lindo em inox escovado. A tigela antiaderente não gruda nada e lava em segundos. Desliga sozinha e mantém aquecido por até 12 horas. Vale cada centavo investido!",
+      "photos": [
+        "../img/reviews/review-122-w3-c2-1.webp"
+      ]
+    },
+    {
       "name": "R**o S**a",
       "avatar": "../img/avatars-churras/review-homem-3.jpg?v=20261128",
       "stars": 5,
@@ -81,7 +186,9 @@
       "variation": "220V",
       "date_line": "12/02 · 220V",
       "comment": "O painel digital touch tem funções pré-programadas para carne, arroz, feijão e sopa. Muito intuitiva de usar.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-122-w3-c3-1.webp"
+      ]
     },
     {
       "name": "C**a P**o",
@@ -91,7 +198,9 @@
       "variation": "110V (127V)",
       "date_line": "10/02 · 110V (127V)",
       "comment": "Capacidade de 5 litros é perfeita para cozinhar para a família inteira. A cuba antiaderente limpa com muita facilidade.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-122-w3-c4-1.webp"
+      ]
     },
     {
       "name": "D**o M**s",

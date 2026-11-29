@@ -162,14 +162,53 @@
       "date_line": "18/11 · Rosa Chiclete"
     },
     {
+      "name": "L**a F**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_44.jpg",
+      "stars": 4,
+      "date": "29/10",
+      "variation": "Preto Grafite",
+      "date_line": "29/10 · Preto Grafite",
+      "comment": "O patinete em si é muito bom, apesar de só ter 3 níveis de altura do guidão, o 4 nivel não existe, vc puxa no máximo, que fica melhor pra guiar, mas com um tempo o guidão desce para o nível 3, mas meu filho adorou. A bateria dura bastante. Obs. No anúncio está com bluetooth, na descrição não. E no manual com bluetooth. Mas ele nao tem de fato.",
+      "photos": [
+        "../img/reviews/review-126-b2-c1-1.webp",
+        "../img/reviews/review-126-b2-c1-2.webp"
+      ]
+    },
+    {
+      "name": "R**a A**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_48.jpg",
+      "stars": 5,
+      "date": "26/10",
+      "variation": "Preto Grafite",
+      "date_line": "26/10 · Preto Grafite",
+      "comment": "Como está na descrição do anúncio.",
+      "photos": [
+        "../img/reviews/review-126-b2-c2-1.webp"
+      ]
+    },
+    {
+      "name": "V**a D**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_52.jpg",
+      "stars": 5,
+      "date": "23/10",
+      "variation": "Preto Grafite",
+      "date_line": "23/10 · Preto Grafite",
+      "comment": "Ótimo e muito veloz.",
+      "photos": [
+        "../img/reviews/review-126-b2-c3-1.webp"
+      ]
+    },
+    {
       "name": "B**a O**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_8.jpg?v=20261128",
       "stars": 5,
       "date": "17/11",
-      "variation": "Azul Turbo",
+      "variation": "Rosa Chiclete",
       "comment": "Chegou super rápido, bem embalado, idêntico ao anúncio, já veio com carga pra testar e tudo funcionando perfeitamente. Meu filho amou e eu super recomendo.",
-      "photos": [],
-      "date_line": "17/11 · Azul Turbo"
+      "photos": [
+        "../img/reviews/review-126-rm03-1.jpg"
+      ],
+      "date_line": "17/11 · Rosa Chiclete"
     },
     {
       "name": "G**a C**o",

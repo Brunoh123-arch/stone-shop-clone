@@ -57,6 +57,160 @@
   "reviews_avg": "4.9",
   "reviews": [
     {
+      "name": "L**e S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_22.jpg?v=20261128",
+      "stars": 5,
+      "date": "05/11",
+      "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "date_line": "05/11 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "comment": "A cadeiras de praia é linda, super resistente e muito confortávei. Um produto de excelente qualidade, comprei logo duas cadeiras e estou super satisfeita. Amei e recomendo!.",
+      "photos": [
+        "../img/reviews/review-17-b2-c1-1.webp",
+        "../img/reviews/review-17-b2-c1-2.webp"
+      ]
+    },
+    {
+      "name": "R**e M**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_24.jpg?v=20261128",
+      "stars": 5,
+      "date": "02/11",
+      "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "date_line": "02/11 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "comment": "Em alumínio e acabamento em plástico. Tudo no lugar!!!! realmente não é tão confortável mas é muito leve, prática para transportar, não ocupa muito espaço. É de grande serventia para levar para praias, praças e outros locais que se achem necessários!!!.",
+      "photos": [
+        "../img/reviews/review-17-b2-c2-1.webp",
+        "../img/reviews/review-17-b2-c2-2.webp"
+      ]
+    },
+    {
+      "name": "M**e F**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_26.jpg?v=20261128",
+      "stars": 4,
+      "date": "30/10",
+      "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "date_line": "30/10 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "comment": "A cadeira é bem pequena e veio com alguns detalhes de arranhado e sujeira mas isso não me incomodou muito, é um pouco desconfortável nas costas por ser baixa, só 72cm de altura mas pelo preço compensa de mais! é durável e leve, se vc for ficar só a metade do dia na praia tá ótimo, se vc é do tipo que passa o dia todo é melhor investir em uma cadeira maior e com mais posições.",
+      "photos": [
+        "../img/reviews/review-17-b2-c3-1.webp",
+        "../img/reviews/review-17-b2-c3-2.webp"
+      ]
+    },
+    {
+      "name": "B**o N**s",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg?v=20261128",
+      "stars": 4,
+      "date": "27/10",
+      "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "date_line": "27/10 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "comment": "O produto é bom, só que, como dizia na descrição, a cadeira alta de praia, achei que o encosto seria mais alto. Confortável e leve para a praia.",
+      "photos": [
+        "../img/reviews/review-17-b2-c4-1.webp"
+      ]
+    },
+    {
+      "name": "A**e B**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_29.jpg?v=20261128",
+      "stars": 5,
+      "date": "24/10",
+      "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "date_line": "24/10 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "comment": "Pontos positivos: compacta, muito leve, boa altura do chão e largura adequada;. Pontos negativos: base de encosto pequena e incomoda um pouco. Apesar do encosto, a cadeira é muito boa e vale o custo benefício. O objetivo é ter uma cadeira boa e prática!.",
+      "photos": [
+        "../img/reviews/review-17-b2-c5-1.webp",
+        "../img/reviews/review-17-b2-c5-2.webp"
+      ]
+    },
+    {
+      "name": "P**e C**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_31.jpg?v=20261128",
+      "stars": 5,
+      "date": "24/11",
+      "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "date_line": "24/11 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "comment": "Compra excelente, são pequenas, mas confortáveis e lindas como o rapaz 😍.",
+      "photos": [
+        "../img/reviews/review-17-b2-c6-1.webp",
+        "../img/reviews/review-17-b2-c6-2.webp"
+      ]
+    },
+    {
+      "name": "M**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_33.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "date_line": "21/11 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "comment": "Excelente, adorei, quero comprar outra.",
+      "photos": [
+        "../img/reviews/review-17-b2-c7-1.webp",
+        "../img/reviews/review-17-b2-c7-2.webp"
+      ]
+    },
+    {
+      "name": "R**o O**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_161.jpg?v=20261128",
+      "stars": 5,
+      "date": "18/11",
+      "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "date_line": "18/11 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "comment": "Num primeiro momento achei que não daria certo porque a cadeira é bem leve, mas ela tem um acabamento incrível, é muito resistente, tem um lindo design e realmente é bem leve. Ficou linda na minha sala e fácil de levar no carro. Indico!.",
+      "photos": [
+        "../img/reviews/review-17-b2-c8-1.webp",
+        "../img/reviews/review-17-b2-c8-2.webp"
+      ]
+    },
+    {
+      "name": "J**a O**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_36.jpg?v=20261128",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "date_line": "15/11 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "comment": "Ótima recomendo muito.",
+      "photos": [
+        "../img/reviews/review-17-b2-c9-1.webp",
+        "../img/reviews/review-17-b2-c9-2.webp"
+      ]
+    },
+    {
+      "name": "F**a L**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_38.jpg?v=20261128",
+      "stars": 4,
+      "date": "12/11",
+      "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "date_line": "12/11 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "comment": "Cadeira normal não é mais alta que as comuns só é alumínio e bem fininho. Acredito que bom uso é máximo 85 quilos pra ela não se entortar toda.",
+      "photos": [
+        "../img/reviews/review-17-b2-c10-1.webp",
+        "../img/reviews/review-17-b2-c10-2.webp"
+      ]
+    },
+    {
+      "name": "B**a R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_40.jpg?v=20261128",
+      "stars": 5,
+      "date": "09/11",
+      "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "date_line": "09/11 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "comment": "A espreguiçadeira é super leve, quase não pesa nada. É de tamanho médio, mas resistente. (pessoa sentada de 1,83m) confortável para transportar e bonita.",
+      "photos": [
+        "../img/reviews/review-17-b2-c11-1.webp"
+      ]
+    },
+    {
+      "name": "G**l M**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_196.jpg?v=20261128",
+      "stars": 5,
+      "date": "06/11",
+      "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "date_line": "06/11 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
+      "comment": "Entrega super rápida! chegou muito bem embalada. Produto bonito, confortável e leve. Indicamos. Detalhe: veio com alguns arranhõezinhos no pé de apoio.",
+      "photos": [
+        "../img/reviews/review-17-b2-c12-1.webp",
+        "../img/reviews/review-17-b2-c12-2.webp"
+      ]
+    },
+    {
       "name": "V**a L**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg?v=20261128",
       "stars": 4,
@@ -65,21 +219,18 @@
       "date_line": "15/02 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
       "comment": "Essas 6 cadeiras da Mor são simplesmente perfeitas! O material é resistente, fácil de carregar até a praia e super confortáveis. As cores sortidas vieram lindas. Chegou tudo certinho!",
       "photos": [
-        "../img/posters-praia/poster-cadeiras_mor_aluminio.jpg",
-        "../img/posters-praia/poster-cadeiras_mor_cores.jpg"
+        "../img/reviews/review-17-w3-c1-1.webp"
       ]
     },
     {
       "name": "F**o P**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_161.jpg?v=20261128",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_198.jpg?v=20261128",
       "stars": 5,
       "date": "14/02",
       "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
       "date_line": "14/02 · Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
       "comment": "Muito confortáveis e resistentes! Tenho 95kg e a cadeira não estala nem entorta. O tecido é reforçado e as cores vieram bem vivas.",
-      "photos": [
-        "../img/posters-praia/poster-cadeiras_mor_reclinavel.jpg"
-      ]
+      "photos": []
     },
     {
       "name": "C**a P**o",
@@ -93,7 +244,7 @@
     },
     {
       "name": "I**r D**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_196.jpg?v=20261128",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_199.jpg?v=20261128",
       "stars": 5,
       "date": "11/02",
       "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
@@ -133,7 +284,7 @@
     },
     {
       "name": "M**l G**o",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg?v=20261128",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_200.jpg?v=20261128",
       "stars": 4,
       "date": "05/02",
       "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
@@ -153,7 +304,7 @@
     },
     {
       "name": "Y**r S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_198.jpg?v=20261128",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_203.jpg?v=20261128",
       "stars": 5,
       "date": "02/02",
       "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
@@ -173,7 +324,7 @@
     },
     {
       "name": "D**o M**s",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_199.jpg?v=20261128",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_204.jpg?v=20261128",
       "stars": 5,
       "date": "29/01",
       "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",
@@ -193,7 +344,7 @@
     },
     {
       "name": "R**o S**a",
-      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_200.jpg?v=20261128",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_205.jpg?v=20261128",
       "stars": 5,
       "date": "26/01",
       "variation": "Cores Sortidas Vibrantes (Kit 6 Cadeiras)",

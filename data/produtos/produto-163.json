@@ -150,6 +150,31 @@
       ]
     },
     {
+      "name": "M**e F**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_72.jpg",
+      "stars": 5,
+      "date": "26/10",
+      "variation": "Aço Inox Polido (74 Peças)",
+      "date_line": "26/10 · Aço Inox Polido (74 Peças)",
+      "comment": "São lindos e de boa qualidade.",
+      "photos": [
+        "../img/reviews/review-163-b2-c1-1.webp"
+      ]
+    },
+    {
+      "name": "C**e O**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
+      "stars": 5,
+      "date": "23/10",
+      "variation": "Aço Inox Polido (74 Peças)",
+      "date_line": "23/10 · Aço Inox Polido (74 Peças)",
+      "comment": "Produto excelente, atendeu minhas expectativas, chegou rápido e foi o melhor custo e benefícios que fiz.",
+      "photos": [
+        "../img/reviews/review-163-b2-c2-1.webp",
+        "../img/reviews/review-163-b2-c2-2.webp"
+      ]
+    },
+    {
       "name": "T**a R**s",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_35.jpg?v=20261128",
       "stars": 5,
@@ -157,7 +182,9 @@
       "variation": "Aço Inox Polido (74 Peças)",
       "date_line": "23/11 · Aço Inox Polido (74 Peças)",
       "comment": "São lindos. Super recomendo.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-163-w3-c6-1.webp"
+      ]
     },
     {
       "name": "G**a N**s",
@@ -167,7 +194,9 @@
       "variation": "Aço Inox Polido (74 Peças)",
       "date_line": "22/11 · Aço Inox Polido (74 Peças)",
       "comment": "Ok, achei um pouco simples, mas bonitos.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-163-w3-c7-1.webp"
+      ]
     },
     {
       "name": "K**a L**a",
@@ -177,7 +206,9 @@
       "variation": "Aço Inox Polido (74 Peças)",
       "date_line": "21/11 · Aço Inox Polido (74 Peças)",
       "comment": "Finos, bom fio da faca. Era o que eu esperava, excelente relação custo-benefício.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-163-w3-c8-1.webp"
+      ]
     },
     {
       "name": "S**a P**a",

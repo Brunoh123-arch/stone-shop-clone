@@ -177,6 +177,32 @@
       ]
     },
     {
+      "name": "P**e C**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_13.jpg",
+      "stars": 5,
+      "date": "23/10",
+      "variation": "Bambu Natural 72 Litros c/ Tampa",
+      "date_line": "23/10 · Bambu Natural 72 Litros c/ Tampa",
+      "comment": "Recebi e amei demais,ocupa pouco espaço e cabe muita roupa,super indico.",
+      "photos": [
+        "../img/reviews/review-166-b2-c1-1.webp",
+        "../img/reviews/review-166-b2-c1-2.webp"
+      ]
+    },
+    {
+      "name": "M**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_18.jpg",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Bambu Natural 72 Litros c/ Tampa",
+      "date_line": "23/11 · Bambu Natural 72 Litros c/ Tampa",
+      "comment": "Lindo e fácil de montar! soltou uma alça mas sem problemas. Dá pra consertar.",
+      "photos": [
+        "../img/reviews/review-166-b2-c2-1.webp",
+        "../img/reviews/review-166-b2-c2-2.webp"
+      ]
+    },
+    {
       "name": "K**a L**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_58.jpg?v=20261128",
       "stars": 5,
@@ -184,7 +210,9 @@
       "variation": "Bambu Natural 72 Litros c/ Tampa",
       "date_line": "21/11 · Bambu Natural 72 Litros c/ Tampa",
       "comment": "Perfeito ! lindo ! grande ! vale muito a pena.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-166-w3-c1-1.webp"
+      ]
     },
     {
       "name": "S**a P**a",

@@ -153,6 +153,58 @@
       ]
     },
     {
+      "name": "I**a C**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_31.jpg",
+      "stars": 5,
+      "date": "22/11",
+      "variation": "Preto, 110V",
+      "date_line": "22/11 · Preto, 110V",
+      "comment": "Eu estou simplesmente apaixonada,valeu cada centavo 🫶🏻.",
+      "photos": [
+        "../img/reviews/review-136-b2-c1-1.webp",
+        "../img/reviews/review-136-b2-c1-2.webp"
+      ]
+    },
+    {
+      "name": "L**e S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_35.jpg",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Preto, 110V",
+      "date_line": "19/11 · Preto, 110V",
+      "comment": "O produto veio direitinho veio os três, funciona direitinho potência boa, eu escolhi o volts errado infelizmente tive que optar por um adaptador. Só não estou mostrando o liquidificador por ele está na minha mãe, mas funciona perfeitamente.",
+      "photos": [
+        "../img/reviews/review-136-b2-c2-1.webp",
+        "../img/reviews/review-136-b2-c2-2.webp"
+      ]
+    },
+    {
+      "name": "R**e M**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_39.jpg",
+      "stars": 5,
+      "date": "16/11",
+      "variation": "Preto, 110V",
+      "date_line": "16/11 · Preto, 110V",
+      "comment": "Boa tarde venho td certinho deus abençoe.",
+      "photos": [
+        "../img/reviews/review-136-b2-c3-1.webp",
+        "../img/reviews/review-136-b2-c3-2.webp"
+      ]
+    },
+    {
+      "name": "T**o B**s",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_6.jpg",
+      "stars": 5,
+      "date": "13/11",
+      "variation": "Preto, 110V",
+      "date_line": "13/11 · Preto, 110V",
+      "comment": "Meu deus realizada sabe, estou comprando meu enxoval aos poucos estou realizada produtos todos de alta qualidade muito bom, lindo nada quebrado tudo perfeito amei, irei indicar para minha amiga que também esta montando seu enxoval.",
+      "photos": [
+        "../img/reviews/review-136-b2-c4-1.webp",
+        "../img/reviews/review-136-b2-c4-2.webp"
+      ]
+    },
+    {
       "name": "R**a L**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_51.jpg?v=20261128",
       "stars": 5,
@@ -160,7 +212,9 @@
       "variation": "Preto",
       "date_line": "21/11 · Preto",
       "comment": "Perfeito! Os batedores em aço cromado são bem firmes e a função turbo dá conta fácil de clara em neve.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-136-w3-c1-1.webp"
+      ]
     },
     {
       "name": "T**s G**s",
