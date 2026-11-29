@@ -72,7 +72,7 @@
 
 @font-face {
   font-family: 'TTDetalhesOnly';
-  src: url('../fonts/tt-pro-400.ttf') format('woff2'), url('../fonts/tt-pro-400.ttf') format('truetype');
+  src: url('../fonts/tt-pro-400.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -1665,6 +1665,14 @@
   color: #ea7b96 !important;
   flex-shrink: 0 !important;
   line-height: 1 !important;
+}
+
+/* Performance Mobile 60/120fps: adia layout/paint de blocos abaixo da dobra sem alterar 1px visual */
+.reviews-section,
+.description-section,
+.related-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
 }
 
 

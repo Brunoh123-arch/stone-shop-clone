@@ -1,12 +1,23 @@
 const fs = require('fs');
 const path = require('path');
 const produtosRegistry = require('../../data/produtos/index');
-const { getOfficialProduct } = require('./store-state');
+const { getOfficialProduct, getAllProductOverrides } = require('./store-state');
 
-const ASSET_VERSION = '20261128_tt_oficial_1to1_v50';
+const ASSET_VERSION = '20261129_tt_oficial_1to1_v52';
 const TEMPLATE_PATH = path.join(__dirname, '..', '..', 'templates', 'produto-modelo.html');
 
 let cachedTemplate = null;
+const renderedHtmlCache = new Map();
+
+function lazyfyHtmlImages(htmlStr) {
+  if (!htmlStr) return '';
+  return String(htmlStr).replace(/<img\b([^>]*)>/gi, (match, attrs) => {
+    let out = attrs;
+    if (!/\bloading\s*=/i.test(out)) out += ' loading="lazy"';
+    if (!/\bdecoding\s*=/i.test(out)) out += ' decoding="async"';
+    return `<img${out}>`;
+  });
+}
 
 function getTemplate() {
   if (process.env.NODE_ENV === 'production' && cachedTemplate) {
@@ -41,9 +52,6 @@ function renderSliderImgs(imgs, fallbackAlt) {
     const alt = escapeHtml(img.alt || `${fallbackAlt} - ${i + 1}`);
     if (i === 0) {
       return `<img alt="${alt}" class="slider-img" decoding="sync" fetchpriority="high" loading="eager" onerror="this.style.display='none'" src="${src}"/>`;
-    }
-    if (i === 1) {
-      return `<img alt="${alt}" class="slider-img" decoding="async" fetchpriority="low" loading="eager" onerror="this.style.display='none'" src="${src}"/>`;
     }
     return `<img alt="${alt}" class="slider-img" decoding="async" fetchpriority="low" loading="lazy" onerror="this.style.display='none'" src="${src}"/>`;
   }).join('\n        ');
@@ -237,7 +245,7 @@ function renderRelated(related) {
 function renderExtraScripts(extraScripts) {
   if (!Array.isArray(extraScripts) || extraScripts.length === 0) return '';
   return extraScripts
-    .map((src) => `<script src="${escapeHtml(src)}?v=${ASSET_VERSION}"></script>`)
+    .map((src) => `<script defer="" src="${escapeHtml(src)}?v=${ASSET_VERSION}"></script>`)
     .join('\n');
 }
 
@@ -415,8 +423,8 @@ function renderProdutoFromData(data, options = {}) {
     '{{REVIEWS_CARDS_HTML}}': renderReviews(data.reviews),
     '{{DETAILS_HTML}}': renderDetails(data.details),
     '{{VIDEO_HTML}}': renderVideo(data.video),
-    '{{SIZE_GUIDE_HTML}}': data.size_guide_html || '',
-    '{{DESCRIPTION_HTML}}': data.description_html || '',
+    '{{SIZE_GUIDE_HTML}}': lazyfyHtmlImages(data.size_guide_html || ''),
+    '{{DESCRIPTION_HTML}}': lazyfyHtmlImages(data.description_html || ''),
     '{{RELATED_HTML}}': renderRelated(data.related),
     '{{PRODUTO_ATUAL_JSON}}': safeJson,
     '{{PRODUTO_CRIADORES_JSON}}': safeCreatorsJson,
@@ -438,8 +446,19 @@ function renderProdutoFromData(data, options = {}) {
 }
 
 function renderProdutoHtml(id) {
+  const key = String(id || '').replace(/[^0-9]/g, '');
+  const ov = getAllProductOverrides()[key];
+  const cacheKey = `${key}:${(ov && ov.updatedAt) || '0'}`;
+  if (process.env.NODE_ENV === 'production' && renderedHtmlCache.has(cacheKey)) {
+    return renderedHtmlCache.get(cacheKey);
+  }
   const data = getProductData(id);
-  return renderProdutoFromData(data);
+  const res = renderProdutoFromData(data);
+  if (process.env.NODE_ENV === 'production' && res && res.status === 200) {
+    if (renderedHtmlCache.size > 200) renderedHtmlCache.clear();
+    renderedHtmlCache.set(cacheKey, res);
+  }
+  return res;
 }
 
 module.exports = {

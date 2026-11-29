@@ -3,6 +3,7 @@ const path = require('path');
 const { recordTrafficHit } = require('./_lib/store-state');
 
 let _cachedIndexHtml = null;
+let _cachedSubirAdsHtml = null;
 let _versionsBundle = null;
 
 function getStoneFallback() {
@@ -141,9 +142,14 @@ module.exports = async function handler(req, res) {
       }
 
       if (slug === 'subir-ads') {
+        if (process.env.NODE_ENV === 'production' && _cachedSubirAdsHtml) {
+          return res.status(200).send(_cachedSubirAdsHtml);
+        }
         const subirAdsPath = path.join(__dirname, '..', 'subir-ads.html');
         if (fs.existsSync(subirAdsPath)) {
-          return res.status(200).send(fs.readFileSync(subirAdsPath, 'utf8'));
+          const adsHtml = fs.readFileSync(subirAdsPath, 'utf8');
+          if (process.env.NODE_ENV === 'production') _cachedSubirAdsHtml = adsHtml;
+          return res.status(200).send(adsHtml);
         }
       }
 
