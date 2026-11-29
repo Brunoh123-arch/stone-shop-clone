@@ -4,6 +4,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { setProductOverride, getAllProductOverrides } = require('./_lib/store-state');
 const { getAllPixels, getPublicPixels, savePixels, hasKvConfigured } = require('./_lib/pixels-store');
+const { loadCloudState, saveCloudStatePatch, hasBlobConfigured } = require('./_lib/cloud-state');
 
 let configStore = {
   pix_mode: "gateway",
@@ -75,10 +76,18 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // 1. Salvar override individual de produto (preço, bump, ativo) NO SERVIDOR!
+    // 1. Salvar override individual de produto (preço, bump, ativo) NO SERVIDOR + NUVEM!
     if (body.action === "save_product_override" && body.productId) {
+      await loadCloudState(false);
       const saved = setProductOverride(body.productId, body.patch || {});
-      return res.status(200).json({ success: true, override: saved, overrides: getAllProductOverrides() });
+      const allOv = getAllProductOverrides();
+      const cloudRes = await saveCloudStatePatch({ productOverrides: allOv });
+      return res.status(200).json({
+        success: true,
+        override: saved,
+        overrides: allOv,
+        persisted_cloud: Boolean(cloudRes && cloudRes.persisted),
+      });
     }
 
     // 2. Upload direto via servidor para a Catbox com trava SHA-256 por Produto (sem bloqueio CORS!)
@@ -153,20 +162,32 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ success: true, lock: lockEntry });
     }
 
+    await loadCloudState(false);
     configStore = {
       ...configStore,
       ...body,
       atualizado_em: new Date().toISOString()
     };
-    return res.status(200).json({ success: true, config: configStore, overrides: getAllProductOverrides() });
+    const cloudRes = await saveCloudStatePatch({ config: configStore });
+    return res.status(200).json({
+      success: true,
+      config: configStore,
+      overrides: getAllProductOverrides(),
+      persisted_cloud: Boolean(cloudRes && cloudRes.persisted),
+    });
   }
 
+  const cloud = await loadCloudState(false);
+  if (cloud && cloud.config && typeof cloud.config === "object") {
+    configStore = { ...configStore, ...cloud.config };
+  }
   const pixels = await getAllPixels();
   return res.status(200).json({
     success: true,
     config: configStore,
     pixels,
     has_kv: hasKvConfigured(),
+    has_cloud: hasBlobConfigured(),
     overrides: getAllProductOverrides(),
   });
 };

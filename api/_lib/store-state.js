@@ -6,6 +6,7 @@
  *  3. Cálculo / Validação Server-Side de Preço Oficial a partir de data/produtos/index.js
  */
 const produtosRegistry = require('../../data/produtos/index');
+const { getCachedCloudStateSync } = require('./cloud-state');
 
 const state = global.__STONE_SERVER_STATE__ || {
   productOverrides: {},
@@ -16,13 +17,21 @@ const state = global.__STONE_SERVER_STATE__ || {
 if (!Array.isArray(state.trafficEvents)) state.trafficEvents = [];
 global.__STONE_SERVER_STATE__ = state;
 
+function getEffectiveOverrides() {
+  const cloud = getCachedCloudStateSync();
+  if (cloud && cloud.productOverrides && typeof cloud.productOverrides === 'object') {
+    return Object.assign({}, cloud.productOverrides, state.productOverrides);
+  }
+  return state.productOverrides;
+}
+
 function getOfficialProduct(id) {
   const key = String(id || '').replace(/[^0-9]/g, '');
   if (!key || !produtosRegistry[key]) return null;
   try {
     const base = produtosRegistry[key]();
     if (!base || base.redirect) return base;
-    const ov = state.productOverrides[key];
+    const ov = getEffectiveOverrides()[key];
     if (!ov) return base;
 
     const merged = JSON.parse(JSON.stringify(base));
@@ -69,7 +78,7 @@ function setProductOverride(id, patch) {
 }
 
 function getAllProductOverrides() {
-  return state.productOverrides;
+  return getEffectiveOverrides();
 }
 
 /**

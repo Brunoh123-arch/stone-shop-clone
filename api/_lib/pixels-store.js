@@ -9,6 +9,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { hasBlobConfigured, loadCloudState, saveCloudStatePatch, getCachedCloudStateSync, getCloudVersionSync } = require('./cloud-state');
 
 const PIXELS_FILE = path.join(__dirname, '..', '..', 'data', 'pixels.json');
 const KV_KEY = 'stoneshop:tiktok_pixels_v1';
@@ -91,7 +92,7 @@ function loadFallbackPixels() {
 }
 
 function hasKvConfigured() {
-  return Boolean(process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN);
+  return Boolean(hasBlobConfigured() || (process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN));
 }
 
 async function kvGetPixels() {
@@ -131,6 +132,14 @@ async function kvSetPixels(pixels) {
 }
 
 function getPixelsSync() {
+  const cloud = getCachedCloudStateSync();
+  if (cloud && Array.isArray(cloud.pixels) && cloud.pixels.length > 0) {
+    const norm = normalizeList(cloud.pixels);
+    if (norm.length > 0) {
+      memState.pixels = norm;
+      return memState.pixels;
+    }
+  }
   if (!Array.isArray(memState.pixels)) {
     memState.pixels = loadFallbackPixels();
   }
@@ -138,7 +147,18 @@ function getPixelsSync() {
 }
 
 async function getAllPixels() {
-  if (!memState.kvLoaded && hasKvConfigured()) {
+  if (hasBlobConfigured()) {
+    const cloud = await loadCloudState(false);
+    if (cloud && Array.isArray(cloud.pixels) && cloud.pixels.length > 0) {
+      const norm = normalizeList(cloud.pixels);
+      if (norm.length > 0) {
+        memState.pixels = norm;
+        memState.updatedAt = cloud.updatedAt || memState.updatedAt;
+        return memState.pixels;
+      }
+    }
+  }
+  if (!memState.kvLoaded && process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN) {
     memState.kvLoaded = true;
     const kvList = await kvGetPixels();
     if (kvList && kvList.length > 0) {
@@ -180,20 +200,26 @@ async function savePixels(list) {
   const norm = normalizeList(list);
   memState.pixels = norm;
   memState.updatedAt = new Date().toISOString();
-  let persistedKv = false;
-  if (hasKvConfigured()) {
-    persistedKv = await kvSetPixels(norm);
+  let persistedCloud = false;
+  if (hasBlobConfigured()) {
+    const res = await saveCloudStatePatch({ pixels: norm });
+    persistedCloud = Boolean(res && res.persisted);
+  } else if (process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN) {
+    persistedCloud = await kvSetPixels(norm);
   }
   return {
     pixels: norm,
-    persisted_kv: persistedKv,
-    persistence_mode: persistedKv ? 'vercel_kv' : (process.env.TIKTOK_PIXELS_JSON ? 'env_and_memory' : 'memory_and_repo'),
+    persisted_kv: persistedCloud,
+    persistence_mode: persistedCloud
+      ? (hasBlobConfigured() ? 'vercel_blob' : 'vercel_kv')
+      : (process.env.TIKTOK_PIXELS_JSON ? 'env_and_memory' : 'memory_and_repo'),
     updatedAt: memState.updatedAt,
   };
 }
 
 function getPixelsVersion() {
-  return memState.updatedAt || '0';
+  const cv = getCloudVersionSync();
+  return `${memState.updatedAt || '0'}:${cv}`;
 }
 
 module.exports = {

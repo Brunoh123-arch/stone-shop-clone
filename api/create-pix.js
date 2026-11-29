@@ -71,6 +71,7 @@ module.exports = async function handler(req, res) {
     }
     const { name, nome, cpf, taxId, email, phone, cellphone, amount, items, tracking } = body || {};
     const { validateServerSideAmount, registerPixOrder } = require('./_lib/store-state');
+    try { await require('./_lib/cloud-state').loadCloudState(false); } catch (_) {}
 
     // Sanitização e Camuflagem Total (Modo Blindado E-commerce)
     let cleanName = ((name || nome) && String(name || nome).trim().length > 0) ? String(name || nome).trim() : "Cliente Consumidor";

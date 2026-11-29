@@ -2639,7 +2639,9 @@
         }
         const badge = document.getElementById('pxPersistenceBadge');
         if (badge) {
-          badge.textContent = j.has_kv ? '☁️ Persistência KV Ativa' : '⚡ Multi-Pixel Ativo (Env/Memória)';
+          badge.textContent = (j.has_cloud || j.has_kv)
+            ? '☁️ Nuvem Permanente Ativa (Salva Automático)'
+            : '⚡ Multi-Pixel Ativo (Env/Memória)';
         }
         renderPixelsList();
       } catch (_) {}

@@ -13,7 +13,16 @@
     "pipeline": "node pipeline_tiktok_shop.js",
     "studio": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/studio/start-studio.ps1"
   },
-  "keywords": ["ecommerce", "stoneshop", "tiktokshop", "vsl", "clone"],
+  "keywords": [
+    "ecommerce",
+    "stoneshop",
+    "tiktokshop",
+    "vsl",
+    "clone"
+  ],
   "author": "Bruno (CTO Uppi)",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
 }

@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { recordTrafficHit } = require('./_lib/store-state');
+const { loadCloudState } = require('./_lib/cloud-state');
 
 let _cachedIndexHtml = null;
 let _cachedSubirAdsHtml = null;
@@ -153,9 +154,10 @@ module.exports = async function handler(req, res) {
         }
       }
 
-      // Modelo Único Permanente para produto-<id>
+      // Modelo Único Permanente para produto-<id> (sincronizado com estado em nuvem do /admin)
       const prodMatch = slug.match(/^produto-(\d+)$/i);
       if (prodMatch) {
+        try { await loadCloudState(false); } catch (_) {}
         const { renderProdutoHtml } = require('./_lib/render-produto');
         const rendered = renderProdutoHtml(prodMatch[1]);
         if (rendered.status === 302 && rendered.redirect) {
