@@ -96,7 +96,9 @@
       "variation": "Preto",
       "date_line": "10/02 · Preto",
       "comment": "Adorei! Dá um clima mágico e aconchegante para as festas de fim de ano. Recomendo muito!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-111-w3-c1-1.webp"
+      ]
     },
     {
       "name": "R**n O**a",
@@ -106,7 +108,9 @@
       "variation": "Preto",
       "date_line": "08/02 · Preto",
       "comment": "Excelente custo benefício. Transforma a decoração de Natal sem trabalho.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-111-w3-c2-1.webp"
+      ]
     },
     {
       "name": "K**a L**a",
@@ -116,7 +120,9 @@
       "variation": "Preto",
       "date_line": "07/02 · Preto",
       "comment": "Melhor custo-benefício que já vi no TikTok Shop! Podem comprar sem medo nenhum, qualidade premium total.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-111-w3-c3-1.webp"
+      ]
     },
     {
       "name": "M**s P**a",
@@ -126,7 +132,9 @@
       "variation": "Preto",
       "date_line": "05/02 · Preto",
       "comment": "Chegou em 2 dias aqui em casa! Acabamento impecável, muito bonito e resistente. Recomendo demais!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-111-w3-c4-1.webp"
+      ]
     },
     {
       "name": "V**a F**a",
@@ -136,7 +144,10 @@
       "variation": "Preto",
       "date_line": "04/02 · Preto",
       "comment": "Produto espetacular! Chegou muito rápido e super bem embalado pela Stone Shop. Superou minhas expectativas!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-111-w3-c5-1.webp",
+        "../img/reviews/review-111-w3-c5-2.webp"
+      ]
     },
     {
       "name": "C**o L**a",
@@ -146,7 +157,10 @@
       "variation": "Preto",
       "date_line": "02/02 · Preto",
       "comment": "Entrega relâmpago! Produto 100% original, acabamento impecável de altíssima qualidade. Recomendo de olhos fechados.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-111-w3-c7-1.webp",
+        "../img/reviews/review-111-w3-c7-2.webp"
+      ]
     },
     {
       "name": "N**a R**o",
@@ -156,7 +170,10 @@
       "variation": "Preto",
       "date_line": "01/02 · Preto",
       "comment": "Comprei por indicação e me surpreendi positivamente. Vale cada centavo investido. Loja muito ágil e atenciosa!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-111-w3-c8-1.webp",
+        "../img/reviews/review-111-w3-c8-2.webp"
+      ]
     },
     {
       "name": "L**z V**a",
@@ -166,7 +183,9 @@
       "variation": "Preto",
       "date_line": "29/01 · Preto",
       "comment": "Simplesmente perfeito! Qualidade absurda, material resistente e funciona perfeitamente. Nota 10!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-111-w3-c9-1.webp"
+      ]
     },
     {
       "name": "A**e M**s",
@@ -176,7 +195,10 @@
       "variation": "Preto",
       "date_line": "28/01 · Preto",
       "comment": "Estou apaixonada! Chegou antes do prazo combinado. Já testei tudo e funciona uma maravilha. Comprarei de novo!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-111-w3-c11-1.webp",
+        "../img/reviews/review-111-w3-c11-2.webp"
+      ]
     },
     {
       "name": "R**l M**t",
@@ -186,6 +208,66 @@
       "variation": "Preto",
       "date_line": "26/01 · Preto",
       "comment": "Muito satisfeito com a compra! Atendimento excelente da loja e o produto veio impecável e lacrado de fábrica.",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_215.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Preto",
+      "date_line": "25/11 · Preto",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/avatars-smartwatch/creator-135-brcamarg0.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Preto",
+      "date_line": "23/11 · Preto",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_219.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Preto",
+      "date_line": "21/11 · Preto",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/avatars-smartwatch/creator-135-nicolas.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Preto",
+      "date_line": "19/11 · Preto",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_220.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Preto",
+      "date_line": "17/11 · Preto",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
+      "photos": []
+    },
+    {
+      "name": "D**o C**a",
+      "avatar": "../img/avatars-lote1/creator-157-c7.jpg?v=20261128",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "Preto",
+      "date_line": "15/11 · Preto",
+      "comment": "Produto top demais, cumpre tudo o que promete. Compraria novamente com certeza!",
       "photos": []
     }
   ],

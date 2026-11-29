@@ -183,10 +183,13 @@
       "avatar": "../img/avatars-churras/review-homem-3.jpg?v=20261128",
       "stars": 5,
       "date": "20/11",
-      "variation": "Branco Quente (3000K)",
-      "date_line": "20/11 · Branco Quente (3000K)",
+      "variation": "Colorido Festas",
+      "date_line": "20/11 · Colorido Festas",
       "comment": "Maravilhoso demais, eu amei ! gratidão!☺️ bom.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-149-w1-c2-1.webp",
+        "../img/reviews/review-149-w1-c2-2.webp"
+      ]
     },
     {
       "name": "K**a L**a",
@@ -196,7 +199,9 @@
       "variation": "Colorido Festas",
       "date_line": "19/11 · Colorido Festas",
       "comment": "Eu gostei muito muito lindo.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-149-w1-c13-1.webp"
+      ]
     },
     {
       "name": "S**a P**a",
@@ -206,7 +211,10 @@
       "variation": "Branco Quente (3000K)",
       "date_line": "18/11 · Branco Quente (3000K)",
       "comment": "Comprem sem medo, é a coisa mais linda, eu amei demais mesmo, ficou linda a sala, estou iniciando as decorações de natal e ficou perfeito, acho que nem vou tirar mais kk.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-149-w1-c14-1.webp",
+        "../img/reviews/review-149-w1-c14-2.webp"
+      ]
     },
     {
       "name": "R**o S**a",

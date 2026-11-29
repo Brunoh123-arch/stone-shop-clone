@@ -121,7 +121,9 @@
       "variation": "Azul 2400 Litros Oficial Mor",
       "date_line": "08/02 · Azul 2400 Litros Oficial Mor",
       "comment": "Produto 100% conforme a descrição! Simples e rápido de montar, a borda sobe sozinha conforme vai enchendo com a mangueira. Não tem ferragens para machucar, material firme e seguro. Entrega expressa nota mil!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-12-w3-c1-1.webp"
+      ]
     },
     {
       "name": "L**a M**s",
@@ -131,7 +133,9 @@
       "variation": "Azul 2400 Litros Oficial Mor",
       "date_line": "07/02 · Azul 2400 Litros Oficial Mor",
       "comment": "Extremamente satisfeito com a compra! Ótimo custo-benefício, loja séria e comprometida. A piscina é espaçosa, material robusto da Mor e as crianças aproveitaram as férias inteiras!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-12-w3-c2-1.webp"
+      ]
     },
     {
       "name": "R**l M**t",
@@ -141,7 +145,9 @@
       "variation": "Azul 2400 Litros Oficial Mor",
       "date_line": "05/02 · Azul 2400 Litros Oficial Mor",
       "comment": "Marca Mor é líder por um motivo: a durabilidade dessa Splash Fun é incomparável. Bem larga, acabamento impecável na válvula de deságue e entrega relâmpago. Adoramos!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-12-w3-c3-1.webp"
+      ]
     },
     {
       "name": "F**a B**a",
@@ -151,7 +157,9 @@
       "variation": "Azul 2400 Litros Oficial Mor",
       "date_line": "04/02 · Azul 2400 Litros Oficial Mor",
       "comment": "Produto espetacular! Chegou muito rápido e super bem embalado pela Stone Shop. Superou minhas expectativas!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-12-w3-c4-1.webp"
+      ]
     },
     {
       "name": "S**o F**o",
@@ -161,7 +169,9 @@
       "variation": "Azul 2400 Litros Oficial Mor",
       "date_line": "02/02 · Azul 2400 Litros Oficial Mor",
       "comment": "Entrega relâmpago! Produto 100% original, acabamento impecável de altíssima qualidade. Recomendo de olhos fechados.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-12-w3-c5-1.webp"
+      ]
     },
     {
       "name": "P**a S**s",
@@ -171,7 +181,9 @@
       "variation": "Azul 2400 Litros Oficial Mor",
       "date_line": "01/02 · Azul 2400 Litros Oficial Mor",
       "comment": "Comprei por indicação e me surpreendi positivamente. Vale cada centavo investido. Loja muito ágil e atenciosa!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-12-w3-c6-1.webp"
+      ]
     },
     {
       "name": "T**g R**s",
@@ -181,7 +193,9 @@
       "variation": "Azul 2400 Litros Oficial Mor",
       "date_line": "29/01 · Azul 2400 Litros Oficial Mor",
       "comment": "Simplesmente perfeito! Qualidade absurda, material resistente e funciona perfeitamente. Nota 10!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-12-w3-c7-1.webp"
+      ]
     },
     {
       "name": "B**z L**a",
@@ -191,7 +205,9 @@
       "variation": "Azul 2400 Litros Oficial Mor",
       "date_line": "28/01 · Azul 2400 Litros Oficial Mor",
       "comment": "Estou apaixonada! Chegou antes do prazo combinado. Já testei tudo e funciona uma maravilha. Comprarei de novo!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-12-w3-c8-1.webp"
+      ]
     },
     {
       "name": "J**n S**a",
@@ -211,6 +227,56 @@
       "variation": "Azul 2400 Litros Oficial Mor",
       "date_line": "25/01 · Azul 2400 Litros Oficial Mor",
       "comment": "Melhor custo-benefício que já vi no TikTok Shop! Podem comprar sem medo nenhum, qualidade premium total.",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_36.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Azul 2400 Litros Oficial Mor",
+      "date_line": "25/11 · Azul 2400 Litros Oficial Mor",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_209.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Azul 2400 Litros Oficial Mor",
+      "date_line": "23/11 · Azul 2400 Litros Oficial Mor",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_38.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Azul 2400 Litros Oficial Mor",
+      "date_line": "21/11 · Azul 2400 Litros Oficial Mor",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_216.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Azul 2400 Litros Oficial Mor",
+      "date_line": "19/11 · Azul 2400 Litros Oficial Mor",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_40.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Azul 2400 Litros Oficial Mor",
+      "date_line": "17/11 · Azul 2400 Litros Oficial Mor",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
       "photos": []
     }
   ],

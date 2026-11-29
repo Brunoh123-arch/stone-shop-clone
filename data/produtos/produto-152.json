@@ -183,7 +183,10 @@
       "variation": "Preto · 256GB / 8GB RAM",
       "date_line": "21/11 · Preto · 256GB / 8GB RAM",
       "comment": "Tudo bem, mas não é dual sim, cuidado com isso.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-152-w1-c7-1.webp",
+        "../img/reviews/review-152-w1-c7-2.webp"
+      ]
     },
     {
       "name": "E**o F**s",
@@ -193,7 +196,10 @@
       "variation": "Cinza · 256GB / 8GB RAM",
       "date_line": "20/11 · Cinza · 256GB / 8GB RAM",
       "comment": "Um ótimo modelo desta marca, bateria de longa duração, ótima câmera, leve. Enfim, recomendo e o preço é acessível para a classe média.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-152-w1-c8-1.webp",
+        "../img/reviews/review-152-w1-c8-2.webp"
+      ]
     },
     {
       "name": "K**a L**a",
@@ -203,7 +209,9 @@
       "variation": "Azul · 128GB / 4GB RAM",
       "date_line": "19/11 · Azul · 128GB / 4GB RAM",
       "comment": "Perfeito, super recomendo! Tela Super AMOLED grande com cores lindas e muito fluido no dia a dia.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-152-w1-c10-1.webp"
+      ]
     },
     {
       "name": "S**a P**a",
@@ -213,7 +221,9 @@
       "variation": "Preto · 128GB / 4GB RAM",
       "date_line": "18/11 · Preto · 128GB / 4GB RAM",
       "comment": "Comprei para o meu pai e fiquei surpreso com a qualidade pelo valor! Câmera muito nítida, rápido e tela bem brilhante.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-152-w1-c11-1.webp"
+      ]
     },
     {
       "name": "R**o S**a",

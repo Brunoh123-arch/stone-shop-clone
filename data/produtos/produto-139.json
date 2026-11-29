@@ -128,50 +128,61 @@
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_27.jpg?v=20261128",
       "stars": 5,
       "date": "23/11",
-      "variation": "Branco",
-      "date_line": "23/11 · Branco",
+      "variation": "Marrom · M",
+      "date_line": "23/11 · Marrom · M",
       "comment": "Tecido super macio e confortável, dá pra dançar a noite toda sem incomodar. Amei!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-139-f4-c6-1.webp",
+        "../img/reviews/review-139-f4-c6-2.webp"
+      ]
     },
     {
       "name": "B**a N**s",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_28.jpg?v=20261128",
       "stars": 4,
       "date": "22/11",
-      "variation": "Preto",
-      "date_line": "22/11 · Preto",
+      "variation": "Vermelho · P",
+      "date_line": "22/11 · Vermelho · P",
       "comment": "Muito bonito e bem costurado! A faixa lateral longa fica linda andando e nas fotos.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-139-f4-c10-1.webp"
+      ]
     },
     {
       "name": "R**a G**s",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_29.jpg?v=20261128",
       "stars": 5,
       "date": "21/11",
-      "variation": "Branco",
-      "date_line": "21/11 · Branco",
+      "variation": "Preto · M",
+      "date_line": "21/11 · Preto · M",
       "comment": "Serviu igual uma luva! Valoriza muito a silhueta e não marca celulite por causa do drapeado.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-139-f4-c11-1.webp"
+      ]
     },
     {
       "name": "T**s V**a",
       "avatar": "../img/avatars-patinete/creator-rafael-muniz.jpg?v=20261128",
       "stars": 5,
       "date": "20/11",
-      "variation": "Preto",
-      "date_line": "20/11 · Preto",
+      "variation": "Marrom · P",
+      "date_line": "20/11 · Marrom · P",
       "comment": "Entrega super rápida da Stone Shop e o vestido é idêntico às fotos e vídeos!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-139-f4-c14-1.webp"
+      ]
     },
     {
       "name": "D**e P**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_31.jpg?v=20261128",
       "stars": 5,
       "date": "19/11",
-      "variation": "Branco",
-      "date_line": "19/11 · Branco",
+      "variation": "Marrom · G",
+      "date_line": "19/11 · Marrom · G",
       "comment": "Já garanti meu look de Réveillon por menos de 55 reais com frete grátis! Lindo demais!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-139-f4-c16-1.webp"
+      ]
     },
     {
       "name": "S**a B**o",

@@ -15,3 +15,5 @@ brain_test/
 .superpowers/
 __pycache__/
 *.pyc
+
+.vercel

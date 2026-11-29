@@ -173,7 +173,11 @@
       "variation": "Cinza",
       "date_line": "21/11 · Cinza",
       "comment": "Muito bom recomendo a compra.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-160-w2-c1-1.webp",
+        "../img/reviews/review-160-w2-c2-1.webp",
+        "../img/reviews/review-160-w2-c7-1.webp"
+      ]
     },
     {
       "name": "S**a P**a",
@@ -183,7 +187,9 @@
       "variation": "Laranja",
       "date_line": "20/11 · Laranja",
       "comment": "Amamos muito, já passeamos bastante. O produto é muito bom.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-160-w2-c3-1.webp"
+      ]
     },
     {
       "name": "D**a C**a",
@@ -193,7 +199,9 @@
       "variation": "Vermelho",
       "date_line": "19/11 · Vermelho",
       "comment": "Muito bacana o carro a única coisa é o volume da música que não consigo baixar e é muito alto !.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-160-w2-c4-1.webp"
+      ]
     },
     {
       "name": "N**a G**s",
@@ -203,7 +211,9 @@
       "variation": "Rosa",
       "date_line": "18/11 · Rosa",
       "comment": "Vale muito a pena. Entrega rápida, montagem fácil. Design moderno , bem espaçoso.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-160-w2-c5-1.webp"
+      ]
     },
     {
       "name": "V**a O**a",
@@ -213,7 +223,9 @@
       "variation": "Vermelho",
       "date_line": "17/11 · Vermelho",
       "comment": "Presente de Natal antecipado pro meu filho e ele simplesmente não quer sair do jipe! Bateria 12V muito forte e o controle remoto responde na hora.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-160-w2-c8-1.webp"
+      ]
     },
     {
       "name": "I**s R**a",
@@ -223,7 +235,9 @@
       "variation": "Rosa",
       "date_line": "16/11 · Rosa",
       "comment": "Comprei o rosa pra minha filha de 3 anos e foi a melhor compra do ano! Os faróis de LED são lindos e a montagem foi super tranquila.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-160-w2-c9-1.webp"
+      ]
     },
     {
       "name": "E**e S**s",

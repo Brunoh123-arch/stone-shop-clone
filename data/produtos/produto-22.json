@@ -164,7 +164,9 @@
       "variation": "Casal Azul (1,91m x 1,37m - Suporta 300kg)",
       "date_line": "02/02 · Casal Azul (1,91m x 1,37m - Suporta 300kg)",
       "comment": "Entrega relâmpago! Produto 100% original, acabamento impecável de altíssima qualidade. Recomendo de olhos fechados.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-22-w3-c1-1.webp"
+      ]
     },
     {
       "name": "L**a M**s",
@@ -174,7 +176,9 @@
       "variation": "Casal Azul (1,91m x 1,37m - Suporta 300kg)",
       "date_line": "01/02 · Casal Azul (1,91m x 1,37m - Suporta 300kg)",
       "comment": "Comprei por indicação e me surpreendi positivamente. Vale cada centavo investido. Loja muito ágil e atenciosa!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-22-w3-c2-1.webp"
+      ]
     },
     {
       "name": "J**o P**o",
@@ -184,7 +188,9 @@
       "variation": "Casal Azul (1,91m x 1,37m - Suporta 300kg)",
       "date_line": "29/01 · Casal Azul (1,91m x 1,37m - Suporta 300kg)",
       "comment": "Simplesmente perfeito! Qualidade absurda, material resistente e funciona perfeitamente. Nota 10!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-22-w3-c3-1.webp"
+      ]
     },
     {
       "name": "F**a B**a",
@@ -194,7 +200,9 @@
       "variation": "Casal Azul (1,91m x 1,37m - Suporta 300kg)",
       "date_line": "28/01 · Casal Azul (1,91m x 1,37m - Suporta 300kg)",
       "comment": "Estou apaixonada! Chegou antes do prazo combinado. Já testei tudo e funciona uma maravilha. Comprarei de novo!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-22-w3-c4-1.webp"
+      ]
     },
     {
       "name": "C**s E**o",
@@ -204,6 +212,66 @@
       "variation": "Casal Azul (1,91m x 1,37m - Suporta 300kg)",
       "date_line": "26/01 · Casal Azul (1,91m x 1,37m - Suporta 300kg)",
       "comment": "Muito satisfeito com a compra! Atendimento excelente da loja e o produto veio impecável e lacrado de fábrica.",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_26.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Casal + Bomba Manual (1,91m x 1,37m - 300kg)",
+      "date_line": "25/11 · Casal + Bomba Manual (1,91m x 1,37m - 300kg)",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_199.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Casal + Bomba Manual (1,91m x 1,37m - 300kg)",
+      "date_line": "23/11 · Casal + Bomba Manual (1,91m x 1,37m - 300kg)",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_27.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Casal + Bomba Manual (1,91m x 1,37m - 300kg)",
+      "date_line": "21/11 · Casal + Bomba Manual (1,91m x 1,37m - 300kg)",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_200.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Casal + Bomba Manual (1,91m x 1,37m - 300kg)",
+      "date_line": "19/11 · Casal + Bomba Manual (1,91m x 1,37m - 300kg)",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_28.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Casal + Bomba Manual (1,91m x 1,37m - 300kg)",
+      "date_line": "17/11 · Casal + Bomba Manual (1,91m x 1,37m - 300kg)",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
+      "photos": []
+    },
+    {
+      "name": "D**o C**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_203.jpg?v=20261128",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "Casal + Bomba Manual (1,91m x 1,37m - 300kg)",
+      "date_line": "15/11 · Casal + Bomba Manual (1,91m x 1,37m - 300kg)",
+      "comment": "Produto top demais, cumpre tudo o que promete. Compraria novamente com certeza!",
       "photos": []
     }
   ],

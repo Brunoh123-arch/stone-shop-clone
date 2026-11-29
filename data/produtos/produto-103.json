@@ -112,7 +112,10 @@
       "variation": "Vermelho, P",
       "date_line": "10/02 · Vermelho, P",
       "comment": "Qualidade premium, parece vestido de boutique cara de shopping. Amei demais!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-103-w3-c1-1.webp",
+        "../img/reviews/review-103-w3-c1-2.webp"
+      ]
     },
     {
       "name": "A**a N**a",
@@ -122,7 +125,10 @@
       "variation": "Marrom Café, M",
       "date_line": "08/02 · Marrom Café, M",
       "comment": "Lindo, confortável e veste como uma luva. Nota 10!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-103-w3-c2-1.webp",
+        "../img/reviews/review-103-w3-c2-2.webp"
+      ]
     },
     {
       "name": "I**a S**a",
@@ -132,7 +138,10 @@
       "variation": "Verde Militar, G",
       "date_line": "07/02 · Verde Militar, G",
       "comment": "Melhor custo-benefício que já vi no TikTok Shop! Podem comprar sem medo nenhum, qualidade premium total.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-103-w3-c4-1.webp",
+        "../img/reviews/review-103-w3-c4-2.webp"
+      ]
     },
     {
       "name": "B**z L**a",
@@ -142,7 +151,9 @@
       "variation": "Vermelho M",
       "date_line": "05/02 · Vermelho M",
       "comment": "Chegou em 2 dias aqui em casa! Acabamento impecável, muito bonito e resistente. Recomendo demais!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-103-w3-c5-1.webp"
+      ]
     },
     {
       "name": "N**a R**o",
@@ -152,7 +163,9 @@
       "variation": "Marsala Vinho, P",
       "date_line": "04/02 · Marsala Vinho, P",
       "comment": "Produto espetacular! Chegou muito rápido e super bem embalado pela Stone Shop. Superou minhas expectativas!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-103-w3-c6-1.webp"
+      ]
     },
     {
       "name": "T**a L**s",
@@ -162,7 +175,10 @@
       "variation": "Vermelho, M",
       "date_line": "02/02 · Vermelho, M",
       "comment": "Entrega relâmpago! Produto 100% original, acabamento impecável de altíssima qualidade. Recomendo de olhos fechados.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-103-w3-c7-1.webp",
+        "../img/reviews/review-103-w3-c7-2.webp"
+      ]
     },
     {
       "name": "D**a F**s",
@@ -172,7 +188,10 @@
       "variation": "Marrom Café, G",
       "date_line": "01/02 · Marrom Café, G",
       "comment": "Comprei por indicação e me surpreendi positivamente. Vale cada centavo investido. Loja muito ágil e atenciosa!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-103-w3-c8-1.webp",
+        "../img/reviews/review-103-w3-c8-2.webp"
+      ]
     },
     {
       "name": "E**a S**a",
@@ -182,7 +201,9 @@
       "variation": "Vermelho M",
       "date_line": "29/01 · Vermelho M",
       "comment": "Simplesmente perfeito! Qualidade absurda, material resistente e funciona perfeitamente. Nota 10!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-103-w3-c9-1.webp"
+      ]
     },
     {
       "name": "S**a M**s",
@@ -192,7 +213,10 @@
       "variation": "Verde Militar, P",
       "date_line": "28/01 · Verde Militar, P",
       "comment": "Estou apaixonada! Chegou antes do prazo combinado. Já testei tudo e funciona uma maravilha. Comprarei de novo!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-103-w3-c11-1.webp",
+        "../img/reviews/review-103-w3-c11-2.webp"
+      ]
     },
     {
       "name": "K**a L**a",
@@ -202,6 +226,66 @@
       "variation": "Marsala Vinho, M",
       "date_line": "26/01 · Marsala Vinho, M",
       "comment": "Muito satisfeito com a compra! Atendimento excelente da loja e o produto veio impecável e lacrado de fábrica.",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_7.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Marrom Café · P",
+      "date_line": "25/11 · Marrom Café · P",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_126.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Marrom Café · P",
+      "date_line": "23/11 · Marrom Café · P",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_10.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Marrom Café · P",
+      "date_line": "21/11 · Marrom Café · P",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_132.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Marrom Café · P",
+      "date_line": "19/11 · Marrom Café · P",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_14.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Marrom Café · P",
+      "date_line": "17/11 · Marrom Café · P",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
+      "photos": []
+    },
+    {
+      "name": "D**o C**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_161.jpg?v=20261128",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "Marrom Café · P",
+      "date_line": "15/11 · Marrom Café · P",
+      "comment": "Produto top demais, cumpre tudo o que promete. Compraria novamente com certeza!",
       "photos": []
     }
   ],

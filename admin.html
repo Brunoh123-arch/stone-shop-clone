@@ -2157,7 +2157,7 @@
     }
 
     function copiarLinkTikTokAds(id) {
-      const url = `https://stoneshopclone.vercel.app/produto-${id}?utm_source=tiktok&utm_medium=cpc&utm_campaign=bf_prod${id}&utm_content=criativo_1`;
+      const url = `https://stoneshop-oficial.vercel.app/produto-${id}?utm_source=tiktok&utm_medium=cpc&utm_campaign=bf_prod${id}&utm_content=criativo_1`;
       navigator.clipboard.writeText(url).then(() => {
         showToast(`Link TikTok Ads do Produto #${id} copiado!`, 'success');
       }).catch(() => {
@@ -2596,7 +2596,7 @@
           body: JSON.stringify({
             event: 'InitiateCheckout',
             event_id: 'admin_test_' + Date.now(),
-            page: { url: 'https://stoneshopclone.vercel.app/admin' },
+            page: { url: 'https://stoneshop-oficial.vercel.app/admin' },
             properties: { value: 49.9, currency: 'BRL', content_name: 'Teste Painel Admin Stone Shop' },
           }),
         });

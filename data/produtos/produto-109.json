@@ -96,7 +96,10 @@
       "variation": "Cinza e Roxo",
       "date_line": "10/02 · Cinza e Roxo",
       "comment": "Muito bom mesmo, entrega super rápida da Stone Shop. Recomendo a todas!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-109-f4-c4-1.webp",
+        "../img/reviews/review-109-f4-c4-2.webp"
+      ]
     },
     {
       "name": "A**a N**a",
@@ -106,7 +109,9 @@
       "variation": "Branco e Dourado",
       "date_line": "08/02 · Branco e Dourado",
       "comment": "Praticidade nota 10! Cachos definidos de cinema em minutos.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-109-f4-c5-1.webp"
+      ]
     },
     {
       "name": "I**a S**a",
@@ -116,7 +121,9 @@
       "variation": "Cinza e Roxo",
       "date_line": "07/02 · Cinza e Roxo",
       "comment": "Melhor custo-benefício que já vi no TikTok Shop! Podem comprar sem medo nenhum, qualidade premium total.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-109-f4-c8-1.webp"
+      ]
     },
     {
       "name": "B**z L**a",
@@ -126,7 +133,10 @@
       "variation": "Cinza e Roxo",
       "date_line": "05/02 · Cinza e Roxo",
       "comment": "Chegou em 2 dias aqui em casa! Acabamento impecável, muito bonito e resistente. Recomendo demais!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-109-f4-c9-1.webp",
+        "../img/reviews/review-109-f4-c9-2.webp"
+      ]
     },
     {
       "name": "N**a R**o",
@@ -136,7 +146,10 @@
       "variation": "Branco e Dourado",
       "date_line": "04/02 · Branco e Dourado",
       "comment": "Produto espetacular! Chegou muito rápido e super bem embalado pela Stone Shop. Superou minhas expectativas!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-109-f4-c11-1.webp",
+        "../img/reviews/review-109-f4-c11-2.webp"
+      ]
     },
     {
       "name": "T**a L**s",
@@ -146,7 +159,9 @@
       "variation": "Cinza e Roxo",
       "date_line": "02/02 · Cinza e Roxo",
       "comment": "Entrega relâmpago! Produto 100% original, acabamento impecável de altíssima qualidade. Recomendo de olhos fechados.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-109-f4-c14-1.webp"
+      ]
     },
     {
       "name": "D**a F**s",
@@ -156,7 +171,9 @@
       "variation": "Cinza e Roxo",
       "date_line": "01/02 · Cinza e Roxo",
       "comment": "Comprei por indicação e me surpreendi positivamente. Vale cada centavo investido. Loja muito ágil e atenciosa!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-109-f4-c15-1.webp"
+      ]
     },
     {
       "name": "E**a S**a",
@@ -186,6 +203,66 @@
       "variation": "Cinza e Roxo",
       "date_line": "26/01 · Cinza e Roxo",
       "comment": "Muito satisfeito com a compra! Atendimento excelente da loja e o produto veio impecável e lacrado de fábrica.",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg?v=20261128",
+      "stars": 5,
+      "date": "24/11",
+      "variation": "Cinza e Roxo",
+      "date_line": "24/11 · Cinza e Roxo",
+      "comment": "Deixa os cachos super definidos em poucos segundos e sem embolar o cabelo! Amei a praticidade sem fio.",
+      "photos": []
+    },
+    {
+      "name": "L**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Cinza e Roxo",
+      "date_line": "21/11 · Cinza e Roxo",
+      "comment": "Esquenta rápido e os cachos duram a festa inteira. Melhor compra que fiz!",
+      "photos": []
+    },
+    {
+      "name": "B**z R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg?v=20261128",
+      "stars": 5,
+      "date": "18/11",
+      "variation": "Cinza e Roxo",
+      "date_line": "18/11 · Cinza e Roxo",
+      "comment": "Leve pra levar na bolsa e recarrega fácil no USB. Recomendo muito!",
+      "photos": []
+    },
+    {
+      "name": "F**a C**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_6.jpg?v=20261128",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "Cinza e Roxo",
+      "date_line": "15/11 · Cinza e Roxo",
+      "comment": "Muito prático pra quem não leva jeito com babyliss comum, faz o cacho sozinho!",
+      "photos": []
+    },
+    {
+      "name": "J**a L**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_7.jpg?v=20261128",
+      "stars": 5,
+      "date": "12/11",
+      "variation": "Cinza e Roxo",
+      "date_line": "12/11 · Cinza e Roxo",
+      "comment": "Chegou antes do prazo e bem embalado, resultado de salão em casa.",
+      "photos": []
+    },
+    {
+      "name": "P**a N**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_8.jpg?v=20261128",
+      "stars": 5,
+      "date": "09/11",
+      "variation": "Cinza e Roxo",
+      "date_line": "09/11 · Cinza e Roxo",
+      "comment": "Excelente qualidade, bateria dura pra fazer o cabelo todo com folga.",
       "photos": []
     }
   ],

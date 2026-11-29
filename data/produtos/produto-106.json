@@ -168,7 +168,10 @@
       "variation": "Bege P/M",
       "date_line": "01/02 · Bege P/M",
       "comment": "Comprei por indicação e me surpreendi positivamente. Vale cada centavo investido. Loja muito ágil e atenciosa!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-106-w4-c1-1.webp",
+        "../img/reviews/review-106-w4-c1-2.webp"
+      ]
     },
     {
       "name": "C**a M**o",
@@ -178,7 +181,10 @@
       "variation": "Bege G/GG",
       "date_line": "29/01 · Bege G/GG",
       "comment": "Simplesmente perfeito! Qualidade absurda, material resistente e funciona perfeitamente. Nota 10!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-106-w4-c2-1.webp",
+        "../img/reviews/review-106-w4-c2-2.webp"
+      ]
     },
     {
       "name": "L**a R**s",
@@ -188,7 +194,10 @@
       "variation": "Preto P/M",
       "date_line": "28/01 · Preto P/M",
       "comment": "Estou apaixonada! Chegou antes do prazo combinado. Já testei tudo e funciona uma maravilha. Comprarei de novo!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-106-w4-c3-1.webp",
+        "../img/reviews/review-106-w4-c3-2.webp"
+      ]
     },
     {
       "name": "M**a F**a",
@@ -208,6 +217,56 @@
       "variation": "Bege P/M",
       "date_line": "25/01 · Bege P/M",
       "comment": "Melhor custo-benefício que já vi no TikTok Shop! Podem comprar sem medo nenhum, qualidade premium total.",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_49.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Preto P/M",
+      "date_line": "25/11 · Preto P/M",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/avatars-churras/review-homem-3.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Preto P/M",
+      "date_line": "23/11 · Preto P/M",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_50.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Preto P/M",
+      "date_line": "21/11 · Preto P/M",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/avatars-mix9/creator-146-c3.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Preto P/M",
+      "date_line": "19/11 · Preto P/M",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_51.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Preto P/M",
+      "date_line": "17/11 · Preto P/M",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
       "photos": []
     }
   ],

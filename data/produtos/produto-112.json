@@ -88,7 +88,9 @@
       "variation": "Pista Escada + 6 Patinhos Amarelos",
       "date_line": "10/02 · Pista Escada + 6 Patinhos Amarelos",
       "comment": "Excelente brinquedo educativo que estimula a atenção e coordenação da criança. Super recomendo!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-112-w3-c1-1.webp"
+      ]
     },
     {
       "name": "Y**r S**a",
@@ -98,7 +100,9 @@
       "variation": "Pista Escada + 9 Patinhos Amarelos",
       "date_line": "08/02 · Pista Escada + 9 Patinhos Amarelos",
       "comment": "Top demais! Vale cada centavo ver o sorriso dos pequenos.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-112-w3-c2-1.webp"
+      ]
     },
     {
       "name": "P**a S**s",
@@ -108,7 +112,9 @@
       "variation": "Pista Escada + 3 Patinhos Amarelos",
       "date_line": "07/02 · Pista Escada + 3 Patinhos Amarelos",
       "comment": "Melhor custo-benefício que já vi no TikTok Shop! Podem comprar sem medo nenhum, qualidade premium total.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-112-w3-c4-1.webp"
+      ]
     },
     {
       "name": "D**o M**s",
@@ -118,7 +124,9 @@
       "variation": "Pista Escada + 6 Patinhos Amarelos",
       "date_line": "05/02 · Pista Escada + 6 Patinhos Amarelos",
       "comment": "Chegou em 2 dias aqui em casa! Acabamento impecável, muito bonito e resistente. Recomendo demais!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-112-w3-c8-1.webp"
+      ]
     },
     {
       "name": "B**z L**a",
@@ -128,7 +136,10 @@
       "variation": "Pista Escada + 9 Patinhos Amarelos",
       "date_line": "04/02 · Pista Escada + 9 Patinhos Amarelos",
       "comment": "Produto espetacular! Chegou muito rápido e super bem embalado pela Stone Shop. Superou minhas expectativas!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-112-w3-c9-1.webp",
+        "../img/reviews/review-112-w3-c9-2.webp"
+      ]
     },
     {
       "name": "R**o S**a",
@@ -138,7 +149,10 @@
       "variation": "Pista Escada + 3 Patinhos Amarelos",
       "date_line": "02/02 · Pista Escada + 3 Patinhos Amarelos",
       "comment": "Entrega relâmpago! Produto 100% original, acabamento impecável de altíssima qualidade. Recomendo de olhos fechados.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-112-f4-c3-1.webp",
+        "../img/reviews/review-112-f4-c3-2.webp"
+      ]
     },
     {
       "name": "E**a S**a",
@@ -148,7 +162,9 @@
       "variation": "Pista Escada + 6 Patinhos Amarelos",
       "date_line": "01/02 · Pista Escada + 6 Patinhos Amarelos",
       "comment": "Comprei por indicação e me surpreendi positivamente. Vale cada centavo investido. Loja muito ágil e atenciosa!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-112-f4-c5-1.webp"
+      ]
     },
     {
       "name": "T**o A**o",
@@ -158,7 +174,10 @@
       "variation": "Pista Escada + 9 Patinhos Amarelos",
       "date_line": "29/01 · Pista Escada + 9 Patinhos Amarelos",
       "comment": "Simplesmente perfeito! Qualidade absurda, material resistente e funciona perfeitamente. Nota 10!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-112-f4-c6-1.webp",
+        "../img/reviews/review-112-f4-c6-2.webp"
+      ]
     },
     {
       "name": "I**a S**a",
@@ -178,6 +197,66 @@
       "variation": "Pista Escada + 6 Patinhos Amarelos",
       "date_line": "26/01 · Pista Escada + 6 Patinhos Amarelos",
       "comment": "Muito satisfeito com a compra! Atendimento excelente da loja e o produto veio impecável e lacrado de fábrica.",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_9.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Pista Escada + 3 Patinhos Amarelos",
+      "date_line": "25/11 · Pista Escada + 3 Patinhos Amarelos",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/avatars-lote1/creator-157-c9.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Pista Escada + 3 Patinhos Amarelos",
+      "date_line": "23/11 · Pista Escada + 3 Patinhos Amarelos",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_10.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Pista Escada + 3 Patinhos Amarelos",
+      "date_line": "21/11 · Pista Escada + 3 Patinhos Amarelos",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/avatars-lote1/creator-158-c5.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Pista Escada + 3 Patinhos Amarelos",
+      "date_line": "19/11 · Pista Escada + 3 Patinhos Amarelos",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_11.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Pista Escada + 3 Patinhos Amarelos",
+      "date_line": "17/11 · Pista Escada + 3 Patinhos Amarelos",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
+      "photos": []
+    },
+    {
+      "name": "D**o C**a",
+      "avatar": "../img/avatars-lote1/creator-158-c7.jpg?v=20261128",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "Pista Escada + 3 Patinhos Amarelos",
+      "date_line": "15/11 · Pista Escada + 3 Patinhos Amarelos",
+      "comment": "Produto top demais, cumpre tudo o que promete. Compraria novamente com certeza!",
       "photos": []
     }
   ],

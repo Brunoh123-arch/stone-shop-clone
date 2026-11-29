@@ -108,7 +108,9 @@
       "variation": "Azul 1000 Litros Oficial Mor",
       "date_line": "08/02 · Azul 1000 Litros Oficial Mor",
       "comment": "Melhor aquisição pro verão da criançada. Cabe duas crianças e dois adultos sentados tranquilamente curtindo uma água gelada.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-13-w3-c2-1.webp"
+      ]
     },
     {
       "name": "N**a R**o",
@@ -118,7 +120,9 @@
       "variation": "Azul 1000 Litros Oficial Mor",
       "date_line": "07/02 · Azul 1000 Litros Oficial Mor",
       "comment": "A lona é grossa e resistente. Coloquei uma lona embaixo no chão pra proteger e ficou perfeita. Diversão garantida pra família toda!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-13-w3-c3-1.webp"
+      ]
     },
     {
       "name": "H**o C**a",
@@ -128,7 +132,9 @@
       "variation": "Azul 1000 Litros Oficial Mor",
       "date_line": "05/02 · Azul 1000 Litros Oficial Mor",
       "comment": "Super recomendo a loja, envio no mesmo dia e produto 100% original com nota fiscal e garantia. Atendimento nota 10.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-13-w3-c4-1.webp"
+      ]
     },
     {
       "name": "A**e M**s",
@@ -138,7 +144,9 @@
       "variation": "Azul 1000 Litros Oficial Mor",
       "date_line": "04/02 · Azul 1000 Litros Oficial Mor",
       "comment": "Piscina maravilhosa! Cor azul brilhante muito bonita e tamanho ideal pra quem tem pouco espaço no quintal ou laje.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-13-w3-c6-1.webp"
+      ]
     },
     {
       "name": "K**s M**o",
@@ -148,7 +156,9 @@
       "variation": "Azul 1000 Litros Oficial Mor",
       "date_line": "02/02 · Azul 1000 Litros Oficial Mor",
       "comment": "Enche rápido e não gasta tanta água quanto as piscinas gigantes. Dá pra trocar e manter sempre limpinha gastando pouco.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-13-w3-c8-1.webp"
+      ]
     },
     {
       "name": "C**e B**a",
@@ -158,7 +168,9 @@
       "variation": "Azul 1000 Litros Oficial Mor",
       "date_line": "01/02 · Azul 1000 Litros Oficial Mor",
       "comment": "Comprei na oferta e valeu muito a pena. As crianças não saem de dentro nesse calorão!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-13-w3-c9-1.webp"
+      ]
     },
     {
       "name": "W**r P**a",
@@ -168,7 +180,9 @@
       "variation": "Azul 1000 Litros Oficial Mor",
       "date_line": "29/01 · Azul 1000 Litros Oficial Mor",
       "comment": "Excelente qualidade do PVC. A borda segura a água perfeitamente conforme vai enchendo, sem vazar nada.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-13-w3-c10-1.webp"
+      ]
     },
     {
       "name": "T**a L**s",
@@ -198,6 +212,56 @@
       "variation": "Azul 1000 Litros Oficial Mor",
       "date_line": "25/01 · Azul 1000 Litros Oficial Mor",
       "comment": "Perfeita, material reforçado e muito confiável. Valeu cada centavo, nota 5 estrelas!",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_50.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Azul 1000 Litros Oficial Mor",
+      "date_line": "25/11 · Azul 1000 Litros Oficial Mor",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_218.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Azul 1000 Litros Oficial Mor",
+      "date_line": "23/11 · Azul 1000 Litros Oficial Mor",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_51.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Azul 1000 Litros Oficial Mor",
+      "date_line": "21/11 · Azul 1000 Litros Oficial Mor",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/avatars-churras/creator-fernando.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Azul 1000 Litros Oficial Mor",
+      "date_line": "19/11 · Azul 1000 Litros Oficial Mor",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_53.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Azul 1000 Litros Oficial Mor",
+      "date_line": "17/11 · Azul 1000 Litros Oficial Mor",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
       "photos": []
     }
   ],

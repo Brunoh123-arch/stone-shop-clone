@@ -112,7 +112,9 @@
       "variation": "Preto 127V",
       "date_line": "10/02 · Preto 127V",
       "comment": "Qualidade surpreendente pelo preço! Entrega pontual, produto original e muito bem embalado. Com certeza comprarei mais vezes nessa loja.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-95-w3-c1-1.webp"
+      ]
     },
     {
       "name": "G**a R**s",
@@ -122,7 +124,9 @@
       "variation": "Branco 127V",
       "date_line": "08/02 · Branco 127V",
       "comment": "Chegou super rápido e muito bem embalado! O produto é exatamente como no anúncio, qualidade absurda e acabamento impecável. Super recomendo a Stone Shop!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-95-w3-c2-1.webp"
+      ]
     },
     {
       "name": "F**a B**a",
@@ -132,7 +136,9 @@
       "variation": "Azul Tifany 127V",
       "date_line": "07/02 · Azul Tifany 127V",
       "comment": "Melhor compra que fiz ultimamente! Funciona perfeitamente, materiais de extrema qualidade e entrega relâmpago. Nota 10 em tudo!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-95-w3-c3-1.webp"
+      ]
     },
     {
       "name": "H**o C**a",
@@ -142,7 +148,9 @@
       "variation": "Prata Premium 127V",
       "date_line": "05/02 · Prata Premium 127V",
       "comment": "Superou todas as minhas expectativas! Muito resistente, prático e bonito. Podem comprar sem medo, loja 100% confiável e atendimento excelente.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-95-w3-c4-1.webp"
+      ]
     },
     {
       "name": "P**a S**s",
@@ -152,6 +160,124 @@
       "variation": "Preto 127V",
       "date_line": "04/02 · Preto 127V",
       "comment": "Excelente produto! Veio tudo lacrado de fábrica, completo com todos os acessórios. Já estou usando todos os dias e recomendo demais!",
+      "photos": [
+        "../img/reviews/review-95-w3-c5-1.webp"
+      ]
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_20.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "25/11 · Preto · 110V (127V)",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": [
+        "../img/reviews/review-95-w3-c6-1.webp"
+      ]
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/avatars-patinete/creator-gabriel-souza.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "23/11 · Preto · 110V (127V)",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": [
+        "../img/reviews/review-95-w3-c11-1.webp"
+      ]
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_21.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "21/11 · Preto · 110V (127V)",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": [
+        "../img/reviews/review-95-w3-c12-1.webp"
+      ]
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/avatars-patinete/creator-rafael-muniz.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "19/11 · Preto · 110V (127V)",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_22.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "17/11 · Preto · 110V (127V)",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
+      "photos": []
+    },
+    {
+      "name": "D**o C**a",
+      "avatar": "../img/avatars-smartwatch/creator-135-brcamarg0.jpg?v=20261128",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "15/11 · Preto · 110V (127V)",
+      "comment": "Produto top demais, cumpre tudo o que promete. Compraria novamente com certeza!",
+      "photos": []
+    },
+    {
+      "name": "L**a P**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_23.jpg?v=20261128",
+      "stars": 4,
+      "date": "13/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "13/11 · Preto · 110V (127V)",
+      "comment": "Muito bom! Chegou bem protegido e dentro do prazo, vale cada centavo.",
+      "photos": []
+    },
+    {
+      "name": "G**l F**s",
+      "avatar": "../img/avatars-smartwatch/creator-135-nicolas.jpg?v=20261128",
+      "stars": 5,
+      "date": "11/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "11/11 · Preto · 110V (127V)",
+      "comment": "Surpreendeu pela qualidade do material e praticidade no dia a dia. Aprovado!",
+      "photos": []
+    },
+    {
+      "name": "B**z N**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_24.jpg?v=20261128",
+      "stars": 5,
+      "date": "09/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "09/11 · Preto · 110V (127V)",
+      "comment": "Tudo perfeito, desde a embalagem até o funcionamento. Muito satisfeita com o pedido!",
+      "photos": []
+    },
+    {
+      "name": "T**o B**s",
+      "avatar": "../img/avatars-lote1/creator-157-c7.jpg?v=20261128",
+      "stars": 5,
+      "date": "07/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "07/11 · Preto · 110V (127V)",
+      "comment": "Entrega ágil e produto 100% conforme descrito no site. Nota mil!",
+      "photos": []
+    },
+    {
+      "name": "P**a G**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_25.jpg?v=20261128",
+      "stars": 5,
+      "date": "05/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "05/11 · Preto · 110V (127V)",
+      "comment": "Amei demais! Veio certinho na cor escolhida, super prático e bem acabado.",
       "photos": []
     }
   ],

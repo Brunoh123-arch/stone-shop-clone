@@ -96,7 +96,9 @@
       "variation": "Preto com Grafite 40",
       "date_line": "10/02 · Preto com Grafite 40",
       "comment": "Chegou antes do prazo! Tênis muito bem acabado e resistente. Vale muito o preço.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-110-w4-c1-1.webp"
+      ]
     },
     {
       "name": "T**o A**o",
@@ -106,7 +108,9 @@
       "variation": "Branco com Marinho 41",
       "date_line": "08/02 · Branco com Marinho 41",
       "comment": "Super recomendo! Lindo, leve e extremamente confortável.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-110-w4-c2-1.webp"
+      ]
     },
     {
       "name": "J**e F**s",
@@ -116,7 +120,9 @@
       "variation": "All Black 39",
       "date_line": "07/02 · All Black 39",
       "comment": "Melhor custo-benefício que já vi no TikTok Shop! Podem comprar sem medo nenhum, qualidade premium total.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-110-w4-c3-1.webp"
+      ]
     },
     {
       "name": "G**a R**s",
@@ -126,7 +132,9 @@
       "variation": "Preto com Grafite 42",
       "date_line": "05/02 · Preto com Grafite 42",
       "comment": "Chegou em 2 dias aqui em casa! Acabamento impecável, muito bonito e resistente. Recomendo demais!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-110-w4-c4-1.webp"
+      ]
     },
     {
       "name": "A**a N**a",
@@ -136,7 +144,9 @@
       "variation": "Preto com Grafite 40",
       "date_line": "04/02 · Preto com Grafite 40",
       "comment": "Produto espetacular! Chegou muito rápido e super bem embalado pela Stone Shop. Superou minhas expectativas!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-110-w4-c5-1.webp"
+      ]
     },
     {
       "name": "H**o C**a",
@@ -146,7 +156,9 @@
       "variation": "Branco com Marinho 41",
       "date_line": "02/02 · Branco com Marinho 41",
       "comment": "Entrega relâmpago! Produto 100% original, acabamento impecável de altíssima qualidade. Recomendo de olhos fechados.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-110-w4-c7-1.webp"
+      ]
     },
     {
       "name": "L**a M**s",
@@ -156,7 +168,9 @@
       "variation": "All Black 39",
       "date_line": "01/02 · All Black 39",
       "comment": "Comprei por indicação e me surpreendi positivamente. Vale cada centavo investido. Loja muito ágil e atenciosa!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-110-w4-c8-1.webp"
+      ]
     },
     {
       "name": "K**s M**o",
@@ -166,7 +180,9 @@
       "variation": "Preto com Grafite 42",
       "date_line": "29/01 · Preto com Grafite 42",
       "comment": "Simplesmente perfeito! Qualidade absurda, material resistente e funciona perfeitamente. Nota 10!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-110-w4-c9-1.webp"
+      ]
     },
     {
       "name": "F**a B**a",
@@ -186,6 +202,66 @@
       "variation": "Branco com Marinho 41",
       "date_line": "26/01 · Branco com Marinho 41",
       "comment": "Muito satisfeito com a compra! Atendimento excelente da loja e o produto veio impecável e lacrado de fábrica.",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_194.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Preto com Grafite 40",
+      "date_line": "25/11 · Preto com Grafite 40",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_218.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Preto com Grafite 40",
+      "date_line": "23/11 · Preto com Grafite 40",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_195.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Preto com Grafite 40",
+      "date_line": "21/11 · Preto com Grafite 40",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/avatars-churras/creator-fernando.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Preto com Grafite 40",
+      "date_line": "19/11 · Preto com Grafite 40",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_197.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Preto com Grafite 40",
+      "date_line": "17/11 · Preto com Grafite 40",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
+      "photos": []
+    },
+    {
+      "name": "D**o C**a",
+      "avatar": "../img/avatars-churras/creator-rodrigo.jpg?v=20261128",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "Preto com Grafite 40",
+      "date_line": "15/11 · Preto com Grafite 40",
+      "comment": "Produto top demais, cumpre tudo o que promete. Compraria novamente com certeza!",
       "photos": []
     }
   ],

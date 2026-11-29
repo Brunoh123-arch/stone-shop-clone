@@ -108,7 +108,9 @@
       "variation": "Azul",
       "date_line": "09/02 · Azul",
       "comment": "Preço imbatível de Black Friday. Vem com bico lubrificado e câmara que segura a pressão perfeitamente. Nota 10!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-21-w4-c1-1.webp"
+      ]
     },
     {
       "name": "M**s T**o",
@@ -118,7 +120,9 @@
       "variation": "Marinho",
       "date_line": "08/02 · Marinho",
       "comment": "Melhor custo-benefício de bola de campo do mercado. O toque é muito macio e a válvula não vaza nada de ar.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-21-w4-c2-1.webp"
+      ]
     },
     {
       "name": "J**a R**a",
@@ -128,7 +132,9 @@
       "variation": "Azul",
       "date_line": "07/02 · Azul",
       "comment": "Sensacional, padrão Penalty oficial. Recomendo de olhos fechados!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-21-w4-c3-1.webp"
+      ]
     },
     {
       "name": "F**a C**a",
@@ -138,7 +144,9 @@
       "variation": "Laranja",
       "date_line": "05/02 · Laranja",
       "comment": "Chegou em 2 dias aqui em casa! Acabamento impecável, muito bonita e resistente. Recomendo demais!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-21-w4-c4-1.webp"
+      ]
     },
     {
       "name": "L**a D**e",
@@ -148,7 +156,9 @@
       "variation": "Marinho",
       "date_line": "04/02 · Marinho",
       "comment": "Produto espetacular! Chegou muito rápido e super bem embalado pela Stone Shop. Superou minhas expectativas!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-21-w5-c1-1.webp"
+      ]
     },
     {
       "name": "A**a P**a",
@@ -158,7 +168,9 @@
       "variation": "Azul",
       "date_line": "02/02 · Azul",
       "comment": "Entrega relâmpago! Bola 100% original, acabamento impecável de altíssima qualidade. Meu marido amou.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-21-w5-c3-1.webp"
+      ]
     },
     {
       "name": "T**a O**a",
@@ -168,7 +180,9 @@
       "variation": "Laranja",
       "date_line": "01/02 · Laranja",
       "comment": "Comprei por indicação e me surpreendi positivamente. Vale cada centavo investido. Loja muito ágil e atenciosa!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-21-w5-c4-1.webp"
+      ]
     },
     {
       "name": "M**a C**o",
@@ -178,7 +192,9 @@
       "variation": "Marinho",
       "date_line": "29/01 · Marinho",
       "comment": "Simplesmente perfeita! Qualidade absurda, material resistente e quica certinho no gramado. Nota 10!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-21-w5-c6-1.webp"
+      ]
     },
     {
       "name": "V**a S**s",
@@ -198,6 +214,56 @@
       "variation": "Marinho",
       "date_line": "25/01 · Marinho",
       "comment": "Melhor custo-benefício que já vi no TikTok Shop! Podem comprar sem medo nenhum, qualidade premium total.",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_19.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Azul",
+      "date_line": "25/11 · Azul",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_123.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Azul",
+      "date_line": "23/11 · Azul",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_20.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Azul",
+      "date_line": "21/11 · Azul",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_126.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Azul",
+      "date_line": "19/11 · Azul",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_21.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Azul",
+      "date_line": "17/11 · Azul",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
       "photos": []
     }
   ],

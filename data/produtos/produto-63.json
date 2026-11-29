@@ -74,7 +74,9 @@
       "variation": "Preto com GPS",
       "date_line": "12/02 · Preto com GPS",
       "comment": "Antes de iniciar o treino eu indico vocês a atividade a opção compartilhar com o strava pois assim a chance da corrida ser enviada é maior lembrando a informação vai automaticamente após a ativação da função sem a necessidade de estar constantemente fazendo vinculação fora isso gostei bastante ele tem GPS e Alexa.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-63-w3-c1-1.webp"
+      ]
     },
     {
       "name": "V**r H**o",
@@ -84,7 +86,9 @@
       "variation": "Cinza Claro com GPS",
       "date_line": "11/02 · Cinza Claro com GPS",
       "comment": "Muito satisfeito com a compra! O som estéreo é ótimo e a tela tem cores vivas e vibrantes. Postaram super rápido, chegou antes do previsto.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-63-w3-c2-1.webp"
+      ]
     },
     {
       "name": "P**a S**s",
@@ -94,7 +98,9 @@
       "variation": "Preto com GPS",
       "date_line": "10/02 · Preto com GPS",
       "comment": "Produto 100% original, tudo perfeito do carregador aos manuais. Recomendo demais a loja pela agilidade e segurança na entrega.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-63-w3-c3-1.webp"
+      ]
     },
     {
       "name": "L**s F**a",
@@ -104,7 +110,9 @@
       "variation": "Cinza Claro com GPS",
       "date_line": "08/02 · Cinza Claro com GPS",
       "comment": "Aparelho sensacional! Câmeras com resolução espetacular e a tela é super fluida. A bateria dura o dia todo com folga mesmo usando bastante.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-63-w3-c4-1.webp"
+      ]
     },
     {
       "name": "B**z L**a",
@@ -114,7 +122,9 @@
       "variation": "Preto com GPS",
       "date_line": "07/02 · Preto com GPS",
       "comment": "Chegou lacrado de fábrica com nota fiscal e garantia. Desempenho rápido demais, não trava nada em jogos e apps pesados. Stone Shop nota 10!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-63-w3-c5-1.webp"
+      ]
     },
     {
       "name": "D**a G**s",
@@ -124,7 +134,9 @@
       "variation": "Cinza Claro com GPS",
       "date_line": "05/02 · Cinza Claro com GPS",
       "comment": "Melhor custo-benefício que já vi! Construção premium em alumínio e vidro, design fininho e leve. Carregamento super veloz!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-63-w3-c6-1.webp"
+      ]
     },
     {
       "name": "J**o P**o",
@@ -134,6 +146,126 @@
       "variation": "Cinza Claro com GPS",
       "date_line": "29/01 · Cinza Claro com GPS",
       "comment": "Compro sempre nessa loja! Envio e entrega rápida! Produtos bem embalados! Podem comprar",
+      "photos": [
+        "../img/reviews/review-63-w3-c7-1.webp"
+      ]
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_53.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Preto com GPS",
+      "date_line": "25/11 · Preto com GPS",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": [
+        "../img/reviews/review-63-w3-c8-1.webp"
+      ]
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/avatars-patinete/creator-rafael-muniz.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Preto com GPS",
+      "date_line": "23/11 · Preto com GPS",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": [
+        "../img/reviews/review-63-w3-c9-1.webp"
+      ]
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_56.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Preto com GPS",
+      "date_line": "21/11 · Preto com GPS",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": [
+        "../img/reviews/review-63-w3-c11-1.webp"
+      ]
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/avatars-smartwatch/creator-135-brcamarg0.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Preto com GPS",
+      "date_line": "19/11 · Preto com GPS",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": [
+        "../img/reviews/review-63-w3-c12-1.webp"
+      ]
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_57.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Preto com GPS",
+      "date_line": "17/11 · Preto com GPS",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
+      "photos": []
+    },
+    {
+      "name": "D**o C**a",
+      "avatar": "../img/avatars-smartwatch/creator-135-nicolas.jpg?v=20261128",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "Preto com GPS",
+      "date_line": "15/11 · Preto com GPS",
+      "comment": "Produto top demais, cumpre tudo o que promete. Compraria novamente com certeza!",
+      "photos": []
+    },
+    {
+      "name": "L**a P**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_58.jpg?v=20261128",
+      "stars": 4,
+      "date": "13/11",
+      "variation": "Preto com GPS",
+      "date_line": "13/11 · Preto com GPS",
+      "comment": "Muito bom! Chegou bem protegido e dentro do prazo, vale cada centavo.",
+      "photos": []
+    },
+    {
+      "name": "G**l F**s",
+      "avatar": "../img/avatars-lote1/creator-157-c7.jpg?v=20261128",
+      "stars": 5,
+      "date": "11/11",
+      "variation": "Preto com GPS",
+      "date_line": "11/11 · Preto com GPS",
+      "comment": "Surpreendeu pela qualidade do material e praticidade no dia a dia. Aprovado!",
+      "photos": []
+    },
+    {
+      "name": "B**z N**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_63.jpg?v=20261128",
+      "stars": 5,
+      "date": "09/11",
+      "variation": "Preto com GPS",
+      "date_line": "09/11 · Preto com GPS",
+      "comment": "Tudo perfeito, desde a embalagem até o funcionamento. Muito satisfeita com o pedido!",
+      "photos": []
+    },
+    {
+      "name": "T**o B**s",
+      "avatar": "../img/avatars-lote1/creator-157-c9.jpg?v=20261128",
+      "stars": 5,
+      "date": "07/11",
+      "variation": "Preto com GPS",
+      "date_line": "07/11 · Preto com GPS",
+      "comment": "Entrega ágil e produto 100% conforme descrito no site. Nota mil!",
+      "photos": []
+    },
+    {
+      "name": "P**a G**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_64.jpg?v=20261128",
+      "stars": 5,
+      "date": "05/11",
+      "variation": "Preto com GPS",
+      "date_line": "05/11 · Preto com GPS",
+      "comment": "Amei demais! Veio certinho na cor escolhida, super prático e bem acabado.",
       "photos": []
     }
   ],

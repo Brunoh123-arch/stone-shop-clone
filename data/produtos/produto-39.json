@@ -112,7 +112,9 @@
       "variation": "220V",
       "date_line": "10/02 · 220V",
       "comment": "Deixou meu cabelo muito bonito e bem tratado",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-39-w3-c1-1.webp"
+      ]
     },
     {
       "name": "M**e C**o",
@@ -122,7 +124,9 @@
       "variation": "110V",
       "date_line": "08/02 · 110V",
       "comment": "O secador é fácil de usar e tem uma ótima performance",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-39-w3-c2-1.webp"
+      ]
     },
     {
       "name": "A**e M**s",
@@ -132,7 +136,9 @@
       "variation": "220V",
       "date_line": "07/02 · 220V",
       "comment": "A entrega foi rápida e o produto bem embalado, o preço muito justo e o secador é maravilhoso, to adorando tudo",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-39-w3-c3-1.webp"
+      ]
     },
     {
       "name": "J**e F**s",
@@ -142,7 +148,9 @@
       "variation": "110V",
       "date_line": "05/02 · 110V",
       "comment": "Recomendo muito adorei o atendimento da rosangela, o rastreio foi enviado rápido e chegou em 4 dias com o expresso",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-39-w3-c4-1.webp"
+      ]
     },
     {
       "name": "C**e B**a",
@@ -152,7 +160,9 @@
       "variation": "220V",
       "date_line": "04/02 · 220V",
       "comment": "Muito bom o babyliss foi o que mais gosteii",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-39-w3-c5-1.webp"
+      ]
     },
     {
       "name": "V**a F**a",
@@ -162,7 +172,9 @@
       "variation": "110V",
       "date_line": "02/02 · 110V",
       "comment": "Amei o resultado. A escova funciona bem para modelar os fios É ótimo para quem tem pressa e precisa de um bom resultado",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-39-w3-c6-1.webp"
+      ]
     },
     {
       "name": "I**s B**a",
@@ -172,7 +184,9 @@
       "variation": "220V",
       "date_line": "01/02 · 220V",
       "comment": "Muito bom. Fiz cachos definidos e o produto esquentou rápido. Fácil de manusear e eficiente.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-39-w3-c7-1.webp"
+      ]
     },
     {
       "name": "P**a R**s",
@@ -182,7 +196,9 @@
       "variation": "110V",
       "date_line": "29/01 · 110V",
       "comment": "Adorei o produto. Usei o bico para alisar e o efeito foi muito bom. O secador tem uma potência incrível e seca rápido. Super recomendo.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-39-w3-c8-1.webp"
+      ]
     },
     {
       "name": "B**a M**a",
@@ -192,7 +208,9 @@
       "variation": "220V",
       "date_line": "28/01 · 220V",
       "comment": "Estou apaixonada! Chegou antes do prazo combinado. Já testei tudo e funciona uma maravilha. Comprarei de novo!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-39-w3-c9-1.webp"
+      ]
     },
     {
       "name": "T**a N**s",
@@ -212,6 +230,56 @@
       "variation": "220V",
       "date_line": "25/01 · 220V",
       "comment": "Melhor custo-benefício que já vi no TikTok Shop! Podem comprar sem medo nenhum, qualidade premium total.",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_15.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "25/11 · Preto · 110V (127V)",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_198.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "23/11 · Preto · 110V (127V)",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_16.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "21/11 · Preto · 110V (127V)",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_199.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "19/11 · Preto · 110V (127V)",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_17.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Preto · 110V (127V)",
+      "date_line": "17/11 · Preto · 110V (127V)",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
       "photos": []
     }
   ],

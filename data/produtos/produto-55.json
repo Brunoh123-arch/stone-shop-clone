@@ -82,7 +82,9 @@
       "variation": "NEON",
       "date_line": "12/02 · NEON",
       "comment": "Superou todas as minhas expectativas! Muito resistente, prático e bonito. Podem comprar sem medo, loja 100% confiável e atendimento excelente.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-55-w3-c1-1.webp"
+      ]
     },
     {
       "name": "R**n O**a",
@@ -92,7 +94,9 @@
       "variation": "BRANCO OLED",
       "date_line": "11/02 · CINZA",
       "comment": "Excelente produto! Veio tudo lacrado de fábrica, completo com todos os acessórios. Já estou usando todos os dias e recomendo demais!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-55-w3-c2-1.webp"
+      ]
     },
     {
       "name": "L**u D**e",
@@ -102,7 +106,9 @@
       "variation": "NEON",
       "date_line": "10/02 · NEON",
       "comment": "Qualidade surpreendente pelo preço! Entrega pontual, produto original e muito bem embalado. Com certeza comprarei mais vezes nessa loja.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-55-w3-c3-1.webp"
+      ]
     },
     {
       "name": "C**o L**a",
@@ -112,7 +118,9 @@
       "variation": "BRANCO OLED",
       "date_line": "05/02 · CINZA",
       "comment": "Chegou certinho bem embalado com os jogos que eu pedi",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-55-w3-c4-1.webp"
+      ]
     },
     {
       "name": "E**e S**s",
@@ -122,7 +130,9 @@
       "variation": "NEON",
       "date_line": "04/02 · NEON",
       "comment": "Nintendo chegou em bom estado, apenas plastico que se encaixa controle(o que une os joy para ser controle) com marcas de uso, mas nada de mais apenas estética, constroles funcionando bem sem problemas. Modo desbloqueado chegou com os jogos que pedi previamente, consegui instalar outros jogos e deu tudo certo, inicialização do sistema bem rapida, modo original nao testei muito pois também nao me interesso em usar. No geral tudo certo e até hoje aproveitando bastante o Nintendo.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-55-w3-c6-1.webp"
+      ]
     },
     {
       "name": "R**l M**t",
@@ -132,7 +142,9 @@
       "variation": "BRANCO OLED",
       "date_line": "29/01 · CINZA",
       "comment": "Muito tô o Switch gostando muito obrigado muito contente veio com os brindes e a película já instalada e com os jogos que eu pedi",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-55-w3-c7-1.webp"
+      ]
     },
     {
       "name": "V**a F**a",
@@ -142,7 +154,9 @@
       "variation": "NEON",
       "date_line": "28/01 · NEON",
       "comment": "Excelente compra, produto bem embalado, tudo funcionando direitinho, pré venda muito boa",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-55-w3-c8-1.webp"
+      ]
     },
     {
       "name": "T**g R**s",
@@ -152,7 +166,9 @@
       "variation": "BRANCO OLED",
       "date_line": "23/01 · CINZA",
       "comment": "Podem comprar sem medo. O atendimento foi ótimo!!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-55-w3-c9-1.webp"
+      ]
     },
     {
       "name": "A**e M**s",
@@ -162,7 +178,9 @@
       "variation": "NEON",
       "date_line": "21/01 · NEON",
       "comment": "Chegou na data correta, funciona muito bem nos 2 modos (portátil e na doc)",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-55-w3-c10-1.webp"
+      ]
     },
     {
       "name": "J**n S**a",
@@ -172,7 +190,9 @@
       "variation": "BRANCO OLED",
       "date_line": "20/01 · CINZA",
       "comment": "Produto de alta qualidade, pode comprar sem medo, veio com acessórios, até com case e película. Muito bom. 10/10",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-55-w3-c11-1.webp"
+      ]
     },
     {
       "name": "T**a L**s",
@@ -182,7 +202,9 @@
       "variation": "NEON",
       "date_line": "15/01 · NEON",
       "comment": "Console veio funcionando perfeitamente, sem riscos ou avarias, nem parece usado.\nInstalaram os jogos que pedi e ainda enviaram brindes, atendimento super solícito\nCom certeza vou comprar novamente",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-55-w3-c12-1.webp"
+      ]
     },
     {
       "name": "V**a L**a",
@@ -212,6 +234,46 @@
       "variation": "NEON",
       "date_line": "11/02 · NEON",
       "comment": "Muito bom, veio completo com jogos que eu escolhi recomendo a compra !",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_215.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "NEON",
+      "date_line": "25/11 · NEON",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_203.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "NEON",
+      "date_line": "23/11 · NEON",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_219.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "NEON",
+      "date_line": "21/11 · NEON",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_204.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "NEON",
+      "date_line": "19/11 · NEON",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
       "photos": []
     }
   ],

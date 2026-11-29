@@ -130,7 +130,9 @@
       "variation": "Preto Indução Space 5 Peças",
       "date_line": "08/02 · Preto Indução Space 5 Peças",
       "comment": "Frigideira de 28cm é gigante, cabe 4 bifes grandes de ancho tranquilamente e sela a carne com perfeição. Revestimento mármore é ultra resistente a riscos. Nota 10!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-90-w3-c1-1.webp"
+      ]
     },
     {
       "name": "P**a S**s",
@@ -140,7 +142,9 @@
       "variation": "Preto Indução Space 5 Peças",
       "date_line": "07/02 · Preto Indução Space 5 Peças",
       "comment": "Comprei de presente de casamento pra minha filha e ela ficou encantada com a qualidade! Postagem da Stone Shop foi no mesmo dia, entrega relâmpago. Recomendo de olhos fechados!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-90-w3-c2-1.webp"
+      ]
     },
     {
       "name": "M**e T**o",
@@ -150,7 +154,9 @@
       "variation": "Preto Indução Space 5 Peças",
       "date_line": "05/02 · Preto Indução Space 5 Peças",
       "comment": "Qualidade italiana da Tognana indiscutível. O acabamento externo fosco é muito elegante e não mancha com fogo do fogão a gás. Alças macias e muito seguras.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-90-w3-c3-1.webp"
+      ]
     },
     {
       "name": "B**z L**a",
@@ -160,7 +166,9 @@
       "variation": "Preto Indução Space 5 Peças",
       "date_line": "04/02 · Preto Indução Space 5 Peças",
       "comment": "Surpreendente! Já tive panelas de marcas famosas que descascavam em 3 meses. Essas da Avant Space parecem blindadas, não soltam nada de resíduo e esquentam muito rápido.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-90-w3-c4-1.webp"
+      ]
     },
     {
       "name": "G**l S**a",
@@ -170,7 +178,9 @@
       "variation": "Preto Indução Space 5 Peças",
       "date_line": "02/02 · Preto Indução Space 5 Peças",
       "comment": "Entrega pontual, produto 100% original com manual e nota fiscal. A frigideira de 24cm é perfeita para o dia a dia e as caçarolas atendem toda a família.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-90-w3-c5-1.webp"
+      ]
     },
     {
       "name": "E**a S**a",
@@ -180,7 +190,9 @@
       "variation": "Preto Indução Space 5 Peças",
       "date_line": "01/02 · Preto Indução Space 5 Peças",
       "comment": "As tampas têm descanso de colher embutido e dois modos de escorrer água sem precisar de escorredor, achei genial! Valeu cada centavo investido.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-90-w3-c6-1.webp"
+      ]
     },
     {
       "name": "L**e C**o",
@@ -190,7 +202,9 @@
       "variation": "Preto Indução Space 5 Peças",
       "date_line": "29/01 · Preto Indução Space 5 Peças",
       "comment": "Muito satisfeita! Material de primeira linha, acabamento perfeito sem nenhuma rebarba. Dá gosto de cozinhar todos os dias com elas.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-90-w3-c7-1.webp"
+      ]
     },
     {
       "name": "I**a S**a",
@@ -200,7 +214,9 @@
       "variation": "Preto Indução Space 5 Peças",
       "date_line": "28/01 · Preto Indução Space 5 Peças",
       "comment": "Perfeito para apartamentos e cozinhas pequenas! Ocupa o espaço de apenas duas panelas quando empilhadas. Recomendo demais!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-90-w3-c8-1.webp"
+      ]
     },
     {
       "name": "F**o P**a",
@@ -220,6 +236,56 @@
       "variation": "Preto Indução Space 5 Peças",
       "date_line": "25/01 · Preto Indução Space 5 Peças",
       "comment": "Chegou antes do prazo previsto! Muito bem protegidas, tudo em perfeito estado. Stone Shop é nota mil no atendimento e na entrega!",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_171.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Preto Indução Space 5 Peças",
+      "date_line": "25/11 · Preto Indução Space 5 Peças",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/avatars-patinete/creator-rafael-muniz.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Preto Indução Space 5 Peças",
+      "date_line": "23/11 · Preto Indução Space 5 Peças",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_187.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Preto Indução Space 5 Peças",
+      "date_line": "21/11 · Preto Indução Space 5 Peças",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/avatars-smartwatch/creator-135-brcamarg0.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Preto Indução Space 5 Peças",
+      "date_line": "19/11 · Preto Indução Space 5 Peças",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_188.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Preto Indução Space 5 Peças",
+      "date_line": "17/11 · Preto Indução Space 5 Peças",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
       "photos": []
     }
   ],

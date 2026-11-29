@@ -144,7 +144,9 @@
       "variation": "Inox 220V",
       "date_line": "12/02 · Inox 220V",
       "comment": "Surpreendeu demais na economia de gás. Os 5 espetos giram macio e o vidro curvo é excelente para acompanhar o ponto da carne.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-14-w3-c1-1.webp"
+      ]
     },
     {
       "name": "C**a P**o",
@@ -154,7 +156,9 @@
       "variation": "Inox 110V (127V)",
       "date_line": "10/02 · Inox 110V (127V)",
       "comment": "Acabamento em inox impecável, muito fácil de limpar a bandeja coletora de gordura. Chegou em 3 dias aqui em Curitiba.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-14-w3-c2-1.webp"
+      ]
     },
     {
       "name": "T**o A**o",
@@ -164,7 +168,9 @@
       "variation": "Inox 220V",
       "date_line": "08/02 · Inox 220V",
       "comment": "Excelente aquisição. Assa picanha e frango com perfeição. O motor bivolt é super prático pra levar pro rancho.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-14-w3-c3-1.webp"
+      ]
     },
     {
       "name": "J**e F**s",
@@ -174,7 +180,9 @@
       "variation": "Inox 110V (127V)",
       "date_line": "05/02 · Inox 110V (127V)",
       "comment": "Produto muito bom e robusto! Só demorou um dia a mais que o previsto por causa dos correios daqui, mas a loja Stone Shop atendeu super bem.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-14-w3-c7-1.webp"
+      ]
     },
     {
       "name": "G**a R**s",
@@ -184,7 +192,9 @@
       "variation": "Inox 220V",
       "date_line": "02/02 · Inox 220V",
       "comment": "Zero fumaça no apartamento! Usamos na sacada e não incomodou ninguém. Vale cada centavo investido.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-14-w3-c8-1.webp"
+      ]
     },
     {
       "name": "A**a N**a",
@@ -204,6 +214,56 @@
       "variation": "Inox 220V",
       "date_line": "26/01 · Inox 220V",
       "comment": "Sensacional, espetos firmes e cabos que não esquentam. A qualidade da Arke é incomparável.",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_60.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Inox 110V (127V)",
+      "date_line": "25/11 · Inox 110V (127V)",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/avatars-lote1/creator-157-c7.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Inox 110V (127V)",
+      "date_line": "23/11 · Inox 110V (127V)",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_122.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Inox 110V (127V)",
+      "date_line": "21/11 · Inox 110V (127V)",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/avatars-lote1/creator-157-c9.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Inox 110V (127V)",
+      "date_line": "19/11 · Inox 110V (127V)",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_131.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Inox 110V (127V)",
+      "date_line": "17/11 · Inox 110V (127V)",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
       "photos": []
     }
   ],

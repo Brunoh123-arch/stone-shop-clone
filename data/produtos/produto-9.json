@@ -84,7 +84,9 @@
       "variation": "220V",
       "date_line": "11/02 · 220V",
       "comment": "Aparelho muito bonito e bem acabado. As rodinhas deslizam fácil pra levar da sala pro quarto. Refrigera de verdade, tem compressor mesmo e não precisa de gelo.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-9-w3-c1-1.webp"
+      ]
     },
     {
       "name": "E**a S**a",
@@ -94,7 +96,9 @@
       "variation": "127V",
       "date_line": "10/02 · 127V",
       "comment": "Comprei na promoção relâmpago e foi a melhor compra do verão. Fácil de instalar o duto e gela muito bem!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-9-w3-c2-1.webp"
+      ]
     },
     {
       "name": "V**r H**o",
@@ -104,7 +108,9 @@
       "variation": "220V",
       "date_line": "08/02 · 220V",
       "comment": "Entrega rápida e produto muito bem embalado na caixa original. Nota fiscal e manual em português. Recomendo demais a loja!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-9-w3-c3-1.webp"
+      ]
     },
     {
       "name": "I**a S**a",
@@ -114,7 +120,9 @@
       "variation": "127V",
       "date_line": "07/02 · 127V",
       "comment": "Muito bom! Em 20 minutos o quarto já tá um gelo. Para quem mora em condomínio que proíbe fachada, é a salvação.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-9-w3-c5-1.webp"
+      ]
     },
     {
       "name": "L**s F**a",
@@ -124,7 +132,9 @@
       "variation": "220V",
       "date_line": "05/02 · 220V",
       "comment": "Top demais! Testei todas as velocidades e funções. Gela perfeitamente e o visor digital mostra a temperatura exata.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-9-w3-c6-1.webp"
+      ]
     },
     {
       "name": "S**a M**s",
@@ -134,7 +144,9 @@
       "variation": "127V",
       "date_line": "04/02 · 127V",
       "comment": "Super prático! Só colocar a mangueira na janela e ligar na tomada 110V. Recomendo muito!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-9-w3-c7-1.webp"
+      ]
     },
     {
       "name": "D**a G**s",
@@ -144,7 +156,9 @@
       "variation": "220V",
       "date_line": "02/02 · 220V",
       "comment": "Superou minhas expectativas! Muito prático, atendeu 100% as necessidades da minha família. A loja postou no mesmo dia da compra, parabéns pelo serviço!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-9-w3-c8-1.webp"
+      ]
     },
     {
       "name": "B**a N**s",
@@ -154,7 +168,9 @@
       "variation": "127V",
       "date_line": "01/02 · 127V",
       "comment": "Adorei o design clean branco, combina com o quarto. Funcionamento 100% perfeito.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-9-w3-c9-1.webp"
+      ]
     },
     {
       "name": "M**o B**o",
@@ -164,7 +180,9 @@
       "variation": "220V",
       "date_line": "29/01 · 220V",
       "comment": "Melhor investimento que fiz. O calor aqui em SP tava insuportável e esse ar portátil salvou minhas noites de sono.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-9-w3-c10-1.webp"
+      ]
     },
     {
       "name": "L**u D**e",
@@ -174,7 +192,9 @@
       "variation": "127V",
       "date_line": "28/01 · 127V",
       "comment": "Chegou antes do prazo! Equipamento robusto e com ótima capacidade de refrigeração.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-9-w3-c11-1.webp"
+      ]
     },
     {
       "name": "J**o P**o",
@@ -194,6 +214,56 @@
       "variation": "127V",
       "date_line": "25/01 · 127V",
       "comment": "Excelente compra. Resfria o ambiente rapidamente e a função timer desliga sozinho de madrugada.",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_72.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Branco · 110V (127V)",
+      "date_line": "25/11 · Branco · 110V (127V)",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/avatars-smartwatch/creator-135-nicolas.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Branco · 110V (127V)",
+      "date_line": "23/11 · Branco · 110V (127V)",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_73.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Branco · 110V (127V)",
+      "date_line": "21/11 · Branco · 110V (127V)",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/avatars-lote1/creator-157-c7.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Branco · 110V (127V)",
+      "date_line": "19/11 · Branco · 110V (127V)",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_74.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Branco · 110V (127V)",
+      "date_line": "17/11 · Branco · 110V (127V)",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
       "photos": []
     }
   ],

@@ -88,7 +88,9 @@
       "variation": "Branco Smart Android 11",
       "date_line": "10/02 · Branco Smart Android 11",
       "comment": "Melhor compra do ano! Imagem muito brilhante e as cores são bem vivas. Recomendo muito!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-105-w3-c1-1.webp"
+      ]
     },
     {
       "name": "P**o H**e",
@@ -98,7 +100,9 @@
       "variation": "Preto Smart Android 11",
       "date_line": "08/02 · Preto Smart Android 11",
       "comment": "Top de linha! Espelhamento de tela do celular funciona liso sem lag nenhum.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-105-w3-c2-1.webp"
+      ]
     },
     {
       "name": "A**a N**a",
@@ -108,7 +112,9 @@
       "variation": "Branco Smart Android 11",
       "date_line": "07/02 · Branco Smart Android 11",
       "comment": "Melhor custo-benefício que já vi no TikTok Shop! Podem comprar sem medo nenhum, qualidade premium total.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-105-w3-c3-1.webp"
+      ]
     },
     {
       "name": "D**e A**s",
@@ -118,7 +124,9 @@
       "variation": "Preto Smart Android 11",
       "date_line": "05/02 · Preto Smart Android 11",
       "comment": "Chegou em 2 dias aqui em casa! Acabamento impecável, muito bonito e resistente. Recomendo demais!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-105-w3-c4-1.webp"
+      ]
     },
     {
       "name": "L**a M**s",
@@ -128,7 +136,9 @@
       "variation": "Branco Smart Android 11",
       "date_line": "04/02 · Branco Smart Android 11",
       "comment": "Produto espetacular! Chegou muito rápido e super bem embalado pela Stone Shop. Superou minhas expectativas!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-105-w3-c5-1.webp"
+      ]
     },
     {
       "name": "M**e T**o",
@@ -138,7 +148,9 @@
       "variation": "Preto Smart Android 11",
       "date_line": "02/02 · Preto Smart Android 11",
       "comment": "Entrega relâmpago! Produto 100% original, acabamento impecável de altíssima qualidade. Recomendo de olhos fechados.",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-105-w3-c6-1.webp"
+      ]
     },
     {
       "name": "F**a B**a",
@@ -148,7 +160,9 @@
       "variation": "Branco Smart Android 11",
       "date_line": "01/02 · Branco Smart Android 11",
       "comment": "Comprei por indicação e me surpreendi positivamente. Vale cada centavo investido. Loja muito ágil e atenciosa!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-105-w3-c7-1.webp"
+      ]
     },
     {
       "name": "G**l S**a",
@@ -158,7 +172,9 @@
       "variation": "Preto Smart Android 11",
       "date_line": "29/01 · Preto Smart Android 11",
       "comment": "Simplesmente perfeito! Qualidade absurda, material resistente e funciona perfeitamente. Nota 10!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-105-w3-c8-1.webp"
+      ]
     },
     {
       "name": "P**a S**s",
@@ -168,7 +184,10 @@
       "variation": "Branco Smart Android 11",
       "date_line": "28/01 · Branco Smart Android 11",
       "comment": "Estou apaixonada! Chegou antes do prazo combinado. Já testei tudo e funciona uma maravilha. Comprarei de novo!",
-      "photos": []
+      "photos": [
+        "../img/reviews/review-105-w3-c9-1.webp",
+        "../img/reviews/review-105-w3-c9-2.webp"
+      ]
     },
     {
       "name": "L**e C**o",
@@ -178,6 +197,66 @@
       "variation": "Preto Smart Android 11",
       "date_line": "26/01 · Preto Smart Android 11",
       "comment": "Muito satisfeito com a compra! Atendimento excelente da loja e o produto veio impecável e lacrado de fábrica.",
+      "photos": []
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_38.jpg?v=20261128",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Branco Smart Android 11 · Bivolt (110V/220V)",
+      "date_line": "25/11 · Branco Smart Android 11 · Bivolt (110V/220V)",
+      "comment": "Chegou super rápido e muito bem embalado! Produto exatamente igual às fotos do anúncio, qualidade excelente.",
+      "photos": []
+    },
+    {
+      "name": "R**o A**s",
+      "avatar": "../img/avatars-churras/creator-rodrigo.jpg?v=20261128",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Branco Smart Android 11 · Bivolt (110V/220V)",
+      "date_line": "23/11 · Branco Smart Android 11 · Bivolt (110V/220V)",
+      "comment": "Excelente custo-benefício! Já testei aqui em casa e funcionou perfeitamente, acabamento impecável.",
+      "photos": []
+    },
+    {
+      "name": "F**a S**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_40.jpg?v=20261128",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Branco Smart Android 11 · Bivolt (110V/220V)",
+      "date_line": "21/11 · Branco Smart Android 11 · Bivolt (110V/220V)",
+      "comment": "Veio na caixa original tudo certinho, entrega antes do prazo previsto. Recomendo demais a compra!",
+      "photos": []
+    },
+    {
+      "name": "M**s L**a",
+      "avatar": "../img/avatars-churras/review-homem-3.jpg?v=20261128",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Branco Smart Android 11 · Bivolt (110V/220V)",
+      "date_line": "19/11 · Branco Smart Android 11 · Bivolt (110V/220V)",
+      "comment": "Material resistente e muito bonito pessoalmente, superou minhas expectativas pelo valor pago.",
+      "photos": []
+    },
+    {
+      "name": "J**a R**s",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_41.jpg?v=20261128",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Branco Smart Android 11 · Bivolt (110V/220V)",
+      "date_line": "17/11 · Branco Smart Android 11 · Bivolt (110V/220V)",
+      "comment": "Ótima aquisição! Veio completo sem nenhum detalhe, atendimento e envio nota dez.",
+      "photos": []
+    },
+    {
+      "name": "D**o C**a",
+      "avatar": "../img/avatars-mix9/creator-146-c3.jpg?v=20261128",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "Branco Smart Android 11 · Bivolt (110V/220V)",
+      "date_line": "15/11 · Branco Smart Android 11 · Bivolt (110V/220V)",
+      "comment": "Produto top demais, cumpre tudo o que promete. Compraria novamente com certeza!",
       "photos": []
     }
   ],
