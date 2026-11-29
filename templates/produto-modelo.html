@@ -204,28 +204,47 @@
       </div>
 
       <!-- SEÇÃO OFERTAS OFICIAL TIKTOK SHOP (ABAIXO DE PROTEÇÃO DO CLIENTE) -->
-      <div class="tt-ofertas-section" id="tt-ofertas-section" onclick="handleBuyNow()">
-        <div class="tt-ofertas-header">
+      <div class="tt-ofertas-section" id="tt-ofertas-section">
+        <div class="tt-ofertas-header" onclick="handleBuyNow()">
           <span class="tt-ofertas-title">Ofertas</span>
           <svg aria-hidden="true" fill="none" height="13" stroke="#8a8b91" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.95" viewbox="0 0 24 24" width="13"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </div>
-        <div class="tt-ofertas-card">
-          <div class="tt-ofertas-stub">
-            <svg aria-hidden="true" class="tt-ofertas-stub-icon" fill="none" height="21" viewbox="0 0 24 24" width="21" xmlns="http://www.w3.org/2000/svg">
-              <g transform="rotate(-42 12 12)">
-                <path d="M4 7.2C4 6.54 4.54 6 5.2 6H18.8C19.46 6 20 6.54 20 7.2V9.8C18.9 9.8 18 10.7 18 11.8C18 12.9 18.9 13.8 20 13.8V16.8C20 17.46 19.46 18 18.8 18H5.2C4.54 18 4 17.46 4 16.8V13.8C5.1 13.8 6 12.9 6 11.8C6 10.7 5.1 9.8 4 9.8V7.2Z" stroke="#d60643" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"></path>
-                <line stroke="#d60643" stroke-dasharray="1.8 2.2" stroke-linecap="round" stroke-width="1.65" x1="10.2" x2="10.2" y1="8.5" y2="15.5"></line>
-              </g>
-            </svg>
-            <span class="tt-ofertas-stub-text">Tempo<br/>limitado</span>
-          </div>
-          <div class="tt-ofertas-body">
-            <div class="tt-ofertas-main">
-              <div class="tt-ofertas-discount">20% OFF</div>
-              <div class="tt-ofertas-sub">Sem gasto mínimo</div>
-              <div class="tt-ofertas-exp">Expira em <span class="tt-ofertas-timer" id="tt-ofertas-timer">0:59:21.4</span></div>
+        <div class="tt-ofertas-track">
+          <div class="tt-ofertas-card" onclick="handleBuyNow()">
+            <div class="tt-ofertas-stub">
+              <svg aria-hidden="true" class="tt-ofertas-stub-icon" fill="none" height="19" viewbox="0 0 24 24" width="19" xmlns="http://www.w3.org/2000/svg">
+                <g transform="rotate(-42 12 12)">
+                  <path d="M4 7.2C4 6.54 4.54 6 5.2 6H18.8C19.46 6 20 6.54 20 7.2V9.8C18.9 9.8 18 10.7 18 11.8C18 12.9 18.9 13.8 20 13.8V16.8C20 17.46 19.46 18 18.8 18H5.2C4.54 18 4 17.46 4 16.8V13.8C5.1 13.8 6 12.9 6 11.8C6 10.7 5.1 9.8 4 9.8V7.2Z" stroke="#d60643" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"></path>
+                  <line stroke="#d60643" stroke-dasharray="1.8 2.2" stroke-linecap="round" stroke-width="1.65" x1="10.2" x2="10.2" y1="8.5" y2="15.5"></line>
+                </g>
+              </svg>
+              <span class="tt-ofertas-stub-text">Tempo<br/>limitado</span>
             </div>
-            <span class="tt-ofertas-status">Resgatado</span>
+            <div class="tt-ofertas-body">
+              <div class="tt-ofertas-main">
+                <div class="tt-ofertas-discount">20% OFF</div>
+                <div class="tt-ofertas-sub">Sem gasto mínimo</div>
+                <div class="tt-ofertas-exp">Expira em <span class="tt-ofertas-timer" id="tt-ofertas-timer">0:59:21.4</span></div>
+              </div>
+              <button type="button" class="tt-ofertas-claim-btn" id="tt-ofertas-claim-btn" onclick="resgatarOfertaCupom(event, this)">Resgatar</button>
+            </div>
+          </div>
+          <div class="tt-ofertas-card tt-ofertas-card-envio" onclick="handleBuyNow()">
+            <div class="tt-ofertas-stub">
+              <svg aria-hidden="true" class="tt-ofertas-stub-icon" fill="none" height="19" viewbox="0 0 24 24" width="19" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 4h13v11H1zM14 8h4.5L22 11.5V15h-8V8z" stroke="#008a8e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+                <circle cx="5.5" cy="17.5" r="2.2" stroke="#008a8e" stroke-width="1.8"></circle>
+                <circle cx="17.5" cy="17.5" r="2.2" stroke="#008a8e" stroke-width="1.8"></circle>
+              </svg>
+              <span class="tt-ofertas-stub-text">Envio</span>
+            </div>
+            <div class="tt-ofertas-body">
+              <div class="tt-ofertas-main">
+                <div class="tt-ofertas-discount">Frete grátis</div>
+                <div class="tt-ofertas-sub">em pedidos acima de R$ 9</div>
+              </div>
+              <button type="button" class="tt-ofertas-claim-btn tt-ofertas-claim-btn-envio" onclick="resgatarOfertaCupom(event, this)">Resgatar</button>
+            </div>
           </div>
         </div>
       </div>
@@ -402,6 +421,39 @@ if (typeof window.toggleProductDetails !== 'function') {
   tick();
   setInterval(tick, 90);
 })();
+
+var _ttCupomToastTimer = null;
+function showCupomResgatadoToast() {
+  var toast = document.getElementById('tt-cupom-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'tt-cupom-toast';
+    toast.className = 'tt-cupom-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    toast.textContent = 'Cupom resgatado';
+    document.body.appendChild(toast);
+  }
+  toast.classList.remove('is-visible');
+  void toast.offsetWidth;
+  toast.classList.add('is-visible');
+  if (_ttCupomToastTimer) clearTimeout(_ttCupomToastTimer);
+  _ttCupomToastTimer = setTimeout(function() {
+    toast.classList.remove('is-visible');
+  }, 2200);
+}
+
+function resgatarOfertaCupom(e, btn) {
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  if (!btn || btn.classList.contains('is-claimed')) return;
+  btn.classList.add('is-claimed');
+  btn.textContent = 'Resgatado';
+  btn.setAttribute('aria-disabled', 'true');
+  showCupomResgatadoToast();
+}
 </script>
 <script defer="" src="../tracker.js"></script>
 <script defer="" src="../js/videos-criadores-modular.js?v={{ASSET_VERSION}}"></script>

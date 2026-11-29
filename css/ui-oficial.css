@@ -1501,7 +1501,8 @@
    ========================================================================== */
 .product-info .tt-ofertas-section,
 .product-info .tt-ofertas-section span,
-.product-info .tt-ofertas-section div {
+.product-info .tt-ofertas-section div,
+.product-info .tt-ofertas-section button {
   font-family: 'TTProUI', -apple-system, BlinkMacSystemFont, sans-serif !important;
   -webkit-font-smoothing: antialiased !important;
 }
@@ -1512,11 +1513,10 @@
   margin-right: -16px !important;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
-  padding: 14px 16px 16px 16px !important;
+  padding: 14px 0 16px 0 !important;
   background: #ffffff !important;
   border-bottom: 8px solid #f5f5f5 !important;
   box-sizing: border-box !important;
-  cursor: pointer !important;
   -webkit-tap-highlight-color: transparent !important;
 }
 
@@ -1524,7 +1524,9 @@
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
+  padding: 0 16px !important;
   margin: 0 0 12px 0 !important;
+  cursor: pointer !important;
 }
 
 .product-info .tt-ofertas-title {
@@ -1535,40 +1537,63 @@
   letter-spacing: -0.1px !important;
 }
 
+.product-info .tt-ofertas-track {
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 9px !important;
+  padding: 6px 16px !important;
+  margin-top: -6px !important;
+  margin-bottom: -6px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  -webkit-overflow-scrolling: touch !important;
+  box-sizing: border-box !important;
+}
+
+.product-info .tt-ofertas-track::-webkit-scrollbar {
+  display: none !important;
+}
+
 .product-info .tt-ofertas-card {
   position: relative !important;
   display: flex !important;
   align-items: stretch !important;
-  width: 100% !important;
-  min-height: 78px !important;
+  flex: 0 0 calc(100% - 11px) !important;
+  width: calc(100% - 11px) !important;
+  height: 68px !important;
+  min-height: 68px !important;
+  max-height: 68px !important;
   background: #fef2f4 !important;
   border: 1px solid #fae2e7 !important;
-  border-radius: 10px !important;
+  border-radius: 8px !important;
   overflow: visible !important;
   box-sizing: border-box !important;
+  cursor: pointer !important;
 }
 
 .product-info .tt-ofertas-stub {
   position: relative !important;
-  width: 86px !important;
-  flex: 0 0 86px !important;
+  width: 75px !important;
+  flex: 0 0 75px !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 10px 6px !important;
+  padding: 6px 4px !important;
   border-right: 1.5px dashed #f3cfd7 !important;
-  border-radius: 9px 0 0 9px !important;
+  border-radius: 7px 0 0 7px !important;
   box-sizing: border-box !important;
 }
 
 .product-info .tt-ofertas-stub::before {
   content: '' !important;
   position: absolute !important;
-  top: -6px !important;
+  top: -5.5px !important;
   right: -5.5px !important;
-  width: 10px !important;
-  height: 10px !important;
+  width: 9.5px !important;
+  height: 9.5px !important;
   border-radius: 50% !important;
   background: #ffffff !important;
   border: 1px solid transparent !important;
@@ -1582,10 +1607,10 @@
 .product-info .tt-ofertas-stub::after {
   content: '' !important;
   position: absolute !important;
-  bottom: -6px !important;
+  bottom: -5.5px !important;
   right: -5.5px !important;
-  width: 10px !important;
-  height: 10px !important;
+  width: 9.5px !important;
+  height: 9.5px !important;
   border-radius: 50% !important;
   background: #ffffff !important;
   border: 1px solid transparent !important;
@@ -1597,17 +1622,17 @@
 }
 
 .product-info .tt-ofertas-stub-icon {
-  width: 21px !important;
-  height: 21px !important;
+  width: 19px !important;
+  height: 19px !important;
   flex-shrink: 0 !important;
-  margin-bottom: 3px !important;
+  margin-bottom: 2px !important;
 }
 
 .product-info .tt-ofertas-stub-text {
-  font-size: 11.5px !important;
+  font-size: 11px !important;
   font-weight: 500 !important;
   color: #d60643 !important;
-  line-height: 1.18 !important;
+  line-height: 1.14 !important;
   text-align: center !important;
 }
 
@@ -1617,38 +1642,42 @@
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 11px 14px 11px 14px !important;
-  gap: 10px !important;
+  padding: 6px 9px 6px 12px !important;
+  gap: 8px !important;
   box-sizing: border-box !important;
 }
 
 .product-info .tt-ofertas-main {
   display: flex !important;
   flex-direction: column !important;
+  justify-content: center !important;
   min-width: 0 !important;
 }
 
 .product-info .tt-ofertas-discount {
-  font-size: 16.5px !important;
+  font-size: 15px !important;
   font-weight: 700 !important;
   color: #d60643 !important;
-  line-height: 1.2 !important;
+  line-height: 1.15 !important;
   margin-bottom: 2px !important;
   letter-spacing: -0.15px !important;
 }
 
 .product-info .tt-ofertas-sub {
-  font-size: 12px !important;
+  font-size: 11.5px !important;
   font-weight: 400 !important;
   color: #161823 !important;
-  line-height: 1.32 !important;
+  line-height: 1.24 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
 .product-info .tt-ofertas-exp {
-  font-size: 12px !important;
+  font-size: 11px !important;
   font-weight: 400 !important;
   color: #161823 !important;
-  line-height: 1.32 !important;
+  line-height: 1.24 !important;
   white-space: nowrap !important;
 }
 
@@ -1659,12 +1688,114 @@
   font-feature-settings: "tnum" 1, "lnum" 1 !important;
 }
 
-.product-info .tt-ofertas-status {
-  font-size: 13.5px !important;
-  font-weight: 500 !important;
-  color: #ea7b96 !important;
-  flex-shrink: 0 !important;
+/* Botão Resgatar pill 1:1 TikTok Shop -> vira Resgatado ao clicar */
+.product-info .tt-ofertas-claim-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 68px !important;
+  height: 25px !important;
+  padding: 0 11px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: #fe2c55 !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
   line-height: 1 !important;
+  letter-spacing: -0.1px !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  transition: transform 0.12s ease, opacity 0.14s ease, background 0.15s ease !important;
+}
+
+.product-info .tt-ofertas-claim-btn:active {
+  transform: scale(0.95) !important;
+}
+
+.product-info .tt-ofertas-claim-btn.is-claimed {
+  min-width: auto !important;
+  height: auto !important;
+  padding: 0 2px !important;
+  background: transparent !important;
+  color: #ea7b96 !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  cursor: default !important;
+  transform: none !important;
+}
+
+/* Segundo card (Envio / Frete grátis) espiando na borda direita igual app nativo */
+.product-info .tt-ofertas-card-envio {
+  background: #f1fbfc !important;
+  border-color: #dcf2f4 !important;
+}
+
+.product-info .tt-ofertas-card-envio .tt-ofertas-stub {
+  border-right-color: #cde9ec !important;
+}
+
+.product-info .tt-ofertas-card-envio .tt-ofertas-stub::before {
+  border-bottom-color: #dcf2f4 !important;
+  border-left-color: #dcf2f4 !important;
+}
+
+.product-info .tt-ofertas-card-envio .tt-ofertas-stub::after {
+  border-top-color: #dcf2f4 !important;
+  border-left-color: #dcf2f4 !important;
+}
+
+.product-info .tt-ofertas-card-envio .tt-ofertas-stub-text,
+.product-info .tt-ofertas-card-envio .tt-ofertas-discount {
+  color: #008a8e !important;
+}
+
+.product-info .tt-ofertas-claim-btn-envio {
+  background: #00a8a8 !important;
+}
+
+.product-info .tt-ofertas-claim-btn-envio.is-claimed {
+  color: #6ab9bc !important;
+}
+
+/* Notificação oficial TikTok Shop "Cupom resgatado" (1:1 pixel-accurate) */
+.tt-cupom-toast {
+  position: fixed !important;
+  top: 52px !important;
+  left: 50% !important;
+  transform: translateX(-50%) scale(0.96) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 18px !important;
+  background: #3a3a3a !important;
+  color: #ffffff !important;
+  font-family: 'TTProUI', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.15px !important;
+  border-radius: 11px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22) !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  z-index: 999999 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  -webkit-font-smoothing: antialiased !important;
+  transition: opacity 0.14s ease-out, transform 0.14s ease-out, visibility 0.14s ease-out !important;
+}
+
+.tt-cupom-toast.is-visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateX(-50%) scale(1) !important;
 }
 
 /* Performance Mobile 60/120fps: adia layout/paint de blocos abaixo da dobra sem alterar 1px visual */
