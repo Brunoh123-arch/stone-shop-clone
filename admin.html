@@ -1647,37 +1647,122 @@
     </section>
 
     <!-- ==========================================================================
-         VIEW 6: TIKTOK PIXEL & CAPI
+         VIEW 6: MULTI-PIXEL TIKTOK & ATIVADOR 1-CLIQUE (SEM VENDA REAL)
          ========================================================================== -->
     <section id="view-tiktok" class="view-section">
-      <div class="panel-card">
-        <div class="panel-header">
+      <!-- CARD 1: ATIVADOR 1-CLIQUE DE FUNIL COMPLETO -->
+      <div class="panel-card" style="margin-bottom:16px; border:1px solid rgba(37,244,238,0.28); background:linear-gradient(135deg, rgba(16,24,40,0.96), rgba(14,18,30,0.98));">
+        <div class="panel-header" style="margin-bottom:14px;">
           <div>
-            <h2 class="panel-title">🎯 TikTok Ads Pixel & Conversions API (CAPI)</h2>
-            <p class="panel-subtitle">Rastreamento de alta precisão para otimizar eventos de Compra e InitiateCheckout.</p>
+            <h2 class="panel-title">🚀 Ativar / Aquecer Pixel em 1 Clique (Sem Cair Venda Real)</h2>
+            <p class="panel-subtitle">Dispara automaticamente os 6 eventos oficiais do funil (<strong>PageView → ViewContent → AddToCart → InitiateCheckout → PlaceAnOrder → CompletePayment</strong>) no Navegador + CAPI com <code>event_id</code> casado — sem criar pedido falso no financeiro.</p>
+          </div>
+          <span id="pxPersistenceBadge" style="font-size:11px; font-weight:700; padding:5px 10px; border-radius:999px; background:rgba(37,244,238,0.12); color:#25f4ee; border:1px solid rgba(37,244,238,0.3); white-space:nowrap;">Multi-Pixel Online</span>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
+          <div class="form-group">
+            <label class="form-label">Destino do Disparo</label>
+            <select id="warmupTargetPixel" class="form-control">
+              <option value="all">🔥 Todos os Pixels Ativos</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Modo de Disparo</label>
+            <select id="warmupMode" class="form-control">
+              <option value="live">🟢 Ativação Real (Deixa Eventos VERDES no TikTok Ads)</option>
+              <option value="test">🧪 Modo Test Events (Aba Teste do Gerenciador)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Produto Simulado no Funil</label>
+            <select id="warmupProduct" class="form-control">
+              <option value="126|Patinete Elétrico Infantil Dobrável c/ LED|47.89">#126 · Patinete Elétrico LED (R$ 47,89)</option>
+              <option value="127|Carrinho RC Drift 4x4 Turbo Fumaça LED|49.89">#127 · Carrinho RC Drift 4x4 (R$ 49,89)</option>
+              <option value="135|Smartwatch Série 10 W99+ Pro AMOLED|89.90">#135 · Smartwatch W99+ Pro (R$ 89,90)</option>
+              <option value="146|Caixa de Som JBL PartyBox Encore Essential|197.90">#146 · JBL PartyBox Encore (R$ 197,90)</option>
+              <option value="152|Smartphone Samsung Galaxy A17 5G 128GB|279.90">#152 · Galaxy A17 5G (R$ 279,90)</option>
+              <option value="161|Apple iPhone 16e 128GB 5G OLED|347.90">#161 · iPhone 16e 128GB (R$ 347,90)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Test Event Code (só p/ Modo Teste)</label>
+            <input type="text" id="warmupTestCode" class="form-control" placeholder="Opcional (ex: TEST96518)">
           </div>
         </div>
 
+        <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; align-items:center;">
+          <button id="btnWarmupFunnel" class="btn-primary-action" style="flex:1; min-width:240px; height:48px; font-size:14.5px; font-weight:800; background:linear-gradient(90deg,#fe2c55,#ff4d79);" onclick="dispararAquecimento1Clique()">
+            🚀 ATIVAR FUNIL COMPLETO EM 1 CLIQUE (6 EVENTOS)
+          </button>
+          <button class="btn-action-pill tiktok" style="height:48px; padding:0 18px;" onclick="copiarEnvPixels()">📋 Copiar TIKTOK_PIXELS_JSON</button>
+        </div>
+
+        <!-- CONSOLE LIVE DO ATIVADOR -->
+        <div id="warmupConsoleWrap" style="display:none; margin-top:14px; background:#090d16; border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:12px; font-weight:800; color:#25f4ee; letter-spacing:.03em;">📡 LOG AO VIVO — BROWSER (ttq) + SERVIDOR (CAPI v1.3)</span>
+            <button type="button" onclick="document.getElementById('warmupConsoleWrap').style.display='none'" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:12px;">Fechar ✕</button>
+          </div>
+          <div id="warmupConsoleBody" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; line-height:1.6; color:#e2e8f0; max-height:280px; overflow:auto;"></div>
+        </div>
+      </div>
+
+      <!-- CARD 2: LISTA DE PIXELS CADASTRADOS (ILIMITADOS) -->
+      <div class="panel-card" style="margin-bottom:16px;">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">🎯 Pixels TikTok Cadastrados (<span id="pxCountBadge">1</span>)</h2>
+            <p class="panel-subtitle">Adicione quantos pixels quiser (contingência, contas separadas ou por produto). Todos os ativos disparam em paralelo no navegador e na CAPI.</p>
+          </div>
+          <button class="btn-action-pill" style="height:36px; padding:0 14px;" onclick="limparFormPixel()">+ Novo Pixel</button>
+        </div>
+        <div id="pixelsListContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+
+      <!-- CARD 3: FORMULÁRIO ADICIONAR / EDITAR PIXEL -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="pxFormTitle">➕ Adicionar Novo Pixel TikTok</h2>
+            <p class="panel-subtitle">Cole o Pixel ID e o Access Token da Events API (CAPI) da sua conta TikTok Ads. Deixe "Produtos" vazio para rodar na loja inteira.</p>
+          </div>
+        </div>
+
+        <input type="hidden" id="pxEditId" value="">
         <div class="form-grid two-cols">
           <div class="form-group">
-            <label class="form-label">Pixel ID do TikTok</label>
-            <input type="text" id="cfgTikTokPixelId" class="form-control" value="DBD7ASBC77UF91061F1G">
+            <label class="form-label">Nome / Identificação da Conta</label>
+            <input type="text" id="pxName" class="form-control" placeholder="Ex: Conta Principal 01 / Contingência 02">
           </div>
 
           <div class="form-group">
-            <label class="form-label">Código de Teste de Eventos (Event Test Code)</label>
-            <input type="text" id="cfgTikTokTestCode" class="form-control" value="TEST96518">
+            <label class="form-label">Pixel ID do TikTok *</label>
+            <input type="text" id="pxPixelId" class="form-control" placeholder="Ex: DBD7ASBC77UF91061F1G">
           </div>
 
           <div class="form-group" style="grid-column: 1 / -1;">
-            <label class="form-label">Token de Acesso da API de Conversões (CAPI Token)</label>
-            <input type="password" id="cfgTikTokAccessToken" class="form-control" value="5d6d02037cf86209372b4d1748ed7eba24158030">
+            <label class="form-label">Access Token da Events API (CAPI)</label>
+            <input type="text" id="pxAccessToken" class="form-control" placeholder="Cole o token CAPI gerado no TikTok Events Manager">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Test Event Code (Opcional — deixe vazio em produção)</label>
+            <input type="text" id="pxTestCode" class="form-control" placeholder="Ex: TEST96518 (vazio = eventos reais)">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Restringir a Produtos (Opcional — vazio = TODOS os 99)</label>
+            <input type="text" id="pxProducts" class="form-control" placeholder="Ex: 126, 127, 161 (ou deixe vazio)">
           </div>
         </div>
 
         <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-          <button class="btn-primary-action" style="flex:1;" onclick="salvarConfigTikTok()">Salvar Pixel & CAPI</button>
-          <button class="btn-action-pill tiktok" style="height:44px; padding:0 20px;" onclick="testarDisparoCapi()">⚡ Testar Disparo de Evento</button>
+          <button class="btn-primary-action" style="flex:1;" onclick="salvarFormPixel()">💾 Salvar Pixel na Lista & Sincronizar Servidor</button>
+          <button class="btn-action-pill" style="height:44px; padding:0 18px;" onclick="limparFormPixel()">Cancelar / Limpar</button>
         </div>
       </div>
     </section>
@@ -2537,14 +2622,365 @@
         setV('cfgCupomTexto', c.cupom_texto);
         setV('cfgPessoasMin', c.pessoas_olhando_min);
         setV('cfgPessoasMax', c.pessoas_olhando_max);
-        setV('cfgTikTokPixelId', c.tiktok_pixel_id);
-        setV('cfgTikTokTestCode', c.tiktok_test_code);
-        setV('cfgTikTokAccessToken', c.tiktok_access_token);
         setV('cfgStoreName', c.store_name);
         setV('cfgWhatsappSuporte', c.whatsapp_suporte);
         setV('cfgStoreSales', c.store_sales);
         setV('cfgStoreResponse', c.store_response_rate);
+
+        // Carrega lista Multi-Pixel do servidor (com fallback localStorage se servidor reiniciar)
+        const serverPixels = Array.isArray(j.pixels) ? j.pixels : [];
+        let localPixels = [];
+        try { localPixels = JSON.parse(localStorage.getItem('stone_admin_pixels_v1') || '[]'); } catch (_) {}
+        if (serverPixels.length > 0) {
+          adminPixelsList = serverPixels;
+          try { localStorage.setItem('stone_admin_pixels_v1', JSON.stringify(adminPixelsList)); } catch (_) {}
+        } else if (Array.isArray(localPixels) && localPixels.length > 0) {
+          adminPixelsList = localPixels;
+        }
+        const badge = document.getElementById('pxPersistenceBadge');
+        if (badge) {
+          badge.textContent = j.has_kv ? '☁️ Persistência KV Ativa' : '⚡ Multi-Pixel Ativo (Env/Memória)';
+        }
+        renderPixelsList();
       } catch (_) {}
+    }
+
+    let adminPixelsList = [
+      {
+        id: 'px_principal',
+        name: 'TikTok Principal (Stone Shop)',
+        pixel_id: 'DBD7ASBC77UF91061F1G',
+        access_token: '4e975b3b1cb7cb54a147e102cd7cc7e5a0da10bc',
+        test_event_code: '',
+        active: true,
+        products: []
+      }
+    ];
+
+    function escPx(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderPixelsList() {
+      const box = document.getElementById('pixelsListContainer');
+      const cnt = document.getElementById('pxCountBadge');
+      const sel = document.getElementById('warmupTargetPixel');
+      if (cnt) cnt.textContent = String(adminPixelsList.length);
+
+      if (sel) {
+        const curVal = sel.value || 'all';
+        sel.innerHTML = `<option value="all">🔥 Todos os Pixels Ativos (${adminPixelsList.filter(p => p.active !== false).length})</option>` +
+          adminPixelsList.map(p => `<option value="${escPx(p.pixel_id)}">${p.active !== false ? '🟢' : '⏸'} ${escPx(p.name)} (${escPx(p.pixel_id)})</option>`).join('');
+        if ([...sel.options].some(o => o.value === curVal)) sel.value = curVal;
+      }
+
+      if (!box) return;
+      if (!adminPixelsList.length) {
+        box.innerHTML = '<div style="padding:18px; text-align:center; color:#94a3b8; border:1px dashed rgba(255,255,255,0.12); border-radius:12px;">Nenhum pixel cadastrado ainda. Adicione o primeiro no formulário abaixo!</div>';
+        return;
+      }
+
+      box.innerHTML = adminPixelsList.map((p, idx) => {
+        const isOn = p.active !== false;
+        const tokMask = p.access_token ? (p.access_token.slice(0, 6) + '••••' + p.access_token.slice(-6)) : '⚠️ Sem Token CAPI (só browser)';
+        const prodLabel = (Array.isArray(p.products) && p.products.length) ? ('Produtos: #' + p.products.join(', #')) : 'Escopo: Todos os 99 produtos';
+        return `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px; border-radius:12px; background:${isOn ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.015)'}; border:1px solid ${isOn ? 'rgba(37,244,238,0.22)' : 'rgba(255,255,255,0.08)'}; opacity:${isOn ? '1' : '0.68'};">
+            <div style="min-width:220px; flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <span style="font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; background:${isOn ? 'rgba(16,185,129,0.16)' : 'rgba(148,163,184,0.16)'}; color:${isOn ? '#34d399' : '#94a3b8'};">${isOn ? '● ATIVO' : '⏸ PAUSADO'}</span>
+                <strong style="font-size:14px; color:#f8fafc;">${escPx(p.name)}</strong>
+              </div>
+              <div style="font-size:12px; color:#cbd5e1; font-family:ui-monospace,Menlo,monospace;">
+                Pixel ID: <strong style="color:#25f4ee;">${escPx(p.pixel_id)}</strong>
+                ${p.test_event_code ? ` · Test Code: <span style="color:#fde068;">${escPx(p.test_event_code)}</span>` : ''}
+              </div>
+              <div style="font-size:11.5px; color:#94a3b8; margin-top:3px;">
+                CAPI Token: ${escPx(tokMask)} · ${escPx(prodLabel)}
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-action-pill tiktok" style="height:34px; padding:0 12px; font-size:12px;" onclick="dispararAquecimento1Clique('${escPx(p.pixel_id)}')">🚀 Ativar Funil</button>
+              <button type="button" class="btn-action-pill" style="height:34px; padding:0 10px; font-size:12px;" onclick="alternarStatusPixel(${idx})">${isOn ? '⏸ Pausar' : '▶ Ativar'}</button>
+              <button type="button" class="btn-action-pill" style="height:34px; padding:0 10px; font-size:12px;" onclick="editarPixel(${idx})">✏️ Editar</button>
+              <button type="button" class="btn-action-pill" style="height:34px; padding:0 10px; font-size:12px; color:#f87171;" onclick="removerPixel(${idx})">🗑️</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function sincronizarPixelsServidor(okMsg) {
+      try { localStorage.setItem('stone_admin_pixels_v1', JSON.stringify(adminPixelsList)); } catch (_) {}
+      renderPixelsList();
+      try {
+        const res = await fetch('/api/admin-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'save_pixels', pixels: adminPixelsList }),
+        });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok || !j.success) throw new Error(j.error || ('HTTP ' + res.status));
+        if (Array.isArray(j.pixels)) {
+          adminPixelsList = j.pixels;
+          try { localStorage.setItem('stone_admin_pixels_v1', JSON.stringify(adminPixelsList)); } catch (_) {}
+          renderPixelsList();
+        }
+        showToast(okMsg || '✅ Lista de Pixels sincronizada no servidor!', 'success');
+      } catch (e) {
+        showToast('Erro ao salvar pixels no servidor: ' + e.message, 'danger');
+      }
+    }
+
+    function limparFormPixel() {
+      document.getElementById('pxEditId').value = '';
+      document.getElementById('pxName').value = '';
+      document.getElementById('pxPixelId').value = '';
+      document.getElementById('pxAccessToken').value = '';
+      document.getElementById('pxTestCode').value = '';
+      document.getElementById('pxProducts').value = '';
+      const t = document.getElementById('pxFormTitle');
+      if (t) t.textContent = '➕ Adicionar Novo Pixel TikTok';
+    }
+
+    function editarPixel(idx) {
+      const p = adminPixelsList[idx];
+      if (!p) return;
+      document.getElementById('pxEditId').value = p.id;
+      document.getElementById('pxName').value = p.name || '';
+      document.getElementById('pxPixelId').value = p.pixel_id || '';
+      document.getElementById('pxAccessToken').value = p.access_token || '';
+      document.getElementById('pxTestCode').value = p.test_event_code || '';
+      document.getElementById('pxProducts').value = Array.isArray(p.products) ? p.products.join(', ') : '';
+      const t = document.getElementById('pxFormTitle');
+      if (t) t.textContent = '✏️ Editando Pixel: ' + (p.name || p.pixel_id);
+      document.getElementById('pxName').focus();
+    }
+
+    async function salvarFormPixel() {
+      const editId = (document.getElementById('pxEditId').value || '').trim();
+      const name = (document.getElementById('pxName').value || '').trim() || ('Pixel #' + (adminPixelsList.length + 1));
+      const pixel_id = (document.getElementById('pxPixelId').value || '').trim();
+      const access_token = (document.getElementById('pxAccessToken').value || '').trim();
+      const test_event_code = (document.getElementById('pxTestCode').value || '').trim();
+      const prodRaw = (document.getElementById('pxProducts').value || '').trim();
+      const products = prodRaw ? Array.from(new Set(prodRaw.split(/[\s,;|]+/).map(x => x.replace(/[^0-9]/g, '')).filter(Boolean))) : [];
+
+      if (!pixel_id) {
+        showToast('⚠️ Informe o Pixel ID do TikTok!', 'danger');
+        return;
+      }
+
+      const existingIdx = editId
+        ? adminPixelsList.findIndex(p => p.id === editId)
+        : adminPixelsList.findIndex(p => p.pixel_id === pixel_id);
+
+      const entry = {
+        id: editId || ('px_' + pixel_id.slice(-8).toLowerCase() + '_' + Date.now().toString(36).slice(-3)),
+        name,
+        pixel_id,
+        access_token,
+        test_event_code,
+        active: existingIdx >= 0 ? (adminPixelsList[existingIdx].active !== false) : true,
+        products,
+      };
+
+      if (existingIdx >= 0) {
+        adminPixelsList[existingIdx] = entry;
+      } else {
+        adminPixelsList.push(entry);
+      }
+
+      limparFormPixel();
+      await sincronizarPixelsServidor(`✅ Pixel "${name}" (${pixel_id}) salvo e ativo!`);
+    }
+
+    async function alternarStatusPixel(idx) {
+      if (!adminPixelsList[idx]) return;
+      adminPixelsList[idx].active = !(adminPixelsList[idx].active !== false);
+      const st = adminPixelsList[idx].active ? 'ATIVADO' : 'PAUSADO';
+      await sincronizarPixelsServidor(`Pixel "${adminPixelsList[idx].name}" ${st}!`);
+    }
+
+    async function removerPixel(idx) {
+      const p = adminPixelsList[idx];
+      if (!p) return;
+      if (!confirm(`Remover o pixel "${p.name}" (${p.pixel_id})?`)) return;
+      adminPixelsList.splice(idx, 1);
+      await sincronizarPixelsServidor(`🗑️ Pixel "${p.name}" removido!`);
+    }
+
+    function copiarEnvPixels() {
+      const jsonStr = JSON.stringify(adminPixelsList);
+      navigator.clipboard.writeText(jsonStr).then(() => {
+        showToast('📋 JSON copiado! Cole em Settings → Environment Variables → TIKTOK_PIXELS_JSON na Vercel para persistência permanente.', 'success');
+      }).catch(() => {
+        prompt('Copie o valor para TIKTOK_PIXELS_JSON:', jsonStr);
+      });
+    }
+
+    function garantirTtqAdmin(pixelIds) {
+      if (!window.ttq) {
+        !function (w, d, t) {
+          w.TiktokAnalyticsObject = t;
+          var ttq = w[t] = w[t] || [];
+          ttq.methods = ['page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie','holdConsent','revokeConsent','grantConsent'];
+          ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; };
+          for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+          ttq.instance = function (t) {
+            for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
+            return e;
+          };
+          ttq.load = function (e, n) {
+            var r = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+            ttq._i = ttq._i || {};
+            ttq._i[e] = [];
+            ttq._i[e]._u = r;
+            ttq._t = ttq._t || {};
+            ttq._t[e] = +new Date();
+            ttq._o = ttq._o || {};
+            ttq._o[e] = n || {};
+            var s = d.createElement('script');
+            s.type = 'text/javascript';
+            s.async = true;
+            s.src = r + '?sdkid=' + e + '&lib=' + t;
+            var a = d.getElementsByTagName('script')[0];
+            a.parentNode.insertBefore(s, a);
+          };
+        }(window, document, 'ttq');
+      }
+      pixelIds.forEach(pid => {
+        if (!window.ttq._i || !window.ttq._i[pid]) {
+          try { window.ttq.load(pid); } catch (_) {}
+        }
+      });
+    }
+
+    async function dispararAquecimento1Clique(singlePixelId) {
+      const targetVal = singlePixelId || (document.getElementById('warmupTargetPixel')?.value || 'all');
+      const mode = document.getElementById('warmupMode')?.value || 'live';
+      const testCode = (document.getElementById('warmupTestCode')?.value || '').trim();
+      const prodRaw = (document.getElementById('warmupProduct')?.value || '126|Patinete Elétrico Infantil|47.89').split('|');
+      const product_id = prodRaw[0] || '126';
+      const product_name = prodRaw[1] || 'Patinete Elétrico Infantil';
+      const value = parseFloat(prodRaw[2]) || 47.89;
+
+      const selectedPixels = targetVal === 'all'
+        ? adminPixelsList.filter(p => p.active !== false)
+        : adminPixelsList.filter(p => p.pixel_id === targetVal);
+
+      if (!selectedPixels.length) {
+        showToast('⚠️ Nenhum pixel ativo selecionado!', 'danger');
+        return;
+      }
+
+      const btn = document.getElementById('btnWarmupFunnel');
+      const wrap = document.getElementById('warmupConsoleWrap');
+      const body = document.getElementById('warmupConsoleBody');
+      if (wrap) wrap.style.display = 'block';
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Disparando 6 eventos no Navegador + TikTok CAPI...'; }
+
+      const logLine = (html) => {
+        if (!body) return;
+        body.innerHTML += `<div>${html}</div>`;
+        body.scrollTop = body.scrollHeight;
+      };
+      if (body) body.innerHTML = '';
+
+      const run_id = String(Date.now());
+      const event_ids = {
+        PageView: 'warmup_pv_' + run_id,
+        ViewContent: 'warmup_vc_' + run_id,
+        AddToCart: 'warmup_atc_' + run_id,
+        InitiateCheckout: 'warmup_ic_' + run_id,
+        PlaceAnOrder: 'warmup_po_' + run_id,
+        CompletePayment: 'warmup_cp_' + run_id,
+      };
+
+      const pixelIds = selectedPixels.map(p => p.pixel_id);
+      logLine(`<span style="color:#94a3b8;">[${new Date().toLocaleTimeString()}]</span> Iniciando funil completo (${mode === 'live' ? '<strong style="color:#34d399;">ATIVAÇÃO REAL</strong>' : '<strong style="color:#fde068;">MODO TESTE</strong>'}) em <strong>${pixelIds.length} pixel(s)</strong> · Produto #${product_id} (R$ ${value.toFixed(2)})...`);
+
+      // 1. Garante pixels sincronizados no servidor antes de disparar
+      try {
+        await fetch('/api/admin-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'save_pixels', pixels: adminPixelsList }),
+        });
+      } catch (_) {}
+
+      // 2. Dispara os 6 eventos no NAVEGADOR (ttq) com os MESMOS event_ids para deduplicacao 100%
+      try {
+        garantirTtqAdmin(pixelIds);
+        const props = {
+          value,
+          currency: 'BRL',
+          content_type: 'product',
+          contents: [{ content_id: product_id, content_type: 'product', content_name: product_name, quantity: 1, price: value }]
+        };
+        pixelIds.forEach(pid => {
+          try {
+            const inst = window.ttq.instance(pid);
+            inst.identify({ email: `cliente.verificacao.${run_id.slice(-4)}@stoneshop.com.br`, phone_number: '+5511988776655' });
+            inst.page();
+            inst.track('ViewContent', props, { event_id: event_ids.ViewContent });
+            inst.track('AddToCart', props, { event_id: event_ids.AddToCart });
+            inst.track('InitiateCheckout', props, { event_id: event_ids.InitiateCheckout });
+            inst.track('PlaceAnOrder', props, { event_id: event_ids.PlaceAnOrder });
+            inst.track('CompletePayment', props, { event_id: event_ids.CompletePayment });
+          } catch (_) {}
+        });
+        logLine(`🌐 <span style="color:#38bdf8;">Browser Pixel (ttq):</span> 6 eventos disparados em ${pixelIds.join(', ')}`);
+      } catch (e) {
+        logLine(`⚠️ Browser Pixel aviso: ${escPx(e.message)}`);
+      }
+
+      // 3. Dispara os 6 eventos na CAPI Server-Side (/api/tiktok-event action=warmup_funnel)
+      try {
+        const res = await fetch('/api/tiktok-event', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'warmup_funnel',
+            pixel_ids: pixelIds,
+            mode,
+            test_event_code: testCode,
+            product_id,
+            product_name,
+            value,
+            run_id,
+            event_ids,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          logLine(`❌ <span style="color:#f87171;">Erro CAPI:</span> ${escPx(data.error || ('HTTP ' + res.status))}`);
+          showToast('⚠️ Falha no disparo CAPI: ' + (data.error || res.status), 'danger');
+        } else {
+          let totalOk = 0;
+          let totalSent = 0;
+          (data.steps || []).forEach(st => {
+            totalOk += st.ok_count;
+            totalSent += st.dispatched;
+            const details = (st.results || []).map(r => {
+              if (r.ok) return `<span style="color:#34d399;">✅ ${escPx(r.pixel_id)} (TikTok code:0 OK)</span>`;
+              return `<span style="color:#f87171;">❌ ${escPx(r.pixel_id)} (${escPx(r.error || r.tiktok_message || ('code:' + r.tiktok_code))})</span>`;
+            }).join(' · ');
+            logLine(`<strong>${escPx(st.event)}</strong> <span style="color:#64748b;">[${escPx(st.event_id)}]</span> → ${details}`);
+          });
+          if (totalOk === totalSent && totalSent > 0) {
+            logLine(`<div style="margin-top:6px; padding:8px; border-radius:8px; background:rgba(16,185,129,0.14); color:#34d399; font-weight:700;">🏆 FUNIL 100% VALIDADO (${totalOk}/${totalSent} eventos aceitos pelo TikTok — 0 vendas falsas no financeiro)!</div>`);
+            showToast(`🏆 Funil completo disparado e aceito pelo TikTok (${totalOk}/${totalSent})!`, 'success');
+          } else {
+            logLine(`<div style="margin-top:6px; padding:8px; border-radius:8px; background:rgba(245,158,11,0.14); color:#fbbf24; font-weight:700;">⚠️ Parcial: ${totalOk}/${totalSent} eventos CAPI aceitos — confira o Access Token dos pixels com ❌ acima.</div>`);
+            showToast(`⚠️ CAPI parcial (${totalOk}/${totalSent}) — veja o log do pixel.`, 'info');
+          }
+        }
+      } catch (e) {
+        logLine(`❌ <span style="color:#f87171;">Erro de rede:</span> ${escPx(e.message)}`);
+        showToast('Erro de rede: ' + e.message, 'danger');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🚀 ATIVAR FUNIL COMPLETO EM 1 CLIQUE (6 EVENTOS)'; }
+      }
     }
 
     async function postAdminConfig(patch, okMsg) {
@@ -2577,38 +3013,6 @@
         pessoas_olhando_min: Number(document.getElementById('cfgPessoasMin')?.value) || 34,
         pessoas_olhando_max: Number(document.getElementById('cfgPessoasMax')?.value) || 68,
       }, '✅ Gatilhos de Urgência & Cupons salvos no servidor!');
-    }
-
-    function salvarConfigTikTok() {
-      postAdminConfig({
-        tiktok_pixel_id: document.getElementById('cfgTikTokPixelId')?.value?.trim(),
-        tiktok_test_code: document.getElementById('cfgTikTokTestCode')?.value?.trim(),
-        tiktok_access_token: document.getElementById('cfgTikTokAccessToken')?.value?.trim(),
-      }, '✅ Pixel do TikTok e Token CAPI salvos no servidor!');
-    }
-
-    async function testarDisparoCapi() {
-      showToast('⏳ Disparando evento InitiateCheckout no TikTok CAPI...', 'info');
-      try {
-        const res = await fetch('/api/tiktok-event', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            event: 'InitiateCheckout',
-            event_id: 'admin_test_' + Date.now(),
-            page: { url: 'https://stoneshop-oficial.vercel.app/admin' },
-            properties: { value: 49.9, currency: 'BRL', content_name: 'Teste Painel Admin Stone Shop' },
-          }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && !data.error) {
-          showToast(`⚡ CAPI disparado! Status HTTP ${res.status} (TikTok OK)`, 'success');
-        } else {
-          showToast(`⚠️ Resposta CAPI: ${data.error || ('HTTP ' + res.status)}`, 'danger');
-        }
-      } catch (e) {
-        showToast('Erro de rede ao disparar CAPI: ' + e.message, 'danger');
-      }
     }
 
     function salvarConfigLoja() {

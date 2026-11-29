@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { setProductOverride, getAllProductOverrides } = require('./_lib/store-state');
+const { getAllPixels, getPublicPixels, savePixels, hasKvConfigured } = require('./_lib/pixels-store');
 
 let configStore = {
   pix_mode: "gateway",
@@ -40,6 +41,13 @@ module.exports = async function handler(req, res) {
 
   if (req.method === "OPTIONS") return res.status(200).end();
 
+  // Endpoint público leve (SEM access_token!) para o navegador carregar todos os pixels ativos
+  if (req.method === "GET" && req.query && req.query.public_pixels) {
+    const pub = await getPublicPixels();
+    res.setHeader("Cache-Control", "public, max-age=30, s-maxage=60, stale-while-revalidate=300");
+    return res.status(200).json({ success: true, pixels: pub });
+  }
+
   if (req.method === "POST") {
     let body = req.body;
     if (typeof body === "string") {
@@ -47,6 +55,24 @@ module.exports = async function handler(req, res) {
     }
     if (!body || typeof body !== "object") {
       return res.status(400).json({ success: false, error: "Invalid body" });
+    }
+
+    // 0. Salvar lista completa de Multi-Pixels TikTok (com CAPI tokens)
+    if (body.action === "save_pixels" && Array.isArray(body.pixels)) {
+      const saved = await savePixels(body.pixels);
+      const firstActive = saved.pixels.find((p) => p.active !== false) || saved.pixels[0];
+      if (firstActive) {
+        configStore.tiktok_pixel_id = firstActive.pixel_id;
+        configStore.tiktok_access_token = firstActive.access_token || "";
+        configStore.tiktok_test_code = firstActive.test_event_code || "";
+      }
+      return res.status(200).json({
+        success: true,
+        pixels: saved.pixels,
+        persisted_kv: saved.persisted_kv,
+        persistence_mode: saved.persistence_mode,
+        updatedAt: saved.updatedAt,
+      });
     }
 
     // 1. Salvar override individual de produto (preço, bump, ativo) NO SERVIDOR!
@@ -135,9 +161,12 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ success: true, config: configStore, overrides: getAllProductOverrides() });
   }
 
+  const pixels = await getAllPixels();
   return res.status(200).json({
     success: true,
     config: configStore,
+    pixels,
+    has_kv: hasKvConfigured(),
     overrides: getAllProductOverrides(),
   });
 };

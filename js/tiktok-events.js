@@ -1,91 +1,126 @@
 // =======================================================================
-// TIKTOK PIXEL â€” Navegador
+// TIKTOK PIXEL — Navegador (Multi-Pixel + CAPI Deduplicado)
 // -----------------------------------------------------------------------
-// Funil (nomes PADRAO do TikTok â€” evento fora desta lista entra como
+// Funil (nomes PADRAO do TikTok — evento fora desta lista entra como
 // "custom" e nao alimenta otimizacao de conversao):
 //   ViewContent -> AddToCart -> InitiateCheckout -> PlaceAnOrder -> CompletePayment
 //
-// Todo evento de fundo de funil leva event_id no TERCEIRO argumento de
-// ttq.track(). E assim que o TikTok casa o evento do navegador com o mesmo
-// evento vindo da CAPI e conta UMA conversao em vez de duas.
-// (event_id dentro de properties, como estava antes, e ignorado.)
+// Suporta N TikTok Pixels ativos simultaneamente (configurados no /admin)
+// e envia 1 unico beacon para /api/tiktok-event que replica a CAPI em
+// paralelo para todos os pixels ativos com o MESMO event_id.
 // =======================================================================
 (function () {
-  const PIXEL_ID = (typeof localStorage !== 'undefined' && localStorage.getItem('stone_custom_pixel_id')) || 'DBD7ASBC77UF91061F1G';
-  const TIKTOK_ACCESS_TOKEN = (typeof localStorage !== 'undefined' && localStorage.getItem('stone_custom_access_token')) || '4e975b3b1cb7cb54a147e102cd7cc7e5a0da10bc';
+  const DEFAULT_PIXEL_ID = (typeof localStorage !== 'undefined' && localStorage.getItem('stone_custom_pixel_id')) || 'DBD7ASBC77UF91061F1G';
 
-  // ---------------------------------------------------------------
-  // Inicializacao com trava anti-duplicata.
-  // Varias paginas ja trazem o snippet inline no <head>; sem esta trava
-  // o app.js carregava o pixel de novo e disparava um segundo PageView.
-  // ---------------------------------------------------------------
-  function pixelJaCarregado() {
-    return !!(window.ttq && window.ttq._i && window.ttq._i[PIXEL_ID]);
+  function getInitialPixels() {
+    if (Array.isArray(window.__STONE_PIXELS__) && window.__STONE_PIXELS__.length > 0) {
+      return window.__STONE_PIXELS__.filter(function (p) { return p && p.active !== false && p.pixel_id; });
+    }
+    return [{ id: 'px_default', name: 'Principal', pixel_id: DEFAULT_PIXEL_ID, active: true, products: [] }];
   }
 
-  try {
-    if (!pixelJaCarregado()) {
-      !function (w, d, t) {
-        w.TiktokAnalyticsObject = t;
-        var ttq = w[t] = w[t] || [];
-        ttq.methods = ['page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie','holdConsent','revokeConsent','grantConsent'];
-        ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; };
-        for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
-        ttq.instance = function (t) {
-          for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
-          return e;
-        };
-        ttq.load = function (e, n) {
-          var r = 'https://analytics.tiktok.com/i18n/pixel/events.js';
-          ttq._i = ttq._i || {};
-          ttq._i[e] = [];
-          ttq._i[e]._u = r;
-          ttq._t = ttq._t || {};
-          ttq._t[e] = +new Date();
-          ttq._o = ttq._o || {};
-          ttq._o[e] = n || {};
-          var s = d.createElement('script');
-          s.type = 'text/javascript';
-          s.async = true;
-          s.src = r + '?sdkid=' + e + '&lib=' + t;
-          var a = d.getElementsByTagName('script')[0];
-          a.parentNode.insertBefore(s, a);
-        };
-        ttq.load(PIXEL_ID);
-        ttq.page();
-      }(window, document, 'ttq');
-      console.log('[TikTok Pixel] Inicializado:', PIXEL_ID);
-    } else {
-      console.log('[TikTok Pixel] Ja carregado pelo snippet da pagina â€” nao recarregando (evita PageView duplicado).');
+  let activePixels = getInitialPixels();
+
+  function ensureTtqBootstrap() {
+    if (window.ttq && typeof window.ttq.load === 'function') return;
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject = t;
+      var ttq = w[t] = w[t] || [];
+      ttq.methods = ['page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie','holdConsent','revokeConsent','grantConsent'];
+      ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; };
+      for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+      ttq.instance = function (t) {
+        for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
+        return e;
+      };
+      ttq.load = function (e, n) {
+        var r = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+        ttq._i = ttq._i || {};
+        ttq._i[e] = [];
+        ttq._i[e]._u = r;
+        ttq._t = ttq._t || {};
+        ttq._t[e] = +new Date();
+        ttq._o = ttq._o || {};
+        ttq._o[e] = n || {};
+        var s = d.createElement('script');
+        s.type = 'text/javascript';
+        s.async = true;
+        s.src = r + '?sdkid=' + e + '&lib=' + t;
+        var a = d.getElementsByTagName('script')[0];
+        a.parentNode.insertBefore(s, a);
+      };
+    }(window, document, 'ttq');
+  }
+
+  function loadPixelOnce(pixelId, firePageView) {
+    if (!pixelId) return false;
+    ensureTtqBootstrap();
+    if (window.ttq && window.ttq._i && window.ttq._i[pixelId]) {
+      return false;
     }
+    try {
+      window.ttq.load(pixelId);
+      if (firePageView && typeof window.ttq.instance === 'function') {
+        window.ttq.instance(pixelId).page();
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function loadAllActivePixels(firePageView) {
+    let loadedAny = false;
+    activePixels.forEach(function (p) {
+      if (p && p.active !== false && p.pixel_id) {
+        if (loadPixelOnce(p.pixel_id, firePageView)) loadedAny = true;
+      }
+    });
+    return loadedAny;
+  }
+
+  // Inicializa pixels disponiveis imediatamente (sem duplicar quem ja carregou no <head>)
+  try {
+    loadAllActivePixels(true);
   } catch (err) {
     console.error('[TikTok Pixel] Erro na inicializacao:', err);
   }
 
+  // Em paginas estaticas (index, carrinho, resumo) que nao tem window.__STONE_PIXELS__,
+  // sincroniza silenciosamente a lista publica de pixels ativos do servidor (sem bloquear render!)
+  if (!Array.isArray(window.__STONE_PIXELS__) && typeof fetch === 'function') {
+    fetch('/api/admin-config?public_pixels=1')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (j && Array.isArray(j.pixels) && j.pixels.length > 0) {
+          activePixels = j.pixels.filter(function (p) { return p && p.active !== false && p.pixel_id; });
+          window.__STONE_PIXELS__ = activePixels;
+          loadAllActivePixels(true);
+        }
+      })
+      .catch(function () {});
+  }
+
+  window.ttqGetActivePixels = function () { return activePixels.slice(); };
+  window.ttqLoadPixel = function (pixelId) { return loadPixelOnce(pixelId, false); };
+
   // ---------------------------------------------------------------
   // Identificadores de atribuicao
   // ---------------------------------------------------------------
-
-  // ttclid e UTMs: vêm na URL do anúncio. Guardados para sobreviver à navegação.
   try {
     const urlP = new URLSearchParams(window.location.search);
     const ttclid = urlP.get('ttclid') || urlP.get('tt_click_id');
     if (ttclid) {
       sessionStorage.setItem('ttclid', ttclid);
       localStorage.setItem('ttclid', ttclid);
-      console.log('[TikTok Pixel] ttclid capturado:', ttclid);
     }
-    
-    // Captura UTMs para sobreviver a navegação (carrinho.html -> resumo.html não tem params na URL)
     const paramsToSave = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'src', 'fbp', 'fbc'];
-    paramsToSave.forEach(function(p) {
+    paramsToSave.forEach(function (p) {
       const v = urlP.get(p);
       if (v) sessionStorage.setItem(p, v);
     });
-  } catch (e) { /* silencioso */ }
+  } catch (e) {}
 
-  // _ttp: cookie que o proprio pixel grava. E o segundo identificador de
-  // match do TikTok e antes nao era lido em lugar nenhum do projeto.
   function getTtp() {
     try {
       const m = document.cookie.match(/(?:^|;\s*)_ttp=([^;]+)/);
@@ -100,34 +135,57 @@
   };
   window.ttqGetTtp = getTtp;
 
-  // Dados de atribuicao para mandar junto no /api/create-pix.
   window.ttqTrackingPayload = function () {
     return { ttclid: window.ttqGetTtclid(), ttp: getTtp() };
   };
 
   // ---------------------------------------------------------------
-  // Disparo base
+  // Disparo Multi-Pixel (Browser + CAPI espelhado)
   // ---------------------------------------------------------------
-  function identifyUser() {
-    try {
-      if (!window.ttq || typeof window.ttq.identify !== 'function') return;
-      const email = localStorage.getItem('user_email') || '';
-      const phone = localStorage.getItem('user_tel') || '';
-      if (email || phone) {
-        let params = {};
-        if (email) params.email = email.trim().toLowerCase();
-        if (phone) {
-          let p = phone.replace(/\D/g, '');
-          if (p && p.length <= 11) p = '+55' + p;
-          else if (p) p = '+' + p;
-          params.phone_number = p;
-        }
-        window.ttq.identify(params);
-      }
-    } catch (e) { /* silencioso */ }
+  function getMatchingPixels(productId) {
+    const pid = String(productId || '').replace(/[^0-9]/g, '');
+    return activePixels.filter(function (p) {
+      if (!p || p.active === false || !p.pixel_id) return false;
+      if (!pid || !Array.isArray(p.products) || p.products.length === 0) return true;
+      return p.products.indexOf(pid) !== -1;
+    });
   }
 
-  function sendServerEvent(evento, props, eventId) {
+  function identifyUser(targetPixels) {
+    try {
+      if (!window.ttq) return;
+      const email = localStorage.getItem('user_email') || '';
+      const phone = localStorage.getItem('user_tel') || '';
+      if (!email && !phone) return;
+      const params = {};
+      if (email) params.email = email.trim().toLowerCase();
+      if (phone) {
+        let p = phone.replace(/\D/g, '');
+        if (p && p.length <= 11) p = '+55' + p;
+        else if (p) p = '+' + p;
+        params.phone_number = p;
+      }
+      if (Array.isArray(targetPixels) && targetPixels.length > 0 && typeof window.ttq.instance === 'function') {
+        targetPixels.forEach(function (px) {
+          try { window.ttq.instance(px.pixel_id).identify(params); } catch (_) {}
+        });
+      } else if (typeof window.ttq.identify === 'function') {
+        window.ttq.identify(params);
+      }
+    } catch (e) {}
+  }
+
+  function inferProdIdFromProps(props) {
+    if (props && Array.isArray(props.contents) && props.contents[0] && props.contents[0].content_id) {
+      return String(props.contents[0].content_id).replace(/[^0-9]/g, '');
+    }
+    if (typeof window.PRODUTO_ATUAL !== 'undefined' && window.PRODUTO_ATUAL && window.PRODUTO_ATUAL.id) {
+      return String(window.PRODUTO_ATUAL.id).replace(/[^0-9]/g, '');
+    }
+    return '';
+  }
+
+  function sendServerEvent(evento, props, eventId, productId) {
     try {
       const email = (typeof localStorage !== 'undefined' && localStorage.getItem('user_email')) || '';
       const phone = (typeof localStorage !== 'undefined' && localStorage.getItem('user_tel')) || '';
@@ -138,12 +196,8 @@
         event: evento,
         event_id: String(eventId),
         event_time: Math.floor(Date.now() / 1000),
-        user: {
-          email: email,
-          phone: phone,
-          ttclid: ttclid,
-          ttp: ttp
-        },
+        product_id: productId || '',
+        user: { email: email, phone: phone, ttclid: ttclid, ttp: ttp },
         page: { url: window.location.href },
         properties: props || {}
       });
@@ -156,27 +210,32 @@
           headers: { 'Content-Type': 'application/json' },
           body: payload,
           keepalive: true
-        }).catch(function() {});
+        }).catch(function () {});
       }
-    } catch(e) { /* silencioso */ }
+    } catch (e) {}
   }
 
   function track(evento, props, eventId) {
     try {
-      if (!window.ttq || typeof window.ttq.track !== 'function') return;
-      // Injeta email e telefone para Advanced Matching aumentar o match rate
-      identifyUser();
-
+      const prodId = inferProdIdFromProps(props);
+      const targets = getMatchingPixels(prodId);
       const finalEventId = eventId || ('evt_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7));
 
-      // 3o argumento = { event_id }. Esta e a assinatura que o TikTok usa
-      // para deduplicar contra a CAPI.
-      window.ttq.track(evento, props, { event_id: String(finalEventId) });
+      if (window.ttq) {
+        identifyUser(targets);
+        if (targets.length > 0 && typeof window.ttq.instance === 'function') {
+          targets.forEach(function (px) {
+            loadPixelOnce(px.pixel_id, false);
+            try {
+              window.ttq.instance(px.pixel_id).track(evento, props, { event_id: String(finalEventId) });
+            } catch (_) {}
+          });
+        } else if (typeof window.ttq.track === 'function') {
+          window.ttq.track(evento, props, { event_id: String(finalEventId) });
+        }
+      }
 
-      // Envia espelhado para a API de Eventos Server-Side (CAPI)
-      sendServerEvent(evento, props, finalEventId);
-
-      console.log('[TikTok Pixel + CAPI] ' + evento + ' disparado.', props, '| event_id: ' + finalEventId);
+      sendServerEvent(evento, props, finalEventId, prodId);
     } catch (e) {
       console.error('[TikTok Pixel] Erro ao disparar ' + evento + ':', e);
     }
@@ -193,10 +252,6 @@
       };
     });
   }
-
-  // ---------------------------------------------------------------
-  // Eventos do funil
-  // ---------------------------------------------------------------
 
   window.ttqViewContent = function (produto) {
     if (!produto) return;
@@ -228,8 +283,6 @@
     });
   };
 
-  // PIX gerado / pedido feito, pagamento ainda pendente.
-  // Espelha o sendPlaceAnOrder do servidor com o mesmo event_id.
   window.ttqPlaceAnOrder = function (valor, transaction_id, itens) {
     track('PlaceAnOrder', {
       value: parseFloat(valor) || 0,
@@ -238,7 +291,6 @@
       contents: contents(itens || [])
     }, 'order_' + (transaction_id || Date.now()));
 
-    // Dispara CompletePayment na geração do Pix para bater a meta de 'Purchase' no TikTok Ads
     track('CompletePayment', {
       value: parseFloat(valor) || 0,
       currency: 'BRL',
@@ -247,7 +299,6 @@
     }, 'purchase_' + (transaction_id || Date.now()));
   };
 
-  // PIX pago. Espelha o sendCompletePayment do servidor (webhook/polling).
   window.ttqCompletePayment = function (valor, transaction_id, itens) {
     track('CompletePayment', {
       value: parseFloat(valor) || 0,
@@ -257,13 +308,6 @@
     }, 'purchase_' + (transaction_id || Date.now()));
   };
 
-  // ---------------------------------------------------------------
-  // Ganchos automaticos
-  // ---------------------------------------------------------------
-
-  // AddToCart: envolve a funcao global addToCart, entao vale para todos os
-  // botoes de compra do site sem tocar em nenhuma pagina.
-  // Roda no DOMContentLoaded porque este arquivo carrega no <head>, antes do app.js.
   function hookAddToCart() {
     try {
       if (typeof window.addToCart === 'function' && !window.addToCart.__ttqHooked) {
@@ -276,18 +320,15 @@
         wrapped.__ttqHooked = true;
         window.addToCart = wrapped;
       }
-    } catch (e) { /* silencioso */ }
+    } catch (e) {}
   }
 
-  // ViewContent: PRODUTO_ATUAL so existe depois que o script inline da pagina
-  // de produto roda, entao le no DOMContentLoaded.
   document.addEventListener('DOMContentLoaded', function () {
     hookAddToCart();
     try {
       if (typeof PRODUTO_ATUAL !== 'undefined' && PRODUTO_ATUAL && PRODUTO_ATUAL.id) {
         window.ttqViewContent(PRODUTO_ATUAL);
       }
-    } catch (e) { /* silencioso */ }
+    } catch (e) {}
   });
-
 })();

@@ -2,8 +2,9 @@ const fs = require('fs');
 const path = require('path');
 const produtosRegistry = require('../../data/produtos/index');
 const { getOfficialProduct, getAllProductOverrides } = require('./store-state');
+const { getPublicPixelsSync, getPixelsVersion } = require('./pixels-store');
 
-const ASSET_VERSION = '20261129_tt_oficial_1to1_v52';
+const ASSET_VERSION = '20261129_tt_oficial_1to1_v53';
 const TEMPLATE_PATH = path.join(__dirname, '..', '..', 'templates', 'produto-modelo.html');
 
 let cachedTemplate = null;
@@ -393,6 +394,7 @@ function renderProdutoFromData(data, options = {}) {
   const safeJson = JSON.stringify(data.produto_atual || {}).replace(/</g, '\\u003c');
   const safeCreatorsJson = JSON.stringify(data.creators || []).replace(/</g, '\\u003c');
   const safeCreatorsCtx = escapeHtml(data.creator_context || 'general');
+  const safePublicPixelsJson = JSON.stringify(getPublicPixelsSync()).replace(/</g, '\\u003c');
 
   const firstImgSrc = (Array.isArray(data.slider_imgs) && data.slider_imgs[0] && data.slider_imgs[0].src)
     ? `<link as="image" fetchpriority="high" href="${escapeHtml(data.slider_imgs[0].src)}" rel="preload"/>`
@@ -400,6 +402,7 @@ function renderProdutoFromData(data, options = {}) {
 
   const replacements = {
     '{{ASSET_VERSION}}': ASSET_VERSION,
+    '{{PUBLIC_PIXELS_JSON}}': safePublicPixelsJson,
     '{{HERO_IMAGE_PRELOAD}}': firstImgSrc,
     '{{TITLE}}': escapeHtml(data.title || `${data.product_title} - Stone Shop`),
     '{{META_DESCRIPTION}}': escapeHtml(data.meta_description || data.product_title || ''),
@@ -448,7 +451,7 @@ function renderProdutoFromData(data, options = {}) {
 function renderProdutoHtml(id) {
   const key = String(id || '').replace(/[^0-9]/g, '');
   const ov = getAllProductOverrides()[key];
-  const cacheKey = `${key}:${(ov && ov.updatedAt) || '0'}`;
+  const cacheKey = `${key}:${(ov && ov.updatedAt) || '0'}:${getPixelsVersion()}`;
   if (process.env.NODE_ENV === 'production' && renderedHtmlCache.has(cacheKey)) {
     return renderedHtmlCache.get(cacheKey);
   }
