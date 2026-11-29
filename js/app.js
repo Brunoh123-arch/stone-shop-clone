@@ -2437,11 +2437,11 @@ function openVariacaoModal(produto, fluxo = 'cart', onConfirm) {
         align-items: center;
         gap: 5px;
         margin-top: 6px;
-        padding: 3px 7px;
-        border: 1px solid #ffe4ea;
+        padding: 2.5px 6.5px;
+        border: 1px solid #f5dce2;
         border-radius: 4px;
-        background: #fff2f5;
-        color: #c91d4a;
+        background: #ffffff;
+        color: #c81d4e;
         font-size: 11.5px;
         font-weight: 500;
         line-height: 1.2;
@@ -2513,17 +2513,18 @@ function openVariacaoModal(produto, fluxo = 'cart', onConfirm) {
               <span class="var-modal-currency">R$</span>
               <span class="var-modal-int">${precoInteiro}</span><span class="var-modal-cents">,${precoCentavos}</span>
             </div>
-            <svg viewBox="0 0 22 15" width="16" height="11" fill="none" aria-hidden="true" style="flex-shrink:0; margin-left:1px;">
-              <path d="M1.8 1H20.2C20.75 1 21.2 1.45 21.2 2V5.1C20.1 5.3 19.3 6.25 19.3 7.5C19.3 8.75 20.1 9.7 21.2 9.9V13C21.2 13.55 20.75 14 20.2 14H1.8C1.25 14 0.8 13.55 0.8 13V9.9C1.9 9.7 2.7 8.75 2.7 7.5C2.7 6.25 1.9 5.3 0.8 5.1V2C0.8 1.45 1.25 1 1.8 1Z" stroke="#d91e53" stroke-width="1.45" stroke-linejoin="round"/>
-              <path d="M8.1 7.6L10.1 9.6L14.2 5.4" stroke="#d91e53" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg viewBox="0 0 18 15" width="15" height="12.5" fill="none" aria-hidden="true" style="flex-shrink:0; margin-left:1px;">
+              <path d="M2 1.2H16C16.55 1.2 17 1.65 17 2.2V5.1C15.85 5.35 15 6.32 15 7.5C15 8.68 15.85 9.65 17 9.9V12.8C17 13.35 16.55 13.8 16 13.8H2C1.45 13.8 1 13.35 1 12.8V9.9C2.15 9.65 3 8.68 3 7.5C3 6.32 2.15 5.35 1 5.1V2.2C1 1.65 1.45 1.2 2 1.2Z" stroke="#c9284d" stroke-width="1.65" stroke-linejoin="round"/>
+              <path d="M6.4 7.7L8.3 9.7L12.1 5.4" stroke="#c9284d" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           ${precoOrigFormatado ? `<div class="var-modal-preco-orig" id="var-modal-preco-orig-val">R$ ${precoOrigFormatado}</div>` : `<div class="var-modal-preco-orig" id="var-modal-preco-orig-val" style="display:none;"></div>`}
           <div class="var-modal-coupon-badge">
-            <svg viewBox="0 0 18 13" width="13.5" height="10" fill="none" aria-hidden="true" style="flex-shrink:0; display:block;">
-              <path d="M1.5 0.5H16.5C17.05 0.5 17.5 0.95 17.5 1.5V4.4C16.55 4.55 15.85 5.38 15.85 6.5C15.85 7.62 16.55 8.45 17.5 8.6V11.5C17.5 12.05 17.05 12.5 16.5 12.5H1.5C0.95 12.5 0.5 12.05 0.5 11.5V8.6C1.45 8.45 2.15 7.62 2.15 6.5C2.15 5.38 1.45 4.55 0.5 4.4V1.5C0.5 0.95 0.95 0.5 1.5 0.5Z" fill="#d91e53"/>
-              <circle cx="6.2" cy="4.3" r="0.95" fill="#ffffff"/>
-              <circle cx="6.2" cy="8.7" r="0.95" fill="#ffffff"/>
+            <svg viewBox="0 0 14 11" width="12.5" height="10" fill="none" aria-hidden="true" style="flex-shrink:0; display:block;">
+              <path d="M1.2 0.5H12.8C13.25 0.5 13.6 0.85 13.6 1.3V3.75C12.65 3.95 11.95 4.65 11.95 5.5C11.95 6.35 12.65 7.05 13.6 7.25V9.7C13.6 10.15 13.25 10.5 12.8 10.5H1.2C0.75 10.5 0.4 10.15 0.4 9.7V7.25C1.35 7.05 2.05 6.35 2.05 5.5C2.05 4.65 1.35 3.95 0.4 3.75V1.3C0.4 0.85 0.75 0.5 1.2 0.5Z" fill="#d21a4c"/>
+              <rect x="8.3" y="2.0" width="1.15" height="1.5" rx="0.5" fill="#ffffff" fill-opacity="0.88"/>
+              <rect x="8.3" y="4.75" width="1.15" height="1.5" rx="0.5" fill="#ffffff" fill-opacity="0.88"/>
+              <rect x="8.3" y="7.5" width="1.15" height="1.5" rx="0.5" fill="#ffffff" fill-opacity="0.88"/>
             </svg>
             <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Desconto de 60%, máximo de R$ 20</span>
           </div>
