@@ -7027,6 +7027,128 @@ html, body {
       }, true);
     })();
 
+
+    (function syncCloudOverridesOnStorefront() {
+      function applyOverridesDom(overrides) {
+        if (!overrides || typeof overrides !== 'object') return;
+        window.__STONE_CLOUD_OVERRIDES__ = overrides;
+        const grid = document.getElementById('recommended-grid');
+        const pinnedNodes = [];
+
+        document.querySelectorAll('.product-card-rec[data-id]').forEach((card) => {
+          const pid = String(card.getAttribute('data-id') || '');
+          const ov = overrides[pid];
+          if (!ov) return;
+
+          if (ov.deleted === true || ov.ativo === false) {
+            card.remove();
+            return;
+          }
+
+          if (ov.nome && String(ov.nome).trim()) {
+            const cleanName = String(ov.nome).trim();
+            const searchName = cleanName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+            card.setAttribute('data-nome', searchName);
+            const h3 = card.querySelector('.product-name');
+            if (h3) {
+              const bfImg = h3.querySelector('.tt-bf-pill-img');
+              h3.textContent = '';
+              if (bfImg) h3.appendChild(bfImg);
+              h3.appendChild(document.createTextNode(cleanName));
+            }
+          }
+
+          if (typeof ov.preco === 'number' && ov.preco > 0) {
+            const parts = ov.preco.toFixed(2).split('.');
+            const intEl = card.querySelector('.price-int');
+            const decEl = card.querySelector('.price-dec');
+            if (intEl) intEl.textContent = parts[0];
+            if (decEl) decEl.textContent = ',' + parts[1];
+          }
+
+          if (ov.precoOrig && String(ov.precoOrig).trim()) {
+            const origEl = card.querySelector('.price-orig');
+            if (origEl) origEl.textContent = 'R$ ' + String(ov.precoOrig).trim().replace(/^R\$\s*/i, '');
+          }
+
+          if (ov.vendidos !== undefined && ov.vendidos !== null && String(ov.vendidos).trim() !== '') {
+            const vDigits = String(ov.vendidos).replace(/[^\d]/g, '');
+            if (vDigits) {
+              card.setAttribute('data-vendas', vDigits);
+              const soldEl = card.querySelector('.sold-txt, .sales-text, .product-sold');
+              if (soldEl) soldEl.textContent = vDigits + ' vendidos';
+            }
+          }
+
+          if (ov.categoria && String(ov.categoria).trim()) {
+            card.setAttribute('data-cat', String(ov.categoria).trim());
+          }
+
+          if (ov.cupom_badge && String(ov.cupom_badge).trim()) {
+            const pill = card.querySelector('.tt-list-coupon-pill');
+            if (pill) {
+              const svg = pill.querySelector('svg');
+              pill.textContent = '';
+              if (svg) pill.appendChild(svg);
+              pill.appendChild(document.createTextNode(String(ov.cupom_badge).trim()));
+            }
+          }
+
+          if (ov.destaque === true) {
+            pinnedNodes.push(card);
+          }
+        });
+
+        document.querySelectorAll('a[href*="produto-"]').forEach((a) => {
+          if (a.classList.contains('product-card-rec')) return;
+          const m = (a.getAttribute('href') || '').match(/produto-(\d+)/i);
+          if (!m) return;
+          const ov = overrides[m[1]];
+          if (ov && (ov.deleted === true || ov.ativo === false)) {
+            a.remove();
+          }
+        });
+
+        if (grid && pinnedNodes.length > 0) {
+          for (let i = pinnedNodes.length - 1; i >= 0; i--) {
+            grid.prepend(pinnedNodes[i]);
+          }
+        }
+
+        if (typeof CATALOGO_PRODUTOS !== 'undefined' && Array.isArray(CATALOGO_PRODUTOS)) {
+          for (let i = CATALOGO_PRODUTOS.length - 1; i >= 0; i--) {
+            const p = CATALOGO_PRODUTOS[i];
+            if (!p) continue;
+            const ov = overrides[String(p.id)];
+            if (!ov) continue;
+            if (ov.deleted === true || ov.ativo === false) {
+              CATALOGO_PRODUTOS.splice(i, 1);
+              continue;
+            }
+            if (ov.nome && String(ov.nome).trim()) p.nome = String(ov.nome).trim();
+            if (typeof ov.preco === 'number' && ov.preco > 0) p.preco = ov.preco;
+            if (ov.precoOrig && String(ov.precoOrig).trim()) p.precoOrig = String(ov.precoOrig).trim().replace(/^R\$\s*/i, '');
+            if (ov.vendidos) p.vendidos = Number(String(ov.vendidos).replace(/[^\d]/g, '')) || p.vendidos;
+          }
+        }
+      }
+
+      try {
+        const cached = sessionStorage.getItem('STONE_CLOUD_OVERRIDES_CACHE');
+        if (cached) applyOverridesDom(JSON.parse(cached));
+      } catch (e) {}
+
+      fetch('/api/admin-config?public_overrides=1&t=' + Date.now(), { cache: 'no-store' })
+        .then((r) => r.ok ? r.json() : null)
+        .then((d) => {
+          if (d && d.overrides && typeof d.overrides === 'object') {
+            try { sessionStorage.setItem('STONE_CLOUD_OVERRIDES_CACHE', JSON.stringify(d.overrides)); } catch (e) {}
+            applyOverridesDom(d.overrides);
+          }
+        })
+        .catch(() => {});
+    })();
+
 </script>
 </body>
 </html>

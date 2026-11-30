@@ -6,7 +6,7 @@
 const crypto = require('crypto');
 
 const BLOB_PATH = 'stoneshop-cloud-state-enc-v1.json';
-const REFRESH_TTL_MS = 15000; // revalida a cada 15s para propagar edições do /admin em tempo real
+const REFRESH_TTL_MS = 3000; // revalida a cada 3s para propagar edições do /admin quase instantaneamente
 
 const cache = global.__STONE_CLOUD_CACHE__ || {
   data: null,

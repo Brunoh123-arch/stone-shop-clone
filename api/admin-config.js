@@ -57,6 +57,14 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ success: true, pixels: pub });
   }
 
+  // Endpoint público leve (SEM segredos!) para a vitrine aplicar remoções, lixeira, preços e destaques da nuvem em tempo real
+  if (req.method === "GET" && req.query && req.query.public_overrides) {
+    await loadCloudState(true);
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+    res.setHeader("CDN-Cache-Control", "no-store");
+    return res.status(200).json({ success: true, overrides: getAllProductOverrides() });
+  }
+
   if (req.method === "POST") {
     let body = req.body;
     if (typeof body === "string") {
