@@ -1,0 +1,591 @@
+{
+  "id": 170,
+  "title": "Vestido Longo Tomara Que Caia Strass Íris com Bojo e Recorte na Cintura - Stone Shop",
+  "meta_description": "Vestido Longo Tomara Que Caia Strass Íris com bojo estruturado, recorte frontal com amarração e forro interno. Disponível nas cores Vermelho, Preto e Branco (34 ao 42) com frete grátis na Stone Shop.",
+  "product_title": "Vestido Longo Tomara Que Caia Strass Íris com Bojo e Recorte na Cintura — Festa & Réveillon",
+  "slider_imgs": [
+    {
+      "src": "../img/vestido-170-slide-1.webp",
+      "alt": "Vestido Longo Tomara Que Caia Strass Íris Vermelho — Frente"
+    },
+    {
+      "src": "../img/vestido-170-slide-2.webp",
+      "alt": "Vestido Longo Strass Íris Vermelho — Detalhe do Recorte e Amarração"
+    },
+    {
+      "src": "../img/vestido-170-slide-3.webp",
+      "alt": "Vestido Longo Strass Íris Vermelho — Caimento Completo"
+    },
+    {
+      "src": "../img/vestido-170-slide-4.webp",
+      "alt": "Vestido Longo Strass Íris Vermelho — Costas e Silhueta"
+    },
+    {
+      "src": "../img/vestido-170-slide-5.webp",
+      "alt": "Vestido Longo Tomara Que Caia Strass Íris Preto — Frente"
+    },
+    {
+      "src": "../img/vestido-170-slide-6.webp",
+      "alt": "Vestido Longo Strass Íris Preto — Detalhe do Brilho Strass"
+    },
+    {
+      "src": "../img/vestido-170-slide-7.webp",
+      "alt": "Vestido Longo Strass Íris Preto — Perfil e Caimento"
+    },
+    {
+      "src": "../img/vestido-170-slide-8.webp",
+      "alt": "Vestido Longo Strass Íris Preto — Visual de Festa"
+    },
+    {
+      "src": "../img/vestido-170-slide-9.webp",
+      "alt": "Vestido Longo Tomara Que Caia Strass Íris Branco — Frente Réveillon"
+    },
+    {
+      "src": "../img/vestido-170-slide-10.webp",
+      "alt": "Vestido Longo Strass Íris Branco — Detalhe e Caimento"
+    }
+  ],
+  "discount_badge": "-71%",
+  "price_int": "69",
+  "price_cents": ",90",
+  "price_original": "R$ 239,90",
+  "installment_text": "3x R$ 23,30",
+  "installment_highlight": "sem juros",
+  "coupon_main": "Cupom Black Friday Aplicado",
+  "coupon_bonus": "Final R$ 69,90 no Pix ou Cartão",
+  "rating_score": "4,9",
+  "rating_count": "(318)",
+  "sold_count": "4820 vendidos on-line",
+  "frete_original": "R$ 24,90",
+  "reviews_header": "Avaliações dos clientes (318)",
+  "reviews_avg": "4,9",
+  "reviews": [
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_9.jpg?v=20261130",
+      "stars": 5,
+      "date": "29/11",
+      "variation": "Vermelho · Tamanho único (34 ao 42)",
+      "date_line": "29/11 · Vermelho · Tamanho único (34 ao 42)",
+      "comment": "Gente, que vestido perfeito!! O brilho do strass pessoalmente é surreal, não pinica nada porque tem forro macio e o bojo sustenta super bem mesmo sendo tomara que caia. Já garanti pro Natal!",
+      "photos": [
+        "../img/review-170-b1-1.webp"
+      ]
+    },
+    {
+      "name": "L**a F**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_10.jpg?v=20261130",
+      "stars": 5,
+      "date": "28/11",
+      "variation": "Preto · Tamanho único (34 ao 42)",
+      "date_line": "28/11 · Preto · Tamanho único (34 ao 42)",
+      "comment": "Peguei o preto pra uma formatura e recebi elogio a noite inteira! Modela muito a cintura com esse recorte e amarração na frente. Visto 38 e ficou sob medida.",
+      "photos": [
+        "../img/review-170-b2-1.webp"
+      ]
+    },
+    {
+      "name": "B**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_11.jpg?v=20261130",
+      "stars": 5,
+      "date": "27/11",
+      "variation": "Branco · Tamanho único (34 ao 42)",
+      "date_line": "27/11 · Branco · Tamanho único (34 ao 42)",
+      "comment": "Comprei o branco pro Réveillon e me apaixonei! Não fica transparente porque é forrado, o caimento da saia longa é chiquérrimo e chegou bem antes do prazo.",
+      "photos": [
+        "../img/review-170-b3-1.webp"
+      ]
+    },
+    {
+      "name": "M**a R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_12.jpg?v=20261130",
+      "stars": 5,
+      "date": "26/11",
+      "variation": "Vermelho · Tamanho único (34 ao 42)",
+      "date_line": "26/11 · Vermelho · Tamanho único (34 ao 42)",
+      "comment": "A cor vermelha é bem viva e elegante, os strass brilham demais na luz da festa. Tecido tem elasticidade boa, visto 40 e serviu perfeitamente sem apertar.",
+      "photos": [
+        "../img/review-170-b4-1.webp"
+      ]
+    },
+    {
+      "name": "G**a O**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_14.jpg?v=20261130",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Preto · Tamanho único (34 ao 42)",
+      "date_line": "25/11 · Preto · Tamanho único (34 ao 42)",
+      "comment": "Acabamento impecável! Fiquei com receio do tomara que caia ficar escorregando, mas o elástico e o bojo seguram firme o tempo todo. Vale cada centavo.",
+      "photos": [
+        "../img/review-170-b5-1.webp"
+      ]
+    },
+    {
+      "name": "J**a C**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_15.jpg?v=20261130",
+      "stars": 5,
+      "date": "24/11",
+      "variation": "Branco · Tamanho único (34 ao 42)",
+      "date_line": "24/11 · Branco · Tamanho único (34 ao 42)",
+      "comment": "Simplesmente maravilhoso! Usei num jantar de noivado e todo mundo perguntou onde comprei. O laço no recorte da cintura dá um charme diferente.",
+      "photos": [
+        "../img/review-170-b6-1.webp"
+      ]
+    },
+    {
+      "name": "T**s N**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_16.jpg?v=20261130",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Vermelho · Tamanho único (34 ao 42)",
+      "date_line": "23/11 · Vermelho · Tamanho único (34 ao 42)",
+      "comment": "Chegou super bem embalado e cheiroso. O vestido é idêntico às fotos, bem longo e elegante. Tenho 1,68m e com salto ficou na altura certa!",
+      "photos": [
+        "../img/review-170-b7-1.webp"
+      ]
+    },
+    {
+      "name": "I**a P**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_17.jpg?v=20261130",
+      "stars": 5,
+      "date": "22/11",
+      "variation": "Preto · Tamanho único (34 ao 42)",
+      "date_line": "22/11 · Preto · Tamanho único (34 ao 42)",
+      "comment": "Vestido de milhões! Os detalhes em strass são muito bem aplicados, já provei e me mexi bastante e não caiu nenhuma pedrinha. Recomendo muito.",
+      "photos": [
+        "../img/review-170-b8-1.webp"
+      ]
+    },
+    {
+      "name": "R**a L**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_18.jpg?v=20261130",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Vermelho · Tamanho único (34 ao 42)",
+      "date_line": "21/11 · Vermelho · Tamanho único (34 ao 42)",
+      "comment": "Visto 36 e ficou lindo demais no corpo, super acinturado! A entrega foi bem rápida aqui pra SP.",
+      "photos": [
+        "../img/review-170-b9-1.webp"
+      ]
+    },
+    {
+      "name": "A**a V**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_19.jpg?v=20261130",
+      "stars": 5,
+      "date": "20/11",
+      "variation": "Preto · Tamanho único (34 ao 42)",
+      "date_line": "20/11 · Preto · Tamanho único (34 ao 42)",
+      "comment": "Apaixonada pelo caimento desse vestido! É chique sem ser exagerado, o tecido estica na medida certa e valoriza demais a silhueta.",
+      "photos": [
+        "../img/review-170-b10-1.webp"
+      ]
+    },
+    {
+      "name": "F**a D**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_20.jpg?v=20261130",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Vermelho · Tamanho único (34 ao 42)",
+      "date_line": "19/11 · Vermelho · Tamanho único (34 ao 42)",
+      "comment": "Comprei um vermelho e já voltei pra pegar o branco pro Ano Novo! O tecido é muito confortável e o bojo modela direitinho.",
+      "photos": [
+        "../img/review-170-b11-1.webp"
+      ]
+    },
+    {
+      "name": "P**a G**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_21.jpg?v=20261130",
+      "stars": 5,
+      "date": "18/11",
+      "variation": "Branco · Tamanho único (34 ao 42)",
+      "date_line": "18/11 · Branco · Tamanho único (34 ao 42)",
+      "comment": "Perfeito pro Réveillon na praia ou festa! O branco tem forro ótimo, não marca nada e o brilho do strass fica um escândalo à noite.",
+      "photos": [
+        "../img/review-170-b12-1.webp"
+      ]
+    },
+    {
+      "name": "N**a B**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_22.jpg?v=20261130",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Preto · Tamanho único (34 ao 42)",
+      "date_line": "17/11 · Preto · Tamanho único (34 ao 42)",
+      "comment": "Chegou certinho antes do prazo. Tecido macio, com bastante elasticidade e acabamento de boutique mesmo.",
+      "photos": []
+    },
+    {
+      "name": "D**e M**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_23.jpg?v=20261130",
+      "stars": 5,
+      "date": "16/11",
+      "variation": "Vermelho · Tamanho único (34 ao 42)",
+      "date_line": "16/11 · Vermelho · Tamanho único (34 ao 42)",
+      "comment": "Lindo demais! Visto 42 e entrou perfeitamente sem ficar apertado. O recorte na cintura deixa o corpo maravilhoso.",
+      "photos": []
+    },
+    {
+      "name": "K**a T**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_24.jpg?v=20261130",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "Branco · Tamanho único (34 ao 42)",
+      "date_line": "15/11 · Branco · Tamanho único (34 ao 42)",
+      "comment": "Amei a qualidade do tecido e o brilho sutil das pedrinhas. Vestido elegante e muito confortável pra ficar horas na festa.",
+      "photos": []
+    },
+    {
+      "name": "V**a C**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_25.jpg?v=20261130",
+      "stars": 5,
+      "date": "14/11",
+      "variation": "Preto · Tamanho único (34 ao 42)",
+      "date_line": "14/11 · Preto · Tamanho único (34 ao 42)",
+      "comment": "Idêntico ao anúncio! O bojo é estruturado e dá segurança pra dançar a noite toda sem se preocupar.",
+      "photos": []
+    },
+    {
+      "name": "S**a A**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_26.jpg?v=20261130",
+      "stars": 4,
+      "date": "13/11",
+      "variation": "Vermelho · Tamanho único (34 ao 42)",
+      "date_line": "13/11 · Vermelho · Tamanho único (34 ao 42)",
+      "comment": "Vestido lindíssimo, só precisei fazer uma barrinha pequena porque tenho 1,57m, mas o caimento e o brilho são perfeitos!",
+      "photos": []
+    },
+    {
+      "name": "E**a R**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_27.jpg?v=20261130",
+      "stars": 5,
+      "date": "12/11",
+      "variation": "Branco · Tamanho único (34 ao 42)",
+      "date_line": "12/11 · Branco · Tamanho único (34 ao 42)",
+      "comment": "Veio super bem embalado e sem nenhum defeito. O branco é bem clarinho e o forro resolve 100% a transparência.",
+      "photos": []
+    },
+    {
+      "name": "H**a P**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_28.jpg?v=20261130",
+      "stars": 5,
+      "date": "11/11",
+      "variation": "Preto · Tamanho único (34 ao 42)",
+      "date_line": "11/11 · Preto · Tamanho único (34 ao 42)",
+      "comment": "Comprei pra um casamento à noite e ficou simplesmente deslumbrante. Amei o detalhe da amarração frontal!",
+      "photos": []
+    },
+    {
+      "name": "L**e S**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_29.jpg?v=20261130",
+      "stars": 5,
+      "date": "10/11",
+      "variation": "Vermelho · Tamanho único (34 ao 42)",
+      "date_line": "10/11 · Vermelho · Tamanho único (34 ao 42)",
+      "comment": "Surpreendente pela qualidade! Tecido encorpado, brilho lindo e entrega super rápida.",
+      "photos": []
+    },
+    {
+      "name": "M**e F**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_30.jpg?v=20261130",
+      "stars": 5,
+      "date": "09/11",
+      "variation": "Branco · Tamanho único (34 ao 42)",
+      "date_line": "09/11 · Branco · Tamanho único (34 ao 42)",
+      "comment": "Ficou um sonho no corpo, visto 38 e nem precisou de ajuste. Super recomendo a loja!",
+      "photos": []
+    },
+    {
+      "name": "C**e D**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_31.jpg?v=20261130",
+      "stars": 5,
+      "date": "08/11",
+      "variation": "Preto · Tamanho único (34 ao 42)",
+      "date_line": "08/11 · Preto · Tamanho único (34 ao 42)",
+      "comment": "Chegou em 4 dias úteis! O vestido é ainda mais bonito pessoalmente do que nas fotos, brilho impecável.",
+      "photos": []
+    }
+  ],
+  "details": [
+    {
+      "label": "Modelo",
+      "value": "Vestido Longo Tomara Que Caia Strass Íris",
+      "hidden": false
+    },
+    {
+      "label": "Cores Disponíveis",
+      "value": "Vermelho, Preto e Branco",
+      "hidden": false
+    },
+    {
+      "label": "Tamanho",
+      "value": "Tamanho único (veste do 34 ao 42)",
+      "hidden": false
+    },
+    {
+      "label": "Sustentação",
+      "value": "Bojo estruturado embutido",
+      "hidden": false
+    },
+    {
+      "label": "Acabamento",
+      "value": "Aplicação de strass com brilho sofisticado",
+      "hidden": true
+    },
+    {
+      "label": "Forro",
+      "value": "Possui forro interno macio (não fica transparente)",
+      "hidden": true
+    },
+    {
+      "label": "Detalhes",
+      "value": "Recorte frontal na cintura com amarração em laço",
+      "hidden": true
+    },
+    {
+      "label": "Comprimento",
+      "value": "Longo (~138 cm)",
+      "hidden": true
+    },
+    {
+      "label": "Ocasiões",
+      "value": "Festas, Natal, Réveillon, Formaturas e Casamentos",
+      "hidden": true
+    },
+    {
+      "label": "Garantia",
+      "value": "Garantia de satisfação + Proteção ao Cliente Stone Shop",
+      "hidden": true
+    }
+  ],
+  "video": {
+    "src": "https://files.catbox.moe/c2z17c.mp4#prod=170&slot=descricao&slug=vestido-longo-tomara-que-cai",
+    "poster": "../img/poster-170-desc.webp?v=20261130",
+    "duration": "0:12",
+    "catbox_id": "c2z17c.mp4",
+    "size_kb": 334
+  },
+  "size_guide_html": "<div style=\"margin-top:8px;\">\n  <p style=\"font-size:13px;color:#555;margin:0 0 10px;\">Modelagem em tecido com ótima elasticidade e caimento ajustável que veste confortavelmente do <strong>34 ao 42</strong>.</p>\n  <table style=\"width:100%;border-collapse:collapse;font-size:12.5px;text-align:center;border:1px solid #ececec;border-radius:8px;overflow:hidden;\">\n    <thead>\n      <tr style=\"background:#fafafa;color:#111;font-weight:700;\">\n        <th style=\"padding:8px 6px;border-bottom:1px solid #ececec;\">Tamanho</th>\n        <th style=\"padding:8px 6px;border-bottom:1px solid #ececec;\">Numeração</th>\n        <th style=\"padding:8px 6px;border-bottom:1px solid #ececec;\">Busto</th>\n        <th style=\"padding:8px 6px;border-bottom:1px solid #ececec;\">Cintura</th>\n        <th style=\"padding:8px 6px;border-bottom:1px solid #ececec;\">Quadril</th>\n        <th style=\"padding:8px 6px;border-bottom:1px solid #ececec;\">Comprimento</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td style=\"padding:9px 6px;font-weight:700;color:#111;\">Único (P/M/G)</td>\n        <td style=\"padding:9px 6px;color:#444;\">34 ao 42</td>\n        <td style=\"padding:9px 6px;color:#444;\">78 – 98 cm</td>\n        <td style=\"padding:9px 6px;color:#444;\">62 – 82 cm</td>\n        <td style=\"padding:9px 6px;color:#444;\">86 – 108 cm</td>\n        <td style=\"padding:9px 6px;color:#444;\">138 cm</td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+  "description_html": "<strong>✨ Vestido Longo Tomara Que Caia Strass Íris — Brilho Sofisticado e Caimento Impecável para Brilhar em Qualquer Festa</strong><br/><br/>Elegante, marcante e confortável na medida certa! O <strong>Vestido Longo Tomara Que Caia Strass Íris</strong> foi desenhado para valorizar a silhueta feminina com um <strong>recorte frontal na cintura e amarração delicada</strong>, combinado à <strong>aplicação de strass</strong> que reflete a luz de forma sutil e glamourosa.<br/><br/><strong>Destaques do Modelo:</strong><br/>• <strong>Bojo Estruturado Embutido</strong>: garante sustentação segura e confortável no decote tomara que caia para você aproveitar a festa inteira sem preocupação.<br/>• <strong>Forro Interno Macio</strong>: toque agradável na pele, evita qualquer incômodo dos brilhos e impede transparência até na cor Branca.<br/>• <strong>Modelagem Ajustável (Veste do 34 ao 42)</strong>: tecido encorpado com ótima elasticidade que abraça o corpo sem apertar e valoriza as curvas.<br/>• <strong>3 Cores Clássicas para Todas as Ocasiões</strong>: escolha <strong>Vermelho</strong> para o Natal e eventos especiais, <strong>Preto</strong> para formaturas e noites de gala, ou <strong>Branco</strong> para arrasar no Réveillon.<br/><br/><strong>Cuidados com a Peça:</strong><br/>• Lavar à mão com sabão neutro, não usar alvejante e secar à sombra para preservar o brilho dos strass por muito mais tempo.<br/><br/><strong>Conteúdo da Embalagem:</strong><br/>• 1 Vestido Longo Tomara Que Caia Strass Íris na cor escolhida.",
+  "related": [
+    {
+      "href": "produto-156.html",
+      "img": "../img/vestidos-156-slide-1.webp",
+      "alt": "Kit Leve 4 Vestidos Canelados Femininos Modeladores Verão & Festas (Não Fica Transparente)",
+      "name": "Kit Leve 4 Vestidos Canelados Femininos Modeladores Verão & Festas (Não Fica Transparente)",
+      "price": "R$ 54,89",
+      "price_original": "R$ 239,90",
+      "discount": "-77%",
+      "sold": "9120 vendidos"
+    },
+    {
+      "href": "produto-159.html",
+      "img": "../img/sandalias-159-slide-1.webp",
+      "alt": "Combo 2 Pares Sandália Feminina Brilho Strass Salto Bloco Confort + Bolsa Tiracolo Festa Natal & Réveillon",
+      "name": "Combo 2 Pares Sandália Feminina Brilho Strass Salto Bloco Confort + Bolsa Tiracolo Festa Natal & Réveillon",
+      "price": "R$ 57,89",
+      "price_original": "R$ 249,90",
+      "discount": "-77%",
+      "sold": "5930 vendidos"
+    },
+    {
+      "href": "produto-155.html",
+      "img": "../img/bolsa-155-slide-1.webp",
+      "alt": "Combo Bolsa Feminina Luxo Matelassê Transversal + Relógio Dourado + Carteira + Pulseira na Caixa (Kit 4 em 1)",
+      "name": "Combo Bolsa Feminina Luxo Matelassê Transversal + Relógio Dourado + Carteira + Pulseira na Caixa (Kit 4 em 1)",
+      "price": "R$ 49,89",
+      "price_original": "R$ 249,90",
+      "discount": "-80%",
+      "sold": "6840 vendidos"
+    },
+    {
+      "href": "produto-139.html",
+      "img": "../img/vestido-139-var-branco.webp",
+      "alt": "Vestido Curto Ombro a Ombro Drapeado c/ Faixa Lateral Assimétrica Festas Natal e Réveillon",
+      "name": "Vestido Curto Ombro a Ombro Drapeado c/ Faixa Lateral Assimétrica Festas Natal e Réveillon",
+      "price": "R$ 19,89",
+      "price_original": "R$ 159,90",
+      "discount": "-88%",
+      "sold": "3650 vendidos"
+    }
+  ],
+  "produto_atual": {
+    "id": 170,
+    "nome": "Vestido Longo Tomara Que Caia Strass Íris com Bojo e Recorte na Cintura — Festa & Réveillon",
+    "name": "Vestido Longo Tomara Que Caia Strass Íris com Bojo e Recorte na Cintura — Festa & Réveillon",
+    "preco": 69.9,
+    "price": 69.9,
+    "preco_antigo": 239.9,
+    "precoOrig": 239.9,
+    "originalPrice": 239.9,
+    "cupomPreco": 69.9,
+    "couponPrice": 69.9,
+    "desc": 71,
+    "desconto": 71,
+    "installmentText": "3x R$ 23,30 sem juros",
+    "parcelamento": "3x R$ 23,30 sem juros",
+    "categoria": "Moda, Bolsas & Calçados",
+    "img": "../img/vestido-170-slide-1.webp",
+    "image": "../img/vestido-170-slide-1.webp",
+    "imagens": [
+      "../img/vestido-170-slide-1.webp",
+      "../img/vestido-170-slide-2.webp",
+      "../img/vestido-170-slide-3.webp",
+      "../img/vestido-170-slide-4.webp",
+      "../img/vestido-170-slide-5.webp",
+      "../img/vestido-170-slide-6.webp",
+      "../img/vestido-170-slide-7.webp",
+      "../img/vestido-170-slide-8.webp",
+      "../img/vestido-170-slide-9.webp",
+      "../img/vestido-170-slide-10.webp"
+    ],
+    "variacoes": {
+      "cor": {
+        "com_imagem": true,
+        "label": "Cor",
+        "opcoes": [
+          {
+            "nome": "Vermelho",
+            "imagem": "../img/vestido-170-slide-1.webp"
+          },
+          {
+            "nome": "Preto",
+            "imagem": "../img/vestido-170-slide-5.webp"
+          },
+          {
+            "nome": "Branco",
+            "imagem": "../img/vestido-170-slide-9.webp"
+          }
+        ]
+      },
+      "tamanho": {
+        "com_imagem": false,
+        "label": "Tamanho",
+        "opcoes": [
+          {
+            "nome": "Tamanho único (34 ao 42)"
+          }
+        ]
+      }
+    },
+    "shipping": "Frete grátis",
+    "store": "Stone Shop",
+    "rating": 4.9,
+    "sales": "4820 vendidos on-line"
+  },
+  "extra_scripts": [],
+  "creator_context": "vestidoiris170",
+  "creators": [
+    {
+      "name": "Camila Mendes",
+      "username": "camilamendes_",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg?v=20261130",
+      "poster": "../img/poster-170-c1.webp?v=20261130",
+      "video": "https://files.catbox.moe/f96f0f.mp4#prod=170&slot=criador_1&slug=vestido-longo-tomara-que-cai",
+      "catbox_id": "f96f0f.mp4",
+      "startTime": 0.2,
+      "likes": 1842,
+      "commentsCount": 96,
+      "saves": 412,
+      "shares": 215,
+      "description": "Olhem o brilho desse Vestido Longo Strass Íris no vermelho!! 😍✨ Recorte na cintura com amarração e bojo super firme — já escolhi meu look de Natal! #vestidolongo #modafesta"
+    },
+    {
+      "name": "Larissa Diniz",
+      "username": "larissadiniz.br",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg?v=20261130",
+      "poster": "../img/poster-170-c2.webp?v=20261130",
+      "video": "https://files.catbox.moe/vjnjk9.mp4#prod=170&slot=criador_2&slug=vestido-longo-tomara-que-cai",
+      "catbox_id": "vjnjk9.mp4",
+      "startTime": 0.2,
+      "likes": 1295,
+      "commentsCount": 68,
+      "saves": 318,
+      "shares": 147,
+      "description": "Testando o pretinho nada básico com strass ✨🖤 Modela demais a cintura e o tecido estica super confortável (veste 34 ao 42)! #vestidodefesta #looknoite"
+    },
+    {
+      "name": "Bianca Castro",
+      "username": "biancacastro_",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg?v=20261130",
+      "poster": "../img/poster-170-c3.webp?v=20261130",
+      "video": "https://files.catbox.moe/rp237c.mp4#prod=170&slot=criador_3&slug=vestido-longo-tomara-que-cai",
+      "catbox_id": "rp237c.mp4",
+      "startTime": 0.2,
+      "likes": 2410,
+      "commentsCount": 134,
+      "saves": 689,
+      "shares": 312,
+      "description": "Look de Réveillon GARANTIDO!! 🤍✨ O branco tem forro interno, não fica transparente e brilha demais na luz! #reveillon #vestidobranco"
+    },
+    {
+      "name": "Gabi Santana",
+      "username": "gabisantana.v",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg?v=20261130",
+      "poster": "../img/poster-170-c4.webp?v=20261130",
+      "video": "https://files.catbox.moe/xvr05b.mp4#prod=170&slot=criador_4&slug=vestido-longo-tomara-que-cai",
+      "catbox_id": "xvr05b.mp4",
+      "startTime": 0.2,
+      "likes": 978,
+      "commentsCount": 52,
+      "saves": 204,
+      "shares": 88,
+      "description": "Mostrando de pertinho o detalhe do recorte com laço e o brilho dos strass no Vestido Íris 😍✨ #achadinhos #vestidoiris"
+    },
+    {
+      "name": "Isabela Ferraz",
+      "username": "isabelaferraz_",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg?v=20261130",
+      "poster": "../img/poster-170-c5.webp?v=20261130",
+      "video": "https://files.catbox.moe/8blu2q.mp4#prod=170&slot=criador_5&slug=vestido-longo-tomara-que-cai",
+      "catbox_id": "8blu2q.mp4",
+      "startTime": 0.2,
+      "likes": 1520,
+      "commentsCount": 81,
+      "saves": 345,
+      "shares": 162,
+      "description": "Quem mais ama vestido tomara que caia que NÃO escorrega? O bojo e a sustentação desse modelo são perfeitos! 🖤✨ #modafeminina #formatura"
+    },
+    {
+      "name": "Mariana Prado",
+      "username": "mariana.prado",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_6.jpg?v=20261130",
+      "poster": "../img/poster-170-c6.webp?v=20261130",
+      "video": "https://files.catbox.moe/3qmfhu.mp4#prod=170&slot=criador_6&slug=vestido-longo-tomara-que-cai",
+      "catbox_id": "3qmfhu.mp4",
+      "startTime": 0.2,
+      "likes": 1134,
+      "commentsCount": 63,
+      "saves": 276,
+      "shares": 119,
+      "description": "Provando o branco no corpo pra vocês verem o caimento longo e elegante ✨🤍 Visto 38 e ficou perfeito! #lookreveillon #vestido"
+    },
+    {
+      "name": "Thais Nogueira",
+      "username": "thaisnogueira_",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_7.jpg?v=20261130",
+      "poster": "../img/poster-170-c7.webp?v=20261130",
+      "video": "https://files.catbox.moe/xoovpg.mp4#prod=170&slot=criador_7&slug=vestido-longo-tomara-que-cai",
+      "catbox_id": "xoovpg.mp4",
+      "startTime": 0.2,
+      "likes": 2088,
+      "commentsCount": 112,
+      "saves": 521,
+      "shares": 249,
+      "description": "O vermelho mais lindo pra arrasar nas festas de fim de ano! ❤️✨ Brilho sofisticado e acabamento de boutique! #looknatal #vestidovermelho"
+    },
+    {
+      "name": "Juliana Costa",
+      "username": "julianacosta.m",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_8.jpg?v=20261130",
+      "poster": "../img/poster-170-c8.webp?v=20261130",
+      "video": "https://files.catbox.moe/8gmcg1.mp4#prod=170&slot=criador_8&slug=vestido-longo-tomara-que-cai",
+      "catbox_id": "8gmcg1.mp4",
+      "startTime": 0.2,
+      "likes": 1674,
+      "commentsCount": 89,
+      "saves": 390,
+      "shares": 184,
+      "description": "Difícil escolher só uma cor: Vermelho, Preto ou Branco? 😍✨ Qual vocês usariam? #vestidostrass #festas"
+    }
+  ]
+}

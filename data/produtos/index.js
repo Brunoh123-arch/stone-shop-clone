@@ -1,4 +1,4 @@
-// AUTO-GERADO por scripts/extrair_produtos.py (ou scripts/gerar-indice-produtos.js)
+// AUTO-GERADO por scripts/gerar-indice-produtos.js
 // Lazy require estático garante 100% de empacotamento na Vercel sem estourar memória.
 module.exports = {
   '4': () => require('./produto-4.json'),
@@ -105,16 +105,16 @@ module.exports = {
   '123': () => require('./produto-123.json'),
   '124': () => require('./produto-124.json'),
   '126': () => require('./produto-126.json'),
+  '127': () => require('./produto-127.json'),
+  '128': () => require('./produto-128.json'),
+  '129': () => require('./produto-129.json'),
   '132': () => require('./produto-132.json'),
   '133': () => require('./produto-133.json'),
   '134': () => require('./produto-134.json'),
   '135': () => require('./produto-135.json'),
-  '139': () => require('./produto-139.json'),
-  '138': () => require('./produto-138.json'),
   '136': () => require('./produto-136.json'),
-  '127': () => require('./produto-127.json'),
-  '128': () => require('./produto-128.json'),
-  '129': () => require('./produto-129.json'),
+  '138': () => require('./produto-138.json'),
+  '139': () => require('./produto-139.json'),
   '144': () => require('./produto-144.json'),
   '145': () => require('./produto-145.json'),
   '146': () => require('./produto-146.json'),
@@ -141,4 +141,5 @@ module.exports = {
   '167': () => require('./produto-167.json'),
   '168': () => require('./produto-168.json'),
   '169': () => require('./produto-169.json'),
+  '170': () => require('./produto-170.json'),
 };

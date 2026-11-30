@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "updated_at": "2026-11-29T05:18:34.981Z",
+  "updated_at": "2026-11-30T19:56:54.622Z",
   "description": "Livro-Razão Oficial Anti-Conflito Catbox — Gerado diretamente de data/produtos/*.json.",
   "videos": {
     "https://files.catbox.moe/a8zjrb.mp4": {
@@ -5973,6 +5973,105 @@
       "slot": "criador_6",
       "creator_username": "rodrigo.detalhamento",
       "poster": "videosprodutos/posters/poster-prod-168-c6.jpg?v=20261128"
+    },
+    "https://files.catbox.moe/c2z17c.mp4": {
+      "catbox_id": "c2z17c.mp4",
+      "base_url": "https://files.catbox.moe/c2z17c.mp4",
+      "tagged_url": "https://files.catbox.moe/c2z17c.mp4#prod=170&slot=descricao&slug=vestido-longo-tomara-que-cai",
+      "sha256": "fe940f58d683d008da78543a6282106146d0b2eae2201eee6f1f7efcde9cf4c8",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "descricao",
+      "creator_username": "",
+      "uploaded_at": "2026-11-30T19:56:34.389Z"
+    },
+    "https://files.catbox.moe/f96f0f.mp4": {
+      "catbox_id": "f96f0f.mp4",
+      "base_url": "https://files.catbox.moe/f96f0f.mp4",
+      "tagged_url": "https://files.catbox.moe/f96f0f.mp4#prod=170&slot=criador_1&slug=vestido-longo-tomara-que-cai",
+      "sha256": "9a6b70558aa1302bdb7389049b9027e6b7c91f6a872a2133d0dbf906e4f5efd2",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_1",
+      "creator_username": "camilamendes_",
+      "uploaded_at": "2026-11-30T19:56:36.777Z"
+    },
+    "https://files.catbox.moe/vjnjk9.mp4": {
+      "catbox_id": "vjnjk9.mp4",
+      "base_url": "https://files.catbox.moe/vjnjk9.mp4",
+      "tagged_url": "https://files.catbox.moe/vjnjk9.mp4#prod=170&slot=criador_2&slug=vestido-longo-tomara-que-cai",
+      "sha256": "10dfaf415a61558bc0a74c6dd3005e391ea0507ceb7c3d632d00ce705f653a30",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_2",
+      "creator_username": "larissadiniz.br",
+      "uploaded_at": "2026-11-30T19:56:39.288Z"
+    },
+    "https://files.catbox.moe/rp237c.mp4": {
+      "catbox_id": "rp237c.mp4",
+      "base_url": "https://files.catbox.moe/rp237c.mp4",
+      "tagged_url": "https://files.catbox.moe/rp237c.mp4#prod=170&slot=criador_3&slug=vestido-longo-tomara-que-cai",
+      "sha256": "22574effde0473c9f036c8a005ff1643a7baa30df6804934a32191a3d0233b15",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_3",
+      "creator_username": "biancacastro_",
+      "uploaded_at": "2026-11-30T19:56:41.326Z"
+    },
+    "https://files.catbox.moe/xvr05b.mp4": {
+      "catbox_id": "xvr05b.mp4",
+      "base_url": "https://files.catbox.moe/xvr05b.mp4",
+      "tagged_url": "https://files.catbox.moe/xvr05b.mp4#prod=170&slot=criador_4&slug=vestido-longo-tomara-que-cai",
+      "sha256": "150e385d816c8926708f0fa14468f131c44f6d74d668207d736d90913a34eb8e",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_4",
+      "creator_username": "gabisantana.v",
+      "uploaded_at": "2026-11-30T19:56:43.925Z"
+    },
+    "https://files.catbox.moe/8blu2q.mp4": {
+      "catbox_id": "8blu2q.mp4",
+      "base_url": "https://files.catbox.moe/8blu2q.mp4",
+      "tagged_url": "https://files.catbox.moe/8blu2q.mp4#prod=170&slot=criador_5&slug=vestido-longo-tomara-que-cai",
+      "sha256": "248435150061fc2ebbb4dff3aaad16891be01f7db30d394f8cdc9c86ff8b96e2",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_5",
+      "creator_username": "isabelaferraz_",
+      "uploaded_at": "2026-11-30T19:56:46.001Z"
+    },
+    "https://files.catbox.moe/3qmfhu.mp4": {
+      "catbox_id": "3qmfhu.mp4",
+      "base_url": "https://files.catbox.moe/3qmfhu.mp4",
+      "tagged_url": "https://files.catbox.moe/3qmfhu.mp4#prod=170&slot=criador_6&slug=vestido-longo-tomara-que-cai",
+      "sha256": "6752140f3712d8c0e30d3f908d7d82e0b867bd8e1c598399c6dcd09df8ef4610",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_6",
+      "creator_username": "mariana.prado",
+      "uploaded_at": "2026-11-30T19:56:48.734Z"
+    },
+    "https://files.catbox.moe/xoovpg.mp4": {
+      "catbox_id": "xoovpg.mp4",
+      "base_url": "https://files.catbox.moe/xoovpg.mp4",
+      "tagged_url": "https://files.catbox.moe/xoovpg.mp4#prod=170&slot=criador_7&slug=vestido-longo-tomara-que-cai",
+      "sha256": "8e9a0f4c89ce7a888c1d94a3e34cc26d83aae5ca5b1e7340c5a2c83103280089",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_7",
+      "creator_username": "thaisnogueira_",
+      "uploaded_at": "2026-11-30T19:56:52.516Z"
+    },
+    "https://files.catbox.moe/8gmcg1.mp4": {
+      "catbox_id": "8gmcg1.mp4",
+      "base_url": "https://files.catbox.moe/8gmcg1.mp4",
+      "tagged_url": "https://files.catbox.moe/8gmcg1.mp4#prod=170&slot=criador_8&slug=vestido-longo-tomara-que-cai",
+      "sha256": "7d17f29b67e66c93f96cdb1cc57790251f0b140f02f53906c25cf6a638eed25c",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_8",
+      "creator_username": "julianacosta.m",
+      "uploaded_at": "2026-11-30T19:56:54.619Z"
     }
   },
   "conflicts_detected": [],
@@ -5982,5 +6081,106 @@
     "total_creator_videos_slots": 508,
     "products_with_creators": 96,
     "conflicts_count": 0
+  },
+  "hashes": {
+    "fe940f58d683d008da78543a6282106146d0b2eae2201eee6f1f7efcde9cf4c8": {
+      "catbox_id": "c2z17c.mp4",
+      "base_url": "https://files.catbox.moe/c2z17c.mp4",
+      "tagged_url": "https://files.catbox.moe/c2z17c.mp4#prod=170&slot=descricao&slug=vestido-longo-tomara-que-cai",
+      "sha256": "fe940f58d683d008da78543a6282106146d0b2eae2201eee6f1f7efcde9cf4c8",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "descricao",
+      "creator_username": "",
+      "uploaded_at": "2026-11-30T19:56:34.389Z"
+    },
+    "9a6b70558aa1302bdb7389049b9027e6b7c91f6a872a2133d0dbf906e4f5efd2": {
+      "catbox_id": "f96f0f.mp4",
+      "base_url": "https://files.catbox.moe/f96f0f.mp4",
+      "tagged_url": "https://files.catbox.moe/f96f0f.mp4#prod=170&slot=criador_1&slug=vestido-longo-tomara-que-cai",
+      "sha256": "9a6b70558aa1302bdb7389049b9027e6b7c91f6a872a2133d0dbf906e4f5efd2",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_1",
+      "creator_username": "camilamendes_",
+      "uploaded_at": "2026-11-30T19:56:36.777Z"
+    },
+    "10dfaf415a61558bc0a74c6dd3005e391ea0507ceb7c3d632d00ce705f653a30": {
+      "catbox_id": "vjnjk9.mp4",
+      "base_url": "https://files.catbox.moe/vjnjk9.mp4",
+      "tagged_url": "https://files.catbox.moe/vjnjk9.mp4#prod=170&slot=criador_2&slug=vestido-longo-tomara-que-cai",
+      "sha256": "10dfaf415a61558bc0a74c6dd3005e391ea0507ceb7c3d632d00ce705f653a30",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_2",
+      "creator_username": "larissadiniz.br",
+      "uploaded_at": "2026-11-30T19:56:39.288Z"
+    },
+    "22574effde0473c9f036c8a005ff1643a7baa30df6804934a32191a3d0233b15": {
+      "catbox_id": "rp237c.mp4",
+      "base_url": "https://files.catbox.moe/rp237c.mp4",
+      "tagged_url": "https://files.catbox.moe/rp237c.mp4#prod=170&slot=criador_3&slug=vestido-longo-tomara-que-cai",
+      "sha256": "22574effde0473c9f036c8a005ff1643a7baa30df6804934a32191a3d0233b15",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_3",
+      "creator_username": "biancacastro_",
+      "uploaded_at": "2026-11-30T19:56:41.326Z"
+    },
+    "150e385d816c8926708f0fa14468f131c44f6d74d668207d736d90913a34eb8e": {
+      "catbox_id": "xvr05b.mp4",
+      "base_url": "https://files.catbox.moe/xvr05b.mp4",
+      "tagged_url": "https://files.catbox.moe/xvr05b.mp4#prod=170&slot=criador_4&slug=vestido-longo-tomara-que-cai",
+      "sha256": "150e385d816c8926708f0fa14468f131c44f6d74d668207d736d90913a34eb8e",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_4",
+      "creator_username": "gabisantana.v",
+      "uploaded_at": "2026-11-30T19:56:43.925Z"
+    },
+    "248435150061fc2ebbb4dff3aaad16891be01f7db30d394f8cdc9c86ff8b96e2": {
+      "catbox_id": "8blu2q.mp4",
+      "base_url": "https://files.catbox.moe/8blu2q.mp4",
+      "tagged_url": "https://files.catbox.moe/8blu2q.mp4#prod=170&slot=criador_5&slug=vestido-longo-tomara-que-cai",
+      "sha256": "248435150061fc2ebbb4dff3aaad16891be01f7db30d394f8cdc9c86ff8b96e2",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_5",
+      "creator_username": "isabelaferraz_",
+      "uploaded_at": "2026-11-30T19:56:46.001Z"
+    },
+    "6752140f3712d8c0e30d3f908d7d82e0b867bd8e1c598399c6dcd09df8ef4610": {
+      "catbox_id": "3qmfhu.mp4",
+      "base_url": "https://files.catbox.moe/3qmfhu.mp4",
+      "tagged_url": "https://files.catbox.moe/3qmfhu.mp4#prod=170&slot=criador_6&slug=vestido-longo-tomara-que-cai",
+      "sha256": "6752140f3712d8c0e30d3f908d7d82e0b867bd8e1c598399c6dcd09df8ef4610",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_6",
+      "creator_username": "mariana.prado",
+      "uploaded_at": "2026-11-30T19:56:48.734Z"
+    },
+    "8e9a0f4c89ce7a888c1d94a3e34cc26d83aae5ca5b1e7340c5a2c83103280089": {
+      "catbox_id": "xoovpg.mp4",
+      "base_url": "https://files.catbox.moe/xoovpg.mp4",
+      "tagged_url": "https://files.catbox.moe/xoovpg.mp4#prod=170&slot=criador_7&slug=vestido-longo-tomara-que-cai",
+      "sha256": "8e9a0f4c89ce7a888c1d94a3e34cc26d83aae5ca5b1e7340c5a2c83103280089",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_7",
+      "creator_username": "thaisnogueira_",
+      "uploaded_at": "2026-11-30T19:56:52.516Z"
+    },
+    "7d17f29b67e66c93f96cdb1cc57790251f0b140f02f53906c25cf6a638eed25c": {
+      "catbox_id": "8gmcg1.mp4",
+      "base_url": "https://files.catbox.moe/8gmcg1.mp4",
+      "tagged_url": "https://files.catbox.moe/8gmcg1.mp4#prod=170&slot=criador_8&slug=vestido-longo-tomara-que-cai",
+      "sha256": "7d17f29b67e66c93f96cdb1cc57790251f0b140f02f53906c25cf6a638eed25c",
+      "owner_product_id": 170,
+      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "slot": "criador_8",
+      "creator_username": "julianacosta.m",
+      "uploaded_at": "2026-11-30T19:56:54.619Z"
+    }
   }
 }
