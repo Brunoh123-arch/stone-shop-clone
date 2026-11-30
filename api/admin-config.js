@@ -18,7 +18,7 @@ let configStore = {
   pix_key: "financeiro@stoneshop.com.br",
   pix_beneficiario: "STONE SHOP OFICIAL LTDA",
   pix_cidade: "SAO PAULO",
-  gateway_provider: "syncpayments",
+  gateway_provider: "paradise",
   whatsapp_suporte: "5511987654321",
   oferta_timer_minutos: 30,
   pessoas_olhando_min: 34,

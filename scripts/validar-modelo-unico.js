@@ -93,7 +93,7 @@ for (const id of ids) {
       if (/R\$\s*\d|\b\d+%\s*OFF\b/i.test(descPlain)) {
         errors.push(`produto-${id}: PROIBIDO mencionar valor 'R$' ou '% OFF' dentro de description_html`);
       }
-      const APPAREL_IDS = new Set([74, 75, 87, 88, 99, 103, 104, 106, 110, 132, 136, 137, 138, 140, 141, 143, 170]);
+      const APPAREL_IDS = new Set([74, 75, 87, 88, 99, 103, 104, 106, 110, 132, 136, 137, 138, 140, 141, 143]);
       const hasSg = String(pj.size_guide_html || '').trim().length > 0;
       if (hasSg && !APPAREL_IDS.has(Number(id))) {
         errors.push(`produto-${id}: size_guide_html proibido em produto que não é vestuário/calçado/cinta`);
