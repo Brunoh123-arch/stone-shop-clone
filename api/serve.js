@@ -1,7 +1,97 @@
 const fs = require('fs');
 const path = require('path');
-const { recordTrafficHit } = require('./_lib/store-state');
+const { recordTrafficHit, getAllProductOverrides } = require('./_lib/store-state');
 const { loadCloudState } = require('./_lib/cloud-state');
+
+function escapeHtmlBasic(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function applyStorefrontOverrides(html, overrides) {
+  if (!html || !overrides || typeof overrides !== 'object') return html;
+  const ovKeys = Object.keys(overrides);
+  if (ovKeys.length === 0) return html;
+
+  let out = html;
+
+  // 1. Processa todos os cards <a class="product-card-rec" ... data-id="ID" ...>...</a>
+  const pinnedCards = [];
+  out = out.replace(/<!--\s*PRODUTO\s+\d+\s*-->\s*<a\b[^>]*class="[^"]*product-card-rec[^"]*"[^>]*>[\s\S]*?<\/a>/gi, (cardHtml) => {
+    const idMatch = cardHtml.match(/data-id="(\d+)"/i);
+    if (!idMatch) return cardHtml;
+    const pid = idMatch[1];
+    const ov = overrides[pid];
+    if (!ov) return cardHtml;
+
+    // Se está na Lixeira ou Oculto -> remove permanentemente da vitrine!
+    if (ov.deleted === true || ov.ativo === false) {
+      return '';
+    }
+
+    let updated = cardHtml;
+
+    if (ov.nome && String(ov.nome).trim()) {
+      const cleanName = String(ov.nome).trim();
+      const safeName = escapeHtmlBasic(cleanName);
+      const searchName = cleanName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+      updated = updated.replace(/data-nome="[^"]*"/i, `data-nome="${escapeHtmlBasic(searchName)}"`);
+      updated = updated.replace(/(<h3\b[^>]*class="[^"]*product-name[^"]*"[^>]*>(?:\s*<img\b[^>]*class="[^"]*tt-bf-pill-img[^"]*"[^>]*\/?>)?)([\s\S]*?)(<\/h3>)/i, `$1${safeName}$3`);
+    }
+
+    if (typeof ov.preco === 'number' && ov.preco > 0) {
+      const [pInt, pDec] = ov.preco.toFixed(2).split('.');
+      updated = updated.replace(/(<span\b[^>]*class="[^"]*price-int[^"]*"[^>]*>)[^<]*(<\/span>)/i, `$1${pInt}$2`);
+      updated = updated.replace(/(<span\b[^>]*class="[^"]*price-dec[^"]*"[^>]*>)[^<]*(<\/span>)/i, `$1,${pDec}$2`);
+    }
+
+    if (ov.precoOrig && String(ov.precoOrig).trim()) {
+      const origStr = String(ov.precoOrig).trim().replace(/^R\$\s*/i, '');
+      updated = updated.replace(/(<span\b[^>]*class="[^"]*price-orig[^"]*"[^>]*>)[^<]*(<\/span>)/i, `$1R$ ${escapeHtmlBasic(origStr)}$2`);
+    }
+
+    if (ov.vendidos !== undefined && ov.vendidos !== null && String(ov.vendidos).trim() !== '') {
+      const vDigits = String(ov.vendidos).replace(/[^\d]/g, '');
+      if (vDigits) {
+        updated = updated.replace(/data-vendas="[^"]*"/i, `data-vendas="${vDigits}"`);
+        updated = updated.replace(/(\d[\d.,]*[Kk]?\s*vendid[oa]s?)/i, `${vDigits} vendidos`);
+      }
+    }
+
+    if (ov.categoria && String(ov.categoria).trim()) {
+      updated = updated.replace(/data-cat="[^"]*"/i, `data-cat="${escapeHtmlBasic(String(ov.categoria).trim())}"`);
+    }
+
+    if (ov.cupom_badge && String(ov.cupom_badge).trim()) {
+      const badgeTxt = escapeHtmlBasic(String(ov.cupom_badge).trim());
+      updated = updated.replace(/(<span\b[^>]*class="[^"]*tt-list-coupon-pill[^"]*"[^>]*>(?:[\s\S]*?<\/svg>)?)([^<]*)(<\/span>)/i, `$1${badgeTxt}$3`);
+    }
+
+    if (ov.destaque === true) {
+      pinnedCards.push(updated);
+      return '';
+    }
+
+    return updated;
+  });
+
+  // 2. Move os cards marcados como Destaque (⭐ Fixar no Topo) para o início de #recommended-grid
+  if (pinnedCards.length > 0) {
+    out = out.replace(/(id="recommended-grid"[^>]*>)/i, `$1\n${pinnedCards.join('\n')}\n`);
+  }
+
+  // 3. Injeta overrides para o JS do catálogo client-side (busca, carrinho rápido, comprar agora)
+  const safeOvJson = JSON.stringify(overrides).replace(/</g, '\\u003c');
+  const syncScript = `<script>(function(){var ov=${safeOvJson};window.__STONE_CLOUD_OVERRIDES__=ov;if(typeof CATALOGO_PRODUTOS!=='undefined'&&Array.isArray(CATALOGO_PRODUTOS)){for(var i=CATALOGO_PRODUTOS.length-1;i>=0;i--){var p=CATALOGO_PRODUTOS[i];if(!p)continue;var o=ov[String(p.id)];if(!o)continue;if(o.deleted===true||o.ativo===false){CATALOGO_PRODUTOS.splice(i,1);continue;}if(o.nome)p.nome=o.nome;if(typeof o.preco==='number'&&o.preco>0)p.preco=o.preco;if(o.precoOrig)p.precoOrig=String(o.precoOrig).replace(/^R\\$\\s*/i,'');if(o.vendidos)p.vendidos=Number(String(o.vendidos).replace(/[^\\d]/g,''))||p.vendidos;}}})();</script>`;
+  if (out.includes('</body>')) {
+    out = out.replace('</body>', `${syncScript}\n</body>`);
+  }
+
+  return out;
+}
 
 let _cachedIndexHtml = null;
 let _cachedSubirAdsHtml = null;
@@ -159,7 +249,8 @@ module.exports = async function handler(req, res) {
       if (prodMatch) {
         try { await loadCloudState(false); } catch (_) {}
         const { renderProdutoHtml } = require('./_lib/render-produto');
-        const rendered = renderProdutoHtml(prodMatch[1]);
+        const adminPreview = Boolean(req.query && (req.query.admin_preview === '1' || req.query.admin_preview === 'true'));
+        const rendered = renderProdutoHtml(prodMatch[1], { adminPreview });
         if (rendered.status === 302 && rendered.redirect) {
           const target = rendered.redirect.startsWith('/') ? rendered.redirect : `/pages/${rendered.redirect}`;
           res.setHeader('Location', target);
@@ -201,19 +292,26 @@ module.exports = async function handler(req, res) {
       } catch (e) {}
     }
 
-    // Página principal da Loja Real (index.html com cache em memória em produção)
-    if (process.env.NODE_ENV === 'production' && _cachedIndexHtml) {
-      return res.status(200).send(_cachedIndexHtml);
-    }
+    // Página principal da Loja Real (index.html com overrides permanentes da nuvem aplicados em tempo real)
+    try { await loadCloudState(false); } catch (_) {}
     let html = '';
-    try {
-      const realPath = path.join(__dirname, '..', 'index.html');
-      if (fs.existsSync(realPath)) {
-        html = fs.readFileSync(realPath, 'utf8');
-        if (process.env.NODE_ENV === 'production') _cachedIndexHtml = html;
-      }
-    } catch (e) {}
-    if (!html) html = getStoneFallback();
+    if (process.env.NODE_ENV === 'production' && _cachedIndexHtml) {
+      html = _cachedIndexHtml;
+    } else {
+      try {
+        const realPath = path.join(__dirname, '..', 'index.html');
+        if (fs.existsSync(realPath)) {
+          html = fs.readFileSync(realPath, 'utf8');
+          if (process.env.NODE_ENV === 'production') _cachedIndexHtml = html;
+        }
+      } catch (e) {}
+      if (!html) html = getStoneFallback();
+    }
+
+    const overrides = getAllProductOverrides();
+    if (overrides && Object.keys(overrides).length > 0) {
+      html = applyStorefrontOverrides(html, overrides);
+    }
 
     return res.status(200).send(html);
   } catch (err) {

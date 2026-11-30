@@ -414,6 +414,11 @@ function renderProdutoFromData(data, options = {}) {
     return { status: 302, redirect: data.redirect };
   }
 
+  // Produto na Lixeira ou Oculto no /admin redireciona para a vitrine (exceto adminPreview)
+  if ((data.deleted === true || data.ativo === false) && !options.adminPreview && !options.studioPreview) {
+    return { status: 302, redirect: '/' };
+  }
+
   let html = getTemplate();
   const produtoAtualHydrated = Object.assign({}, data.produto_atual || {}, {
     rating: String(data.rating_score || (data.produto_atual && data.produto_atual.rating) || '4.9').replace(',', '.'),
@@ -476,15 +481,16 @@ function renderProdutoFromData(data, options = {}) {
   return { status: 200, html };
 }
 
-function renderProdutoHtml(id) {
+function renderProdutoHtml(id, options = {}) {
   const key = String(id || '').replace(/[^0-9]/g, '');
   const ov = getAllProductOverrides()[key];
-  const cacheKey = `${key}:${(ov && ov.updatedAt) || '0'}:${getPixelsVersion()}`;
+  const admFlag = options && options.adminPreview ? 'adm' : 'pub';
+  const cacheKey = `${key}:${(ov && ov.updatedAt) || '0'}:${getPixelsVersion()}:${admFlag}`;
   if (process.env.NODE_ENV === 'production' && renderedHtmlCache.has(cacheKey)) {
     return renderedHtmlCache.get(cacheKey);
   }
   const data = getProductData(id);
-  const res = renderProdutoFromData(data);
+  const res = renderProdutoFromData(data, options);
   if (process.env.NODE_ENV === 'production' && res && res.status === 200) {
     if (renderedHtmlCache.size > 200) renderedHtmlCache.clear();
     renderedHtmlCache.set(cacheKey, res);

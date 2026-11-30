@@ -2,7 +2,14 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { setProductOverride, getAllProductOverrides } = require('./_lib/store-state');
+const {
+  setProductOverride,
+  setBulkProductOverrides,
+  resetProductOverride,
+  resetAllProductOverrides,
+  replaceAllProductOverrides,
+  getAllProductOverrides,
+} = require('./_lib/store-state');
 const { getAllPixels, getPublicPixels, savePixels, hasKvConfigured } = require('./_lib/pixels-store');
 const { loadCloudState, saveCloudStatePatch, hasBlobConfigured } = require('./_lib/cloud-state');
 
@@ -77,15 +84,76 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // 1. Salvar override individual de produto (preço, bump, ativo) NO SERVIDOR + NUVEM!
+    // 1. Salvar override individual de produto (preço, título, badge, destaque, ativo, lixeira) NO SERVIDOR + NUVEM!
     if (body.action === "save_product_override" && body.productId) {
-      await loadCloudState(false);
+      await loadCloudState(true);
       const saved = setProductOverride(body.productId, body.patch || {});
       const allOv = getAllProductOverrides();
       const cloudRes = await saveCloudStatePatch({ productOverrides: allOv });
       return res.status(200).json({
         success: true,
         override: saved,
+        overrides: allOv,
+        persisted_cloud: Boolean(cloudRes && cloudRes.persisted),
+        updatedAt: (cloudRes && cloudRes.updatedAt) || new Date().toISOString(),
+      });
+    }
+
+    // 1B. Ações em massa de produtos (mover p/ lixeira, restaurar, ativar/ocultar, desconto em massa)
+    if (body.action === "bulk_product_overrides" && Array.isArray(body.updates)) {
+      await loadCloudState(true);
+      setBulkProductOverrides(body.updates);
+      const allOv = getAllProductOverrides();
+      const cloudRes = await saveCloudStatePatch({ productOverrides: allOv });
+      return res.status(200).json({
+        success: true,
+        count: body.updates.length,
+        overrides: allOv,
+        persisted_cloud: Boolean(cloudRes && cloudRes.persisted),
+        updatedAt: (cloudRes && cloudRes.updatedAt) || new Date().toISOString(),
+      });
+    }
+
+    // 1C. Resetar override de 1 produto (volta 100% ao catálogo original)
+    if (body.action === "reset_product_override" && body.productId) {
+      await loadCloudState(true);
+      resetProductOverride(body.productId);
+      const allOv = getAllProductOverrides();
+      const cloudRes = await saveCloudStatePatch({ productOverrides: allOv });
+      return res.status(200).json({
+        success: true,
+        overrides: allOv,
+        persisted_cloud: Boolean(cloudRes && cloudRes.persisted),
+      });
+    }
+
+    // 1D. Resetar todos os overrides ou restaurar toda a Lixeira
+    if (body.action === "reset_all_overrides") {
+      await loadCloudState(true);
+      resetAllProductOverrides(Boolean(body.only_trash));
+      const allOv = getAllProductOverrides();
+      const cloudRes = await saveCloudStatePatch({ productOverrides: allOv });
+      return res.status(200).json({
+        success: true,
+        overrides: allOv,
+        persisted_cloud: Boolean(cloudRes && cloudRes.persisted),
+      });
+    }
+
+    // 1E. Importar backup completo (config + productOverrides) para a nuvem
+    if (body.action === "import_state") {
+      await loadCloudState(true);
+      if (body.productOverrides && typeof body.productOverrides === "object") {
+        replaceAllProductOverrides(body.productOverrides);
+      }
+      if (body.config && typeof body.config === "object") {
+        configStore = { ...configStore, ...body.config, atualizado_em: new Date().toISOString() };
+      }
+      const allOv = getAllProductOverrides();
+      const cloudRes = await saveCloudStatePatch({ config: configStore, productOverrides: allOv });
+      return res.status(200).json({
+        success: true,
+        config: configStore,
         overrides: allOv,
         persisted_cloud: Boolean(cloudRes && cloudRes.persisted),
       });

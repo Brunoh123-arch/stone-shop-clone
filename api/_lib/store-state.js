@@ -19,10 +19,18 @@ global.__STONE_SERVER_STATE__ = state;
 
 function getEffectiveOverrides() {
   const cloud = getCachedCloudStateSync();
+  const merged = {};
   if (cloud && cloud.productOverrides && typeof cloud.productOverrides === 'object') {
-    return Object.assign({}, cloud.productOverrides, state.productOverrides);
+    Object.assign(merged, cloud.productOverrides);
   }
-  return state.productOverrides;
+  for (const [k, v] of Object.entries(state.productOverrides || {})) {
+    if (v === null) {
+      delete merged[k];
+    } else {
+      merged[k] = Object.assign({}, merged[k] || {}, v);
+    }
+  }
+  return merged;
 }
 
 function getOfficialProduct(id) {
@@ -35,30 +43,74 @@ function getOfficialProduct(id) {
     if (!ov) return base;
 
     const merged = JSON.parse(JSON.stringify(base));
+    if (ov.nome && String(ov.nome).trim()) {
+      const cleanName = String(ov.nome).trim();
+      merged.product_title = cleanName;
+      merged.title = `${cleanName} - Stone Shop`;
+      if (merged.produto_atual) {
+        merged.produto_atual.nome = cleanName;
+        merged.produto_atual.name = cleanName;
+      }
+    }
     if (typeof ov.preco === 'number' && ov.preco > 0) {
       const pStr = ov.preco.toFixed(2).replace('.', ',');
       const [pInt, pCents] = pStr.split(',');
       merged.price_int = pInt;
       merged.price_cents = ',' + pCents;
-      if (merged.produto_atual) merged.produto_atual.preco = ov.preco;
+      const val3x = (Math.floor((ov.preco / 3) * 100) / 100).toFixed(2).replace('.', ',');
+      merged.installment_text = `3x R$ ${val3x}`;
+      if (merged.produto_atual) {
+        merged.produto_atual.preco = ov.preco;
+        merged.produto_atual.price = ov.preco;
+        merged.produto_atual.cupomPreco = ov.preco;
+        merged.produto_atual.couponPrice = ov.preco;
+        merged.produto_atual.installmentText = `3x R$ ${val3x} sem juros`;
+        merged.produto_atual.parcelamento = `3x R$ ${val3x} sem juros`;
+      }
     }
     if (ov.precoOrig) {
       const origClean = String(ov.precoOrig).startsWith('R$') ? String(ov.precoOrig) : `R$ ${ov.precoOrig}`;
       merged.price_original = origClean;
-      const numOrig = parseFloat(String(ov.precoOrig).replace(/[^\d.,]/g, '').replace(',', '.'));
+      const numOrig = parseFloat(String(ov.precoOrig).replace(/\./g, '').replace(/[^\d,]/g, '').replace(',', '.'));
       if (!isNaN(numOrig) && numOrig > 0 && merged.produto_atual) {
         merged.produto_atual.preco_antigo = numOrig;
+        merged.produto_atual.precoOrig = numOrig;
+        merged.produto_atual.originalPrice = numOrig;
         if (merged.produto_atual.preco && numOrig > merged.produto_atual.preco) {
           const pct = Math.round(((numOrig - merged.produto_atual.preco) / numOrig) * 100);
-          if (pct > 0 && pct < 99) merged.discount_badge = `-${pct}%`;
+          if (pct > 0 && pct < 99) {
+            merged.discount_badge = `-${pct}%`;
+            merged.produto_atual.desc = pct;
+            merged.produto_atual.desconto = pct;
+          }
         }
       }
+    }
+    if (ov.vendidos !== undefined && ov.vendidos !== null && String(ov.vendidos).trim() !== '') {
+      const vDigits = String(ov.vendidos).replace(/[^\d]/g, '');
+      if (vDigits) {
+        merged.sold_count = `${vDigits} vendidos on-line`;
+        if (merged.produto_atual) merged.produto_atual.sales = `${vDigits} vendidos on-line`;
+      }
+    }
+    if (ov.categoria && String(ov.categoria).trim() && merged.produto_atual) {
+      merged.produto_atual.categoria = String(ov.categoria).trim();
     }
     if (ov.order_bump !== undefined) {
       merged.order_bump = ov.order_bump;
     }
     if (ov.ativo !== undefined) {
       merged.ativo = ov.ativo;
+    }
+    if (ov.deleted !== undefined) {
+      merged.deleted = Boolean(ov.deleted);
+      merged.deletedAt = ov.deletedAt || null;
+    }
+    if (ov.destaque !== undefined) {
+      merged.destaque = Boolean(ov.destaque);
+    }
+    if (ov.cupom_badge !== undefined) {
+      merged.cupom_badge = ov.cupom_badge;
     }
     return merged;
   } catch (e) {
@@ -69,12 +121,60 @@ function getOfficialProduct(id) {
 function setProductOverride(id, patch) {
   const key = String(id || '').replace(/[^0-9]/g, '');
   if (!key) return null;
+  const existing = getEffectiveOverrides()[key] || {};
   state.productOverrides[key] = {
-    ...(state.productOverrides[key] || {}),
+    ...existing,
     ...(patch || {}),
     updatedAt: new Date().toISOString(),
   };
   return state.productOverrides[key];
+}
+
+function setBulkProductOverrides(updates) {
+  const results = {};
+  if (!Array.isArray(updates)) return results;
+  for (const item of updates) {
+    if (!item || !item.productId) continue;
+    const saved = setProductOverride(item.productId, item.patch || {});
+    if (saved) results[String(item.productId).replace(/[^0-9]/g, '')] = saved;
+  }
+  return results;
+}
+
+function resetProductOverride(id) {
+  const key = String(id || '').replace(/[^0-9]/g, '');
+  if (!key) return;
+  state.productOverrides[key] = null;
+}
+
+function resetAllProductOverrides(onlyTrash = false) {
+  const eff = getEffectiveOverrides();
+  if (onlyTrash) {
+    for (const [k, v] of Object.entries(eff)) {
+      if (v && v.deleted) {
+        setProductOverride(k, { deleted: false, deletedAt: null, ativo: true });
+      }
+    }
+    return;
+  }
+  for (const k of Object.keys(eff)) {
+    state.productOverrides[k] = null;
+  }
+}
+
+function replaceAllProductOverrides(newMap) {
+  const eff = getEffectiveOverrides();
+  for (const k of Object.keys(eff)) {
+    state.productOverrides[k] = null;
+  }
+  if (newMap && typeof newMap === 'object') {
+    for (const [k, v] of Object.entries(newMap)) {
+      const cleanK = String(k).replace(/[^0-9]/g, '');
+      if (cleanK && v && typeof v === 'object') {
+        state.productOverrides[cleanK] = { ...v, updatedAt: v.updatedAt || new Date().toISOString() };
+      }
+    }
+  }
 }
 
 function getAllProductOverrides() {
@@ -288,6 +388,10 @@ function getDashboardTelemetry(period = 'hoje') {
 module.exports = {
   getOfficialProduct,
   setProductOverride,
+  setBulkProductOverrides,
+  resetProductOverride,
+  resetAllProductOverrides,
+  replaceAllProductOverrides,
   getAllProductOverrides,
   validateServerSideAmount,
   registerPixOrder,

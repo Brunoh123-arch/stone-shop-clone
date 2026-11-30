@@ -1498,41 +1498,196 @@
     </section>
 
     <!-- ==========================================================================
-         VIEW 2: CATÁLOGO & PREÇOS (109 PRODUTOS)
+         VIEW 2: CATÁLOGO PRO, LIXEIRA & EDITOR PERMANENTE EM NUVEM
          ========================================================================== -->
     <section id="view-catalogo" class="view-section">
+      <style>
+        .cat-status-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+        .cat-status-tab { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; background:var(--bg-subtle); border:1px solid var(--border); color:var(--text-muted); font-size:12px; font-weight:700; cursor:pointer; transition:all .18s ease; }
+        .cat-status-tab:hover { border-color:rgba(255,255,255,.22); color:var(--text-main); }
+        .cat-status-tab.active { background:var(--primary); color:#04130d; border-color:var(--primary); }
+        .cat-status-tab.trash-tab.active { background:var(--danger); color:#fff; border-color:var(--danger); }
+        .cat-status-tab .tab-cnt { font-size:11px; padding:1px 6px; border-radius:999px; background:rgba(0,0,0,.22); }
+        .cloud-sync-pill { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; padding:5px 11px; border-radius:999px; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.35); color:#34d399; }
+        .cloud-sync-pill.offline { background:rgba(245,158,11,.12); border-color:rgba(245,158,11,.35); color:#fbbf24; }
+        .bulk-bar { display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:10px 14px; margin:10px 0 14px; border-radius:12px; background:linear-gradient(135deg, rgba(99,102,241,.18), rgba(16,185,129,.12)); border:1px solid rgba(99,102,241,.4); }
+        .bulk-bar.show { display:flex; }
+        .bulk-btn { padding:6px 11px; border-radius:8px; border:1px solid var(--border); background:var(--bg-card); color:var(--text-main); font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; }
+        .bulk-btn:hover { border-color:var(--primary); }
+        .bulk-btn.danger { background:rgba(239,68,68,.16); border-color:rgba(239,68,68,.45); color:#fca5a5; }
+        .bulk-btn.success { background:rgba(16,185,129,.18); border-color:rgba(16,185,129,.5); color:#6ee7b7; }
+        .prod-select-chk { width:18px; height:18px; accent-color:var(--primary); cursor:pointer; flex-shrink:0; margin-top:2px; }
+        .product-card.is-trashed { border-color:rgba(239,68,68,.4); background:rgba(239,68,68,.05); }
+        .product-card.is-hidden { opacity:.76; border-style:dashed; }
+        .product-card.is-pinned { border-color:rgba(245,158,11,.55); box-shadow:0 0 0 1px rgba(245,158,11,.2); }
+        .mini-tag { font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; letter-spacing:.3px; }
+        .mini-tag.pin { background:rgba(245,158,11,.18); color:#fcd34d; border:1px solid rgba(245,158,11,.4); }
+        .mini-tag.edited { background:rgba(99,102,241,.2); color:#a5b4fc; border:1px solid rgba(99,102,241,.4); }
+        .mini-tag.trashed { background:rgba(239,68,68,.2); color:#fca5a5; border:1px solid rgba(239,68,68,.4); }
+        .mini-tag.hidden { background:rgba(148,163,184,.18); color:#cbd5e1; border:1px solid rgba(148,163,184,.35); }
+        .btn-action-pill.danger { background:rgba(239,68,68,.14); border-color:rgba(239,68,68,.4); color:#fca5a5; }
+        .btn-action-pill.danger:hover { background:rgba(239,68,68,.28); color:#fff; }
+        .btn-action-pill.restore { background:rgba(16,185,129,.18); border-color:rgba(16,185,129,.5); color:#6ee7b7; }
+        .btn-action-pill.pin-on { background:rgba(245,158,11,.2); border-color:rgba(245,158,11,.5); color:#fcd34d; }
+        .prod-modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.72); backdrop-filter:blur(6px); z-index:9999; display:none; align-items:center; justify-content:center; padding:16px; }
+        .prod-modal-backdrop.open { display:flex; }
+        .prod-modal { width:100%; max-width:540px; max-height:90vh; overflow-y:auto; background:var(--bg-card); border:1px solid rgba(255,255,255,.14); border-radius:16px; padding:20px; box-shadow:0 24px 64px rgba(0,0,0,.6); }
+        .prod-modal-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+        .prod-modal-field { display:flex; flex-direction:column; gap:5px; }
+        .prod-modal-field.full { grid-column:1 / -1; }
+        .prod-modal-field label { font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.4px; }
+        .prod-modal-field input, .prod-modal-field select { background:var(--bg-base); border:1px solid var(--border); color:var(--text-main); border-radius:10px; padding:9px 11px; font-size:13px; font-family:inherit; }
+        .prod-modal-field input:focus, .prod-modal-field select:focus { outline:none; border-color:var(--primary); }
+        .cat-toolbar-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:10px; }
+        .cat-sort-select { background:var(--bg-subtle); border:1px solid var(--border); color:var(--text-main); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:600; cursor:pointer; }
+      </style>
+
       <div class="panel-card">
-        <div class="panel-header">
+        <div class="panel-header" style="flex-wrap:wrap; gap:10px;">
           <div>
-            <h2 class="panel-title">🏷️ Catálogo & Preços Oficiais (<span id="totalProductsCount">109</span>)</h2>
-            <p class="panel-subtitle">Edite preços de venda instantaneamente e gere links de campanhas com UTM para o TikTok Ads.</p>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <h2 class="panel-title">🏷️ Catálogo &amp; Gestão Permanente (<span id="totalProductsCount">101</span>)</h2>
+              <span id="cloudSyncPill" class="cloud-sync-pill">☁️ Sincronizando Nuvem...</span>
+            </div>
+            <p class="panel-subtitle">Remova produtos para a Lixeira, edite título, preço, vendas, cupom ou fixe no topo — tudo reflete permanentemente no site em tempo real.</p>
           </div>
-          <button class="btn-action-pill" onclick="restaurarPrecosPadrao()">↺ Restaurar Preços Padrão</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-action-pill" onclick="exportarBackupCatalogo()" title="Baixar backup JSON das edições">💾 Backup</button>
+            <button class="btn-action-pill" onclick="document.getElementById('importBackupInput').click()" title="Importar backup JSON">📥 Importar</button>
+            <input type="file" id="importBackupInput" accept="application/json" style="display:none" onchange="importarBackupCatalogo(event)">
+            <button class="btn-action-pill" onclick="restaurarPrecosPadrao()">↺ Resetar Tudo</button>
+          </div>
         </div>
 
-        <!-- Barra de Busca & Filtros Rápidos -->
+        <!-- Sub-Abas de Status (Ativos / Destaques / Ocultos / Editados / Lixeira) -->
+        <div class="cat-status-tabs">
+          <button class="cat-status-tab active" data-status="ativos" onclick="filtrarStatusCatalogo('ativos', this)">✅ Ativos <span class="tab-cnt" id="cntAtivos">0</span></button>
+          <button class="cat-status-tab" data-status="destaques" onclick="filtrarStatusCatalogo('destaques', this)">⭐ Fixados no Topo <span class="tab-cnt" id="cntDestaques">0</span></button>
+          <button class="cat-status-tab" data-status="ocultos" onclick="filtrarStatusCatalogo('ocultos', this)">👁️ Ocultos <span class="tab-cnt" id="cntOcultos">0</span></button>
+          <button class="cat-status-tab" data-status="editados" onclick="filtrarStatusCatalogo('editados', this)">✏️ Editados <span class="tab-cnt" id="cntEditados">0</span></button>
+          <button class="cat-status-tab trash-tab" data-status="lixeira" onclick="filtrarStatusCatalogo('lixeira', this)">🗑️ Lixeira <span class="tab-cnt" id="cntLixeira">0</span></button>
+        </div>
+
+        <!-- Barra de Busca, Ordenação & Filtros Rápidos -->
         <div class="search-filter-box">
-          <div class="search-input-wrap">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" id="catalogoSearch" class="search-input" placeholder="Buscar por nome ou ID do produto (ex: Sandalia, iPhone, 124)..." oninput="filtrarCatalogo()">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div class="search-input-wrap" style="flex:1; min-width:220px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="catalogoSearch" class="search-input" placeholder="Buscar por nome ou ID do produto (ex: Vestido, iPhone, 170)..." oninput="filtrarCatalogo()">
+            </div>
+            <select id="catalogoSort" class="cat-sort-select" onchange="filtrarCatalogo()">
+              <option value="padrao">Ordenar: Padrão</option>
+              <option value="id_desc">ID: Mais novos</option>
+              <option value="preco_asc">Menor preço</option>
+              <option value="preco_desc">Maior preço</option>
+              <option value="vendas_desc">Mais vendidos</option>
+              <option value="az">A – Z</option>
+            </select>
+            <button class="btn-action-pill" onclick="selecionarTodosFiltrados()" id="btnSelectAll">☑ Selecionar todos</button>
+            <button class="btn-action-pill restore" id="btnRestaurarTodaLixeira" style="display:none;" onclick="restaurarTodaLixeira()">♻️ Restaurar Toda a Lixeira</button>
           </div>
 
           <div class="category-scroll">
             <button class="cat-pill active" onclick="filtrarCategoria('todas', this)" id="pillTodas">Todos</button>
-            <button class="cat-pill" onclick="filtrarCategoria('calcados', this)">Calçados & Moda</button>
-            <button class="cat-pill" onclick="filtrarCategoria('eletronicos', this)">Eletrônicos & Tech</button>
-            <button class="cat-pill" onclick="filtrarCategoria('casa', this)">Casa & Cozinha</button>
-            <button class="cat-pill" onclick="filtrarCategoria('infantil', this)">Infantil & Brinquedos</button>
-            <button class="cat-pill" onclick="filtrarCategoria('praia', this)">Praia & Esporte</button>
+            <button class="cat-pill" onclick="filtrarCategoria('calcados', this)">Moda &amp; Calçados</button>
+            <button class="cat-pill" onclick="filtrarCategoria('eletronicos', this)">Eletrônicos &amp; Tech</button>
+            <button class="cat-pill" onclick="filtrarCategoria('casa', this)">Casa &amp; Cozinha</button>
+            <button class="cat-pill" onclick="filtrarCategoria('infantil', this)">Infantil &amp; Brinquedos</button>
+            <button class="cat-pill" onclick="filtrarCategoria('praia', this)">Praia &amp; Esporte</button>
+          </div>
+        </div>
+
+        <!-- Barra de Ações em Massa -->
+        <div id="bulkActionBar" class="bulk-bar">
+          <div style="font-size:13px; font-weight:700;"><span id="bulkSelectedCount">0</span> produto(s) selecionado(s)</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="bulk-btn success" onclick="acaoEmMassa('ativar')">✅ Ativar</button>
+            <button class="bulk-btn" onclick="acaoEmMassa('ocultar')">👁️ Ocultar</button>
+            <button class="bulk-btn" onclick="acaoEmMassa('destaque')">⭐ Fixar Topo</button>
+            <button class="bulk-btn" onclick="acaoEmMassa('reajuste')">💸 % Preço</button>
+            <button class="bulk-btn success" id="bulkRestoreBtn" style="display:none;" onclick="acaoEmMassa('restaurar')">♻️ Restaurar</button>
+            <button class="bulk-btn danger" id="bulkTrashBtn" onclick="acaoEmMassa('lixeira')">🗑️ Mover p/ Lixeira</button>
+            <button class="bulk-btn" onclick="limparSelecaoMassa()">✕ Limpar</button>
           </div>
         </div>
 
         <!-- Lista de Cards de Produto Mobile-First -->
         <div id="productsContainer" class="product-list">
-          <!-- Injetado dinamicamente via JS a partir de CATALOGO_PRODUTOS -->
+          <!-- Injetado dinamicamente via JS a partir de CATALOGO_PRODUTOS + Nuvem -->
+        </div>
+      </div>
+
+      <!-- Modal Editor Completo do Produto -->
+      <div id="prodEditModalBackdrop" class="prod-modal-backdrop" onclick="if(event.target===this) fecharModalEditorProduto()">
+        <div class="prod-modal">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid var(--border); padding-bottom:12px;">
+            <div>
+              <h3 style="font-size:16px; font-weight:800;">✏️ Editar Produto <span id="editModalProdId" style="color:var(--primary);">#0</span></h3>
+              <p style="font-size:12px; color:var(--text-muted);">Alterações salvas permanentemente na nuvem e refletidas na loja e página do produto.</p>
+            </div>
+            <button class="btn-action-pill" onclick="fecharModalEditorProduto()">✕</button>
+          </div>
+          <input type="hidden" id="editModalIdVal">
+          <div class="prod-modal-grid">
+            <div class="prod-modal-field full">
+              <label>Nome / Título do Produto</label>
+              <input type="text" id="editModalNome" placeholder="Título exibido na vitrine e na página do produto">
+            </div>
+            <div class="prod-modal-field">
+              <label>Preço de Venda (Por R$)</label>
+              <input type="number" step="0.01" id="editModalPreco" placeholder="69.90">
+            </div>
+            <div class="prod-modal-field">
+              <label>Preço Riscado (De R$)</label>
+              <input type="text" id="editModalPrecoOrig" placeholder="239,90">
+            </div>
+            <div class="prod-modal-field">
+              <label>Vendas Exibidas</label>
+              <input type="number" id="editModalVendidos" placeholder="4820">
+            </div>
+            <div class="prod-modal-field">
+              <label>Cupom / Selo no Card</label>
+              <select id="editModalCupomBadge">
+                <option value="">Padrão da vitrine</option>
+                <option value="70% OFF">70% OFF</option>
+                <option value="55% OFF">55% OFF</option>
+                <option value="44% OFF">44% OFF</option>
+                <option value="33% OFF">33% OFF</option>
+              </select>
+            </div>
+            <div class="prod-modal-field full">
+              <label>Categoria na Vitrine</label>
+              <select id="editModalCategoria">
+                <option value="">Manter padrão</option>
+                <option value="Moda, Bolsas & Calçados">Moda, Bolsas &amp; Calçados</option>
+                <option value="Eletrônicos & Tech">Eletrônicos &amp; Tech</option>
+                <option value="Casa & Cozinha">Casa &amp; Cozinha</option>
+                <option value="Infantil & Brinquedos">Infantil &amp; Brinquedos</option>
+                <option value="Praia, Piscina & Esporte">Praia, Piscina &amp; Esporte</option>
+                <option value="Beleza & Cuidados">Beleza &amp; Cuidados</option>
+              </select>
+            </div>
+            <div class="prod-modal-field">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; text-transform:none; font-size:13px; color:var(--text-main);">
+                <input type="checkbox" id="editModalDestaque" style="width:16px;height:16px;accent-color:var(--warning);"> ⭐ Fixar no Topo da Vitrine
+              </label>
+            </div>
+            <div class="prod-modal-field">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; text-transform:none; font-size:13px; color:var(--text-main);">
+                <input type="checkbox" id="editModalAtivo" style="width:16px;height:16px;accent-color:var(--primary);" checked> ✅ Produto Ativo na Loja
+              </label>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:18px; padding-top:14px; border-top:1px solid var(--border); flex-wrap:wrap;">
+            <button class="btn-action-pill danger" onclick="resetarUmProdutoModal()">↺ Voltar ao Original</button>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-action-pill" onclick="fecharModalEditorProduto()">Cancelar</button>
+              <button class="btn-save-price" onclick="salvarModalEditorProduto()" style="padding:9px 18px;">💾 Salvar na Nuvem</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2207,13 +2362,91 @@
       }
     };
 
-    // 4. Catálogo & Preços dos 109 Produtos
+    // 4. Catálogo Pro, Lixeira & Persistência Permanente em Nuvem (Vercel Blob)
+    let cloudOverrides = {};
+    let statusTabAtual = 'ativos';
+    let selecionadosMassa = new Set();
+    let ultimaListaFiltrada = [];
+
+    function atualizarStatusNuvemUI(hasCloud, msg) {
+      const pill = document.getElementById('cloudSyncPill');
+      if (!pill) return;
+      if (hasCloud) {
+        pill.classList.remove('offline');
+        pill.textContent = msg || '☁️ Nuvem Permanente Conectada';
+      } else {
+        pill.classList.add('offline');
+        pill.textContent = msg || '⚠️ Modo Local (sem nuvem)';
+      }
+    }
+
+    async function sincronizarCatalogoNuvem() {
+      try {
+        const res = await fetch('/api/admin-config', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          cloudOverrides = (data && data.overrides && typeof data.overrides === 'object') ? data.overrides : {};
+          // Mantém customPrecos sincronizado com a nuvem
+          customPrecos = {};
+          for (const [id, ov] of Object.entries(cloudOverrides)) {
+            if (ov && (ov.preco || ov.precoOrig)) {
+              customPrecos[id] = { preco: ov.preco, precoOrig: ov.precoOrig };
+            }
+          }
+          localStorage.setItem('STONE_CUSTOM_PRECOS', JSON.stringify(customPrecos));
+          atualizarStatusNuvemUI(Boolean(data.has_cloud));
+          atualizarContadoresCatalogo();
+          filtrarCatalogo();
+        }
+      } catch (e) {
+        atualizarStatusNuvemUI(false, '⚠️ Offline — usando cache local');
+      }
+    }
+
+    function getOv(id) {
+      return cloudOverrides[String(id)] || {};
+    }
+
+    function isProdutoEditado(id) {
+      const ov = getOv(id);
+      return Boolean(ov.nome || ov.preco || ov.precoOrig || ov.vendidos || ov.cupom_badge || ov.categoria || ov.destaque);
+    }
+
+    function atualizarContadoresCatalogo() {
+      let ativos = 0, destaques = 0, ocultos = 0, editados = 0, lixeira = 0;
+      for (const p of produtosAtivos) {
+        const ov = getOv(p.id);
+        if (ov.deleted === true) {
+          lixeira++;
+          continue;
+        }
+        if (ov.ativo === false) {
+          ocultos++;
+        } else {
+          ativos++;
+        }
+        if (ov.destaque === true) destaques++;
+        if (isProdutoEditado(p.id)) editados++;
+      }
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('cntAtivos', ativos);
+      setTxt('cntDestaques', destaques);
+      setTxt('cntOcultos', ocultos);
+      setTxt('cntEditados', editados);
+      setTxt('cntLixeira', lixeira);
+      setTxt('totalProductsCount', ativos);
+      setTxt('badgeCatalogoTop', ativos);
+      setTxt('bNavCatalogBadge', ativos);
+      const pillTodas = document.getElementById('pillTodas');
+      if (pillTodas) pillTodas.textContent = `Todos (${produtosAtivos.length - lixeira})`;
+      const btnRestAll = document.getElementById('btnRestaurarTodaLixeira');
+      if (btnRestAll) btnRestAll.style.display = (statusTabAtual === 'lixeira' && lixeira > 0) ? 'inline-flex' : 'none';
+    }
+
     function carregarCatalogo() {
       try {
         const savedPrecos = localStorage.getItem('STONE_CUSTOM_PRECOS');
-        if (savedPrecos) {
-          customPrecos = JSON.parse(savedPrecos);
-        }
+        if (savedPrecos) customPrecos = JSON.parse(savedPrecos);
       } catch (e) {
         customPrecos = {};
       }
@@ -2224,14 +2457,76 @@
         produtosAtivos = [];
       }
 
-      const total = produtosAtivos.length;
-      document.getElementById('totalProductsCount').textContent = total;
-      document.getElementById('badgeCatalogoTop').textContent = total;
-      document.getElementById('bNavCatalogBadge').textContent = total;
-      const pillTodas = document.getElementById('pillTodas');
-      if (pillTodas) pillTodas.textContent = `Todos (${total})`;
+      atualizarContadoresCatalogo();
+      filtrarCatalogo();
+      sincronizarCatalogoNuvem();
+    }
 
-      renderizarCatalogo(produtosAtivos);
+    function filtrarStatusCatalogo(status, btn) {
+      statusTabAtual = status;
+      selecionadosMassa.clear();
+      atualizarBarraMassa();
+      document.querySelectorAll('.cat-status-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      atualizarContadoresCatalogo();
+      filtrarCatalogo();
+    }
+
+    function atualizarBarraMassa() {
+      const bar = document.getElementById('bulkActionBar');
+      const cnt = document.getElementById('bulkSelectedCount');
+      const restoreBtn = document.getElementById('bulkRestoreBtn');
+      const trashBtn = document.getElementById('bulkTrashBtn');
+      if (!bar || !cnt) return;
+      cnt.textContent = selecionadosMassa.size;
+      bar.classList.toggle('show', selecionadosMassa.size > 0);
+      if (restoreBtn) restoreBtn.style.display = (statusTabAtual === 'lixeira') ? 'inline-flex' : 'none';
+      if (trashBtn) trashBtn.style.display = (statusTabAtual === 'lixeira') ? 'none' : 'inline-flex';
+    }
+
+    function toggleSelecaoProduto(id, checked) {
+      if (checked) selecionadosMassa.add(String(id));
+      else selecionadosMassa.delete(String(id));
+      atualizarBarraMassa();
+    }
+
+    function selecionarTodosFiltrados() {
+      const allSelected = ultimaListaFiltrada.length > 0 && ultimaListaFiltrada.every(p => selecionadosMassa.has(String(p.id)));
+      if (allSelected) {
+        ultimaListaFiltrada.forEach(p => selecionadosMassa.delete(String(p.id)));
+      } else {
+        ultimaListaFiltrada.forEach(p => selecionadosMassa.add(String(p.id)));
+      }
+      atualizarBarraMassa();
+      renderizarCatalogo(ultimaListaFiltrada);
+    }
+
+    function limparSelecaoMassa() {
+      selecionadosMassa.clear();
+      atualizarBarraMassa();
+      renderizarCatalogo(ultimaListaFiltrada);
+    }
+
+    async function persistirOverrideProduto(id, patch, toastMsg) {
+      try {
+        const res = await fetch('/api/admin-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'save_product_override', productId: id, patch }),
+        });
+        const data = await res.json();
+        if (data && data.overrides) {
+          cloudOverrides = data.overrides;
+        }
+        atualizarStatusNuvemUI(Boolean(data && data.persisted_cloud), data && data.persisted_cloud ? '☁️ Salvo na Nuvem Permanente' : '⚠️ Salvo localmente');
+        atualizarContadoresCatalogo();
+        filtrarCatalogo();
+        if (toastMsg) showToast(toastMsg + (data && data.persisted_cloud ? ' (☁️ Permanente no site!)' : ''), 'success');
+        return data;
+      } catch (e) {
+        showToast('Erro ao salvar na nuvem: ' + e.message, 'danger');
+        return null;
+      }
     }
 
     function renderizarCatalogo(lista) {
@@ -2239,11 +2534,12 @@
       if (!container) return;
 
       if (!lista || lista.length === 0) {
+        const isTrash = statusTabAtual === 'lixeira';
         container.innerHTML = `
-          <div style="text-align:center; padding:40px 16px; color:var(--text-dim);">
-            <div style="font-size:32px; margin-bottom:8px;">🔍</div>
-            <div style="font-size:15px; font-weight:700;">Nenhum produto encontrado</div>
-            <div style="font-size:13px;">Tente buscar por outro termo ou ID.</div>
+          <div style="text-align:center; padding:44px 16px; color:var(--text-dim);">
+            <div style="font-size:34px; margin-bottom:8px;">${isTrash ? '🗑️' : '🔍'}</div>
+            <div style="font-size:15px; font-weight:700; color:var(--text-main);">${isTrash ? 'Lixeira vazia!' : 'Nenhum produto encontrado'}</div>
+            <div style="font-size:13px; margin-top:4px;">${isTrash ? 'Produtos removidos da loja aparecerão aqui e podem ser restaurados a qualquer momento.' : 'Tente buscar por outro termo, ID ou categoria.'}</div>
           </div>
         `;
         return;
@@ -2252,65 +2548,89 @@
       container.innerHTML = lista.map(p => {
         if (!p || !p.id) return '';
         const id = p.id;
-        const precoVendaAtual = customPrecos[id]?.preco || p.preco;
-        const precoOrigAtual = customPrecos[id]?.precoOrig || p.precoOrig || (precoVendaAtual * 2.8).toFixed(2);
-        
-        // Normaliza caminho de imagem para funcionar na raiz
+        const ov = getOv(id);
+        const nomeAtual = (ov.nome && String(ov.nome).trim()) ? ov.nome : p.nome;
+        const precoVendaAtual = (typeof ov.preco === 'number' && ov.preco > 0) ? ov.preco : (customPrecos[id]?.preco || p.preco);
+        const precoOrigAtual = ov.precoOrig || customPrecos[id]?.precoOrig || p.precoOrig || (precoVendaAtual * 2.8).toFixed(2);
+        const vendasAtual = ov.vendidos || p.vendidos || 4200;
+        const isTrashed = ov.deleted === true;
+        const isAtivo = ov.ativo !== false;
+        const isPinned = ov.destaque === true;
+        const isEdited = isProdutoEditado(id);
+        const isChecked = selecionadosMassa.has(String(id));
+
         let imgSrc = p.img || 'logo.png';
-        if (imgSrc.startsWith('../')) {
-          imgSrc = imgSrc.replace(/^\.\.\//, '');
-        }
+        if (imgSrc.startsWith('../')) imgSrc = imgSrc.replace(/^\.\.\//, '');
+
+        const cardCls = ['product-card'];
+        if (isTrashed) cardCls.push('is-trashed');
+        else if (!isAtivo) cardCls.push('is-hidden');
+        if (isPinned && !isTrashed) cardCls.push('is-pinned');
+
+        const deletedDateStr = ov.deletedAt ? new Date(ov.deletedAt).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
+        const previewHref = (isTrashed || !isAtivo) ? `produto-${id}?admin_preview=1` : `produto-${id}?preview=1`;
 
         return `
-          <div class="product-card" id="productCard-${id}">
+          <div class="${cardCls.join(' ')}" id="productCard-${id}">
             <div class="product-card-top">
-              <img src="${imgSrc}" class="product-thumb" alt="${p.nome}" loading="lazy" onerror="this.src='logo.png'">
+              <input type="checkbox" class="prod-select-chk" ${isChecked ? 'checked' : ''} onchange="toggleSelecaoProduto(${id}, this.checked)" title="Selecionar para ação em massa">
+              <img src="${imgSrc}" class="product-thumb" alt="${nomeAtual.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.src='logo.png'">
               <div class="product-info">
-                <div class="product-meta-row">
+                <div class="product-meta-row" style="flex-wrap:wrap; gap:5px;">
                   <span class="product-id-badge">#${id}</span>
-                  <span class="product-badge-sales">★ 4.8 · ${p.vendidos || '4.2K'} vendidos</span>
+                  <span class="product-badge-sales">★ 4.9 · ${vendasAtual} vendidos</span>
+                  ${isPinned && !isTrashed ? '<span class="mini-tag pin">⭐ TOPO</span>' : ''}
+                  ${isEdited && !isTrashed ? '<span class="mini-tag edited">✏️ EDITADO</span>' : ''}
+                  ${!isAtivo && !isTrashed ? '<span class="mini-tag hidden">👁️ OCULTO</span>' : ''}
+                  ${isTrashed ? `<span class="mini-tag trashed">🗑️ LIXEIRA ${deletedDateStr ? '· ' + deletedDateStr : ''}</span>` : ''}
                 </div>
-                <div class="product-title" title="${p.nome}">${p.nome}</div>
+                <div class="product-title" title="${nomeAtual.replace(/"/g, '&quot;')}">${nomeAtual}</div>
               </div>
             </div>
 
+            ${!isTrashed ? `
             <div class="product-price-editor">
               <div class="price-input-group">
                 <span class="price-input-label">De (Riscado)</span>
-                <input type="text" id="origPrice-${id}" class="price-input orig" value="${precoOrigAtual}">
+                <input type="text" id="origPrice-${id}" class="price-input orig" value="${String(precoOrigAtual).replace(/^R\$\s*/i, '')}">
               </div>
               <div class="price-input-group">
                 <span class="price-input-label">Por (Venda)</span>
                 <input type="number" step="0.01" id="salePrice-${id}" class="price-input" value="${Number(precoVendaAtual).toFixed(2)}">
               </div>
-              <button class="btn-save-price" onclick="salvarPreco(${id})" title="Salvar Preço">
+              <button class="btn-save-price" onclick="salvarPreco(${id})" title="Salvar preço permanentemente na nuvem">
                 Salvar
               </button>
-            </div>
+            </div>` : ''}
 
-            <div class="product-card-actions">
-              <div style="display:flex; gap:6px;">
-                <a href="pages/produto-${id}.html" target="_blank" class="btn-action-pill" title="Abrir página do produto">
-                  <span>Abrir Loja</span>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            <div class="product-card-actions" style="flex-wrap:wrap; gap:6px;">
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <a href="${previewHref}" target="_blank" class="btn-action-pill" title="Abrir página do produto">
+                  <span>Abrir</span>
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                 </a>
-                <button class="btn-action-pill tiktok" onclick="copiarLinkTikTokAds(${id})" title="Copiar link com parâmetros UTM">
-                  <span>TikTok Ads</span>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-                </button>
+                ${!isTrashed ? `
+                <button class="btn-action-pill" onclick="abrirModalEditorProduto(${id})" title="Editar título, preço, vendas, cupom e categoria">✏️ Editar</button>
+                <button class="btn-action-pill ${isPinned ? 'pin-on' : ''}" onclick="toggleDestaqueProduto(${id})" title="Fixar / Desafixar no topo da vitrine">${isPinned ? '⭐ No Topo' : '☆ Topo'}</button>
+                <button class="btn-action-pill tiktok" onclick="copiarLinkTikTokAds(${id})" title="Copiar link com UTM">Ads</button>
+                <button class="btn-action-pill danger" onclick="moverParaLixeira(${id})" title="Remover produto do site e enviar para a Lixeira">🗑️ Remover</button>
+                ` : `
+                <button class="btn-action-pill restore" onclick="restaurarDaLixeira(${id})" title="Restaurar produto para a loja agora">♻️ Restaurar para a Loja</button>
+                `}
               </div>
 
-              <div class="switch-label" onclick="toggleProdutoVisivel(${id}, this)" title="Ativar/Desativar produto">
-                <span class="switch-track on" id="sw-${id}"><span class="switch-thumb"></span></span>
-                <span id="swlbl-${id}">Ativo</span>
-              </div>
+              ${!isTrashed ? `
+              <div class="switch-label" onclick="toggleProdutoVisivel(${id}, this)" title="Ativar/Ocultar produto permanentemente">
+                <span class="switch-track ${isAtivo ? 'on' : ''}" id="sw-${id}"><span class="switch-thumb"></span></span>
+                <span id="swlbl-${id}">${isAtivo ? 'Ativo' : 'Oculto'}</span>
+              </div>` : ''}
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function salvarPreco(id) {
+    async function salvarPreco(id) {
       const saleVal = parseFloat(document.getElementById(`salePrice-${id}`).value);
       const origVal = document.getElementById(`origPrice-${id}`).value.trim();
 
@@ -2319,18 +2639,205 @@
         return;
       }
 
-      customPrecos[id] = {
-        preco: saleVal,
-        precoOrig: origVal
-      };
-
+      customPrecos[id] = { preco: saleVal, precoOrig: origVal };
       localStorage.setItem('STONE_CUSTOM_PRECOS', JSON.stringify(customPrecos));
       localStorage.setItem('stone_custom_precos', JSON.stringify(customPrecos));
-      showToast(`Preço do Produto #${id} salvo para R$ ${saleVal.toFixed(2)}!`, 'success');
+
+      await persistirOverrideProduto(id, { preco: saleVal, precoOrig: origVal }, `Preço do Produto #${id} salvo para R$ ${saleVal.toFixed(2)}`);
+    }
+
+    async function toggleDestaqueProduto(id) {
+      const ov = getOv(id);
+      const next = !ov.destaque;
+      await persistirOverrideProduto(id, { destaque: next }, next ? `Produto #${id} fixado no TOPO da vitrine!` : `Produto #${id} removido do topo.`);
+    }
+
+    async function moverParaLixeira(id) {
+      if (!confirm(`Remover o Produto #${id} da loja e mover para a Lixeira?\n\nEle desaparecerá imediatamente da vitrine e poderá ser restaurado na aba Lixeira quando quiser.`)) return;
+      await persistirOverrideProduto(id, { deleted: true, deletedAt: new Date().toISOString(), ativo: false, destaque: false }, `Produto #${id} movido para a Lixeira`);
+    }
+
+    async function restaurarDaLixeira(id) {
+      await persistirOverrideProduto(id, { deleted: false, deletedAt: null, ativo: true }, `Produto #${id} restaurado para a loja!`);
+    }
+
+    async function restaurarTodaLixeira() {
+      if (!confirm('Restaurar TODOS os produtos da Lixeira de volta para a loja?')) return;
+      try {
+        const res = await fetch('/api/admin-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'reset_all_overrides', only_trash: true }),
+        });
+        const data = await res.json();
+        if (data && data.overrides) cloudOverrides = data.overrides;
+        atualizarContadoresCatalogo();
+        filtrarCatalogo();
+        showToast('Todos os produtos da Lixeira foram restaurados para a loja!', 'success');
+      } catch (e) {
+        showToast('Erro ao restaurar lixeira: ' + e.message, 'danger');
+      }
+    }
+
+    function abrirModalEditorProduto(id) {
+      const p = produtosAtivos.find(x => String(x.id) === String(id));
+      if (!p) return;
+      const ov = getOv(id);
+      document.getElementById('editModalIdVal').value = id;
+      document.getElementById('editModalProdId').textContent = `#${id}`;
+      document.getElementById('editModalNome').value = ov.nome || p.nome || '';
+      document.getElementById('editModalPreco').value = Number((typeof ov.preco === 'number' && ov.preco > 0) ? ov.preco : p.preco).toFixed(2);
+      document.getElementById('editModalPrecoOrig').value = String(ov.precoOrig || p.precoOrig || '').replace(/^R\$\s*/i, '');
+      document.getElementById('editModalVendidos').value = ov.vendidos || p.vendidos || '';
+      document.getElementById('editModalCupomBadge').value = ov.cupom_badge || '';
+      document.getElementById('editModalCategoria').value = ov.categoria || '';
+      document.getElementById('editModalDestaque').checked = Boolean(ov.destaque);
+      document.getElementById('editModalAtivo').checked = ov.ativo !== false;
+      document.getElementById('prodEditModalBackdrop').classList.add('open');
+    }
+
+    function fecharModalEditorProduto() {
+      document.getElementById('prodEditModalBackdrop').classList.remove('open');
+    }
+
+    async function salvarModalEditorProduto() {
+      const id = document.getElementById('editModalIdVal').value;
+      const nome = document.getElementById('editModalNome').value.trim();
+      const preco = parseFloat(document.getElementById('editModalPreco').value);
+      const precoOrig = document.getElementById('editModalPrecoOrig').value.trim();
+      const vendidos = document.getElementById('editModalVendidos').value.trim();
+      const cupom_badge = document.getElementById('editModalCupomBadge').value;
+      const categoria = document.getElementById('editModalCategoria').value;
+      const destaque = document.getElementById('editModalDestaque').checked;
+      const ativo = document.getElementById('editModalAtivo').checked;
+
+      if (isNaN(preco) || preco <= 0) {
+        showToast('Informe um preço válido!', 'danger');
+        return;
+      }
+
+      const patch = { nome, preco, precoOrig, vendidos, cupom_badge, categoria, destaque, ativo, deleted: false };
+      await persistirOverrideProduto(id, patch, `Produto #${id} atualizado`);
+      fecharModalEditorProduto();
+    }
+
+    async function resetarUmProdutoModal() {
+      const id = document.getElementById('editModalIdVal').value;
+      if (!confirm(`Resetar o Produto #${id} para os dados originais de fábrica?`)) return;
+      try {
+        const res = await fetch('/api/admin-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'reset_product_override', productId: id }),
+        });
+        const data = await res.json();
+        if (data && data.overrides) cloudOverrides = data.overrides;
+        delete customPrecos[id];
+        localStorage.setItem('STONE_CUSTOM_PRECOS', JSON.stringify(customPrecos));
+        atualizarContadoresCatalogo();
+        filtrarCatalogo();
+        fecharModalEditorProduto();
+        showToast(`Produto #${id} voltou ao padrão original!`, 'success');
+      } catch (e) {
+        showToast('Erro ao resetar produto: ' + e.message, 'danger');
+      }
+    }
+
+    async function acaoEmMassa(tipo) {
+      const ids = Array.from(selecionadosMassa);
+      if (!ids.length) return;
+      let updates = [];
+
+      if (tipo === 'lixeira') {
+        if (!confirm(`Mover ${ids.length} produto(s) selecionado(s) para a Lixeira? Eles sairão imediatamente do site.`)) return;
+        const nowIso = new Date().toISOString();
+        updates = ids.map(id => ({ productId: id, patch: { deleted: true, deletedAt: nowIso, ativo: false, destaque: false } }));
+      } else if (tipo === 'restaurar') {
+        updates = ids.map(id => ({ productId: id, patch: { deleted: false, deletedAt: null, ativo: true } }));
+      } else if (tipo === 'ativar') {
+        updates = ids.map(id => ({ productId: id, patch: { ativo: true, deleted: false, deletedAt: null } }));
+      } else if (tipo === 'ocultar') {
+        updates = ids.map(id => ({ productId: id, patch: { ativo: false } }));
+      } else if (tipo === 'destaque') {
+        updates = ids.map(id => ({ productId: id, patch: { destaque: true, ativo: true, deleted: false } }));
+      } else if (tipo === 'reajuste') {
+        const pctStr = prompt(`Aplicar reajuste percentual no preço de ${ids.length} produto(s).\nDigite ex: -10 para 10% de desconto ou 15 para +15% de aumento:`, '-10');
+        if (pctStr === null) return;
+        const pct = parseFloat(pctStr.replace(',', '.'));
+        if (isNaN(pct) || pct <= -95 || pct > 500) {
+          showToast('Percentual inválido!', 'danger');
+          return;
+        }
+        updates = ids.map(id => {
+          const p = produtosAtivos.find(x => String(x.id) === String(id));
+          const ov = getOv(id);
+          const basePrice = (typeof ov.preco === 'number' && ov.preco > 0) ? ov.preco : (p ? Number(p.preco) : 49.9);
+          const novoPreco = Math.max(1, Number((basePrice * (1 + pct / 100)).toFixed(2)));
+          return { productId: id, patch: { preco: novoPreco } };
+        });
+      }
+
+      if (!updates.length) return;
+      try {
+        const res = await fetch('/api/admin-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'bulk_product_overrides', updates }),
+        });
+        const data = await res.json();
+        if (data && data.overrides) cloudOverrides = data.overrides;
+        selecionadosMassa.clear();
+        atualizarBarraMassa();
+        atualizarContadoresCatalogo();
+        filtrarCatalogo();
+        showToast(`Ação aplicada em ${updates.length} produto(s) com sucesso!`, 'success');
+      } catch (e) {
+        showToast('Erro na ação em massa: ' + e.message, 'danger');
+      }
+    }
+
+    function exportarBackupCatalogo() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        productOverrides: cloudOverrides,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `stoneshop-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast('Backup JSON baixado!', 'success');
+    }
+
+    async function importarBackupCatalogo(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      try {
+        const txt = await file.text();
+        const parsed = JSON.parse(txt);
+        const ovs = parsed.productOverrides || parsed.overrides || parsed;
+        if (!ovs || typeof ovs !== 'object') throw new Error('Arquivo JSON inválido');
+        if (!confirm(`Importar backup com ${Object.keys(ovs).length} customizações para a nuvem?`)) return;
+        const res = await fetch('/api/admin-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'import_state', productOverrides: ovs }),
+        });
+        const data = await res.json();
+        if (data && data.overrides) cloudOverrides = data.overrides;
+        atualizarContadoresCatalogo();
+        filtrarCatalogo();
+        showToast('Backup importado e sincronizado na nuvem!', 'success');
+      } catch (e) {
+        showToast('Falha ao importar backup: ' + e.message, 'danger');
+      } finally {
+        ev.target.value = '';
+      }
     }
 
     function copiarLinkTikTokAds(id) {
-      const url = `https://stoneshop-oficial.vercel.app/produto-${id}?utm_source=tiktok&utm_medium=cpc&utm_campaign=bf_prod${id}&utm_content=criativo_1`;
+      const origin = window.location.origin || 'https://ttshopbr.vercel.app';
+      const url = `${origin}/produto-${id}?utm_source=tiktok&utm_medium=cpc&utm_campaign=bf_prod${id}&utm_content=criativo_1`;
       navigator.clipboard.writeText(url).then(() => {
         showToast(`Link TikTok Ads do Produto #${id} copiado!`, 'success');
       }).catch(() => {
@@ -2348,46 +2855,73 @@
       }
     };
 
-    function toggleProdutoVisivel(id, el) {
+    async function toggleProdutoVisivel(id, el) {
       if (!id && el) id = el.closest('.product-card')?.id?.replace('productCard-', '');
       if (!id) return;
-      const track = document.getElementById(`sw-${id}`);
-      const lbl = document.getElementById(`swlbl-${id}`);
-      const isOn = track ? track.classList.contains('on') : true;
-      const nextAtivo = !isOn;
-      if (track) track.classList.toggle('on', nextAtivo);
-      if (lbl) lbl.textContent = nextAtivo ? 'Ativo' : 'Oculto';
-      fetch('/api/admin-config', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'save_product_override', productId: id, patch: { ativo: nextAtivo } }),
-      }).catch(() => {});
-      showToast(`Produto #${id} agora está ${nextAtivo ? 'Ativo na Loja' : 'Oculto'}.`, 'info');
+      const ov = getOv(id);
+      const nextAtivo = ov.ativo === false ? true : false;
+      await persistirOverrideProduto(id, { ativo: nextAtivo }, `Produto #${id} agora está ${nextAtivo ? 'Ativo na Loja' : 'Oculto'}`);
     }
 
-    function restaurarPrecosPadrao() {
-      if (confirm('Deseja resetar todas as customizações e voltar para os preços de catálogo originais?')) {
+    async function restaurarPrecosPadrao() {
+      if (!confirm('Deseja resetar TODAS as customizações (preços, títulos, ocultos e lixeira) e voltar ao catálogo original?')) return;
+      try {
+        const res = await fetch('/api/admin-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'reset_all_overrides', only_trash: false }),
+        });
+        const data = await res.json();
+        cloudOverrides = (data && data.overrides) || {};
         customPrecos = {};
         localStorage.removeItem('STONE_CUSTOM_PRECOS');
-        carregarCatalogo();
-        showToast('Preços restaurados com sucesso!', 'success');
+        atualizarContadoresCatalogo();
+        filtrarCatalogo();
+        showToast('Catálogo restaurado ao padrão original na nuvem!', 'success');
+      } catch (e) {
+        showToast('Erro ao restaurar catálogo: ' + e.message, 'danger');
       }
     }
 
     function filtrarCatalogo() {
-      const term = document.getElementById('catalogoSearch').value.toLowerCase().trim();
-      let filtrados = produtosAtivos;
+      const searchEl = document.getElementById('catalogoSearch');
+      const sortEl = document.getElementById('catalogoSort');
+      const term = (searchEl ? searchEl.value : '').toLowerCase().trim();
+      const sortBy = sortEl ? sortEl.value : 'padrao';
+
+      let filtrados = produtosAtivos.filter(p => {
+        const ov = getOv(p.id);
+        if (statusTabAtual === 'lixeira') return ov.deleted === true;
+        if (ov.deleted === true) return false;
+        if (statusTabAtual === 'ativos') return ov.ativo !== false;
+        if (statusTabAtual === 'ocultos') return ov.ativo === false;
+        if (statusTabAtual === 'destaques') return ov.destaque === true;
+        if (statusTabAtual === 'editados') return isProdutoEditado(p.id);
+        return true;
+      });
 
       if (filtroCategoriaAtual !== 'todas') {
         filtrados = filtrados.filter(p => matchCategoria(p, filtroCategoriaAtual));
       }
 
       if (term) {
-        filtrados = filtrados.filter(p => 
-          p && p.nome && (p.nome.toLowerCase().includes(term) || String(p.id).includes(term))
-        );
+        filtrados = filtrados.filter(p => {
+          const ov = getOv(p.id);
+          const nome = (ov.nome || p.nome || '').toLowerCase();
+          return nome.includes(term) || String(p.id).includes(term);
+        });
       }
 
+      // Ordenação
+      const getP = (p) => { const ov = getOv(p.id); return (typeof ov.preco === 'number' && ov.preco > 0) ? ov.preco : Number(p.preco || 0); };
+      const getV = (p) => { const ov = getOv(p.id); return Number(String(ov.vendidos || p.vendidos || 0).replace(/[^\d]/g, '')) || 0; };
+      if (sortBy === 'id_desc') filtrados.sort((a, b) => Number(b.id) - Number(a.id));
+      else if (sortBy === 'preco_asc') filtrados.sort((a, b) => getP(a) - getP(b));
+      else if (sortBy === 'preco_desc') filtrados.sort((a, b) => getP(b) - getP(a));
+      else if (sortBy === 'vendas_desc') filtrados.sort((a, b) => getV(b) - getV(a));
+      else if (sortBy === 'az') filtrados.sort((a, b) => String(getOv(a.id).nome || a.nome).localeCompare(String(getOv(b.id).nome || b.nome)));
+
+      ultimaListaFiltrada = filtrados;
       renderizarCatalogo(filtrados);
     }
 
@@ -2401,11 +2935,12 @@
 
     function matchCategoria(prod, cat) {
       if (!prod || !prod.nome) return false;
-      const text = (prod.nome + ' ' + (prod.id || '')).toLowerCase();
-      if (cat === 'calcados') return text.includes('chinelo') || text.includes('sandalia') || text.includes('tenis') || text.includes('bota');
-      if (cat === 'eletronicos') return text.includes('iphone') || text.includes('projetor') || text.includes('som') || text.includes('jbl') || text.includes('aiwa') || text.includes('arcade') || text.includes('tv');
-      if (cat === 'casa') return text.includes('forno') || text.includes('aspirador') || text.includes('fogao') || text.includes('mesa') || text.includes('panela') || text.includes('ar condicionado') || text.includes('climatizador');
-      if (cat === 'infantil') return text.includes('livro') || text.includes('caminhao') || text.includes('fralda') || text.includes('patinho');
+      const ov = getOv(prod.id);
+      const text = ((ov.nome || prod.nome) + ' ' + (ov.categoria || '') + ' ' + (prod.id || '')).toLowerCase();
+      if (cat === 'calcados') return text.includes('vestido') || text.includes('bolsa') || text.includes('chinelo') || text.includes('sandalia') || text.includes('tenis') || text.includes('bota') || text.includes('camiseta') || text.includes('moda');
+      if (cat === 'eletronicos') return text.includes('iphone') || text.includes('smartphone') || text.includes('tablet') || text.includes('smartwatch') || text.includes('projetor') || text.includes('som') || text.includes('jbl') || text.includes('aiwa') || text.includes('arcade') || text.includes('tv');
+      if (cat === 'casa') return text.includes('forno') || text.includes('aspirador') || text.includes('fogao') || text.includes('mesa') || text.includes('panela') || text.includes('ar condicionado') || text.includes('climatizador') || text.includes('faqueiro') || text.includes('cesto') || text.includes('vapor');
+      if (cat === 'infantil') return text.includes('infantil') || text.includes('livro') || text.includes('caminhao') || text.includes('fralda') || text.includes('patinho') || text.includes('bicicleta') || text.includes('patinete') || text.includes('cozinha');
       if (cat === 'praia') return text.includes('praia') || text.includes('piscina') || text.includes('bike') || text.includes('bola') || text.includes('colchao') || text.includes('cadeira');
       return true;
     }
