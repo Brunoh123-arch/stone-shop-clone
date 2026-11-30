@@ -120,7 +120,7 @@ try {
   try { Set-Clipboard -Value $StudioUrl } catch {}
   try {
     $syncBody = @{ studio_url = $StudioUrl; studio_updated_at = (Get-Date).ToString('o') } | ConvertTo-Json -Compress
-    Invoke-RestMethod -Uri 'https://stoneshop-oficial.vercel.app/api/admin-config' -Method Post -ContentType 'application/json' -Body $syncBody -TimeoutSec 8 | Out-Null
+    Invoke-RestMethod -Uri 'https://ttshopbr.vercel.app/api/admin-config' -Method Post -ContentType 'application/json' -Body $syncBody -TimeoutSec 8 | Out-Null
     Write-Host '☁️ Link do Stone Studio sincronizado automaticamente no Painel Admin (/admin)!' -ForegroundColor Green
   } catch {}
 

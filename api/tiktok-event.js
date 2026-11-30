@@ -55,7 +55,7 @@ function postSingleTikTokCapi({ pixel_id, access_token, test_event_code, event, 
             event_id: String(event_id || ('evt_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7))),
             user: userData,
             page: {
-              url: pageUrl || 'https://stoneshop-oficial.vercel.app/',
+              url: pageUrl || 'https://ttshopbr.vercel.app/',
             },
             properties: properties || {},
           },
@@ -141,7 +141,7 @@ async function sendTikTokServerEvent({ event, event_id, event_time, user = {}, p
   }
 
   const userData = buildUserData(user);
-  const pageUrl = (page && page.url) || 'https://stoneshop-oficial.vercel.app/';
+  const pageUrl = (page && page.url) || 'https://ttshopbr.vercel.app/';
 
   const results = await Promise.all(
     pixelsToFire.map((px) => {
@@ -229,12 +229,12 @@ async function handleWarmupFunnel(body, clientIp, clientUa) {
 
   const baseTime = Math.floor(Date.now() / 1000);
   const funnelSteps = [
-    { event: 'PageView', url: `https://stoneshop-oficial.vercel.app/produto-${productId}`, props: {}, offset: -5 },
-    { event: 'ViewContent', url: `https://stoneshop-oficial.vercel.app/produto-${productId}`, props: baseProps, offset: -4 },
-    { event: 'AddToCart', url: `https://stoneshop-oficial.vercel.app/produto-${productId}`, props: baseProps, offset: -3 },
-    { event: 'InitiateCheckout', url: 'https://stoneshop-oficial.vercel.app/pages/resumo', props: baseProps, offset: -2 },
-    { event: 'PlaceAnOrder', url: 'https://stoneshop-oficial.vercel.app/pages/pix', props: baseProps, offset: -1 },
-    { event: 'CompletePayment', url: 'https://stoneshop-oficial.vercel.app/pages/pix', props: baseProps, offset: 0 },
+    { event: 'PageView', url: `https://ttshopbr.vercel.app/produto-${productId}`, props: {}, offset: -5 },
+    { event: 'ViewContent', url: `https://ttshopbr.vercel.app/produto-${productId}`, props: baseProps, offset: -4 },
+    { event: 'AddToCart', url: `https://ttshopbr.vercel.app/produto-${productId}`, props: baseProps, offset: -3 },
+    { event: 'InitiateCheckout', url: 'https://ttshopbr.vercel.app/pages/resumo', props: baseProps, offset: -2 },
+    { event: 'PlaceAnOrder', url: 'https://ttshopbr.vercel.app/pages/pix', props: baseProps, offset: -1 },
+    { event: 'CompletePayment', url: 'https://ttshopbr.vercel.app/pages/pix', props: baseProps, offset: 0 },
   ];
 
   const stepsOut = [];
@@ -319,7 +319,7 @@ module.exports = async function handler(req, res) {
       event_id: body.event_id,
       event_time: body.event_time,
       user,
-      page: body.page || { url: req.headers.referer || 'https://stoneshop-oficial.vercel.app/' },
+      page: body.page || { url: req.headers.referer || 'https://ttshopbr.vercel.app/' },
       properties: body.properties || {},
       product_id: body.product_id || '',
       target_pixels: targetPixels,

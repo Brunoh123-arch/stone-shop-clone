@@ -239,7 +239,7 @@ function registerPixOrder(order) {
     customer: order.customer || {},
     items: Array.isArray(order.items) ? order.items : [],
     tracking: order.tracking || {},
-    pageUrl: order.pageUrl || 'https://stoneshop-oficial.vercel.app/pages/pix',
+    pageUrl: order.pageUrl || 'https://ttshopbr.vercel.app/pages/pix',
     capiCompleteSent: false,
     createdAt: new Date().toISOString(),
     paidAt: null,
