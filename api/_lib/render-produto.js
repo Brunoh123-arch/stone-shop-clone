@@ -4,7 +4,7 @@ const produtosRegistry = require('../../data/produtos/index');
 const { getOfficialProduct, getAllProductOverrides } = require('./store-state');
 const { getPublicPixelsSync, getPixelsVersion } = require('./pixels-store');
 
-const ASSET_VERSION = '20261130_tt_oficial_1to1_v59';
+const ASSET_VERSION = '20261130_tt_oficial_1to1_v60';
 const TEMPLATE_PATH = path.join(__dirname, '..', '..', 'templates', 'produto-modelo.html');
 
 let cachedTemplate = null;
@@ -219,25 +219,54 @@ function renderVideo(video) {
 
 function renderRelated(related) {
   const safeList = Array.isArray(related) ? related : [];
-  const cards = safeList.map((r) => `<a class="related-card" href="${escapeHtml(r.href)}">
-          <img alt="${escapeHtml(r.alt || r.name)}" class="related-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="${escapeHtml(r.img)}"/>
-          <div class="related-info">
-            <div class="related-name">${escapeHtml(r.name)}</div>
-            <div class="related-price-row">
-              <span class="related-price">${escapeHtml(r.price)}</span>
-              <span class="related-price-original">${escapeHtml(r.price_original)}</span>
+  const renderOne = (r, idx) => {
+    const rawPrice = String(r.price || 'R$ 39,90').replace(/^R\$\s*/i, '').trim();
+    const parts = rawPrice.split(',');
+    const pInt = parts[0] || '39';
+    const pCent = parts[1] || '90';
+    const rawOrig = String(r.price_original || '').trim();
+    const origFormatted = rawOrig ? (rawOrig.startsWith('R$') ? rawOrig : `R$ ${rawOrig}`) : '';
+    const rawDisc = String(r.discount || '60% OFF').replace(/^-/, '').trim();
+    const discLabel = /OFF/i.test(rawDisc) ? rawDisc : `${rawDisc} OFF`;
+    const firstWord = String(r.name || '').trim().split(/\s+/)[0] || '';
+    const showBf = (idx === 0 || idx === 1 || idx % 3 === 0) && firstWord.length <= 14;
+    const ratio = idx === 3 ? '3 / 4' : '1 / 1';
+    const bfBadge = showBf
+      ? `<img alt="Black Friday" class="badge-1111" decoding="async" loading="lazy" src="/img/badge-blackfriday.png"/>`
+      : '';
+    return `<a class="related-card" href="${escapeHtml(r.href)}">
+            <div class="related-img-wrapper" style="aspect-ratio:${ratio};">
+              <img alt="${escapeHtml(r.alt || r.name)}" class="related-img" decoding="async" loading="lazy" onerror="this.style.display='none'" src="${escapeHtml(r.img)}"/>
             </div>
-            <div class="related-badges">
-              <span class="related-discount">${escapeHtml(r.discount)}</span>
-              <span class="badge-frete">· Frete grátis</span>
+            <div class="related-card-info">
+              <h4 class="related-card-title">${bfBadge}${escapeHtml(r.name)}</h4>
+              <div class="related-card-price-row">
+                <span class="related-card-price-active"><span class="rcp-currency">R$</span><span class="rcp-int">${escapeHtml(pInt)}</span><span class="rcp-cents">,${escapeHtml(pCent)}</span></span>
+                ${origFormatted ? `<span class="related-card-price-orig">${escapeHtml(origFormatted)}</span>` : ''}
+              </div>
+              <div class="related-card-badges-row">
+                <span class="related-pill-off"><svg width="10" height="8" viewBox="0 0 667 534" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M666.666 166.667C640.145 166.667 614.71 177.203 595.956 195.956C577.202 214.71 566.666 240.145 566.666 266.667C566.666 293.189 577.202 318.624 595.956 337.378C614.71 356.131 640.145 366.667 666.666 366.667L666.666 466.667C666.666 484.348 659.642 501.305 647.14 513.808C634.637 526.31 617.681 533.334 600 533.334L466.666 533.334L466.666 470.601C466.666 461.76 463.154 453.281 456.903 447.03C450.652 440.779 442.174 437.267 433.333 437.267C424.492 437.267 416.014 440.779 409.763 447.03C403.512 453.281 400 461.76 400 470.601L400 533.334L66.666 533.334C48.9852 533.334 32.0287 526.31 19.5264 513.808C7.02395 501.305 1.13666e-05 484.348 1.01189e-05 466.667L1.44901e-05 366.666C55.4279 366.576 100.333 266.167 100.333 266.167C100.333 210.718 55.4279 165.758 2.3276e-05 165.668L2.76035e-05 66.667C3.0397e-05 48.9859 7.02397 32.0288 19.5264 19.5264C32.0287 7.02422 48.9852 8.86041e-05 66.666 4.76048e-07L400 1.50465e-05L400 62.7334C400 71.5739 403.512 80.0525 409.763 86.3037C416.014 92.5549 424.492 96.0674 433.333 96.0674C442.174 96.0674 450.652 92.5549 456.903 86.3037C463.154 80.0525 466.666 71.5739 466.666 62.7334L466.666 1.79606e-05L600 2.37888e-05C617.681 0.000113468 634.637 7.02425 647.14 19.5264C659.642 32.0288 666.666 48.9859 666.666 66.667L666.666 166.667ZM466.666 156.867C466.666 148.027 463.154 139.548 456.903 133.297C450.652 127.046 442.174 123.533 433.333 123.533C424.492 123.533 416.014 127.046 409.763 133.297C403.512 139.548 400 148.027 400 156.867L400 219.601C400 228.441 403.512 236.92 409.763 243.171C416.014 249.422 424.493 252.934 433.333 252.934C442.174 252.934 450.652 249.422 456.903 243.171C463.154 236.92 466.666 228.441 466.666 219.601L466.666 156.867ZM466.666 313.733C466.666 304.893 463.154 296.414 456.903 290.163C450.652 283.912 442.174 280.4 433.333 280.4C424.493 280.4 416.014 283.912 409.763 290.163C403.512 296.414 400 304.893 400 313.733L400 376.467C400 385.307 403.512 393.786 409.763 400.037C416.014 406.288 424.492 409.801 433.333 409.801C442.174 409.801 450.652 406.288 456.903 400.037C463.154 393.786 466.666 385.307 466.666 376.467L466.666 313.733Z" fill="currentColor"></path></svg>${escapeHtml(discLabel)}</span>
+                <span class="related-pill-frete">Frete grátis</span>
+              </div>
+              <div class="related-card-meta-row">
+                <span class="related-meta-rating"><svg viewBox="0 0 24 24" width="11.5" height="11.5" fill="#ffc118" aria-hidden="true"><path d="M12 1.75c.41 0 .78.25.93.63l2.68 6.45 6.96.61c.41.04.76.32.89.71.13.39.01.82-.3 1.09l-5.27 4.65 1.56 6.84c.09.4-.07.82-.4 1.06-.34.24-.78.26-1.14.06L12 20.23l-5.91 3.62c-.36.2-.8.18-1.14-.06-.33-.24-.49-.66-.4-1.06l1.56-6.84-5.27-4.65c-.31-.27-.43-.7-.3-1.09.13-.39.48-.67.89-.71l6.96-.61 2.68-6.45c.15-.38.52-.63.93-.63z"></path></svg><span>4,8</span></span>
+                <span class="related-meta-sep" aria-hidden="true"></span>
+                <span class="related-meta-sold">${escapeHtml(r.sold || '')}</span>
+              </div>
             </div>
-            <div class="related-sold">${escapeHtml(r.sold)}</div>
-          </div>
-        </a>`).join('\n        ');
+          </a>`;
+  };
+  const leftCards = safeList.filter((_, i) => i % 2 === 0).map((r, k) => renderOne(r, k * 2)).join('\n          ');
+  const rightCards = safeList.filter((_, i) => i % 2 === 1).map((r, k) => renderOne(r, k * 2 + 1)).join('\n          ');
   return `<div class="related-section">
         <h3 class="related-title">Você também pode gostar</h3>
         <div class="related-grid">
-        ${cards}
+          <div class="masonry-column masonry-column-left">
+          ${leftCards}
+          </div>
+          <div class="masonry-column masonry-column-right">
+          ${rightCards}
+          </div>
         </div>
       </div>`;
 }

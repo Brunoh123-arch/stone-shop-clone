@@ -1416,6 +1416,9 @@ function renderRelacionados() {
       videoSlotsCount++;
     }
 
+    const firstWord = String(p.nome || '').trim().split(/\s+/)[0] || '';
+    const showBfInline = (idx === 0 || idx === 1 || (idx >= 4 && idx % 3 === 1)) && firstWord.length <= 14;
+
     cardsData.push({
       id: p.id,
       video: itemVideo,
@@ -1427,7 +1430,7 @@ function renderRelacionados() {
       title: p.nome,
       preco: pPreco,
       precoOrig: pPrecoOrig,
-      is1111: (idx % 3 === 0),
+      is1111: showBfInline,
       badgeTipo: 'off_frete',
       descOff: (p.desc || 60) + '% OFF',
       rating: (4.7 + ((p.id * 3) % 3) * 0.1).toFixed(1).replace('.', ','),
@@ -1435,11 +1438,10 @@ function renderRelacionados() {
     });
   });
 
-  // Proporções verticais para o Masonry
-  const ASPECT_RATIOS = ['3 / 4', '4 / 5', '1 / 1', '4 / 5', '3 / 4', '4 / 5', '1 / 1', '3 / 4'];
-
   function buildCardHtml(item, idx) {
-    const ratio = item.video ? '3 / 4' : (idx % 3 === 0 ? '4 / 5' : '1 / 1');
+    const ratio = item.video
+      ? '3 / 4'
+      : ((idx === 3 || (idx >= 4 && (idx % 4 === 3 || idx % 6 === 4))) ? '3 / 4' : '1 / 1');
     const linkHref = isPagesDir ? `produto-${item.id}.html` : `pages/produto-${item.id}.html`;
     
     const parts = (item.preco || '19,90').split(',');
@@ -1447,34 +1449,21 @@ function renderRelacionados() {
     const precoCent = parts[1] || '00';
 
     const badgeBfSrc = isPagesDir ? '../img/badge-blackfriday.png' : 'img/badge-blackfriday.png';
-    const badge1111Html = item.is1111 ? `
-      <img class="badge-1111" src="${badgeBfSrc}" alt="Black Friday" style="height:13.5px; width:auto; vertical-align:-2px; margin-right:4px; display:inline-block; flex-shrink:0;">
-    ` : '';
+    const badge1111Html = item.is1111 ? `<img class="badge-1111" src="${badgeBfSrc}" alt="Black Friday" decoding="async">` : '';
 
     let badgesHtml = '';
     if (item.badgeTipo === 'relampago') {
-      badgesHtml = `
-        <span style="background:#fff2e8; color:#ff5722; font-size:9.5px; font-weight:700; padding:1px 4.5px; border-radius:2px; display:inline-flex; align-items:center; gap:2px; line-height:1.2;">
-          <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h8l-1 8 11-12h-8l1-8z"/></svg> Oferta Relâmpago
-        </span>
-      `;
+      badgesHtml = `<span class="related-pill-flash"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h8l-1 8 11-12h-8l1-8z"/></svg>Oferta Relâmpago</span>`;
     } else {
-      badgesHtml = `
-        <span style="background:#ffeeef; color:#fe2c55; font-size:9.5px; font-weight:700; padding:1px 4.5px; border-radius:2px; display:inline-flex; align-items:center; gap:3px; line-height:1.2;">
-          <svg width="10" height="8" viewBox="0 0 667 534" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><path d="M666.666 166.667C640.145 166.667 614.71 177.203 595.956 195.956C577.202 214.71 566.666 240.145 566.666 266.667C566.666 293.189 577.202 318.624 595.956 337.378C614.71 356.131 640.145 366.667 666.666 366.667L666.666 466.667C666.666 484.348 659.642 501.305 647.14 513.808C634.637 526.31 617.681 533.334 600 533.334L466.666 533.334L466.666 470.601C466.666 461.76 463.154 453.281 456.903 447.03C450.652 440.779 442.174 437.267 433.333 437.267C424.492 437.267 416.014 440.779 409.763 447.03C403.512 453.281 400 461.76 400 470.601L400 533.334L66.666 533.334C48.9852 533.334 32.0287 526.31 19.5264 513.808C7.02395 501.305 1.13666e-05 484.348 1.01189e-05 466.667L1.44901e-05 366.666C55.4279 366.576 100.333 266.167 100.333 266.167C100.333 210.718 55.4279 165.758 2.3276e-05 165.668L2.76035e-05 66.667C3.0397e-05 48.9859 7.02397 32.0288 19.5264 19.5264C32.0287 7.02422 48.9852 8.86041e-05 66.666 4.76048e-07L400 1.50465e-05L400 62.7334C400 71.5739 403.512 80.0525 409.763 86.3037C416.014 92.5549 424.492 96.0674 433.333 96.0674C442.174 96.0674 450.652 92.5549 456.903 86.3037C463.154 80.0525 466.666 71.5739 466.666 62.7334L466.666 1.79606e-05L600 2.37888e-05C617.681 0.000113468 634.637 7.02425 647.14 19.5264C659.642 32.0288 666.666 48.9859 666.666 66.667L666.666 166.667ZM466.666 156.867C466.666 148.027 463.154 139.548 456.903 133.297C450.652 127.046 442.174 123.533 433.333 123.533C424.492 123.533 416.014 127.046 409.763 133.297C403.512 139.548 400 148.027 400 156.867L400 219.601C400 228.441 403.512 236.92 409.763 243.171C416.014 249.422 424.493 252.934 433.333 252.934C442.174 252.934 450.652 249.422 456.903 243.171C463.154 236.92 466.666 228.441 466.666 219.601L466.666 156.867ZM466.666 313.733C466.666 304.893 463.154 296.414 456.903 290.163C450.652 283.912 442.174 280.4 433.333 280.4C424.493 280.4 416.014 283.912 409.763 290.163C403.512 296.414 400 304.893 400 313.733L400 376.467C400 385.307 403.512 393.786 409.763 400.037C416.014 406.288 424.492 409.801 433.333 409.801C442.174 409.801 450.652 406.288 456.903 400.037C463.154 393.786 466.666 385.307 466.666 376.467L466.666 313.733Z" fill="currentColor"></path></svg> ${item.descOff || '60% OFF'}
-        </span>
-        <span style="background:#e6f9f6; color:#00a699; font-size:9.5px; font-weight:600; padding:1px 4.5px; border-radius:2px; line-height:1.2;">Frete grátis</span>
-      `;
+      badgesHtml = `<span class="related-pill-off"><svg width="10" height="8" viewBox="0 0 667 534" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M666.666 166.667C640.145 166.667 614.71 177.203 595.956 195.956C577.202 214.71 566.666 240.145 566.666 266.667C566.666 293.189 577.202 318.624 595.956 337.378C614.71 356.131 640.145 366.667 666.666 366.667L666.666 466.667C666.666 484.348 659.642 501.305 647.14 513.808C634.637 526.31 617.681 533.334 600 533.334L466.666 533.334L466.666 470.601C466.666 461.76 463.154 453.281 456.903 447.03C450.652 440.779 442.174 437.267 433.333 437.267C424.492 437.267 416.014 440.779 409.763 447.03C403.512 453.281 400 461.76 400 470.601L400 533.334L66.666 533.334C48.9852 533.334 32.0287 526.31 19.5264 513.808C7.02395 501.305 1.13666e-05 484.348 1.01189e-05 466.667L1.44901e-05 366.666C55.4279 366.576 100.333 266.167 100.333 266.167C100.333 210.718 55.4279 165.758 2.3276e-05 165.668L2.76035e-05 66.667C3.0397e-05 48.9859 7.02397 32.0288 19.5264 19.5264C32.0287 7.02422 48.9852 8.86041e-05 66.666 4.76048e-07L400 1.50465e-05L400 62.7334C400 71.5739 403.512 80.0525 409.763 86.3037C416.014 92.5549 424.492 96.0674 433.333 96.0674C442.174 96.0674 450.652 92.5549 456.903 86.3037C463.154 80.0525 466.666 71.5739 466.666 62.7334L466.666 1.79606e-05L600 2.37888e-05C617.681 0.000113468 634.637 7.02425 647.14 19.5264C659.642 32.0288 666.666 48.9859 666.666 66.667L666.666 166.667ZM466.666 156.867C466.666 148.027 463.154 139.548 456.903 133.297C450.652 127.046 442.174 123.533 433.333 123.533C424.492 123.533 416.014 127.046 409.763 133.297C403.512 139.548 400 148.027 400 156.867L400 219.601C400 228.441 403.512 236.92 409.763 243.171C416.014 249.422 424.493 252.934 433.333 252.934C442.174 252.934 450.652 249.422 456.903 243.171C463.154 236.92 466.666 228.441 466.666 219.601L466.666 156.867ZM466.666 313.733C466.666 304.893 463.154 296.414 456.903 290.163C450.652 283.912 442.174 280.4 433.333 280.4C424.493 280.4 416.014 283.912 409.763 290.163C403.512 296.414 400 304.893 400 313.733L400 376.467C400 385.307 403.512 393.786 409.763 400.037C416.014 406.288 424.492 409.801 433.333 409.801C442.174 409.801 450.652 406.288 456.903 400.037C463.154 393.786 466.666 385.307 466.666 376.467L466.666 313.733Z" fill="currentColor"></path></svg>${item.descOff || '60% OFF'}</span><span class="related-pill-frete">Frete grátis</span>`;
     }
 
     return `
-      <a class="related-card" href="${linkHref}" style="background:#ffffff; border-radius:8px; overflow:hidden; border:none; box-shadow:0 1px 3px rgba(0,0,0,0.05); text-decoration:none; color:inherit; display:flex; flex-direction:column; width:100%; box-sizing:border-box; position:relative; margin-bottom:8px; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','TikTok Sans','Plus Jakarta Sans',sans-serif;">
-        <div class="related-img-wrapper" style="position:relative; width:100%; aspect-ratio:${ratio}; overflow:hidden; background:#000;">
+      <a class="related-card" href="${linkHref}">
+        <div class="related-img-wrapper" style="aspect-ratio:${ratio};">
           ${item.video ? `
             <video class="related-card-video" src="${item.video}" poster="${item.poster || ''}" autoplay muted loop playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video>
-            <!-- BADGE DE PLAY/PAUSE E TEMPO 1:1 TIKTOK SHOP OFICIAL (IMAGEM 2) -->
-            <div class="tt-feed-video-badge" style="position:absolute; top:6px; left:6px; background:rgba(0,0,0,0.45); color:#ffffff; font-size:10.5px; font-weight:600; padding:2px 5.5px; height:18px; box-sizing:border-box; border-radius:4px; display:inline-flex; align-items:center; gap:3.5px; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); z-index:4; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','TikTok Sans','Plus Jakarta Sans',sans-serif; letter-spacing:0.2px; cursor:pointer; user-select:none;">
-              <!-- Ícone dinâmico: Pause ❚❚ quando tocando / Play ▶ quando pausado -->
+            <div class="tt-feed-video-badge" style="position:absolute; top:6px; left:6px; background:rgba(0,0,0,0.45); color:#ffffff; font-size:10.5px; font-weight:600; padding:2px 5.5px; height:18px; box-sizing:border-box; border-radius:4px; display:inline-flex; align-items:center; gap:3.5px; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); z-index:4; cursor:pointer; user-select:none;">
               <span class="tt-feed-video-icon" style="display:inline-flex; align-items:center; height:9px;">
                 <span style="display:inline-flex; align-items:center; gap:1.8px; height:9px;">
                   <span style="width:2px; height:8.5px; background:#ffffff; border-radius:0.5px;"></span>
@@ -1483,60 +1472,44 @@ function renderRelacionados() {
               </span>
               <span class="tt-feed-video-time" style="font-size:10.5px; font-weight:600; line-height:1; letter-spacing:0.2px;">${item.duracao || '00:04'}</span>
             </div>
-            <!-- GRADIENT DE CONTRASTE -->
             <div style="position:absolute; bottom:0; left:0; width:100%; height:35%; background:linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 100%); pointer-events:none; z-index:2;"></div>
-            <!-- CRIADOR: AVATAR + NOME OFICIAL -->
             <div style="position:absolute; bottom:6px; left:6px; display:flex; align-items:center; gap:5px; z-index:3; max-width:calc(100% - 12px);">
               <img src="${item.avatar}" style="width:18px; height:18px; border-radius:50%; object-fit:cover; border:1.5px solid #ffffff; box-shadow:0 1px 2px rgba(0,0,0,0.4); flex-shrink:0;" alt="">
               <span style="color:#ffffff; font-size:11px; font-weight:600; text-shadow:0 1px 2px rgba(0,0,0,0.85); letter-spacing:-0.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.name}</span>
             </div>
           ` : `
-            <img src="${item.img}" alt="${item.title}" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <img class="related-img" src="${item.img}" alt="${item.title}" loading="lazy" decoding="async">
           `}
         </div>
-        <div class="related-card-info" style="padding:6px 7px 8px; display:flex; flex-direction:column; gap:3.5px; flex:1;">
-          <!-- LINHA DO TÍTULO COM MINI-THUMBNAIL DO PRODUTO (PARIDADE 1:1 TIKTOK SHOP) -->
-          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:5px;">
-            <h4 class="related-card-title" style="font-size:12.5px; font-weight:400; line-height:1.3; color:#161823; margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; flex:1; min-width:0; letter-spacing:-0.1px;">
-              ${badge1111Html}${item.title}
-            </h4>
-            ${item.video ? `
-              <!-- QUADRADINHO DO PRODUTO (THUMBNAIL OFICIAL) -->
-              <img src="${item.img}" alt="${item.title}" style="width:34px; height:34px; min-width:34px; border-radius:3px; object-fit:cover; border:1px solid #f0f0f0; margin-top:1px; flex-shrink:0;" loading="lazy">
-            ` : ''}
+        <div class="related-card-info">
+          <div class="related-card-title-row">
+            <h4 class="related-card-title">${badge1111Html}${item.title}</h4>
+            ${item.video ? `<img src="${item.img}" alt="${item.title}" style="width:34px; height:34px; min-width:34px; border-radius:3px; object-fit:cover; border:1px solid #f0f0f0; margin-top:1px; flex-shrink:0;" loading="lazy">` : ''}
           </div>
-
-          <div style="display:flex; align-items:baseline; gap:3px; margin-top:2px;">
-            <div style="color:#fe2c55; font-size:11px; font-weight:700; line-height:1; display:flex; align-items:baseline;">
-              R$ <span style="font-size:16px; font-weight:800; margin-left:1px;">${precoInt}</span><span style="font-size:11px; font-weight:700;">,${precoCent}</span>
-            </div>
-            <span style="color:#8a8b91; font-size:10.5px; text-decoration:line-through; margin-left:2px;">R$ ${item.precoOrig}</span>
+          <div class="related-card-price-row">
+            <span class="related-card-price-active"><span class="rcp-currency">R$</span><span class="rcp-int">${precoInt}</span><span class="rcp-cents">,${precoCent}</span></span>
+            <span class="related-card-price-orig">R$ ${item.precoOrig}</span>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:3px; margin-top:1px;">
+          <div class="related-card-badges-row">
             ${badgesHtml}
           </div>
-          <div style="display:flex; align-items:center; gap:2.5px; margin-top:2px; font-size:10.5px; color:#73747b;">
-            <span style="display:inline-flex; align-items:center; gap:2.5px;">
-              <svg viewBox="0 0 24 24" width="11" height="11" fill="#ffb800" style="display:inline-block; vertical-align:middle; flex-shrink:0;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-              <span style="font-size:10.5px; font-weight:500; color:#555; line-height:1;">${String(item.rating || '4.8').replace('.', ',')}</span>
-            </span>
-            <span style="color:#e0e0e0; font-size:9px; margin:0 1px;">|</span>
-            <span style="color:#73747b; font-size:10.5px; font-weight:400; line-height:1;">${item.vendidos}</span>
+          <div class="related-card-meta-row">
+            <span class="related-meta-rating"><svg viewBox="0 0 24 24" width="11.5" height="11.5" fill="#ffc118" aria-hidden="true"><path d="M12 1.75c.41 0 .78.25.93.63l2.68 6.45 6.96.61c.41.04.76.32.89.71.13.39.01.82-.3 1.09l-5.27 4.65 1.56 6.84c.09.4-.07.82-.4 1.06-.34.24-.78.26-1.14.06L12 20.23l-5.91 3.62c-.36.2-.8.18-1.14-.06-.33-.24-.49-.66-.4-1.06l1.56-6.84-5.27-4.65c-.31-.27-.43-.7-.3-1.09.13-.39.48-.67.89-.71l6.96-.61 2.68-6.45c.15-.38.52-.63.93-.63z"></path></svg><span>${String(item.rating || '4.8').replace('.', ',')}</span></span>
+            <span class="related-meta-sep" aria-hidden="true"></span>
+            <span class="related-meta-sold">${item.vendidos}</span>
           </div>
         </div>
       </a>
     `;
   }
 
-  // Divisão balanceada em 2 colunas com Infinite Scroll progressivo (zero limite — passa 100% do catálogo)
+  // Divisão balanceada em 2 colunas com Infinite Scroll progressivo (zero flicker / zero skeleton jump)
   const REL_BATCH_SIZE = 20;
   let relRenderedCount = 0;
 
   const relSection = grid.closest('.related-section');
   const relTitle = relSection ? relSection.querySelector('.related-title') : null;
-
-  if (relTitle) relTitle.style.display = 'none';
-  grid.innerHTML = getRelatedSkeletonHtml();
+  if (relTitle) relTitle.style.display = '';
 
   function appendNextRelatedBatch() {
     if (relRenderedCount >= cardsData.length) return false;
@@ -1575,72 +1548,45 @@ function renderRelacionados() {
     return relRenderedCount < cardsData.length;
   }
 
-  let hasRevealedRel = false;
-  function revealRelatedProducts() {
-    if (hasRevealedRel) return;
-    hasRevealedRel = true;
-    setTimeout(() => {
-      if (relTitle) relTitle.style.display = '';
-      grid.style.opacity = '0';
-      grid.style.transition = 'opacity 0.22s ease';
-      grid.innerHTML = `
-        <div class="masonry-column masonry-column-left" style="display:flex; flex-direction:column; flex:1; min-width:0;"></div>
-        <div class="masonry-column masonry-column-right" style="display:flex; flex-direction:column; flex:1; min-width:0;"></div>
-      `;
+  grid.innerHTML = `
+    <div class="masonry-column masonry-column-left"></div>
+    <div class="masonry-column masonry-column-right"></div>
+  `;
 
-      if (relSection && !relSection.querySelector('.tt-related-sentinel')) {
-        const sentinelEl = document.createElement('div');
-        sentinelEl.className = 'tt-related-sentinel';
-        sentinelEl.style.cssText = 'width:100%; padding:14px 0 22px; display:flex; align-items:center; justify-content:center; color:#8a8b91; font-size:12px; font-weight:500; cursor:pointer; user-select:none;';
-        sentinelEl.innerHTML = '<span>Carregando mais ofertas...</span>';
-        sentinelEl.onclick = () => appendNextRelatedBatch();
-        relSection.appendChild(sentinelEl);
+  if (relSection && !relSection.querySelector('.tt-related-sentinel')) {
+    const sentinelEl = document.createElement('div');
+    sentinelEl.className = 'tt-related-sentinel';
+    sentinelEl.style.cssText = 'width:100%; padding:14px 0 22px; display:flex; align-items:center; justify-content:center; color:#8a8b91; font-size:12px; font-weight:500; cursor:pointer; user-select:none;';
+    sentinelEl.innerHTML = '<span>Carregando mais ofertas...</span>';
+    sentinelEl.onclick = () => appendNextRelatedBatch();
+    relSection.appendChild(sentinelEl);
 
-        if (typeof IntersectionObserver !== 'undefined') {
-          const infObs = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const hasMore = appendNextRelatedBatch();
-                if (!hasMore) infObs.disconnect();
-              }
-            });
-          }, { rootMargin: '800px 0px', threshold: 0.01 });
-          infObs.observe(sentinelEl);
-        }
-
-        const onScrollMore = () => {
-          if (relRenderedCount >= cardsData.length) {
-            window.removeEventListener('scroll', onScrollMore);
-            return;
+    if (typeof IntersectionObserver !== 'undefined') {
+      const infObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const hasMore = appendNextRelatedBatch();
+            if (!hasMore) infObs.disconnect();
           }
-          const rect = sentinelEl.getBoundingClientRect();
-          if (rect.top <= (window.innerHeight || 800) + 800) {
-            appendNextRelatedBatch();
-          }
-        };
-        window.addEventListener('scroll', onScrollMore, { passive: true });
+        });
+      }, { rootMargin: '800px 0px', threshold: 0.01 });
+      infObs.observe(sentinelEl);
+    }
+
+    const onScrollMore = () => {
+      if (relRenderedCount >= cardsData.length) {
+        window.removeEventListener('scroll', onScrollMore);
+        return;
       }
-
-      appendNextRelatedBatch();
-      requestAnimationFrame(() => {
-        grid.style.opacity = '1';
-      });
-    }, 320);
+      const rect = sentinelEl.getBoundingClientRect();
+      if (rect.top <= (window.innerHeight || 800) + 800) {
+        appendNextRelatedBatch();
+      }
+    };
+    window.addEventListener('scroll', onScrollMore, { passive: true });
   }
 
-  if (typeof IntersectionObserver !== 'undefined' && (relSection || grid)) {
-    const skelObs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          skelObs.disconnect();
-          revealRelatedProducts();
-        }
-      });
-    }, { rootMargin: '20px 0px', threshold: 0.05 });
-    skelObs.observe(relSection || grid);
-  } else {
-    revealRelatedProducts();
-  }
+  appendNextRelatedBatch();
 
   function bindRelatedVideos() {
   // === DINÂMICA OFICIAL TIKTOK SHOP: TEMPO PASSANDO EM TEMPO REAL & PLAY/PAUSE INTERATIVO ===
@@ -1765,14 +1711,14 @@ function initProductTabs() {
       tabsBar.classList.remove('tabs-visible');
     }
 
-    const threshold = HEADER + TABS + 88;
     let active = 'visao-geral';
     const domOrder = ['avaliacoes', 'descricao', 'recomendacoes'];
     for (const key of domOrder) {
       const el = sections[key];
       if (el) {
         const rect = el.getBoundingClientRect();
-        if (rect.top <= threshold) {
+        const tabThreshold = key === 'recomendacoes' ? (HEADER + TABS + 10) : (HEADER + TABS + 48);
+        if (rect.top <= tabThreshold) {
           active = key;
         }
       }
@@ -1797,14 +1743,15 @@ function initProductTabs() {
       else window.scrollTo({ top: 24, behavior: 'smooth' });
       return;
     }
+    const extraOffset = key === 'recomendacoes' ? 0 : 2;
     if (useInner) {
       const rect = el.getBoundingClientRect();
       const cRect = scrollContainer.getBoundingClientRect();
-      const target = scrollContainer.scrollTop + (rect.top - cRect.top) - (TABS + 4);
+      const target = scrollContainer.scrollTop + (rect.top - cRect.top) - (TABS + extraOffset);
       scrollContainer.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
     } else {
       const rect = el.getBoundingClientRect();
-      const target = (window.scrollY || window.pageYOffset || 0) + rect.top - (HEADER + TABS + 4);
+      const target = (window.scrollY || window.pageYOffset || 0) + rect.top - (HEADER + TABS + extraOffset);
       window.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
     }
   }
