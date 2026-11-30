@@ -3252,9 +3252,17 @@ html, body {
   }
 
   /* Badge Black Friday oficial inline (usado em Principais, Recomendado e Produtos) */
+  #recommended-grid .product-card-rec .product-name img.tt-bf-pill-img,
+  #recommended-grid.produtos-layout-list .product-card-rec .product-name img.tt-bf-pill-img,
+  .produtos-layout-list .product-card-rec img.tt-bf-pill-img,
+  .product-card-rec img.tt-bf-pill-img,
+  #principais-produtos-section .principais-prod-title img.tt-bf-pill-img,
   img.tt-bf-pill-img {
     height: 13.8px !important;
+    min-height: 0 !important;
+    max-height: 14px !important;
     width: auto !important;
+    min-width: 0 !important;
     max-width: none !important;
     aspect-ratio: auto !important;
     display: inline-block !important;
@@ -3262,9 +3270,10 @@ html, body {
     margin: 0 4px 0 0 !important;
     padding: 0 !important;
     border: none !important;
-    border-radius: 0 !important;
+    border-radius: 2px !important;
     background: transparent !important;
     object-fit: contain !important;
+    flex: none !important;
   }
 
   /* Pills de promoção unificadas 1:1 (70% OFF + Oferta) */
