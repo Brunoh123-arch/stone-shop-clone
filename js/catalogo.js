@@ -17,7 +17,7 @@ const CATALOGO_PRODUTOS = [
   {id:159,nome:"Combo 2 Pares Sandália Feminina Brilho Strass Salto Bloco Confort + Bolsa Tiracolo Festa Natal & Réveillon",preco:57.89,precoOrig:'249,90',desc:77,vendidos:5930,img:"../img/sandalias-159-slide-1.webp"},
   {id:146,nome:"Caixa de Som Portátil JBL PartyBox Encore Essential Bluetooth 100W RMS Show de Luzes LED IPX4",preco:37.9,precoOrig:'1.299,00',desc:97,vendidos:7438,img:"../img/jbl-146-slide-1.webp"},
   {id:147,nome:"Triciclo Elétrico Drift Infantil 360° 350W Bateria 36V c/ Luzes LED, Chave, Display e Bluetooth",preco:167.9,precoOrig:'799,90',desc:79,vendidos:5126,img:"../img/triciclo-147-slide-1.webp"},
-  {id:148,nome:"Jogo de Panelas Brinox Ceramic Life Smart Plus 8 Peças Antiaderente Pro-Ceramic Vanilla c/ Tampas de Vidro",preco:119.9,precoOrig:'549,90',desc:78,vendidos:8290,img:"../img/panelas-148-slide-1.webp"},
+  {id:148,nome:"Jogo de Panelas Brinox Ceramic Life Smart Plus 8 Peças Antiaderente Pro-Ceramic Vanilla c/ Tampas de Vidro",preco:37.9,precoOrig:'549,90',desc:93,vendidos:8290,img:"../img/panelas-148-slide-1.webp"},
   {id:149,nome:"Cortina Cascata Luminosa 3m x 3m 300 LEDs Colorido RGB & Branco Quente USB IP44 c/ Controle Remoto",preco:11.89,precoOrig:\'119,90\',desc:90,vendidos:11420,img:"../img/cortina-149-slide-1.webp"},
   {id:150,nome:"Fogão 4 Bocas Esmaltec Ideal Super Mesa Inox Acendimento Automático Forno Limpa Fácil 50L Bivolt",preco:189.9,precoOrig:'599,90',desc:68,vendidos:4180,img:"../img/fogao-150-slide-1.webp"},
   {id:151,nome:"Smart TV 32\" LG HD LED ThinQ AI HDR10 Processador α5 WebOS Wi-Fi Bluetooth Alexa Integrada",preco:279.9,precoOrig:'999,00',desc:72,vendidos:5890,img:"../img/tv-151-slide-1.webp"},
