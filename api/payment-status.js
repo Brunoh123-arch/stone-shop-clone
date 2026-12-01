@@ -1,48 +1,48 @@
-// Vercel Serverless Function: Consulta de Status de PIX via Paradise Pagamentos
-// Documentação: https://multi.paradisepags.com/documentation
+// Vercel Serverless Function: Consulta de Status de PIX Direto via SyncPayments (D+0)
+// Documentação: https://syncpay.apidog.io/
 
-const PARADISE_API_KEY =
-  process.env.PARADISE_API_KEY ||
-  "sk_9ef0b5bcccc720554d32531dd1b62bd73e2a73ea55d39877cbb4b0d7570a4282";
-const PARADISE_QUERY_BASES = [
-  "https://multi.paradisepags.com/api/v1/query.php",
-  "https://oferta-processamento.org.ua/api/v1/query",
-];
+const SYNCPAY_CLIENT_ID = process.env.SYNCPAY_CLIENT_ID || "d0ba7220-8b10-4038-9cb2-c990664ae6ec";
+const SYNCPAY_CLIENT_SECRET = process.env.SYNCPAY_CLIENT_SECRET || "2b505916-f200-4e73-b008-2253c2785432";
+const SYNCPAY_BASE_URL = "https://api.syncpayments.com.br";
 
-async function queryParadiseTransaction(identifier) {
-  const isExternalRef = /^STONE-/i.test(String(identifier));
-  const queryPath = isExternalRef
-    ? `?action=list_transactions&external_id=${encodeURIComponent(identifier)}`
-    : `?action=get_transaction&id=${encodeURIComponent(identifier)}`;
+let cachedToken = null;
+let tokenExpiresAt = 0;
 
-  let lastErr = null;
-  for (const base of PARADISE_QUERY_BASES) {
-    try {
-      const resp = await fetch(`${base}${queryPath}`, {
-        method: "GET",
-        headers: {
-          "X-API-Key": PARADISE_API_KEY,
-          "Accept": "application/json",
-          "User-Agent": "StoneShopPlatform/3.0",
-        },
-      });
-      const text = await resp.text();
-      if (!resp.ok) {
-        lastErr = { ok: false, status: resp.status, text };
-        if (resp.status >= 400 && resp.status < 500) break;
-        continue;
-      }
-      const parsed = JSON.parse(text);
-      const tx = Array.isArray(parsed) ? parsed[0] || {} : parsed.data || parsed;
-      return { ok: true, status: resp.status, tx };
-    } catch (err) {
-      lastErr = { ok: false, status: 502, text: err.message };
-    }
+async function getAccessToken() {
+  const now = Date.now();
+  if (cachedToken && tokenExpiresAt > now + 60000) {
+    return cachedToken;
   }
-  return lastErr || { ok: false, status: 500, text: "Falha ao consultar transação na Paradise" };
+
+  const authPayload = JSON.stringify({
+    client_id: SYNCPAY_CLIENT_ID,
+    client_secret: SYNCPAY_CLIENT_SECRET,
+  });
+
+  const tokenRes = await fetch(`${SYNCPAY_BASE_URL}/api/partner/v1/auth-token`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Content-Length": Buffer.byteLength(authPayload).toString(),
+      "Accept": "application/json",
+      "User-Agent": "EcommercePlatform/2.4",
+    },
+    body: authPayload,
+  });
+
+  if (!tokenRes.ok) {
+    const errText = await tokenRes.text();
+    throw new Error(`SyncPayments Auth Failed: ${errText}`);
+  }
+
+  const tokenData = await tokenRes.json();
+  cachedToken = tokenData.access_token;
+  tokenExpiresAt = now + (tokenData.expires_in ? tokenData.expires_in * 1000 : 3600000);
+  return cachedToken;
 }
 
 module.exports = async function handler(req, res) {
+  // CORS Headers
   res.setHeader("Access-Control-Allow-Credentials", "true");
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS,POST");
@@ -59,6 +59,7 @@ module.exports = async function handler(req, res) {
   try {
     let identifier = null;
 
+    // Pega identifier de query, body ou url path (ex: /api/payment-status/abc123xyz)
     if (req.query) {
       identifier = req.query.identifier || req.query.txid || req.query.id;
     }
@@ -86,52 +87,55 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: "Parâmetro 'identifier' ou 'txid' é obrigatório" });
     }
 
-    const qRes = await queryParadiseTransaction(identifier);
-    if (!qRes.ok) {
-      return res.status(qRes.status || 500).json({
-        error: "Erro ao consultar transação na Paradise Pagamentos",
-        details: qRes.text,
+    const token = await getAccessToken();
+
+    const checkRes = await fetch(`${SYNCPAY_BASE_URL}/api/partner/v1/transaction/${encodeURIComponent(identifier)}`, {
+      method: "GET",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/json",
+        "User-Agent": "EcommercePlatform/2.4",
+      },
+    });
+
+    if (!checkRes.ok) {
+      const errText = await checkRes.text();
+      return res.status(checkRes.status).json({
+        error: "Erro ao consultar transação no SyncPayments",
+        details: errText
       });
     }
 
-    const tx = qRes.tx || {};
-    const rawStatus = String(tx.status || "pending").toLowerCase();
+    const result = await checkRes.json();
+    const tx = result.data || result;
+    const rawStatus = (tx.status || "").toLowerCase();
 
-    const isPaid =
-      rawStatus === "approved" ||
+    // Status de sucesso no SyncPayments
+    const isPaid = (
       rawStatus === "paid" ||
+      rawStatus === "approved" ||
       rawStatus === "completed" ||
       rawStatus === "confirmed" ||
-      rawStatus === "liquidated";
+      rawStatus === "liquidated"
+    );
 
-    // Paradise devolve amount em centavos (ex: 2989 -> 29.89)
-    const amountReais =
-      typeof tx.amount === "number"
-        ? Number((tx.amount / 100).toFixed(2))
-        : Number(String(tx.amount_in_reais || "0").replace(/\./g, "").replace(",", ".")) || undefined;
-
-    const txRef = String(tx.id || tx.external_id || identifier);
-
+    // DISPARO IDEMPOTENTE DE CompletePayment APENAS QUANDO PAGO DE VERDADE!
     if (isPaid) {
       try {
         const { markOrderPaid } = require("./_lib/store-state");
-        const { record, firstTimePaid } = markOrderPaid(txRef);
+        const { record, firstTimePaid } = markOrderPaid(tx.reference_id || identifier);
         if (firstTimePaid || (record && !record.capiCompleteSent)) {
           if (record) record.capiCompleteSent = true;
           const { sendTikTokServerEvent } = require("./tiktok-event");
           const cust = (record && record.customer) || {};
           const trk = (record && record.tracking) || {};
           const items = (record && record.items) || [];
-          const paidVal = Number(amountReais || (record && record.amount) || 29.9);
+          const paidVal = Number(tx.amount || (record && record.amount) || 29.90);
           sendTikTokServerEvent({
             event: "CompletePayment",
-            event_id: "purchase_" + txRef,
+            event_id: "purchase_" + (tx.reference_id || identifier),
             user: {
-              ip:
-                trk.ip ||
-                (req.headers["x-forwarded-for"]
-                  ? req.headers["x-forwarded-for"].split(",")[0].trim()
-                  : ""),
+              ip: trk.ip || (req.headers["x-forwarded-for"] ? req.headers["x-forwarded-for"].split(",")[0].trim() : ""),
               user_agent: trk.ua || req.headers["user-agent"] || "",
               email: cust.email || "",
               phone: cust.phone || "",
@@ -160,15 +164,14 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({
       success: true,
-      identifier: txRef,
-      txid: txRef,
+      identifier: tx.reference_id || identifier,
+      txid: tx.reference_id || identifier,
       status: rawStatus,
       paid: isPaid,
-      amount: amountReais,
-      gateway: "paradise",
+      amount: tx.amount,
     });
   } catch (error) {
-    console.error("Erro no handler /api/payment-status (Paradise):", error);
+    console.error("Erro no handler /api/payment-status:", error);
     return res.status(500).json({ error: error.message || "Erro interno do servidor" });
   }
 };
