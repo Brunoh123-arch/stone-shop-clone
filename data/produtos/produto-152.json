@@ -37,14 +37,14 @@
       "alt": "Samsung Galaxy A17 5G Cor Azul"
     }
   ],
-  "discount_badge": "-71%",
-  "price_int": "279",
+  "discount_badge": "-93%",
+  "price_int": "67",
   "price_cents": ",90",
   "price_original": "R$ 949,00",
-  "installment_text": "3x R$ 93,30",
+  "installment_text": "3x R$ 22,63",
   "installment_highlight": "sem juros",
   "coupon_main": "Cupom Black Friday Aplicado",
-  "coupon_bonus": "Final R$ 279,90 no Pix ou Cartão",
+  "coupon_bonus": "Final R$ 67,90 no Pix ou Cartão",
   "rating_score": "4,9",
   "rating_count": "(573)",
   "sold_count": "6310 vendidos on-line",
@@ -378,17 +378,17 @@
     "id": 152,
     "nome": "Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",
     "name": "Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",
-    "preco": 279.9,
-    "price": 279.9,
+    "preco": 67.9,
+    "price": 67.9,
     "preco_antigo": 949,
     "precoOrig": 949,
     "originalPrice": 949,
-    "cupomPreco": 279.9,
-    "couponPrice": 279.9,
-    "desc": 71,
-    "desconto": 71,
-    "installmentText": "3x R$ 93,30 sem juros",
-    "parcelamento": "3x R$ 93,30 sem juros",
+    "cupomPreco": 67.9,
+    "couponPrice": 67.9,
+    "desc": 93,
+    "desconto": 93,
+    "installmentText": "3x R$ 22,63 sem juros",
+    "parcelamento": "3x R$ 22,63 sem juros",
     "categoria": "Eletrônicos",
     "img": "../img/galaxy-152-slide-1.webp",
     "image": "../img/galaxy-152-slide-1.webp",
@@ -427,12 +427,12 @@
         "opcoes": [
           {
             "nome": "128GB / 4GB RAM",
-            "preco": 279.9,
+            "preco": 67.9,
             "preco_antigo": 949
           },
           {
             "nome": "256GB / 8GB RAM",
-            "preco": 319.9,
+            "preco": 87.9,
             "preco_antigo": 1149
           }
         ]
