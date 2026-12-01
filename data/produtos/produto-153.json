@@ -33,14 +33,14 @@
       "alt": "Samsung Galaxy Tab S10 FE Cor Prata"
     }
   ],
-  "discount_badge": "-84%",
-  "price_int": "297",
+  "discount_badge": "-96%",
+  "price_int": "67",
   "price_cents": ",90",
   "price_original": "R$ 1.855,00",
-  "installment_text": "3x R$ 99,30",
+  "installment_text": "3x R$ 22,63",
   "installment_highlight": "sem juros",
   "coupon_main": "Cupom Black Friday Aplicado",
-  "coupon_bonus": "Final R$ 297,90 no Pix ou Cartão",
+  "coupon_bonus": "Final R$ 67,90 no Pix ou Cartão",
   "rating_score": "4,9",
   "rating_count": "(462)",
   "sold_count": "4290 vendidos on-line",
@@ -368,17 +368,17 @@
     "id": 153,
     "nome": "Tablet Samsung Galaxy Tab S10 FE Tela 10,9\" 90Hz Wi-Fi IP68 c/ Caneta S-Pen e Capa Inclusas",
     "name": "Tablet Samsung Galaxy Tab S10 FE Tela 10,9\" 90Hz Wi-Fi IP68 c/ Caneta S-Pen e Capa Inclusas",
-    "preco": 297.9,
-    "price": 297.9,
+    "preco": 67.9,
+    "price": 67.9,
     "preco_antigo": 1855,
     "precoOrig": 1855,
     "originalPrice": 1855,
-    "cupomPreco": 297.9,
-    "couponPrice": 297.9,
-    "desc": 84,
-    "desconto": 84,
-    "installmentText": "3x R$ 99,30 sem juros",
-    "parcelamento": "3x R$ 99,30 sem juros",
+    "cupomPreco": 67.9,
+    "couponPrice": 67.9,
+    "desc": 96,
+    "desconto": 96,
+    "installmentText": "3x R$ 22,63 sem juros",
+    "parcelamento": "3x R$ 22,63 sem juros",
     "categoria": "Eletrônicos",
     "img": "../img/tabs10-153-slide-1.webp",
     "image": "../img/tabs10-153-slide-1.webp",
@@ -412,12 +412,12 @@
         "opcoes": [
           {
             "nome": "128GB / 8GB RAM",
-            "preco": 297.9,
+            "preco": 67.9,
             "preco_antigo": 1855
           },
           {
             "nome": "256GB / 12GB RAM",
-            "preco": 347.9,
+            "preco": 87.9,
             "preco_antigo": 2199
           }
         ]
