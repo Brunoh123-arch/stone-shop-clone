@@ -22,7 +22,7 @@ const CATALOGO_PRODUTOS = [
   {id:150,nome:"Fogão 4 Bocas Esmaltec Ideal Super Mesa Inox Acendimento Automático Forno Limpa Fácil 50L Bivolt",preco:189.9,precoOrig:'599,90',desc:68,vendidos:4180,img:"../img/fogao-150-slide-1.webp"},
   {id:151,nome:"Smart TV 32\" LG HD LED ThinQ AI HDR10 Processador α5 WebOS Wi-Fi Bluetooth Alexa Integrada",preco:279.9,precoOrig:'999,00',desc:72,vendidos:5890,img:"../img/tv-151-slide-1.webp"},
   {id:152,nome:"Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",preco:279.9,precoOrig:'949,00',desc:71,vendidos:6310,img:"../img/galaxy-152-slide-1.webp"},
-  {id:153,nome:"Tablet Samsung Galaxy Tab S10 FE Tela 10,9\" 90Hz Wi-Fi IP68 c/ Caneta S-Pen e Capa Inclusas",preco:297.9,precoOrig:'1.855,00',desc:84,vendidos:4290,img:"../img/tabs10-153-slide-1.webp"},
+  {id:153,nome:"Tablet Samsung Galaxy Tab S10 FE Tela 10,9\" 90Hz Wi-Fi IP68 c/ Caneta S-Pen e Capa Inclusas",preco:67.9,precoOrig:'1.855,00',desc:96,vendidos:4290,img:"../img/tabs10-153-slide-1.webp"},
   {id:154,nome:"Máquina de Lavar Roupas Brastemp 13kg Automática Cesto Inox Ciclo Tira-Manchas Advanced e Antibolinhas",preco:397.9,precoOrig:'1.679,00',desc:76,vendidos:3740,img:"../img/brastemp-154-slide-1.webp"},
   {id:136,nome:"Kit Cozinha Mondial Liquidificador 550W + Batedeira 400W 3,6L + Copo Medidor e Espátula",preco:89.9,precoOrig:'299,90',desc:70,vendidos:2840,img:"../img/kit-mondial-136-slide-1.webp"},
   {id:138,nome:"Cortina de LED 3m x 3m 300 LEDs USB c/ Controle Remoto 8 Funções e Ganchos Integrados",preco:24.89,precoOrig:'109,90',desc:77,vendidos:8420,img:"../img/cortina-led-138-slide-1.webp"},
