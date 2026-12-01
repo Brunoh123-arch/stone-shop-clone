@@ -20,7 +20,7 @@ const CATALOGO_PRODUTOS = [
   {id:148,nome:"Jogo de Panelas Brinox Ceramic Life Smart Plus 8 Peças Antiaderente Pro-Ceramic Vanilla c/ Tampas de Vidro",preco:37.9,precoOrig:'549,90',desc:93,vendidos:8290,img:"../img/panelas-148-slide-1.webp"},
   {id:149,nome:"Cortina Cascata Luminosa 3m x 3m 300 LEDs Colorido RGB & Branco Quente USB IP44 c/ Controle Remoto",preco:11.89,precoOrig:\'119,90\',desc:90,vendidos:11420,img:"../img/cortina-149-slide-1.webp"},
   {id:150,nome:"Fogão 4 Bocas Esmaltec Ideal Super Mesa Inox Acendimento Automático Forno Limpa Fácil 50L Bivolt",preco:189.9,precoOrig:'599,90',desc:68,vendidos:4180,img:"../img/fogao-150-slide-1.webp"},
-  {id:151,nome:"Smart TV 32\" LG HD LED ThinQ AI HDR10 Processador α5 WebOS Wi-Fi Bluetooth Alexa Integrada",preco:279.9,precoOrig:'999,00',desc:72,vendidos:5890,img:"../img/tv-151-slide-1.webp"},
+  {id:151,nome:"Smart TV 32\" LG HD LED ThinQ AI HDR10 Processador α5 WebOS Wi-Fi Bluetooth Alexa Integrada",preco:67.9,precoOrig:'999,00',desc:93,vendidos:5890,img:"../img/tv-151-slide-1.webp"},
   {id:152,nome:"Smartphone Samsung Galaxy A17 5G Dual SIM Tela Super AMOLED 6,7\" 90Hz Câmera Tripla 50MP OIS NFC",preco:67.9,precoOrig:'949,00',desc:93,vendidos:6310,img:"../img/galaxy-152-slide-1.webp"},
   {id:153,nome:"Tablet Samsung Galaxy Tab S10 FE Tela 10,9\" 90Hz Wi-Fi IP68 c/ Caneta S-Pen e Capa Inclusas",preco:67.9,precoOrig:'1.855,00',desc:96,vendidos:4290,img:"../img/tabs10-153-slide-1.webp"},
   {id:154,nome:"Máquina de Lavar Roupas Brastemp 13kg Automática Cesto Inox Ciclo Tira-Manchas Advanced e Antibolinhas",preco:397.9,precoOrig:'1.679,00',desc:76,vendidos:3740,img:"../img/brastemp-154-slide-1.webp"},
