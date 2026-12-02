@@ -1,566 +1,709 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>STONE® | Built for everyday — Coleção Oficial 2026</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Norte Casa &amp; Estilo — Loja Online</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon-tiktok.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-cream: #F5F3EF;
-      --bg-cream-card: #EFECE6;
-      --text-dark: #121316;
-      --text-muted: #6B6D74;
-      --border-soft: #E2DFD8;
+      --bg: #FAFAFA;
+      --card: #FFFFFF;
+      --ink: #111827;
+      --muted: #6B7280;
+      --line: #E5E7EB;
+      --accent: #111827;
+      --accent-soft: #F3F4F6;
+      --rose: #FE2C55;
+      --ok: #059669;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-font-smoothing: antialiased;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #0d0d0d;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: var(--text-dark);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
     }
-
-    .app-shell {
-      width: 100%;
-      max-width: 480px;
-      background: var(--bg-cream);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      box-shadow: 0 0 40px rgba(0,0,0,0.5);
-    }
-
-    /* Top Bar */
-    .top-announcement {
-      background: #111215;
-      color: #F5F3EF;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      padding: 9px 16px;
+    .topbar {
+      background: #111827;
+      color: #F9FAFB;
+      font-size: 12px;
+      font-weight: 600;
       text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      padding: 8px 16px;
+      letter-spacing: .3px;
     }
-
-    /* Header */
-    .stone-header {
-      background: var(--bg-cream);
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      z-index: 40;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-
-    .menu-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 4px;
-    }
-
-    .menu-bar {
-      width: 20px;
-      height: 2px;
-      background: var(--text-dark);
-      border-radius: 2px;
-    }
-
-    .brand-logo-stone {
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: 2.5px;
-      color: var(--text-dark);
-      text-transform: uppercase;
-      display: flex;
-      align-items: baseline;
-      gap: 2px;
-    }
-
-    .brand-logo-stone sup {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0;
-      margin-left: 2px;
-    }
-
-    .header-icons {
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       gap: 16px;
+      justify-content: space-between;
     }
-
-    .icon-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
+    .brand {
       display: flex;
       align-items: center;
-      color: var(--text-dark);
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -.4px;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #111827;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .search-box {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: .15s;
+    }
+    .search-box input:focus {
+      background: #fff;
+      border-color: #111827;
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #111827;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cart-btn:hover { background: #1f2937; }
+    .cart-badge {
+      background: var(--rose);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+    .hero {
+      max-width: 1180px;
+      margin: 24px auto 12px;
+      padding: 0 20px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #111827 0%, #1F2937 55%, #374151 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 36px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      max-width: 560px;
+    }
+    .hero p {
+      color: #D1D5DB;
+      font-size: 14px;
+      max-width: 500px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 14px 18px;
+      min-width: 130px;
+    }
+    .stat strong { display: block; font-size: 18px; font-weight: 800; }
+    .stat span { font-size: 12px; color: #D1D5DB; }
+
+    .cats {
+      max-width: 1180px;
+      margin: 20px auto 10px;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .15s;
+    }
+    .cat-pill.active, .cat-pill:hover {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
     }
 
-    /* Hero Section (Imagem 100% fiel ao print) */
-    .hero-section {
-      position: relative;
-      width: 100%;
-      height: 620px;
-      background: #2b2b2b url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop') center top / cover no-repeat;
+    .grid-wrap {
+      max-width: 1180px;
+      margin: 16px auto 48px;
+      padding: 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      padding: 32px 24px;
-      color: #fff;
+      transition: transform .15s, box-shadow .15s;
     }
-
-    /* Overlay com gradiente dramático para leitura do texto */
-    .hero-section::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.2) 40%, rgba(18,19,22,0.85) 85%, rgba(18,19,22,0.98) 100%);
-      pointer-events: none;
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(17,24,39,.07);
     }
-
-    .hero-content {
+    .thumb {
+      height: 185px;
+      display: grid;
+      place-items: center;
       position: relative;
-      z-index: 2;
+      cursor: pointer;
+      user-select: none;
+    }
+    .thumb-emoji {
+      font-size: 58px;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,.12));
+    }
+    .badge-cat {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255,255,255,.92);
+      color: #111827;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+    .price { font-size: 18px; font-weight: 800; color: var(--ink); }
+    .rating { font-size: 12px; color: #D97706; font-weight: 700; }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn-add {
+      flex: 1;
+      background: #111827;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add:hover { background: #1f2937; }
+    .btn-view {
+      background: var(--accent-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Drawer & Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17,24,39,.52);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,.25);
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body { padding: 20px; }
+    .close-x {
+      border: none;
+      background: var(--accent-soft);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17,24,39,.5);
+      z-index: 90;
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-overlay.open { display: flex; }
+    .drawer {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-
-    .hero-tag {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.8);
-      margin-bottom: 2px;
-    }
-
-    .hero-title {
-      font-size: 52px;
-      line-height: 0.95;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: -1.5px;
-    }
-
-    .hero-title em {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-weight: 600;
-      letter-spacing: -1px;
-    }
-
-    .hero-desc {
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.85);
-      line-height: 1.5;
-      max-width: 300px;
-      margin-top: 4px;
-    }
-
-    .hero-action-row {
+    .cart-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 14px;
-      padding-top: 12px;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
     }
-
-    .hero-cta {
+    .qty-ctrl {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 12.5px;
+    }
+    .qty-ctrl button {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: #fff;
       font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #fff;
-      text-decoration: none;
-      border-bottom: 1.5px solid #fff;
-      padding-bottom: 4px;
       cursor: pointer;
     }
-
-    .hero-counter {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: rgba(255, 255, 255, 0.7);
+    .drawer-foot {
+      padding: 16px 20px;
+      border-top: 1px solid var(--line);
+      background: #FAFAFA;
     }
-
-    /* Grid de Produtos de Luxo */
-    .catalog-section {
-      padding: 36px 20px 24px;
-      background: var(--bg-cream);
-    }
-
-    .section-header {
+    .total-line {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 20px;
-    }
-
-    .section-title {
-      font-size: 20px;
       font-weight: 800;
-      letter-spacing: -0.5px;
-      color: var(--text-dark);
+      font-size: 16px;
+      margin-bottom: 12px;
     }
-
-    .section-link {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .product-card {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .product-thumb {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: var(--bg-cream-card);
-      border-radius: 4px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .product-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-
-    .product-card:hover .product-thumb img {
-      transform: scale(1.04);
-    }
-
-    .product-tag {
-      position: absolute;
-      top: 10px; left: 10px;
-      background: #111;
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
       color: #fff;
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 3px 7px;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      border-radius: 2px;
-    }
-
-    .product-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .product-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-dark);
-      line-height: 1.35;
-    }
-
-    .product-category {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .product-price {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text-dark);
-      margin-top: 2px;
-    }
-
-    /* Value Props */
-    .values-strip {
-      background: #111215;
-      color: #fff;
-      padding: 30px 20px;
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .value-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .value-icon {
-      font-size: 20px;
-    }
-
-    .value-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .value-title {
+      padding: 11px 18px;
+      border-radius: 999px;
       font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+      z-index: 120;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .value-sub {
-      font-size: 11.5px;
-      color: rgba(255,255,255,0.65);
+    footer {
+      border-top: 1px solid var(--line);
+      background: #fff;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 13px;
     }
-
-    /* Footer Institucional */
-    .stone-footer {
-      background: #0d0e11;
-      color: #fff;
-      padding: 36px 20px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      font-size: 12px;
+    .foot-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
     }
-
-    .footer-logo {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      color: #fff;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px 24px;
-      list-style: none;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .footer-links a {
-      color: rgba(255,255,255,0.7);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .footer-copy {
-      font-size: 11px;
-      color: rgba(255,255,255,0.4);
-      margin-top: 10px;
+    footer h4 { color: var(--ink); font-size: 14px; margin-bottom: 10px; }
+    footer p { margin-bottom: 6px; }
+    @media (max-width: 640px) {
+      .search-box { display: none; }
+      .hero-card { padding: 24px 20px; }
     }
   </style>
 </head>
-
 <body>
-  <div class="app-shell">
+  <div class="topbar">Frete grátis nas compras acima de R$ 149 · Envio rápido para todo o Brasil</div>
 
-    <!-- Top Announcement Bar -->
-    <div class="top-announcement">
-      <span>FRETE GRÁTIS PARA COMPRAS ACIMA DE R$ 499</span>
-      <span>&rarr;</span>
-    </div>
-
-    <!-- Header Oficial Stone -->
-    <header class="stone-header">
-      <button class="menu-btn" aria-label="Menu">
-        <span class="menu-bar"></span>
-        <span class="menu-bar"></span>
-        <span class="menu-bar"></span>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#catalogo">
+        <span class="brand-dot">N</span>
+        <span>Norte Casa &amp; Estilo</span>
+      </a>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="search" placeholder="Buscar luminárias, organizadores, mesa posta...">
+      </div>
+      <button class="cart-btn" id="openCartBtn" type="button">
+        <span>Carrinho</span>
+        <span class="cart-badge" id="cartCount">0</span>
       </button>
+    </div>
+  </header>
 
-      <div class="brand-logo-stone">
-        STONE<sup>&reg;</sup>
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <span class="hero-tag">Coleção Essencial 2026</span>
+        <h1>Design funcional para transformar sua rotina em casa.</h1>
+        <p>Seleção curada de decoração minimalista, organização inteligente e utilidades de mesa com acabamento premium.</p>
       </div>
-
-      <div class="header-icons">
-        <button class="icon-btn" aria-label="Favoritos">
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-          </svg>
-        </button>
-        <button class="icon-btn" aria-label="Sacola">
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <path d="M16 10a4 4 0 0 1-8 0"/>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Hero Section (Idêntico ao print do v0) -->
-    <section class="hero-section">
-      <div class="hero-content">
-        <span class="hero-tag">COLEÇÃO 04 &mdash; 2026</span>
-        <h1 class="hero-title">
-          Built for<br>
-          <em>everyday.</em>
-        </h1>
-        <p class="hero-desc">
-          Peças essenciais, feitas para durar. Descubra a nova coleção.
-        </p>
-
-        <div class="hero-action-row">
-          <a class="hero-cta" href="#catalogo">
-            <span>EXPLORAR COLEÇÃO</span>
-            <span>&rarr;</span>
-          </a>
-          <span class="hero-counter">01 &nbsp;/&nbsp; 03</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Catálogo de Peças de Luxo -->
-    <section class="catalog-section" id="catalogo">
-      <div class="section-header">
-        <h2 class="section-title">Destaques da Temporada</h2>
-        <a class="section-link" href="#catalogo">Ver Todos</a>
-      </div>
-
-      <div class="products-grid">
-        <!-- Item 1 -->
-        <div class="product-card">
-          <div class="product-thumb">
-            <span class="product-tag">Novo</span>
-            <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=600&auto=format&fit=crop" alt="Moletom Essential Stone">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Moletom Heavyweight</span>
-            <span class="product-name">Moletom Essential Crewneck</span>
-            <span class="product-price">R$ 489,00</span>
-          </div>
-        </div>
-
-        <!-- Item 2 -->
-        <div class="product-card">
-          <div class="product-thumb">
-            <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600&auto=format&fit=crop" alt="Camiseta Pima Stone">
-          </div>
-          <div class="product-info">
-            <span class="product-category">100% Algodão Pima</span>
-            <span class="product-name">Camiseta Minimalist Oversized</span>
-            <span class="product-price">R$ 229,00</span>
-          </div>
-        </div>
-
-        <!-- Item 3 -->
-        <div class="product-card">
-          <div class="product-thumb">
-            <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=600&auto=format&fit=crop" alt="Calça Cargo Stone">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Alfaiataria & Utility</span>
-            <span class="product-name">Calça Cargo Stone Utility</span>
-            <span class="product-price">R$ 549,00</span>
-          </div>
-        </div>
-
-        <!-- Item 4 -->
-        <div class="product-card">
-          <div class="product-thumb">
-            <span class="product-tag">Techwear</span>
-            <img src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=600&auto=format&fit=crop" alt="Jaqueta Corta-Vento Stone">
-          </div>
-          <div class="product-info">
-            <span class="product-category">Resistente à Água</span>
-            <span class="product-name">Jaqueta Corta-Vento Shell</span>
-            <span class="product-price">R$ 689,00</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Faixa de Valores Stone -->
-    <div class="values-strip">
-      <div class="value-item">
-        <span class="value-icon">✦</span>
-        <div class="value-text">
-          <span class="value-title">Design Atemporal</span>
-          <span class="value-sub">Cortes minimalistas feitos para atravessar estações.</span>
-        </div>
-      </div>
-      <div class="value-item">
-        <span class="value-icon">◈</span>
-        <div class="value-text">
-          <span class="value-title">Fibras Nobres</span>
-          <span class="value-sub">Algodão Pima peruano e tecidos de altíssima gramatura.</span>
-        </div>
-      </div>
-      <div class="value-item">
-        <span class="value-icon">✔</span>
-        <div class="value-text">
-          <span class="value-title">Garantia & Devolução</span>
-          <span class="value-sub">Primeira troca gratuita em até 30 dias corridos.</span>
-        </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>4,9 ★</strong><span>Avaliação média</span></div>
+        <div class="stat"><strong>7 dias</strong><span>Troca garantida</span></div>
+        <div class="stat"><strong>100%</strong><span>Compra protegida</span></div>
       </div>
     </div>
+  </section>
 
-    <!-- Footer Institucional -->
-    <footer class="stone-footer">
-      <div class="footer-logo">STONE<sup>&reg;</sup></div>
-      <ul class="footer-links">
-        <li><a href="#">Coleções</a></li>
-        <li><a href="#">Lojas Físicas</a></li>
-        <li><a href="#">Sustentabilidade</a></li>
-        <li><a href="#">Termos de Uso</a></li>
-        <li><a href="#">Privacidade</a></li>
-        <li><a href="#">Contato</a></li>
-      </ul>
-      <div class="footer-copy">
-        &copy; 2026 STONE BRASIL INDÚSTRIA E COMÉRCIO DE MODA LTDA.<br>
-        CNPJ 41.298.502/0001-83 &bull; São Paulo - SP &bull; Todos os direitos reservados.
+  <nav class="cats" id="catBar">
+    <button class="cat-pill active" data-cat="Todos">Todos</button>
+    <button class="cat-pill" data-cat="Iluminação">Iluminação</button>
+    <button class="cat-pill" data-cat="Organização">Organização</button>
+    <button class="cat-pill" data-cat="Casa &amp; Mesa">Casa &amp; Mesa</button>
+    <button class="cat-pill" data-cat="Bem-estar">Bem-estar</button>
+  </nav>
+
+  <main class="grid-wrap" id="catalogo">
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <footer>
+    <div class="foot-wrap">
+      <div>
+        <h4>Norte Casa &amp; Estilo</h4>
+        <p>Curadoria independente de utilidades e decoração para o dia a dia.</p>
+        <p>Atendimento: seg a sex, 09h às 18h.</p>
       </div>
-    </footer>
+      <div>
+        <h4>Institucional</h4>
+        <p>Política de Privacidade</p>
+        <p>Trocas e Devoluções (CDC 7 dias)</p>
+        <p>Prazos e Entregas</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p>E-mail: contato@nortecasaestilo.com.br</p>
+        <p>São Paulo — SP, Brasil</p>
+        <p>© 2026 Norte Casa &amp; Estilo</p>
+      </div>
+    </div>
+  </footer>
 
+  <!-- Modal Detalhes -->
+  <div class="overlay" id="detailOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="mTitle">Produto</strong>
+        <button class="close-x" id="closeModal" type="button">✕</button>
+      </div>
+      <div class="modal-body" id="mBody"></div>
+    </div>
   </div>
-</body>
 
+  <!-- Drawer Carrinho -->
+  <div class="drawer-overlay" id="cartOverlay">
+    <div class="drawer">
+      <div class="modal-head">
+        <strong>Seu Carrinho</strong>
+        <button class="close-x" id="closeCart" type="button">✕</button>
+      </div>
+      <div class="drawer-items" id="cartItems"></div>
+      <div class="drawer-foot">
+        <div class="total-line">
+          <span>Total</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+        <button class="btn-add" id="checkoutBtn" style="width:100%;padding:13px;" type="button">Finalizar Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: "Luminária Touch Minimalista LED", cat: "Iluminação", price: 129.90, rating: "4,9", emoji: "💡", bg: "#FEF3C7", desc: "Luz quente dimerizável em 3 níveis com bateria recarregável USB-C de até 14h." },
+      { id: 2, name: "Kit 4 Organizadores Herméticos Acrílico", cat: "Organização", price: 89.90, rating: "4,8", emoji: "📦", bg: "#E0F2FE", desc: "Vedação em silicone livre de BPA para despensa e geladeira sempre organizadas." },
+      { id: 3, name: "Difusor Aromático Ultrassônico 300ml", cat: "Bem-estar", price: 114.90, rating: "4,9", emoji: "🌿", bg: "#DCFCE7", desc: "Névoa fina silenciosa com desligamento automático e iluminação ambiente suave." },
+      { id: 4, name: "Conjunto 4 Canecas Cerâmica Fosca", cat: "Casa & Mesa", price: 139.90, rating: "5,0", emoji: "☕", bg: "#F3E8FF", desc: "Acabamento artesanal fosco 320ml, compatível com micro-ondas e lava-louças." },
+      { id: 5, name: "Bandeja Giratória de Bambu Natural", cat: "Casa & Mesa", price: 94.90, rating: "4,8", emoji: "🪵", bg: "#FFEDD5", desc: "Base 360° em bambu tratado antibacteriano, ideal para mesa posta e bancada." },
+      { id: 6, name: "Luminária Pendente Arco Nórdico", cat: "Iluminação", price: 189.90, rating: "4,9", emoji: "🛋️", bg: "#E5E7EB", desc: "Estrutura em alumínio escovado fosco com cabo regulável de 1,5m." },
+      { id: 7, name: "Cesto Organizador Dobrável Linho 45L", cat: "Organização", price: 79.90, rating: "4,8", emoji: "🧺", bg: "#F1F5F9", desc: "Alças reforçadas e estrutura rígida dobrável para quartos e closets." },
+      { id: 8, name: "Manta Soft Tricô Canelado 1,50x2,00m", cat: "Bem-estar", price: 159.90, rating: "4,9", emoji: "🧶", bg: "#FCE7F3", desc: "Toque macio antialérgico perfeito para sofá, leitura e noites aconchegantes." }
+    ];
+
+    let activeCat = "Todos";
+    let query = "";
+    let cart = [];
+
+    const fmt = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+    const showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove("show"), 2200);
+    };
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const list = PRODUCTS.filter(p => {
+        const okCat = activeCat === "Todos" || p.cat === activeCat;
+        const okQ = !query || (p.name + " " + p.desc + " " + p.cat).toLowerCase().includes(query);
+        return okCat && okQ;
+      });
+      if (!list.length) {
+        grid.innerHTML = '<p style="color:#6B7280;grid-column:1/-1;text-align:center;padding:32px 0;">Nenhum item encontrado para sua busca.</p>';
+        return;
+      }
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div class="thumb" style="background:${p.bg}" onclick="openDetail(${p.id})">
+            <span class="badge-cat">${p.cat}</span>
+            <span class="thumb-emoji">${p.emoji}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title" onclick="openDetail(${p.id})">${p.name}</div>
+            <div class="card-desc">${p.desc}</div>
+            <div class="card-meta">
+              <span class="price">${fmt(p.price)}</span>
+              <span class="rating">★ ${p.rating}</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn-add" onclick="addToCart(${p.id})">Adicionar</button>
+              <button class="btn-view" onclick="openDetail(${p.id})">Detalhes</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openDetail(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("mTitle").textContent = p.name;
+      document.getElementById("mBody").innerHTML = `
+        <div style="height:170px;border-radius:14px;background:${p.bg};display:grid;place-items:center;margin-bottom:16px;">
+          <span style="font-size:66px;">${p.emoji}</span>
+        </div>
+        <p style="font-size:13px;color:#6B7280;margin-bottom:12px;">${p.desc}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <strong style="font-size:22px;">${fmt(p.price)}</strong>
+          <span style="font-size:13px;color:#059669;font-weight:700;">Em estoque · Envio imediato</span>
+        </div>
+        <button class="btn-add" style="width:100%;padding:13px;" onclick="addToCart(${p.id}); closeDetailModal();">Adicionar ao Carrinho</button>
+      `;
+      document.getElementById("detailOverlay").classList.add("open");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailOverlay").classList.remove("open");
+    }
+
+    function addToCart(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const ex = cart.find(c => c.id === id);
+      if (ex) ex.qty += 1;
+      else cart.push({ ...p, qty: 1 });
+      updateCartUI();
+      showToast("Adicionado ao carrinho: " + p.name);
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = fmt(total);
+      const wrap = document.getElementById("cartItems");
+      if (!cart.length) {
+        wrap.innerHTML = '<p style="color:#6B7280;text-align:center;margin-top:40px;">Seu carrinho está vazio.</p>';
+        return;
+      }
+      wrap.innerHTML = cart.map(i => `
+        <div class="cart-row">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">${i.name}</div>
+            <div style="font-size:12px;color:#6B7280;">${fmt(i.price)} un.</div>
+          </div>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(${i.id},-1)">-</button>
+            <strong>${i.qty}</strong>
+            <button onclick="changeQty(${i.id},1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("catBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-pill");
+      if (!btn) return;
+      document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      renderProducts();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      query = (e.target.value || "").trim().toLowerCase();
+      renderProducts();
+    });
+
+    document.getElementById("closeModal").onclick = closeDetailModal;
+    document.getElementById("detailOverlay").onclick = (e) => { if (e.target.id === "detailOverlay") closeDetailModal(); };
+    document.getElementById("openCartBtn").onclick = () => document.getElementById("cartOverlay").classList.add("open");
+    document.getElementById("closeCart").onclick = () => document.getElementById("cartOverlay").classList.remove("open");
+    document.getElementById("cartOverlay").onclick = (e) => { if (e.target.id === "cartOverlay") document.getElementById("cartOverlay").classList.remove("open"); };
+    document.getElementById("checkoutBtn").onclick = () => {
+      if (!cart.length) { showToast("Adicione um item antes de finalizar."); return; }
+      const num = Math.floor(100000 + Math.random() * 900000);
+      cart = [];
+      updateCartUI();
+      document.getElementById("cartOverlay").classList.remove("open");
+      showToast("Pedido #" + num + " registrado! Enviamos a confirmação no seu e-mail.");
+    };
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
 </html>
