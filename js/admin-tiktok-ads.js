@@ -1028,7 +1028,7 @@
         <div style="background:#111114; border:1px solid rgba(110,231,168,0.22); border-radius:14px; padding:12px 14px; font-size:12px; color:#d4d4d8; line-height:1.55;">
           <strong style="color:#6ee7a8;">✓ Checklist TikTok Ads Manager:</strong><br>
           • Objetivo: <strong>Conversões no Site</strong> · Evento: <strong>CompletePayment (Pix)</strong><br>
-          • Pixel: <code>DBD7ASBC77UF91061F1G</code> (CAPI ativo) · MP4: <code style="color:#93c5fd;">${esc(current.url)}</code>
+          • Pixel: <code>DC87Q9RC77UE3V3AGSD0</code> (CAPI ativo) · MP4: <code style="color:#93c5fd;">${esc(current.url)}</code>
         </div>
 
         <button type="button" class="bento-white-pill-btn" style="height:44px; font-size:13px;" onclick="window.copyFullAdsKit(${prod.id})">
