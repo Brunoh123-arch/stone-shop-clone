@@ -1,530 +1,709 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- TikTok Pixel Code Start -->
-<script>
-!function (w, d, t) {
-  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
-var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
-;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
-
-  ttq.load('DB31ROJC77U04C8M50Q0');
-  ttq.page();
-}(window, document, 'ttq');
-</script>
-<!-- TikTok Pixel Code End -->
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aramis | Moda Masculina, Camisas, Polos e Calçados</title>
-  
-  <script>
-    // Página Whitehat Estável - Stone Shop / Aramis Store
-    (function() {
-      // Garante que robôs, crawlers e tráfego de desktop permaneçam na loja whitehat
-    })();
-  </script>
-
+  <title>Norte Casa &amp; Estilo — Loja Online</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon-tiktok.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Montserrat', sans-serif;
+    :root {
+      --bg: #FAFAFA;
+      --card: #FFFFFF;
+      --ink: #111827;
+      --muted: #6B7280;
+      --line: #E5E7EB;
+      --accent: #111827;
+      --accent-soft: #F3F4F6;
+      --rose: #FE2C55;
+      --ok: #059669;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #ffffff;
-      color: #1a1a1a;
-      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
     }
-    /* Top Bar */
-    .top-bar {
-      background-color: #0d0d0d;
-      color: #f5f5f5;
-      text-align: center;
-      padding: 8px 12px;
-      font-size: 11px;
+    .topbar {
+      background: #111827;
+      color: #F9FAFB;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+      text-align: center;
+      padding: 8px 16px;
+      letter-spacing: .3px;
     }
-    /* Header */
     header {
-      border-bottom: 1px solid #ebebeb;
       position: sticky;
       top: 0;
-      background: #fff;
-      z-index: 100;
+      z-index: 40;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-    .header-main {
-      max-width: 1240px;
+    .nav-wrap {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 16px 20px;
+      padding: 14px 20px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand-logo {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 4px;
-      color: #000;
-      text-decoration: none;
-    }
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: #333;
-      font-size: 13px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover {
-      color: #000;
-      font-weight: 600;
-    }
-    .header-actions {
-      display: flex;
-      gap: 20px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #111;
-      cursor: pointer;
-    }
-    /* Hero Banner */
-    .hero {
-      position: relative;
-      background: #111 url('https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-      height: 480px;
-      display: flex;
-      align-items: center;
-      padding: 0 40px;
-      color: #fff;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      top:0; left:0; right:0; bottom:0;
-      background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.1) 100%);
-    }
-    .hero-content {
-      position: relative;
-      max-width: 580px;
-      z-index: 2;
-    }
-    .hero-tag {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: #d4af37;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    .hero-title {
-      font-size: 38px;
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 16px;
-      letter-spacing: -0.5px;
-    }
-    .hero-desc {
-      font-size: 15px;
-      color: #e0e0e0;
-      margin-bottom: 24px;
-      line-height: 1.6;
-    }
-    .hero-btn {
-      display: inline-block;
-      background: #fff;
-      color: #000;
-      padding: 14px 32px;
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      text-decoration: none;
-      transition: background 0.2s, color 0.2s;
-    }
-    .hero-btn:hover {
-      background: #000;
-      color: #fff;
-    }
-    /* Section Container */
-    .section-title {
-      text-align: center;
-      margin: 48px 0 28px;
-    }
-    .section-title h2 {
-      font-size: 22px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: #111;
-    }
-    .section-title p {
-      font-size: 13px;
-      color: #777;
-      margin-top: 6px;
-    }
-    /* Grid de Produtos */
-    .products-grid {
-      max-width: 1240px;
-      margin: 0 auto 60px;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 28px;
-    }
-    .product-card {
-      background: #fff;
-      border: 1px solid #f0f0f0;
-      transition: transform 0.2s, box-shadow 0.2s;
-      cursor: pointer;
-    }
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
-    }
-    .product-img {
-      width: 100%;
-      height: 340px;
-      object-fit: cover;
-      display: block;
-      background-color: #f7f7f7;
-    }
-    .product-info {
-      padding: 18px 14px;
-      text-align: left;
-    }
-    .product-brand {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #888;
-      letter-spacing: 1px;
-    }
-    .product-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: #222;
-      margin: 6px 0 10px;
-      line-height: 1.35;
-      height: 38px;
-      overflow: hidden;
-    }
-    .product-price {
-      font-size: 16px;
-      font-weight: 700;
-      color: #000;
-    }
-    .product-installments {
-      font-size: 12px;
-      color: #666;
-      margin-top: 4px;
-    }
-    .buy-btn {
-      width: 100%;
-      margin-top: 14px;
-      padding: 10px;
-      background: #111;
-      color: #fff;
-      border: none;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .buy-btn:hover {
-      background: #333;
-    }
-    /* Banner Secundário */
-    .banner-mid {
-      background: #f7f7f9;
-      padding: 40px 20px;
-      text-align: center;
-      margin-bottom: 60px;
-      border-top: 1px solid #eee;
-      border-bottom: 1px solid #eee;
-    }
-    .banner-mid h3 {
-      font-size: 20px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-    }
-    .banner-mid p {
-      font-size: 14px;
-      color: #666;
-      max-width: 600px;
-      margin: 0 auto 20px;
-    }
-    /* Footer */
-    footer {
-      background: #0d0d0d;
-      color: #999;
-      padding: 50px 20px 24px;
-      font-size: 13px;
-    }
-    .footer-container {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 36px;
-      margin-bottom: 40px;
-    }
-    .footer-col h4 {
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 16px;
-    }
-    .footer-col ul {
-      list-style: none;
-    }
-    .footer-col li {
-      margin-bottom: 10px;
-    }
-    .footer-col a {
-      color: #888;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-col a:hover {
-      color: #fff;
-    }
-    .footer-bottom {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding-top: 24px;
-      border-top: 1px solid #222;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
       gap: 16px;
-      font-size: 11px;
-      color: #666;
+      justify-content: space-between;
     }
-    /* Mobile Responsive */
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-      }
-      .hero {
-        height: 380px;
-        padding: 0 20px;
-      }
-      .hero-title {
-        font-size: 28px;
-      }
-      .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-        padding: 0 12px;
-      }
-      .product-img {
-        height: 240px;
-      }
-      .product-name {
-        font-size: 12px;
-        height: 32px;
-      }
-      .product-price {
-        font-size: 14px;
-      }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -.4px;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #111827;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .search-box {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: .15s;
+    }
+    .search-box input:focus {
+      background: #fff;
+      border-color: #111827;
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #111827;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cart-btn:hover { background: #1f2937; }
+    .cart-badge {
+      background: var(--rose);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+    .hero {
+      max-width: 1180px;
+      margin: 24px auto 12px;
+      padding: 0 20px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #111827 0%, #1F2937 55%, #374151 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 36px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      max-width: 560px;
+    }
+    .hero p {
+      color: #D1D5DB;
+      font-size: 14px;
+      max-width: 500px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 14px 18px;
+      min-width: 130px;
+    }
+    .stat strong { display: block; font-size: 18px; font-weight: 800; }
+    .stat span { font-size: 12px; color: #D1D5DB; }
+
+    .cats {
+      max-width: 1180px;
+      margin: 20px auto 10px;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .15s;
+    }
+    .cat-pill.active, .cat-pill:hover {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+
+    .grid-wrap {
+      max-width: 1180px;
+      margin: 16px auto 48px;
+      padding: 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(17,24,39,.07);
+    }
+    .thumb {
+      height: 185px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+    .thumb-emoji {
+      font-size: 58px;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,.12));
+    }
+    .badge-cat {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255,255,255,.92);
+      color: #111827;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+    .price { font-size: 18px; font-weight: 800; color: var(--ink); }
+    .rating { font-size: 12px; color: #D97706; font-weight: 700; }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn-add {
+      flex: 1;
+      background: #111827;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add:hover { background: #1f2937; }
+    .btn-view {
+      background: var(--accent-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Drawer & Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17,24,39,.52);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,.25);
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body { padding: 20px; }
+    .close-x {
+      border: none;
+      background: var(--accent-soft);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17,24,39,.5);
+      z-index: 90;
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-overlay.open { display: flex; }
+    .drawer {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-ctrl button {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .drawer-foot {
+      padding: 16px 20px;
+      border-top: 1px solid var(--line);
+      background: #FAFAFA;
+    }
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: #fff;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .foot-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    footer h4 { color: var(--ink); font-size: 14px; margin-bottom: 10px; }
+    footer p { margin-bottom: 6px; }
+    @media (max-width: 640px) {
+      .search-box { display: none; }
+      .hero-card { padding: 24px 20px; }
     }
   </style>
 </head>
 <body>
+  <div class="topbar">Frete grátis nas compras acima de R$ 149 · Envio rápido para todo o Brasil</div>
 
-  <!-- Top bar oficial -->
-  <div class="top-bar">
-    Frete grátis para todo o Brasil em compras acima de R$ 399 | Parcele em até 10x sem juros
-  </div>
-
-  <!-- Header Institucional -->
   <header>
-    <div class="header-main">
-      <a href="/" class="brand-logo">ARAMIS</a>
-      <ul class="nav-links">
-        <li><a href="#masculino">Masculino</a></li>
-        <li><a href="#camisas">Camisas</a></li>
-        <li><a href="#polos">Polos</a></li>
-        <li><a href="#calcados">Calçados</a></li>
-        <li><a href="#alfaiataria">Alfaiataria</a></li>
-        <li><a href="#outlet">Sale</a></li>
-      </ul>
-      <div class="header-actions">
-        <span>BUSCAR</span>
-        <span>CONTA</span>
-        <span>SACOLA (0)</span>
+    <div class="nav-wrap">
+      <a class="brand" href="#catalogo">
+        <span class="brand-dot">N</span>
+        <span>Norte Casa &amp; Estilo</span>
+      </a>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="search" placeholder="Buscar luminárias, organizadores, mesa posta...">
       </div>
+      <button class="cart-btn" id="openCartBtn" type="button">
+        <span>Carrinho</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
     </div>
   </header>
 
-  <!-- Banner Hero Coleção -->
   <section class="hero">
-    <div class="hero-content">
-      <div class="hero-tag">Nova Coleção Urban & Classic</div>
-      <h1 class="hero-title">Elegância e Sofisticação no Dia a Dia</h1>
-      <p class="hero-desc">Descubra peças essenciais feitas com tecidos nobres, caimento perfeito e acabamento de alfaiataria premium.</p>
-      <a href="#vitrine" class="hero-btn">Ver Coleção Completa</a>
+    <div class="hero-card">
+      <div>
+        <span class="hero-tag">Coleção Essencial 2026</span>
+        <h1>Design funcional para transformar sua rotina em casa.</h1>
+        <p>Seleção curada de decoração minimalista, organização inteligente e utilidades de mesa com acabamento premium.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>4,9 ★</strong><span>Avaliação média</span></div>
+        <div class="stat"><strong>7 dias</strong><span>Troca garantida</span></div>
+        <div class="stat"><strong>100%</strong><span>Compra protegida</span></div>
+      </div>
     </div>
   </section>
 
-  <!-- Destaques -->
-  <div class="section-title" id="vitrine">
-    <h2>Mais Vendidos da Estação</h2>
-    <p>O equilíbrio ideal entre conforto, durabilidade e sofisticação contemporânea</p>
-  </div>
+  <nav class="cats" id="catBar">
+    <button class="cat-pill active" data-cat="Todos">Todos</button>
+    <button class="cat-pill" data-cat="Iluminação">Iluminação</button>
+    <button class="cat-pill" data-cat="Organização">Organização</button>
+    <button class="cat-pill" data-cat="Casa &amp; Mesa">Casa &amp; Mesa</button>
+    <button class="cat-pill" data-cat="Bem-estar">Bem-estar</button>
+  </nav>
 
-  <!-- Vitrine de Produtos -->
-  <div class="products-grid">
-    
-    <!-- Produto 1 -->
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80" alt="Camisa Social Aramis Slim" class="product-img">
-      <div class="product-info">
-        <span class="product-brand">Aramis Classic</span>
-        <h3 class="product-name">Camisa Social Slim Fit Algodão Fio Nobre</h3>
-        <div class="product-price">R$ 389,90</div>
-        <div class="product-installments">ou 6x de R$ 64,98 sem juros</div>
-        <button class="buy-btn">Adicionar à Sacola</button>
-      </div>
-    </div>
+  <main class="grid-wrap" id="catalogo">
+    <div class="grid" id="productGrid"></div>
+  </main>
 
-    <!-- Produto 2 -->
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=600&q=80" alt="Camisa Polo Piquet Aramis" class="product-img">
-      <div class="product-info">
-        <span class="product-brand">Aramis Casual</span>
-        <h3 class="product-name">Camisa Polo Piquet Premium Logo Bordado</h3>
-        <div class="product-price">R$ 259,90</div>
-        <div class="product-installments">ou 4x de R$ 64,97 sem juros</div>
-        <button class="buy-btn">Adicionar à Sacola</button>
-      </div>
-    </div>
-
-    <!-- Produto 3 -->
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1542272604-780c96856592?auto=format&fit=crop&w=600&q=80" alt="Calça Jeans Masculina Aramis" class="product-img">
-      <div class="product-info">
-        <span class="product-brand">Aramis Denim</span>
-        <h3 class="product-name">Calça Jeans Masculina Slim com Elastano</h3>
-        <div class="product-price">R$ 399,90</div>
-        <div class="product-installments">ou 6x de R$ 66,65 sem juros</div>
-        <button class="buy-btn">Adicionar à Sacola</button>
-      </div>
-    </div>
-
-    <!-- Produto 4 -->
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=600&q=80" alt="Blazer Masculino Alfaiataria" class="product-img">
-      <div class="product-info">
-        <span class="product-brand">Aramis Tailoring</span>
-        <h3 class="product-name">Blazer Estruturado Alfaiataria Masculina</h3>
-        <div class="product-price">R$ 899,90</div>
-        <div class="product-installments">ou 10x de R$ 89,99 sem juros</div>
-        <button class="buy-btn">Adicionar à Sacola</button>
-      </div>
-    </div>
-
-    <!-- Produto 5 -->
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80" alt="Tênis Couro Casual Urban" class="product-img">
-      <div class="product-info">
-        <span class="product-brand">Aramis Footwear</span>
-        <h3 class="product-name">Tênis Couro Legítimo Urban Comfort</h3>
-        <div class="product-price">R$ 499,90</div>
-        <div class="product-installments">ou 8x de R$ 62,48 sem juros</div>
-        <button class="buy-btn">Adicionar à Sacola</button>
-      </div>
-    </div>
-
-    <!-- Produto 6 -->
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80" alt="Camiseta Algodão Egípcio" class="product-img">
-      <div class="product-info">
-        <span class="product-brand">Aramis Essentials</span>
-        <h3 class="product-name">Camiseta Básica Algodão Egípcio Silk Touch</h3>
-        <div class="product-price">R$ 179,90</div>
-        <div class="product-installments">ou 3x de R$ 59,96 sem juros</div>
-        <button class="buy-btn">Adicionar à Sacola</button>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Banner Meio -->
-  <section class="banner-mid">
-    <h3>Design Inteligente e Tecnologia Têxtil</h3>
-    <p>Roupas masculinas desenvolvidas para acompanhar o ritmo dinâmico do homem moderno com máximo conforto térmico e elegância atemporal.</p>
-    <a href="#vitrine" class="hero-btn" style="background:#111; color:#fff;">Explorar Produtos</a>
-  </section>
-
-  <!-- Rodapé Institucional Completo -->
   <footer>
-    <div class="footer-container">
-      <div class="footer-col">
+    <div class="foot-wrap">
+      <div>
+        <h4>Norte Casa &amp; Estilo</h4>
+        <p>Curadoria independente de utilidades e decoração para o dia a dia.</p>
+        <p>Atendimento: seg a sex, 09h às 18h.</p>
+      </div>
+      <div>
         <h4>Institucional</h4>
-        <ul>
-          <li><a href="#">Sobre a Marca</a></li>
-          <li><a href="#">Nossas Lojas Físicas</a></li>
-          <li><a href="#">Trabalhe Conosco</a></li>
-          <li><a href="#">Sustentabilidade</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Atendimento</h4>
-        <ul>
-          <li><a href="#">Fale Conosco</a></li>
-          <li><a href="#">Trocas e Devoluções</a></li>
-          <li><a href="#">Prazos de Entrega</a></li>
-          <li><a href="#">Guia de Medidas</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Políticas & Segurança</h4>
-        <ul>
-          <li><a href="#">Política de Privacidade</a></li>
-          <li><a href="#">Termos e Condições de Uso</a></li>
-          <li><a href="#">Segurança e Pagamentos</a></li>
-          <li><a href="#">Preferências de Cookies</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Atendimento ao Cliente</h4>
-        <p style="margin-bottom:8px; color:#ccc;">Segunda a Sexta: 08h às 18h</p>
-        <p style="margin-bottom:8px; color:#ccc;">sac@aramis.com.br</p>
-        <p style="color:#ccc;">0800 888 2726</p>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div>
-        &copy; 2026 Aramis Menswear S.A. - Todos os direitos reservados. CNPJ: 00.228.611/0001-94.
+        <p>Política de Privacidade</p>
+        <p>Trocas e Devoluções (CDC 7 dias)</p>
+        <p>Prazos e Entregas</p>
       </div>
       <div>
-        Formas de Pagamento: PIX | Mastercard | Visa | Elo | Hipercard | American Express
+        <h4>Contato</h4>
+        <p>E-mail: contato@nortecasaestilo.com.br</p>
+        <p>São Paulo — SP, Brasil</p>
+        <p>© 2026 Norte Casa &amp; Estilo</p>
       </div>
     </div>
   </footer>
 
+  <!-- Modal Detalhes -->
+  <div class="overlay" id="detailOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="mTitle">Produto</strong>
+        <button class="close-x" id="closeModal" type="button">✕</button>
+      </div>
+      <div class="modal-body" id="mBody"></div>
+    </div>
+  </div>
+
+  <!-- Drawer Carrinho -->
+  <div class="drawer-overlay" id="cartOverlay">
+    <div class="drawer">
+      <div class="modal-head">
+        <strong>Seu Carrinho</strong>
+        <button class="close-x" id="closeCart" type="button">✕</button>
+      </div>
+      <div class="drawer-items" id="cartItems"></div>
+      <div class="drawer-foot">
+        <div class="total-line">
+          <span>Total</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+        <button class="btn-add" id="checkoutBtn" style="width:100%;padding:13px;" type="button">Finalizar Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: "Luminária Touch Minimalista LED", cat: "Iluminação", price: 129.90, rating: "4,9", emoji: "💡", bg: "#FEF3C7", desc: "Luz quente dimerizável em 3 níveis com bateria recarregável USB-C de até 14h." },
+      { id: 2, name: "Kit 4 Organizadores Herméticos Acrílico", cat: "Organização", price: 89.90, rating: "4,8", emoji: "📦", bg: "#E0F2FE", desc: "Vedação em silicone livre de BPA para despensa e geladeira sempre organizadas." },
+      { id: 3, name: "Difusor Aromático Ultrassônico 300ml", cat: "Bem-estar", price: 114.90, rating: "4,9", emoji: "🌿", bg: "#DCFCE7", desc: "Névoa fina silenciosa com desligamento automático e iluminação ambiente suave." },
+      { id: 4, name: "Conjunto 4 Canecas Cerâmica Fosca", cat: "Casa & Mesa", price: 139.90, rating: "5,0", emoji: "☕", bg: "#F3E8FF", desc: "Acabamento artesanal fosco 320ml, compatível com micro-ondas e lava-louças." },
+      { id: 5, name: "Bandeja Giratória de Bambu Natural", cat: "Casa & Mesa", price: 94.90, rating: "4,8", emoji: "🪵", bg: "#FFEDD5", desc: "Base 360° em bambu tratado antibacteriano, ideal para mesa posta e bancada." },
+      { id: 6, name: "Luminária Pendente Arco Nórdico", cat: "Iluminação", price: 189.90, rating: "4,9", emoji: "🛋️", bg: "#E5E7EB", desc: "Estrutura em alumínio escovado fosco com cabo regulável de 1,5m." },
+      { id: 7, name: "Cesto Organizador Dobrável Linho 45L", cat: "Organização", price: 79.90, rating: "4,8", emoji: "🧺", bg: "#F1F5F9", desc: "Alças reforçadas e estrutura rígida dobrável para quartos e closets." },
+      { id: 8, name: "Manta Soft Tricô Canelado 1,50x2,00m", cat: "Bem-estar", price: 159.90, rating: "4,9", emoji: "🧶", bg: "#FCE7F3", desc: "Toque macio antialérgico perfeito para sofá, leitura e noites aconchegantes." }
+    ];
+
+    let activeCat = "Todos";
+    let query = "";
+    let cart = [];
+
+    const fmt = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+    const showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove("show"), 2200);
+    };
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const list = PRODUCTS.filter(p => {
+        const okCat = activeCat === "Todos" || p.cat === activeCat;
+        const okQ = !query || (p.name + " " + p.desc + " " + p.cat).toLowerCase().includes(query);
+        return okCat && okQ;
+      });
+      if (!list.length) {
+        grid.innerHTML = '<p style="color:#6B7280;grid-column:1/-1;text-align:center;padding:32px 0;">Nenhum item encontrado para sua busca.</p>';
+        return;
+      }
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div class="thumb" style="background:${p.bg}" onclick="openDetail(${p.id})">
+            <span class="badge-cat">${p.cat}</span>
+            <span class="thumb-emoji">${p.emoji}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title" onclick="openDetail(${p.id})">${p.name}</div>
+            <div class="card-desc">${p.desc}</div>
+            <div class="card-meta">
+              <span class="price">${fmt(p.price)}</span>
+              <span class="rating">★ ${p.rating}</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn-add" onclick="addToCart(${p.id})">Adicionar</button>
+              <button class="btn-view" onclick="openDetail(${p.id})">Detalhes</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openDetail(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("mTitle").textContent = p.name;
+      document.getElementById("mBody").innerHTML = `
+        <div style="height:170px;border-radius:14px;background:${p.bg};display:grid;place-items:center;margin-bottom:16px;">
+          <span style="font-size:66px;">${p.emoji}</span>
+        </div>
+        <p style="font-size:13px;color:#6B7280;margin-bottom:12px;">${p.desc}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <strong style="font-size:22px;">${fmt(p.price)}</strong>
+          <span style="font-size:13px;color:#059669;font-weight:700;">Em estoque · Envio imediato</span>
+        </div>
+        <button class="btn-add" style="width:100%;padding:13px;" onclick="addToCart(${p.id}); closeDetailModal();">Adicionar ao Carrinho</button>
+      `;
+      document.getElementById("detailOverlay").classList.add("open");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailOverlay").classList.remove("open");
+    }
+
+    function addToCart(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const ex = cart.find(c => c.id === id);
+      if (ex) ex.qty += 1;
+      else cart.push({ ...p, qty: 1 });
+      updateCartUI();
+      showToast("Adicionado ao carrinho: " + p.name);
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = fmt(total);
+      const wrap = document.getElementById("cartItems");
+      if (!cart.length) {
+        wrap.innerHTML = '<p style="color:#6B7280;text-align:center;margin-top:40px;">Seu carrinho está vazio.</p>';
+        return;
+      }
+      wrap.innerHTML = cart.map(i => `
+        <div class="cart-row">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">${i.name}</div>
+            <div style="font-size:12px;color:#6B7280;">${fmt(i.price)} un.</div>
+          </div>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(${i.id},-1)">-</button>
+            <strong>${i.qty}</strong>
+            <button onclick="changeQty(${i.id},1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("catBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-pill");
+      if (!btn) return;
+      document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      renderProducts();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      query = (e.target.value || "").trim().toLowerCase();
+      renderProducts();
+    });
+
+    document.getElementById("closeModal").onclick = closeDetailModal;
+    document.getElementById("detailOverlay").onclick = (e) => { if (e.target.id === "detailOverlay") closeDetailModal(); };
+    document.getElementById("openCartBtn").onclick = () => document.getElementById("cartOverlay").classList.add("open");
+    document.getElementById("closeCart").onclick = () => document.getElementById("cartOverlay").classList.remove("open");
+    document.getElementById("cartOverlay").onclick = (e) => { if (e.target.id === "cartOverlay") document.getElementById("cartOverlay").classList.remove("open"); };
+    document.getElementById("checkoutBtn").onclick = () => {
+      if (!cart.length) { showToast("Adicione um item antes de finalizar."); return; }
+      const num = Math.floor(100000 + Math.random() * 900000);
+      cart = [];
+      updateCartUI();
+      document.getElementById("cartOverlay").classList.remove("open");
+      showToast("Pedido #" + num + " registrado! Enviamos a confirmação no seu e-mail.");
+    };
+
+    renderProducts();
+    updateCartUI();
+  </script>
 </body>
 </html>
