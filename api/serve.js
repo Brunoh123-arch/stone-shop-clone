@@ -225,6 +225,16 @@ module.exports = async function handler(req, res) {
       let slug = String(req.query.slug).replace(/[^a-zA-Z0-9_-]/g, '');
       if (slug.endsWith('.html')) slug = slug.replace('.html', '');
 
+      if (slug === 'loja') {
+        let lojaHtml = '';
+        try {
+          const fakePath = path.join(__dirname, '..', 'fake.html');
+          if (fs.existsSync(fakePath)) lojaHtml = fs.readFileSync(fakePath, 'utf8');
+        } catch (e) {}
+        if (!lojaHtml) lojaHtml = getFakeFallback();
+        return res.status(200).send(lojaHtml);
+      }
+
       if (slug === 'admin') {
         const adminPath = path.join(__dirname, '..', 'admin.html');
         if (fs.existsSync(adminPath)) {

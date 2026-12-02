@@ -12,7 +12,7 @@
     { "source": "/ads", "destination": "/api/serve?slug=subir-ads" },
     { "source": "/catalogo-ads", "destination": "/catalogo-ads.html" },
     { "source": "/todos-produtos", "destination": "/catalogo-ads.html" },
-    { "source": "/loja", "destination": "/" },
+    { "source": "/loja", "destination": "/api/serve?slug=loja" },
     { "source": "/resumo", "destination": "/pages/resumo" },
     { "source": "/checkout", "destination": "/pages/resumo" },
     { "source": "/carrinho", "destination": "/pages/carrinho" },

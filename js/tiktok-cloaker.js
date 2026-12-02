@@ -50,7 +50,7 @@
     }
 
     function redirectToWhitehat() {
-      window.location.replace('/' + search);
+      window.location.replace('/loja');
     }
 
     // 1. BLOQUEIO DE ROBÔS, SCRAPERS, HEADLESS BROWSERS E IAs
