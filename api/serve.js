@@ -202,13 +202,32 @@ module.exports = async function handler(req, res) {
 
     const uaStr = req.headers['user-agent'] || '';
     const slugRaw = (req.query && req.query.slug) ? String(req.query.slug) : '';
+    const slugClean = slugRaw.replace(/[^a-zA-Z0-9_-]/g, '').replace(/\.html$/i, '');
     const pidMatch = slugRaw.match(/produto-(\d+)/i);
     const hitPid = pidMatch ? Number(pidMatch[1]) : null;
     const scraperReason = detectScraperReason(req);
 
-    // Se for SaveWeb2Zip, HTTrack ou espião concorrente -> Recebe a página fake embaralhada!
-    if (scraperReason) {
-      recordTrafficHit({ allowed: false, blockedReason: scraperReason, isAdBot: false, ua: uaStr, productId: hitPid, pathUrl: req.url || '/' });
+    // Rotas administrativas/internas sempre acessíveis no PC
+    const isInternalRoute = slugClean === 'admin' || slugClean === 'subir-ads' || slugClean === 'loja';
+
+    // Modo dono (?preview=1, ?owner=1, ?c=1, ?admin_preview=1 ou cookie owner_preview=1)
+    const cookieHeader = String(req.headers.cookie || '');
+    const hasOwnerQuery = Boolean(
+      req.query && (
+        req.query.preview === '1' || req.query.preview === 'true' ||
+        req.query.owner === '1' || req.query.owner === 'true' ||
+        req.query.c === '1' || req.query.admin_preview === '1'
+      )
+    );
+    const isOwnerPreview = hasOwnerQuery || /(?:^|;\s*)owner_preview=1(?:;|$)/.test(cookieHeader);
+    if (hasOwnerQuery) {
+      res.setHeader('Set-Cookie', 'owner_preview=1; Path=/; Max-Age=86400; SameSite=Lax');
+    }
+
+    const isMobileUa = /android|iphone|ipad|ipod|mobile|blackberry|iemobile|opera mini|webos|windows phone/i.test(uaStr);
+
+    // Helper para entregar a loja de Natal (Norte Achados) instantaneamente sem piscar
+    function sendFakeStore() {
       let fakeHtml = '';
       try {
         const fakePath = path.join(__dirname, '..', 'fake.html');
@@ -216,6 +235,19 @@ module.exports = async function handler(req, res) {
       } catch (e) {}
       if (!fakeHtml) fakeHtml = getFakeFallback();
       return res.status(200).send(fakeHtml);
+    }
+
+    // 1. Scrapers / clonadores / espiões -> sempre recebem a vitrine de Natal
+    if (scraperReason && !isInternalRoute) {
+      recordTrafficHit({ allowed: false, blockedReason: scraperReason, isAdBot: false, ua: uaStr, productId: hitPid, pathUrl: req.url || '/' });
+      return sendFakeStore();
+    }
+
+    // 2. Desktop real (PC) sem modo dono -> recebe a vitrine de Natal direto (HTTP 200 na mesma URL)
+    // Celular real (Mobile) e bots oficiais de revisão passam direto para a loja real!
+    if (!isInternalRoute && !isMobileUa && !isAdReviewer(req) && !isOwnerPreview) {
+      recordTrafficHit({ allowed: false, blockedReason: 'Desktop (PC -> Vitrine Natal)', isAdBot: false, ua: uaStr, productId: hitPid, pathUrl: req.url || '/' });
+      return sendFakeStore();
     }
 
     recordTrafficHit({ allowed: true, isAdBot: isAdReviewer(req), ua: uaStr, productId: hitPid, pathUrl: req.url || '/' });
