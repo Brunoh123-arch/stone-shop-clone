@@ -1,28 +1,23 @@
 /**
- * ROLETA OFICIAL TIKTOK SHOP - MODO ZIKA BLINDADO
- * 1. Abre ao entrar no site com animação suave.
- * 2. Dedo indicador 3D animado simulando o clique contínuo no botão rosa.
- * 3. Seleção automática regressiva (5s, 4s, 3s...).
- * 4. Ao girar, dá 5 voltas completas e desacelera caindo com precisão cirúrgica no R$ 10,00 OFF + Frete Grátis.
- * 5. Ao cair, faz transição para a tela "Ofertas para novos clientes" com cupons e cronômetro em tempo real.
- * 6. Ao clicar no botão "Comprar" ou no "X", fecha o modal e volta para o site com cupom ativado.
+ * ROLETA TIKTOK SHOP - R$ 20,00 OFF + FRETE GRÁTIS (SEM RODINHA DO GO)
+ * 1. Abre ao entrar na vitrine com animação suave.
+ * 2. Roda vetorial 4 fatias (R$ 20,00 OFF + frete grátis / R$ 2,00 OFF / R$ 6,00 OFF / R$ 10,00 OFF) sem botão GO no centro.
+ * 3. Ao parar, acende a fatia R$ 20,00 OFF + frete grátis em rosa (#FE2C55) com texto branco.
+ * 4. Transiciona para "Ofertas para novos clientes" (R$ 20,00 OFF Pacote de cupons: Frete grátis + 60% OFF acima de R$ 28).
  */
 (function () {
   'use strict';
 
-  // Evita carregar duas vezes
   if (window.__roletaTikTokLoaded) return;
   window.__roletaTikTokLoaded = true;
 
-  // Injeção de Estilos CSS Blindados
   var styles = `
-    /* OVERLAY GLOBAL */
     .roleta-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      background: rgba(0, 0, 0, 0.80);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       z-index: 999999;
       display: flex;
       flex-direction: column;
@@ -32,274 +27,198 @@
       box-sizing: border-box;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
+    .roleta-backdrop.roleta-visible { opacity: 1; visibility: visible; }
 
-    .roleta-backdrop.roleta-visible {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    /* CONTAINER DO CONTEÚDO */
     .roleta-container {
       width: 100%;
-      max-width: 330px;
+      max-width: 336px;
       display: flex;
       flex-direction: column;
       align-items: center;
       position: relative;
     }
 
-    /* PASSO 1: A ROLETA */
     .roleta-step-wheel {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      transition: transform 0.35s ease, opacity 0.35s ease;
+      transition: transform 0.3s ease, opacity 0.3s ease;
     }
 
     .roleta-title {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
-      color: #ffffff;
-      line-height: 1.28;
-      margin-bottom: 22px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      color: #FFE7BE;
+      line-height: 1.25;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
       position: relative;
+      letter-spacing: -0.3px;
     }
 
     .roleta-sparkle {
       position: absolute;
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       pointer-events: none;
       animation: roletaTwinkle 1.8s infinite ease-in-out;
     }
-
     @keyframes roletaTwinkle {
-      0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
-      50% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+      0%, 100% { opacity: 0.45; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.18); }
     }
 
-    /* ÁREA DA RODA */
     .roleta-wheel-box {
       position: relative;
-      width: 250px;
-      height: 250px;
+      width: 266px;
+      height: 266px;
       margin-bottom: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* CONFETES DECORATIVOS NAS LATERAIS */
     .roleta-confetti-piece {
       position: absolute;
       border-radius: 2px;
       pointer-events: none;
-      z-index: 5;
+      z-index: 6;
     }
 
-    .roleta-disc-img {
+    .roleta-wheel-svg {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
-      object-fit: contain;
       display: block;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.55));
       transform: rotate(0deg);
       will-change: transform;
+      cursor: pointer;
     }
 
-    /* CENTRO DO GO + PONTEIRO */
-    .roleta-center-btn {
+    .roleta-top-pointer {
       position: absolute;
       top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%);
-      width: 68px;
-      height: 78px;
-      z-index: 10;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: -6px;
-      transition: transform 0.15s ease;
-      outline: none;
-      border: none;
-      background: transparent;
-      padding: 0;
+      transform: translate(-50%, -100%);
+      width: 0;
+      height: 0;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-bottom: 24px solid #59331C;
+      z-index: 8;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
     }
 
-    .roleta-center-btn:active {
-      transform: translate(-50%, -50%) scale(0.95);
-    }
-
-    .roleta-center-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    /* BOTÃO GIRAR */
     .roleta-btn-wrap {
       position: relative;
-      width: 210px;
+      width: 220px;
       margin-bottom: 14px;
     }
 
     .roleta-spin-button {
       width: 100%;
-      height: 44px;
-      background: linear-gradient(90deg, #ff2b56, #fe3e6a);
+      height: 46px;
+      background: linear-gradient(90deg, #FE2C55, #FF3B6B);
       border: none;
-      border-radius: 22px;
+      border-radius: 23px;
       color: #ffffff;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(254, 44, 85, 0.5);
+      box-shadow: 0 4px 18px rgba(254, 44, 85, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
       outline: none;
-      transition: transform 0.15s ease, filter 0.15s ease;
       animation: roletaBtnPulse 1.6s infinite ease-in-out;
     }
-
-    .roleta-spin-button:active {
-      transform: scale(0.96);
-    }
-
+    .roleta-spin-button:active { transform: scale(0.96); }
     @keyframes roletaBtnPulse {
-      0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 4px 16px rgba(254, 44, 85, 0.5);
-      }
-      30% {
-        transform: scale(0.98);
-        box-shadow: 0 2px 8px rgba(254, 44, 85, 0.7);
-      }
-      50% {
-        transform: scale(1);
-        box-shadow: 0 4px 16px rgba(254, 44, 85, 0.5);
-      }
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(0.97); }
     }
 
-    /* DEDO ANIMADO CLICANDO */
     .roleta-finger-tap {
       position: absolute;
-      right: -8px;
-      bottom: -16px;
+      right: -10px;
+      bottom: -18px;
       width: 44px;
       height: 46px;
       pointer-events: none;
       z-index: 15;
       animation: roletaFingerTapAnim 1.6s infinite ease-in-out;
-      transform-origin: top left;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
     }
-
     @keyframes roletaFingerTapAnim {
-      0%, 100% {
-        transform: translate(0, 0) scale(1);
-      }
-      30% {
-        transform: translate(-4px, -4px) scale(0.88);
-      }
-      50% {
-        transform: translate(0, 0) scale(1);
-      }
-      70% {
-        transform: translate(-3px, -3px) scale(0.93);
-      }
-      85% {
-        transform: translate(0, 0) scale(1);
-      }
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      35% { transform: translate(-5px, -5px) scale(0.88); }
     }
 
-    /* TEXTO DO TIMER E TERMOS */
     .roleta-auto-timer {
       font-size: 13.5px;
       color: #ffffff;
       font-weight: 600;
       margin-bottom: 6px;
-      letter-spacing: -0.2px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
     }
 
     .roleta-terms-link {
       font-size: 11.5px;
-      color: #b5b5b5;
+      color: #c4c4c4;
       text-decoration: underline;
       cursor: pointer;
-      margin-bottom: 16px;
-      opacity: 0.85;
+      margin-bottom: 14px;
+      opacity: 0.88;
     }
 
-    /* BOTÃO FECHAR (X) REDONDO */
     .roleta-close-circle {
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       outline: none;
-      transition: background 0.2s ease, transform 0.15s ease;
       margin-top: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
+    .roleta-close-circle:hover { background: rgba(0, 0, 0, 0.8); transform: scale(1.08); }
 
-    .roleta-close-circle:hover {
-      background: rgba(0, 0, 0, 0.85);
-      transform: scale(1.08);
-    }
-
-    /* ========================================================== */
-    /* PASSO 2: RESULTADO (OFERTAS PARA NOVOS CLIENTES)           */
-    /* ========================================================== */
+    /* PASSO 2: RESULTADO (OFERTAS PARA NOVOS CLIENTES) */
     .roleta-step-result {
       width: 100%;
       display: none;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      animation: roletaPopIn 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      animation: roletaPopIn 0.36s cubic-bezier(0.18, 0.89, 0.32, 1.28);
     }
-
     @keyframes roletaPopIn {
-      0% {
-        opacity: 0;
-        transform: scale(0.85) translateY(20px);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      0% { opacity: 0; transform: scale(0.86) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .roleta-result-title {
       font-size: 20px;
       font-weight: 800;
-      color: #ffffff;
+      color: #FFE7BE;
       line-height: 1.2;
       margin-bottom: 14px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      position: relative;
+      padding: 0 22px;
     }
 
     .roleta-result-card {
@@ -307,183 +226,95 @@
       background: #ffffff;
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
     }
 
     .roleta-card-header {
-      padding: 20px 16px 12px;
+      padding: 18px 16px 10px;
       text-align: center;
-      background: #ffffff;
     }
-
     .roleta-card-title {
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 800;
-      color: #111111;
-      letter-spacing: -0.5px;
-      margin: 0;
-      line-height: 1.2;
+      color: #161823;
+      margin: 0 0 2px;
+      letter-spacing: -0.4px;
     }
-
     .roleta-card-sub {
       font-size: 12.5px;
-      color: #777777;
-      margin-top: 3px;
+      color: #6b7280;
       font-weight: 500;
     }
 
-    /* CUPONS LISTA */
     .roleta-coupons-body {
-      padding: 0 14px 14px;
+      padding: 4px 16px 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      background: #ffffff;
     }
 
-    /* CUPOM 1 (FRETE GRÁTIS CIANO) */
     .roleta-coupon-item {
-      position: relative;
       border-radius: 10px;
       padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      position: relative;
       text-align: center;
-      box-sizing: border-box;
-      border: 1px dashed;
+      border: 1px solid rgba(0, 0, 0, 0.05);
     }
+    .roleta-coupon-cyan { background: #F2FBFB; border-color: #DDF3F3; }
+    .roleta-coupon-pink { background: #FFF5F6; border-color: #FDE0E5; }
 
-    .roleta-coupon-cyan {
-      background: #f2fbf9;
-      border-color: #8be4d2;
-    }
+    .roleta-coupon-title-cyan { font-size: 19px; font-weight: 800; color: #00B8B0; margin-bottom: 2px; }
+    .roleta-coupon-title-pink { font-size: 19px; font-weight: 800; color: #FE2C55; margin-bottom: 2px; }
+    .roleta-coupon-desc { font-size: 12.5px; color: #161823; font-weight: 600; }
+    .roleta-coupon-terms { font-size: 10.5px; color: #9ca3af; margin-top: 2px; }
 
-    .roleta-coupon-pink {
-      background: #fff5f7;
-      border-color: #ffb8c5;
-    }
-
-    .roleta-coupon-title-cyan {
-      font-size: 17.5px;
-      font-weight: 800;
-      color: #00bfa5;
-      line-height: 1.2;
-      margin: 0;
-    }
-
-    .roleta-coupon-title-pink {
-      font-size: 17.5px;
-      font-weight: 800;
-      color: #fe2c55;
-      line-height: 1.2;
-      margin: 0;
-    }
-
-    .roleta-coupon-desc {
-      font-size: 12px;
-      color: #444444;
-      margin-top: 3px;
-      font-weight: 500;
-    }
-
-    .roleta-coupon-terms {
-      font-size: 10.5px;
-      color: #999999;
-      margin-top: 2px;
-    }
-
-    /* DENTES RECORTADOS NAS LATERAIS DO TICKET */
-    .roleta-coupon-item::before,
-    .roleta-coupon-item::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 10px;
-      height: 10px;
-      background: #ffffff;
-      border-radius: 50%;
-      box-sizing: border-box;
-    }
-
-    .roleta-coupon-item::before {
-      left: -6px;
-      border-right: 1px solid #8be4d2;
-    }
-    .roleta-coupon-item::after {
-      right: -6px;
-      border-left: 1px solid #8be4d2;
-    }
-
-    .roleta-coupon-pink::before {
-      border-right: 1px solid #ffb8c5;
-    }
-    .roleta-coupon-pink::after {
-      border-left: 1px solid #ffb8c5;
-    }
-
-    /* RODAPÉ DO CARD VERMELHO/ROSA */
     .roleta-card-footer {
-      background: linear-gradient(180deg, #ff2950 0%, #fe3b64 100%);
-      padding: 16px 16px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
+      background: linear-gradient(180deg, #FF2B56 0%, #F4214B 100%);
+      padding: 16px 18px 18px;
+      border-top-left-radius: 50% 14px;
+      border-top-right-radius: 50% 14px;
+      margin-top: 2px;
     }
 
     .roleta-timer-row {
       display: flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      gap: 5px;
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
+      margin-bottom: 12px;
     }
-
     .roleta-time-box {
-      background: rgba(0, 0, 0, 0.28);
+      background: #9B1330;
       color: #ffffff;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       padding: 3px 6px;
       border-radius: 4px;
-      min-width: 20px;
+      min-width: 24px;
       text-align: center;
-      line-height: 1.2;
     }
-
-    .roleta-time-colon {
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 14px;
-    }
+    .roleta-time-colon { color: #ffffff; font-weight: 800; }
 
     .roleta-buy-btn {
       width: 100%;
       height: 44px;
       background: #ffffff;
-      color: #fe2c55;
+      color: #FE2C55;
       font-size: 16px;
       font-weight: 800;
       border: none;
       border-radius: 22px;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
       outline: none;
-      transition: transform 0.15s ease, background 0.15s ease;
     }
-
-    .roleta-buy-btn:active {
-      transform: scale(0.97);
-      background: #fafafa;
-    }
+    .roleta-buy-btn:active { transform: scale(0.97); }
   `;
 
   var styleEl = document.createElement('style');
@@ -491,144 +322,167 @@
   styleEl.innerHTML = styles;
   document.head.appendChild(styleEl);
 
-  // Markup dos Modais
   var backdrop = document.createElement('div');
   backdrop.id = 'roleta-backdrop';
   backdrop.className = 'roleta-backdrop';
 
   backdrop.innerHTML = `
     <div class="roleta-container">
-      
       <!-- PASSO 1: ROLETA -->
       <div class="roleta-step-wheel" id="roleta-step-wheel">
-        
         <div class="roleta-title">
-          <svg class="roleta-sparkle" style="top: -6px; left: 10px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,2 14.5,9.5 22,12 14.5,14.5 12,22 9.5,14.5 2,12 9.5,9.5"/></svg>
-          <svg class="roleta-sparkle" style="top: 22px; right: 8px;" viewBox="0 0 24 24" fill="#ffd700"><polygon points="12,2 14.5,9.5 22,12 14.5,14.5 12,22 9.5,14.5 2,12 9.5,9.5"/></svg>
+          <svg class="roleta-sparkle" style="top: -8px; left: -12px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
+          <svg class="roleta-sparkle" style="top: 26px; right: -16px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
           <div>Gire para desbloquear</div>
-          <div>uma oferta especial ✨</div>
+          <div>uma oferta especial</div>
         </div>
 
         <div class="roleta-wheel-box">
-          <!-- Confetes Decorativos -->
-          <div class="roleta-confetti-piece" style="left: -12px; top: 38%; width: 9px; height: 16px; background: #9c27b0; transform: rotate(-25deg);"></div>
-          <div class="roleta-confetti-piece" style="left: -8px; bottom: 15%; width: 14px; height: 9px; background: #4caf50; transform: rotate(15deg);"></div>
-          <div class="roleta-confetti-piece" style="right: -10px; top: 40%; width: 12px; height: 12px; background: #ffc107; transform: rotate(45deg);"></div>
-          <div class="roleta-confetti-piece" style="right: 8px; bottom: 8%; width: 10px; height: 14px; background: #ffeb3b; transform: rotate(-35deg);"></div>
-          
-          <!-- Brilhos na borda -->
-          <svg class="roleta-sparkle" style="top: 14px; right: 28px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,2 14.5,9.5 22,12 14.5,14.5 12,22 9.5,14.5 2,12 9.5,9.5"/></svg>
-          <svg class="roleta-sparkle" style="bottom: 40px; left: 16px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,2 14.5,9.5 22,12 14.5,14.5 12,22 9.5,14.5 2,12 9.5,9.5"/></svg>
-          
-          <!-- DISCO DA ROLETA -->
-          <img src="/img/roleta-disco.png" id="roleta-wheel-disc" class="roleta-disc-img" alt="Roleta Oficial" onerror="this.src='../img/roleta-disco.png'">
+          <div class="roleta-confetti-piece" style="left: -4px; top: 36%; width: 7px; height: 13px; background: #A855F7; transform: rotate(-28deg);"></div>
+          <div class="roleta-confetti-piece" style="left: -2px; bottom: 16%; width: 15px; height: 8px; background: #4ADE80; transform: rotate(18deg);"></div>
+          <div class="roleta-confetti-piece" style="right: -6px; top: 44%; width: 14px; height: 8px; background: #FBBF24; transform: rotate(35deg);"></div>
+          <div class="roleta-confetti-piece" style="left: 24px; bottom: 10%; width: 14px; height: 8px; background: #FCD34D; transform: rotate(-22deg);"></div>
 
-          <!-- BOTÃO GO CENTRAL COM PONTEIRO -->
-          <button type="button" class="roleta-center-btn" id="roleta-center-btn" aria-label="Girar no GO">
-            <img src="/img/roleta-centro-go.png" class="roleta-center-img" alt="GO" onerror="this.src='../img/roleta-centro-go.png'">
-          </button>
+          <svg class="roleta-sparkle" style="top: 12px; left: 22px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
+          <svg class="roleta-sparkle" style="top: 4px; right: 6px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
+          <svg class="roleta-sparkle" style="bottom: 62px; left: -12px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
+          <svg class="roleta-sparkle" style="bottom: 42px; right: 16px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
+
+          <!-- PONTEIRO DISCRETO NO CENTRO (SEM RODINHA DO GO) -->
+          <div class="roleta-top-pointer"></div>
+
+          <!-- DISCO VETORIAL 4 FATIAS EXATO -->
+          <svg id="roleta-wheel-disc" class="roleta-wheel-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+            <!-- Borda externa marrom dourada -->
+            <circle cx="150" cy="150" r="146" fill="#B56A36"/>
+            <!-- Borda interna creme -->
+            <circle cx="150" cy="150" r="136" fill="#FFECC9"/>
+            <!-- Fatia TOPO (R$ 20,00 OFF + frete grátis): -45° a +45° -->
+            <path id="roleta-win-slice" d="M150,150 L60.2,60.2 A127,127 0 0,1 239.8,60.2 Z" fill="#FFF9EE"/>
+            <!-- Fatia DIREITA (R$ 2,00 OFF): +45° a +135° -->
+            <path d="M150,150 L239.8,60.2 A127,127 0 0,1 239.8,239.8 Z" fill="#FFE0C2"/>
+            <!-- Fatia BAIXO (R$ 6,00 OFF): +135° a +225° -->
+            <path d="M150,150 L239.8,239.8 A127,127 0 0,1 60.2,239.8 Z" fill="#FFF9EE"/>
+            <!-- Fatia ESQUERDA (R$ 10,00 OFF): +225° a +315° -->
+            <path d="M150,150 L60.2,239.8 A127,127 0 0,1 60.2,60.2 Z" fill="#FFE0C2"/>
+
+            <!-- Linhas divisórias suaves -->
+            <line x1="60.2" y1="60.2" x2="239.8" y2="239.8" stroke="#F4D3AE" stroke-width="1.5"/>
+            <line x1="239.8" y1="60.2" x2="60.2" y2="239.8" stroke="#F4D3AE" stroke-width="1.5"/>
+
+            <!-- Texto TOPO (vencedor) -->
+            <g id="roleta-win-text" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+              <text x="150" y="64" font-size="18.5" font-weight="800" fill="#111111">R$ 20,00 <tspan font-size="13.5" font-weight="600" fill="#555555" id="roleta-win-off">OFF</tspan></text>
+              <text x="150" y="81" font-size="12" font-weight="700" fill="#555555" id="roleta-win-plus">+</text>
+              <text x="150" y="99" font-size="15" font-weight="600" fill="#444444" id="roleta-win-frete">frete grátis</text>
+            </g>
+
+            <!-- Texto DIREITA -->
+            <g transform="rotate(90 150 150)" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+              <text x="150" y="64" font-size="18.5" font-weight="800" fill="#111111">R$ 2,00</text>
+              <text x="150" y="84" font-size="14" font-weight="600" fill="#666666">OFF</text>
+            </g>
+
+            <!-- Texto BAIXO -->
+            <g transform="rotate(180 150 150)" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+              <text x="150" y="64" font-size="18.5" font-weight="800" fill="#111111">R$ 6,00</text>
+              <text x="150" y="84" font-size="14" font-weight="600" fill="#666666">OFF</text>
+            </g>
+
+            <!-- Texto ESQUERDA -->
+            <g transform="rotate(270 150 150)" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+              <text x="150" y="64" font-size="18.5" font-weight="800" fill="#111111">R$ 10,00</text>
+              <text x="150" y="84" font-size="14" font-weight="600" fill="#666666">OFF</text>
+            </g>
+
+            <!-- Centro limpo sem rodinha do GO -->
+            <circle cx="150" cy="150" r="8" fill="#59331C"/>
+          </svg>
         </div>
 
-        <!-- BOTÃO GIRAR COM DEDO ANIMADO -->
         <div class="roleta-btn-wrap">
           <button type="button" class="roleta-spin-button" id="roleta-spin-btn">Girar</button>
-          
-          <!-- DEDO INDICADOR SIMULANDO O CLIQUE -->
           <img src="/img/dedo-clique.png" id="roleta-finger-tap" class="roleta-finger-tap" alt="Dedo animado" onerror="this.src='../img/dedo-clique.png'">
         </div>
 
         <div class="roleta-auto-timer" id="roleta-auto-timer">Seleção automática em <span id="roleta-timer-sec">5</span> s</div>
         <div class="roleta-terms-link" onclick="window.roletaFecharModal()">Aplicam-se os termos</div>
 
-        <!-- BOTÃO FECHAR X -->
         <button type="button" class="roleta-close-circle" id="roleta-close-wheel-btn" aria-label="Fechar" onclick="window.roletaFecharModal()">
-          <svg viewBox="0 0 24 24" width="16" height="16" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg viewBox="0 0 24 24" width="15" height="15" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
 
-      <!-- PASSO 2: RESULTADO (OFERTAS PARA NOVOS CLIENTES) -->
+      <!-- PASSO 2: RESULTADO -->
       <div class="roleta-step-result" id="roleta-step-result">
         <div class="roleta-result-title">
-          <span>✨</span>
+          <svg class="roleta-sparkle" style="top: -4px; left: 0;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
           <span>Ofertas para novos clientes</span>
-          <span>✨</span>
+          <svg class="roleta-sparkle" style="top: 10px; right: 0;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
         </div>
 
         <div class="roleta-result-card">
           <div class="roleta-card-header">
-            <h3 class="roleta-card-title">R$ 10,00 OFF</h3>
+            <h3 class="roleta-card-title">R$ 20,00 OFF</h3>
             <div class="roleta-card-sub">Pacote de cupons</div>
           </div>
 
           <div class="roleta-coupons-body">
-            <!-- Cupom 1: Frete Grátis -->
             <div class="roleta-coupon-item roleta-coupon-cyan">
               <div class="roleta-coupon-title-cyan">Frete grátis</div>
               <div class="roleta-coupon-desc">Sem gasto mínimo</div>
               <div class="roleta-coupon-terms">Aplicam-se os termos</div>
             </div>
 
-            <!-- Cupom 2: Desconto de R$ 10 -->
             <div class="roleta-coupon-item roleta-coupon-pink">
-              <div class="roleta-coupon-title-pink">Desconto de R$ 10</div>
-              <div class="roleta-coupon-desc">nos pedidos acima de R$ 19</div>
+              <div class="roleta-coupon-title-pink">60% OFF</div>
+              <div class="roleta-coupon-desc">nos pedidos acima de R$ 28</div>
               <div class="roleta-coupon-terms">Aplicam-se os termos</div>
             </div>
           </div>
 
-          <!-- Rodapé do Card com Contador e Botão Comprar -->
           <div class="roleta-card-footer">
             <div class="roleta-timer-row">
               <span>Termina em</span>
-              <span class="roleta-time-box" id="roleta-box-hh">20</span>
+              <span class="roleta-time-box" id="roleta-box-hh">03</span>
               <span class="roleta-time-colon">:</span>
-              <span class="roleta-time-box" id="roleta-box-mm">26</span>
+              <span class="roleta-time-box" id="roleta-box-mm">07</span>
               <span class="roleta-time-colon">:</span>
-              <span class="roleta-time-box" id="roleta-box-ss">43</span>
+              <span class="roleta-time-box" id="roleta-box-ss">58</span>
             </div>
 
             <button type="button" class="roleta-buy-btn" id="roleta-buy-now-btn">Comprar</button>
           </div>
         </div>
 
-        <!-- BOTÃO FECHAR X RESULTADO -->
         <button type="button" class="roleta-close-circle" style="margin-top: 14px;" id="roleta-close-result-btn" aria-label="Fechar" onclick="window.roletaFecharModal()">
-          <svg viewBox="0 0 24 24" width="16" height="16" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <svg viewBox="0 0 24 24" width="15" height="15" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-
     </div>
   `;
 
   document.body.appendChild(backdrop);
 
-  // Estados e Variáveis de Controle
   var isSpinning = false;
   var hasSpun = false;
   var autoCountdownSeconds = 5;
   var countdownInterval = null;
   var offerTimerInterval = null;
 
-  // Mostra a Roleta
   function abrirRoleta() {
-    try {
-      sessionStorage.setItem('tiktok_roleta_vista', 'true');
-    } catch (e) {}
+    try { sessionStorage.setItem('tiktok_roleta_vista', 'true'); } catch (e) {}
     backdrop.classList.add('roleta-visible');
     iniciarContagemRegressiva();
   }
 
-  // Fecha o Modal e Volta pro Site
   window.roletaFecharModal = function () {
-    try {
-      sessionStorage.setItem('tiktok_roleta_vista', 'true');
-    } catch (e) {}
+    try { sessionStorage.setItem('tiktok_roleta_vista', 'true'); } catch (e) {}
     backdrop.classList.remove('roleta-visible');
     if (countdownInterval) clearInterval(countdownInterval);
     if (offerTimerInterval) clearInterval(offerTimerInterval);
   };
 
-  // Contagem regressiva da seleção automática (5s -> 0s)
   function iniciarContagemRegressiva() {
     var timerSecEl = document.getElementById('roleta-timer-sec');
     if (!timerSecEl) return;
@@ -643,7 +497,6 @@
       }
       autoCountdownSeconds--;
       if (timerSecEl) timerSecEl.textContent = autoCountdownSeconds;
-
       if (autoCountdownSeconds <= 0) {
         clearInterval(countdownInterval);
         dispararGiroRoleta();
@@ -651,7 +504,22 @@
     }, 1000);
   }
 
-  // Disparo do Giro da Roleta
+  function highlightWinnerSlice(on) {
+    var slice = document.getElementById('roleta-win-slice');
+    var txtGroup = document.getElementById('roleta-win-text');
+    var offEl = document.getElementById('roleta-win-off');
+    var plusEl = document.getElementById('roleta-win-plus');
+    var freteEl = document.getElementById('roleta-win-frete');
+    if (slice) slice.setAttribute('fill', on ? '#FE2C55' : '#FFF9EE');
+    if (txtGroup) {
+      var texts = txtGroup.querySelectorAll('text');
+      for (var i = 0; i < texts.length; i++) texts[i].setAttribute('fill', on ? '#FFFFFF' : '#111111');
+    }
+    if (offEl) offEl.setAttribute('fill', on ? '#FFFFFF' : '#555555');
+    if (plusEl) plusEl.setAttribute('fill', on ? '#FFFFFF' : '#555555');
+    if (freteEl) freteEl.setAttribute('fill', on ? '#FFFFFF' : '#444444');
+  }
+
   function dispararGiroRoleta() {
     if (isSpinning || hasSpun) return;
     isSpinning = true;
@@ -659,7 +527,6 @@
 
     if (countdownInterval) clearInterval(countdownInterval);
 
-    // Ocultar dedo animado e timer
     var finger = document.getElementById('roleta-finger-tap');
     if (finger) finger.style.display = 'none';
 
@@ -669,22 +536,18 @@
     var spinBtn = document.getElementById('roleta-spin-btn');
     if (spinBtn) {
       spinBtn.style.animation = 'none';
-      spinBtn.style.opacity = '0.85';
+      spinBtn.style.opacity = '0.88';
       spinBtn.textContent = 'Girando...';
     }
 
-    // A Roleta dá 5 voltas completas = 1800 graus e para cravado no "R$ 10,00 OFF + frete grátis" (setor de cima!)
     var disc = document.getElementById('roleta-wheel-disc');
-    var grausGiro = 1800; // 5 voltas completas (360 * 5)
-    
-    disc.style.transition = 'transform 3.8s cubic-bezier(0.12, 0.8, 0.3, 1)';
-    disc.style.transform = 'rotate(' + grausGiro + 'deg)';
+    disc.style.transition = 'transform 3.6s cubic-bezier(0.12, 0.8, 0.3, 1)';
+    disc.style.transform = 'rotate(1800deg)';
 
-    // Quando o giro terminar
     setTimeout(function () {
       isSpinning = false;
+      highlightWinnerSlice(true);
 
-      // Pausa triunfante de 500ms no 10 OFF e troca de tela
       setTimeout(function () {
         var stepWheel = document.getElementById('roleta-step-wheel');
         var stepResult = document.getElementById('roleta-step-result');
@@ -694,27 +557,24 @@
           stepResult.style.display = 'flex';
           iniciarCronometroOferta();
 
-          // Salva no localStorage que o cliente ganhou os cupons
           try {
             localStorage.setItem('tiktok_cupom_10_off', 'true');
+            localStorage.setItem('tiktok_cupom_20_off', 'true');
             localStorage.setItem('tiktok_cupom_frete_gratis', 'true');
             localStorage.setItem('tiktok_roleta_concluida', 'true');
             sessionStorage.setItem('tiktok_roleta_vista', 'true');
           } catch (e) {}
         }
-      }, 500);
-
-    }, 3900);
+      }, 650);
+    }, 3700);
   }
 
-  // Cronômetro dinâmico regressivo no modal de resultado
   function iniciarCronometroOferta() {
     var hhEl = document.getElementById('roleta-box-hh');
     var mmEl = document.getElementById('roleta-box-mm');
     var ssEl = document.getElementById('roleta-box-ss');
 
-    var totalSegundos = 20 * 3600 + 26 * 60 + 43; // Começa em 20:26:43
-
+    var totalSegundos = 3 * 3600 + 7 * 60 + 58;
     if (offerTimerInterval) clearInterval(offerTimerInterval);
     offerTimerInterval = setInterval(function () {
       totalSegundos--;
@@ -730,28 +590,22 @@
     }, 1000);
   }
 
-  // Eventos de clique
   var spinBtn = document.getElementById('roleta-spin-btn');
-  if (spinBtn) {
-    spinBtn.addEventListener('click', dispararGiroRoleta);
-  }
+  if (spinBtn) spinBtn.addEventListener('click', dispararGiroRoleta);
 
-  var centerBtn = document.getElementById('roleta-center-btn');
-  if (centerBtn) {
-    centerBtn.addEventListener('click', dispararGiroRoleta);
-  }
+  var wheelSvg = document.getElementById('roleta-wheel-disc');
+  if (wheelSvg) wheelSvg.addEventListener('click', dispararGiroRoleta);
 
   var buyBtn = document.getElementById('roleta-buy-now-btn');
   if (buyBtn) {
     buyBtn.addEventListener('click', function () {
       window.roletaFecharModal();
       if (typeof window.showToast === 'function') {
-        window.showToast('🎉 Cupons de R$ 10 OFF e Frete Grátis ativados!', 3000);
+        window.showToast('Cupons de R$ 20,00 OFF e Frete Grátis ativados!', 3000);
       }
     });
   }
 
-  // Verificação estrita: deve abrir apenas 1x por sessão e nunca se já concluiu/ganhou cupons
   function deveAutoAbrir() {
     try {
       if (localStorage.getItem('tiktok_roleta_concluida') === 'true' || localStorage.getItem('tiktok_cupom_10_off') === 'true') {
@@ -761,7 +615,7 @@
         return false;
       }
       var path = window.location.pathname || '';
-      if (path.indexOf('produto-') !== -1 || path.indexOf('resumo.html') !== -1 || path.indexOf('carrinho.html') !== -1) {
+      if (path.indexOf('produto-') !== -1 || path.indexOf('resumo') !== -1 || path.indexOf('carrinho') !== -1) {
         return false;
       }
     } catch (e) {
@@ -770,14 +624,10 @@
     return true;
   }
 
-  // Abre automaticamente ao carregar a página apenas se permitido
   setTimeout(function () {
-    if (deveAutoAbrir()) {
-      abrirRoleta();
-    }
+    if (deveAutoAbrir()) abrirRoleta();
   }, 450);
 
-  // Expõe API global para reabrir caso necessário
   window.abrirRoletaTikTok = function () {
     var stepWheel = document.getElementById('roleta-step-wheel');
     var stepResult = document.getElementById('roleta-step-result');
@@ -788,6 +638,7 @@
 
     isSpinning = false;
     hasSpun = false;
+    highlightWinnerSlice(false);
 
     if (stepWheel) stepWheel.style.display = 'flex';
     if (stepResult) stepResult.style.display = 'none';
@@ -805,5 +656,4 @@
 
     abrirRoleta();
   };
-
 })();
