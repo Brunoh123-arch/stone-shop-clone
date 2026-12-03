@@ -107,6 +107,17 @@
       cursor: pointer;
     }
 
+    .roleta-go-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 9;
+      display: block;
+    }
+
     .roleta-btn-wrap {
       position: relative;
       width: 220px;
@@ -341,8 +352,10 @@
           <svg class="roleta-sparkle" style="bottom: 62px; left: -12px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
           <svg class="roleta-sparkle" style="bottom: 34px; right: 14px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
 
-          <!-- IMAGEM REAL DO DISCO RECORTADA DO PRINT (SEM A RODINHA DO GO) -->
+          <!-- IMAGEM REAL DO DISCO RECORTADA DO PRINT (GIRA LIMPO ATRÁS) -->
           <img src="${DISC_NORMAL}" id="roleta-wheel-disc" class="roleta-disc-img" alt="Roleta de Ofertas" onerror="this.src='../img/roleta-disco-20.png'">
+          <!-- BOTÃO GO FIXO NO CENTRO POR CIMA (NÃO GIRA JUNTO) -->
+          <img src="/img/roleta-centro-go-20.png?v=20261202c" class="roleta-go-overlay" alt="GO" onerror="this.src='../img/roleta-centro-go-20.png'">
         </div>
 
         <div class="roleta-btn-wrap">
@@ -416,13 +429,13 @@
   var offerTimerInterval = null;
 
   function abrirRoleta() {
-    try { sessionStorage.setItem('tiktok_roleta_vista', 'true'); } catch (e) {}
+    try { sessionStorage.setItem('tiktok_roleta_vista_v20', 'true'); } catch (e) {}
     backdrop.classList.add('roleta-visible');
     iniciarContagemRegressiva();
   }
 
   window.roletaFecharModal = function () {
-    try { sessionStorage.setItem('tiktok_roleta_vista', 'true'); } catch (e) {}
+    try { sessionStorage.setItem('tiktok_roleta_vista_v20', 'true'); } catch (e) {}
     backdrop.classList.remove('roleta-visible');
     if (countdownInterval) clearInterval(countdownInterval);
     if (offerTimerInterval) clearInterval(offerTimerInterval);
@@ -491,8 +504,8 @@
             localStorage.setItem('tiktok_cupom_10_off', 'true');
             localStorage.setItem('tiktok_cupom_20_off', 'true');
             localStorage.setItem('tiktok_cupom_frete_gratis', 'true');
-            localStorage.setItem('tiktok_roleta_concluida', 'true');
-            sessionStorage.setItem('tiktok_roleta_vista', 'true');
+            localStorage.setItem('tiktok_roleta_concluida_v20', 'true');
+            sessionStorage.setItem('tiktok_roleta_vista_v20', 'true');
           } catch (e) {}
         }
       }, 650);
@@ -538,14 +551,15 @@
 
   function deveAutoAbrir() {
     try {
-      if (localStorage.getItem('tiktok_roleta_concluida') === 'true' || localStorage.getItem('tiktok_cupom_10_off') === 'true') {
-        return false;
-      }
-      if (sessionStorage.getItem('tiktok_roleta_vista') === 'true') {
-        return false;
-      }
       var path = window.location.pathname || '';
-      if (path.indexOf('produto-') !== -1 || path.indexOf('resumo') !== -1 || path.indexOf('carrinho') !== -1) {
+      var isProductPage = path.indexOf('produto-') !== -1 || /\/produto\/\d+/i.test(path);
+      if (!isProductPage) {
+        return false;
+      }
+      if (localStorage.getItem('tiktok_roleta_concluida_v20') === 'true') {
+        return false;
+      }
+      if (sessionStorage.getItem('tiktok_roleta_vista_v20') === 'true') {
         return false;
       }
     } catch (e) {
