@@ -1,15 +1,17 @@
 /**
- * ROLETA TIKTOK SHOP - R$ 20,00 OFF + FRETE GRÁTIS (SEM RODINHA DO GO)
- * 1. Abre ao entrar na vitrine com animação suave.
- * 2. Roda vetorial 4 fatias (R$ 20,00 OFF + frete grátis / R$ 2,00 OFF / R$ 6,00 OFF / R$ 10,00 OFF) sem botão GO no centro.
- * 3. Ao parar, acende a fatia R$ 20,00 OFF + frete grátis em rosa (#FE2C55) com texto branco.
- * 4. Transiciona para "Ofertas para novos clientes" (R$ 20,00 OFF Pacote de cupons: Frete grátis + 60% OFF acima de R$ 28).
+ * ROLETA TIKTOK SHOP - IMAGEM REAL RECORTADA (R$ 20,00 OFF + FRETE GRÁTIS | SEM RODINHA DO GO)
  */
 (function () {
   'use strict';
 
   if (window.__roletaTikTokLoaded) return;
   window.__roletaTikTokLoaded = true;
+
+  // Pré-carrega a imagem da fatia premiada acesa para transição instantânea sem piscar
+  try {
+    var preloadWin = new Image();
+    preloadWin.src = '/img/roleta-disco-20-win.png?v=20261202b';
+  } catch (e) {}
 
   var styles = `
     .roleta-backdrop {
@@ -69,6 +71,7 @@
       height: 16px;
       pointer-events: none;
       animation: roletaTwinkle 1.8s infinite ease-in-out;
+      z-index: 7;
     }
     @keyframes roletaTwinkle {
       0%, 100% { opacity: 0.45; transform: scale(0.8); }
@@ -77,8 +80,8 @@
 
     .roleta-wheel-box {
       position: relative;
-      width: 266px;
-      height: 266px;
+      width: 268px;
+      height: 268px;
       margin-bottom: 22px;
       display: flex;
       align-items: center;
@@ -92,29 +95,16 @@
       z-index: 6;
     }
 
-    .roleta-wheel-svg {
+    .roleta-disc-img {
       width: 100%;
       height: 100%;
+      border-radius: 50%;
+      object-fit: contain;
       display: block;
-      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.55));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
       transform: rotate(0deg);
       will-change: transform;
       cursor: pointer;
-    }
-
-    .roleta-top-pointer {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -100%);
-      width: 0;
-      height: 0;
-      border-left: 9px solid transparent;
-      border-right: 9px solid transparent;
-      border-bottom: 24px solid #59331C;
-      z-index: 8;
-      pointer-events: none;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
     }
 
     .roleta-btn-wrap {
@@ -322,6 +312,9 @@
   styleEl.innerHTML = styles;
   document.head.appendChild(styleEl);
 
+  var DISC_NORMAL = '/img/roleta-disco-20.png?v=20261202b';
+  var DISC_WIN = '/img/roleta-disco-20-win.png?v=20261202b';
+
   var backdrop = document.createElement('div');
   backdrop.id = 'roleta-backdrop';
   backdrop.className = 'roleta-backdrop';
@@ -343,61 +336,13 @@
           <div class="roleta-confetti-piece" style="right: -6px; top: 44%; width: 14px; height: 8px; background: #FBBF24; transform: rotate(35deg);"></div>
           <div class="roleta-confetti-piece" style="left: 24px; bottom: 10%; width: 14px; height: 8px; background: #FCD34D; transform: rotate(-22deg);"></div>
 
-          <svg class="roleta-sparkle" style="top: 12px; left: 22px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
+          <svg class="roleta-sparkle" style="top: 10px; left: 22px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
           <svg class="roleta-sparkle" style="top: 4px; right: 6px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
           <svg class="roleta-sparkle" style="bottom: 62px; left: -12px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
-          <svg class="roleta-sparkle" style="bottom: 42px; right: 16px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
+          <svg class="roleta-sparkle" style="bottom: 34px; right: 14px;" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,1 14.2,9.8 23,12 14.2,14.2 12,23 9.8,14.2 1,12 9.8,9.8"/></svg>
 
-          <!-- PONTEIRO DISCRETO NO CENTRO (SEM RODINHA DO GO) -->
-          <div class="roleta-top-pointer"></div>
-
-          <!-- DISCO VETORIAL 4 FATIAS EXATO -->
-          <svg id="roleta-wheel-disc" class="roleta-wheel-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-            <!-- Borda externa marrom dourada -->
-            <circle cx="150" cy="150" r="146" fill="#B56A36"/>
-            <!-- Borda interna creme -->
-            <circle cx="150" cy="150" r="136" fill="#FFECC9"/>
-            <!-- Fatia TOPO (R$ 20,00 OFF + frete grátis): -45° a +45° -->
-            <path id="roleta-win-slice" d="M150,150 L60.2,60.2 A127,127 0 0,1 239.8,60.2 Z" fill="#FFF9EE"/>
-            <!-- Fatia DIREITA (R$ 2,00 OFF): +45° a +135° -->
-            <path d="M150,150 L239.8,60.2 A127,127 0 0,1 239.8,239.8 Z" fill="#FFE0C2"/>
-            <!-- Fatia BAIXO (R$ 6,00 OFF): +135° a +225° -->
-            <path d="M150,150 L239.8,239.8 A127,127 0 0,1 60.2,239.8 Z" fill="#FFF9EE"/>
-            <!-- Fatia ESQUERDA (R$ 10,00 OFF): +225° a +315° -->
-            <path d="M150,150 L60.2,239.8 A127,127 0 0,1 60.2,60.2 Z" fill="#FFE0C2"/>
-
-            <!-- Linhas divisórias suaves -->
-            <line x1="60.2" y1="60.2" x2="239.8" y2="239.8" stroke="#F4D3AE" stroke-width="1.5"/>
-            <line x1="239.8" y1="60.2" x2="60.2" y2="239.8" stroke="#F4D3AE" stroke-width="1.5"/>
-
-            <!-- Texto TOPO (vencedor) -->
-            <g id="roleta-win-text" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
-              <text x="150" y="64" font-size="18.5" font-weight="800" fill="#111111">R$ 20,00 <tspan font-size="13.5" font-weight="600" fill="#555555" id="roleta-win-off">OFF</tspan></text>
-              <text x="150" y="81" font-size="12" font-weight="700" fill="#555555" id="roleta-win-plus">+</text>
-              <text x="150" y="99" font-size="15" font-weight="600" fill="#444444" id="roleta-win-frete">frete grátis</text>
-            </g>
-
-            <!-- Texto DIREITA -->
-            <g transform="rotate(90 150 150)" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
-              <text x="150" y="64" font-size="18.5" font-weight="800" fill="#111111">R$ 2,00</text>
-              <text x="150" y="84" font-size="14" font-weight="600" fill="#666666">OFF</text>
-            </g>
-
-            <!-- Texto BAIXO -->
-            <g transform="rotate(180 150 150)" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
-              <text x="150" y="64" font-size="18.5" font-weight="800" fill="#111111">R$ 6,00</text>
-              <text x="150" y="84" font-size="14" font-weight="600" fill="#666666">OFF</text>
-            </g>
-
-            <!-- Texto ESQUERDA -->
-            <g transform="rotate(270 150 150)" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
-              <text x="150" y="64" font-size="18.5" font-weight="800" fill="#111111">R$ 10,00</text>
-              <text x="150" y="84" font-size="14" font-weight="600" fill="#666666">OFF</text>
-            </g>
-
-            <!-- Centro limpo sem rodinha do GO -->
-            <circle cx="150" cy="150" r="8" fill="#59331C"/>
-          </svg>
+          <!-- IMAGEM REAL DO DISCO RECORTADA DO PRINT (SEM A RODINHA DO GO) -->
+          <img src="${DISC_NORMAL}" id="roleta-wheel-disc" class="roleta-disc-img" alt="Roleta de Ofertas" onerror="this.src='../img/roleta-disco-20.png'">
         </div>
 
         <div class="roleta-btn-wrap">
@@ -504,22 +449,6 @@
     }, 1000);
   }
 
-  function highlightWinnerSlice(on) {
-    var slice = document.getElementById('roleta-win-slice');
-    var txtGroup = document.getElementById('roleta-win-text');
-    var offEl = document.getElementById('roleta-win-off');
-    var plusEl = document.getElementById('roleta-win-plus');
-    var freteEl = document.getElementById('roleta-win-frete');
-    if (slice) slice.setAttribute('fill', on ? '#FE2C55' : '#FFF9EE');
-    if (txtGroup) {
-      var texts = txtGroup.querySelectorAll('text');
-      for (var i = 0; i < texts.length; i++) texts[i].setAttribute('fill', on ? '#FFFFFF' : '#111111');
-    }
-    if (offEl) offEl.setAttribute('fill', on ? '#FFFFFF' : '#555555');
-    if (plusEl) plusEl.setAttribute('fill', on ? '#FFFFFF' : '#555555');
-    if (freteEl) freteEl.setAttribute('fill', on ? '#FFFFFF' : '#444444');
-  }
-
   function dispararGiroRoleta() {
     if (isSpinning || hasSpun) return;
     isSpinning = true;
@@ -546,7 +475,8 @@
 
     setTimeout(function () {
       isSpinning = false;
-      highlightWinnerSlice(true);
+      // Troca para a imagem real da fatia R$ 20,00 OFF acesa em rosa!
+      if (disc) disc.src = DISC_WIN;
 
       setTimeout(function () {
         var stepWheel = document.getElementById('roleta-step-wheel');
@@ -593,8 +523,8 @@
   var spinBtn = document.getElementById('roleta-spin-btn');
   if (spinBtn) spinBtn.addEventListener('click', dispararGiroRoleta);
 
-  var wheelSvg = document.getElementById('roleta-wheel-disc');
-  if (wheelSvg) wheelSvg.addEventListener('click', dispararGiroRoleta);
+  var wheelImg = document.getElementById('roleta-wheel-disc');
+  if (wheelImg) wheelImg.addEventListener('click', dispararGiroRoleta);
 
   var buyBtn = document.getElementById('roleta-buy-now-btn');
   if (buyBtn) {
@@ -638,11 +568,11 @@
 
     isSpinning = false;
     hasSpun = false;
-    highlightWinnerSlice(false);
 
     if (stepWheel) stepWheel.style.display = 'flex';
     if (stepResult) stepResult.style.display = 'none';
     if (disc) {
+      disc.src = DISC_NORMAL;
       disc.style.transition = 'none';
       disc.style.transform = 'rotate(0deg)';
     }
