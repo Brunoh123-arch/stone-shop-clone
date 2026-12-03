@@ -1,20 +1,33 @@
-const { registerPixOrder, listOrdersWithRecovery, markOrderPaid } = require('./_lib/store-state');
+const { registerPixOrder, listOrdersWithRecovery, markOrderPaid, persistOrdersToCloud, clearAllOrders } = require('./_lib/store-state');
+const { loadCloudState } = require('./_lib/cloud-state');
 
-module.exports = function handler(req, res) {
+module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
   if (req.method === 'OPTIONS') return res.status(200).end();
+
+  try { await loadCloudState(true); } catch (_) {}
+
+  if (req.method === 'DELETE') {
+    await clearAllOrders();
+    return res.status(200).json({ ok: true });
+  }
 
   if (req.method === 'POST') {
     let body = req.body;
     if (typeof body === 'string') {
       try { body = JSON.parse(body); } catch (e) { body = {}; }
     }
+    if (body && body.action === 'clear') {
+      await clearAllOrders();
+      return res.status(200).json({ ok: true });
+    }
     if (body && body.action === 'mark_paid' && body.txid) {
       markOrderPaid(body.txid);
+      await persistOrdersToCloud();
       return res.status(200).json({ ok: true });
     }
     if (body && typeof body === 'object') {
@@ -32,6 +45,7 @@ module.exports = function handler(req, res) {
         },
         items: body.itens || body.items || (body.produto ? [{ nome: body.produto, qty: 1, preco: body.valor }] : []),
       });
+      await persistOrdersToCloud();
     }
     return res.status(200).json({ ok: true });
   }

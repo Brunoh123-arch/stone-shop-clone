@@ -107,6 +107,7 @@ module.exports = async function handler(req, res) {
   // GET: Retornar métricas e diagnóstico consolidado para o Admin
   if (req.method === 'GET') {
     if (req.query && req.query.mode === 'dashboard') {
+      try { await require('./_lib/cloud-state').loadCloudState(true); } catch (_) {}
       const period = String(req.query.period || 'hoje').toLowerCase();
       const telemetry = getDashboardTelemetry(period);
       const orders = listOrdersWithRecovery();

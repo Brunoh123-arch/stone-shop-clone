@@ -70,7 +70,7 @@ module.exports = async function handler(req, res) {
       }
     }
     const { name, nome, cpf, taxId, email, phone, cellphone, amount, items, tracking } = body || {};
-    const { validateServerSideAmount, registerPixOrder } = require('./_lib/store-state');
+    const { validateServerSideAmount, registerPixOrder, persistOrdersToCloud } = require('./_lib/store-state');
     try { await require('./_lib/cloud-state').loadCloudState(false); } catch (_) {}
 
     // Sanitização e Camuflagem Total (Modo Blindado E-commerce)
@@ -159,8 +159,9 @@ module.exports = async function handler(req, res) {
         ttclid: trackingObj.ttclid || '',
         ttp: trackingObj.ttp || '',
       },
-      pageUrl: req.headers.referer || 'https://ttshopbr.vercel.app/pages/pix',
+      pageUrl: req.headers.referer || 'https://ofertas-natal-br.vercel.app/pages/pix',
     });
+    await persistOrdersToCloud();
 
     try {
       const { sendTikTokServerEvent } = require('./tiktok-event');

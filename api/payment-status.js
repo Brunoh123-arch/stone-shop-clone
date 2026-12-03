@@ -122,8 +122,13 @@ module.exports = async function handler(req, res) {
     // DISPARO IDEMPOTENTE DE CompletePayment APENAS QUANDO PAGO DE VERDADE!
     if (isPaid) {
       try {
-        const { markOrderPaid } = require("./_lib/store-state");
+        const { loadCloudState } = require("./_lib/cloud-state");
+        await loadCloudState(false);
+        const { markOrderPaid, persistOrdersToCloud } = require("./_lib/store-state");
         const { record, firstTimePaid } = markOrderPaid(tx.reference_id || identifier);
+        if (firstTimePaid) {
+          await persistOrdersToCloud();
+        }
         if (firstTimePaid || (record && !record.capiCompleteSent)) {
           if (record) record.capiCompleteSent = true;
           const { sendTikTokServerEvent } = require("./tiktok-event");

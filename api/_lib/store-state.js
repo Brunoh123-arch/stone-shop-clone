@@ -6,7 +6,7 @@
  *  3. Cálculo / Validação Server-Side de Preço Oficial a partir de data/produtos/index.js
  */
 const produtosRegistry = require('../../data/produtos/index');
-const { getCachedCloudStateSync } = require('./cloud-state');
+const { getCachedCloudStateSync, loadCloudState, saveCloudStatePatch } = require('./cloud-state');
 
 const state = global.__STONE_SERVER_STATE__ || {
   productOverrides: {},
@@ -228,6 +228,53 @@ function validateServerSideAmount(requestedAmount, items) {
   return Number(reqVal.toFixed(2));
 }
 
+function getMergedOrders() {
+  const cloud = getCachedCloudStateSync();
+  const cloudOrders = (cloud && Array.isArray(cloud.orders)) ? cloud.orders : [];
+  const byTx = new Map();
+  for (const o of [...state.orders, ...cloudOrders]) {
+    if (!o || !o.txid) continue;
+    const key = String(o.txid);
+    const prev = byTx.get(key);
+    if (!prev) {
+      byTx.set(key, { ...o });
+    } else {
+      const isPaid = prev.status === 'paid' || o.status === 'paid';
+      byTx.set(key, {
+        ...o,
+        ...prev,
+        status: isPaid ? 'paid' : (prev.status || o.status || 'pending'),
+        paidAt: prev.paidAt || o.paidAt || null,
+        capiCompleteSent: Boolean(prev.capiCompleteSent || o.capiCompleteSent),
+      });
+    }
+  }
+  const merged = Array.from(byTx.values()).sort(
+    (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+  );
+  return merged.slice(0, 200);
+}
+
+async function persistOrdersToCloud() {
+  try {
+    await loadCloudState(true);
+    const merged = getMergedOrders();
+    state.orders = merged;
+    state.ordersByTx = new Map(merged.map((o) => [String(o.txid), o]));
+    await saveCloudStatePatch({ orders: merged });
+  } catch (e) {
+    console.error('[StoreState] persistOrdersToCloud err:', e.message);
+  }
+}
+
+async function clearAllOrders() {
+  state.orders = [];
+  state.ordersByTx = new Map();
+  try {
+    await saveCloudStatePatch({ orders: [] });
+  } catch (_) {}
+}
+
 function registerPixOrder(order) {
   const txid = String(order.txid || order.identifier || `ord_${Date.now()}`);
   const record = {
@@ -239,35 +286,38 @@ function registerPixOrder(order) {
     customer: order.customer || {},
     items: Array.isArray(order.items) ? order.items : [],
     tracking: order.tracking || {},
-    pageUrl: order.pageUrl || 'https://ttshopbr.vercel.app/pages/pix',
+    pageUrl: order.pageUrl || 'https://ofertas-natal-br.vercel.app/pages/pix',
     capiCompleteSent: false,
     createdAt: new Date().toISOString(),
     paidAt: null,
   };
   state.ordersByTx.set(txid, record);
-  state.orders.unshift(record);
-  if (state.orders.length > 300) state.orders.length = 300;
+  state.orders = [record, ...state.orders.filter((x) => String(x.txid) !== txid)].slice(0, 200);
   return record;
 }
 
 function markOrderPaid(txid) {
   const key = String(txid || '');
-  const rec = state.ordersByTx.get(key);
+  const merged = getMergedOrders();
+  let rec = state.ordersByTx.get(key) || merged.find((x) => String(x.txid) === key) || null;
   if (!rec) return { record: null, firstTimePaid: false };
   const firstTimePaid = rec.status !== 'paid';
   rec.status = 'paid';
   if (!rec.paidAt) rec.paidAt = new Date().toISOString();
+  state.ordersByTx.set(key, rec);
+  state.orders = [rec, ...merged.filter((x) => String(x.txid) !== key)].slice(0, 200);
   return { record: rec, firstTimePaid };
 }
 
 function listOrdersWithRecovery() {
   const now = Date.now();
-  return state.orders.map((o) => {
+  const allOrders = getMergedOrders();
+  return allOrders.map((o) => {
     const ageMs = now - new Date(o.createdAt).getTime();
     const recoveryReady = o.status === 'pending' && ageMs >= 5 * 60 * 1000;
     const phoneDigits = String((o.customer && o.customer.phone) || '').replace(/\D/g, '');
     const waPhone = phoneDigits.startsWith('55') ? phoneDigits : (phoneDigits ? `55${phoneDigits}` : '');
-    const firstItem = (o.items && o.items[0] && (o.items[0].nome || o.items[0].title)) || 'seu pedido na Stone Shop';
+    const firstItem = (o.items && o.items[0] && (o.items[0].nome || o.items[0].title)) || 'seu pedido';
     const waMsg = `Olá ${(o.customer && o.customer.name) || ''}! Notamos que o seu PIX de R$ ${Number(o.amount || 0).toFixed(2).replace('.', ',')} referente a *${firstItem}* ainda está aguardando confirmação. Posso te enviar o código Copia e Cola por aqui para garantir o envio hoje com Frete Grátis?`;
     return {
       ...o,
@@ -287,10 +337,30 @@ function classifyDevice(ua) {
   return 'Outros / Bot';
 }
 
+let lastTrafficFlushTs = 0;
+
+function getMergedTrafficEvents() {
+  const cloud = getCachedCloudStateSync();
+  const cloudEvs = (cloud && Array.isArray(cloud.trafficEvents)) ? cloud.trafficEvents : [];
+  const seen = new Set();
+  const out = [];
+  for (const e of [...cloudEvs, ...state.trafficEvents]) {
+    if (!e || !e.ts) continue;
+    const k = e.eid || `${e.ts}_${e.path || ''}_${e.device || ''}`;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(e);
+  }
+  out.sort((a, b) => a.ts - b.ts);
+  return out.slice(-800);
+}
+
 function recordTrafficHit({ allowed = true, blockedReason = '', isAdBot = false, ua = '', productId = null, pathUrl = '/' }) {
   try {
+    const now = Date.now();
     state.trafficEvents.push({
-      ts: Date.now(),
+      eid: `${now}_${Math.random().toString(36).slice(2, 7)}`,
+      ts: now,
       allowed: !!allowed,
       blockedReason: blockedReason || '',
       isAdBot: !!isAdBot,
@@ -298,8 +368,16 @@ function recordTrafficHit({ allowed = true, blockedReason = '', isAdBot = false,
       productId: productId ? Number(productId) : null,
       path: String(pathUrl || '/').slice(0, 80),
     });
-    if (state.trafficEvents.length > 5000) {
-      state.trafficEvents.splice(0, state.trafficEvents.length - 4000);
+    if (state.trafficEvents.length > 800) {
+      state.trafficEvents.splice(0, state.trafficEvents.length - 600);
+    }
+    if (now - lastTrafficFlushTs > 5000) {
+      lastTrafficFlushTs = now;
+      loadCloudState(false).then(() => {
+        const merged = getMergedTrafficEvents();
+        state.trafficEvents = merged;
+        return saveCloudStatePatch({ trafficEvents: merged });
+      }).catch(() => {});
     }
   } catch (_) {}
 }
@@ -325,7 +403,8 @@ function getDashboardTelemetry(period = 'hoje') {
     startTs = now - 30 * DAY;
   }
 
-  const events = state.trafficEvents.filter((e) => e.ts >= startTs && e.ts <= endTs);
+  const allEvs = getMergedTrafficEvents();
+  const events = allEvs.filter((e) => e.ts >= startTs && e.ts <= endTs);
   let allowed = 0;
   let blocked = 0;
   let adReviewBots = 0;
@@ -395,6 +474,8 @@ module.exports = {
   getAllProductOverrides,
   validateServerSideAmount,
   registerPixOrder,
+  persistOrdersToCloud,
+  clearAllOrders,
   markOrderPaid,
   listOrdersWithRecovery,
   recordTrafficHit,
