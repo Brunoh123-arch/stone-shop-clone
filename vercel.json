@@ -1,12 +1,14 @@
 {
   "framework": null,
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/painel", "destination": "/admin", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/versoes", "destination": "/versoes.html" },
     { "source": "/historico", "destination": "/versoes.html" },
     { "source": "/time-machine", "destination": "/versoes.html" },
     { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/painel", "destination": "/api/serve?slug=admin" },
     { "source": "/subir-ads", "destination": "/api/serve?slug=subir-ads" },
     { "source": "/videos-ads", "destination": "/api/serve?slug=subir-ads" },
     { "source": "/ads", "destination": "/api/serve?slug=subir-ads" },
