@@ -144,4 +144,5 @@ module.exports = {
   '170': () => require('./produto-170.json'),
   '171': () => require('./produto-171.json'),
   '172': () => require('./produto-172.json'),
+  '173': () => require('./produto-173.json'),
 };

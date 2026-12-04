@@ -1,5 +1,6 @@
 // Catálogo gerado automaticamente — usa apenas imagens estáticas (não vídeo)
 const CATALOGO_PRODUTOS = [
+  {id:173,nome:"Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1\" Dynamic Island Câmera 48MP USB-C",preco:67.9,precoOrig:'3.999,00',desc:98,vendidos:8450,img:"../img/produto-173-slide-1.webp"},
   {id:172,nome:"Árvore de Natal Pinheiro Nevada Cheia 1,80m Luxo 400 Galhos Base Ferro",preco:47.9,precoOrig:'249,90',desc:81,vendidos:3890,img:"../img/produto-172-slide-1.webp"},
   {id:171,nome:"Perfume Árabe Masculino Lattafa Asad Eau de Parfum 100ml Original Lacrado",preco:39.9,precoOrig:'289,90',desc:86,vendidos:6340,img:"../img/produto-171-slide-1.webp"},
   {id:170,nome:"Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura",preco:37.9,precoOrig:'169,90',desc:78,vendidos:4820,img:"../img/produto-170-slide-1.webp"},
