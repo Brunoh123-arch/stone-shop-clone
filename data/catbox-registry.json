@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "updated_at": "2026-11-30T19:56:54.622Z",
+  "updated_at": "2026-12-04T17:11:36.552Z",
   "description": "Livro-Razão Oficial Anti-Conflito Catbox — Gerado diretamente de data/produtos/*.json.",
   "videos": {
     "https://files.catbox.moe/a8zjrb.mp4": {
@@ -5974,213 +5974,338 @@
       "creator_username": "rodrigo.detalhamento",
       "poster": "videosprodutos/posters/poster-prod-168-c6.jpg?v=20261128"
     },
-    "https://files.catbox.moe/c2z17c.mp4": {
-      "catbox_id": "c2z17c.mp4",
-      "base_url": "https://files.catbox.moe/c2z17c.mp4",
-      "tagged_url": "https://files.catbox.moe/c2z17c.mp4#prod=170&slot=descricao&slug=vestido-longo-tomara-que-cai",
-      "sha256": "fe940f58d683d008da78543a6282106146d0b2eae2201eee6f1f7efcde9cf4c8",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+    "https://files.catbox.moe/z28zxt.mp4": {
+      "catbox_id": "z28zxt.mp4",
+      "base_url": "https://files.catbox.moe/z28zxt.mp4",
+      "tagged_url": "https://files.catbox.moe/z28zxt.mp4#prod=169&slot=descricao&slug=smartphone-hotwav-a17-pro-max-25",
+      "owner_product_id": 169,
+      "owner_product_title": "Smartphone Hotwav A17 Pro Max 256GB 16GB RAM (4+12GB) Tela 6,75\" 120Hz Android 15 Bateria 5160mAh",
       "slot": "descricao",
-      "creator_username": "",
-      "uploaded_at": "2026-11-30T19:56:34.389Z"
+      "poster": "img/poster-169-desc.webp?v=20261129"
     },
-    "https://files.catbox.moe/f96f0f.mp4": {
-      "catbox_id": "f96f0f.mp4",
-      "base_url": "https://files.catbox.moe/f96f0f.mp4",
-      "tagged_url": "https://files.catbox.moe/f96f0f.mp4#prod=170&slot=criador_1&slug=vestido-longo-tomara-que-cai",
-      "sha256": "9a6b70558aa1302bdb7389049b9027e6b7c91f6a872a2133d0dbf906e4f5efd2",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+    "https://files.catbox.moe/q81mr1.mp4": {
+      "catbox_id": "q81mr1.mp4",
+      "base_url": "https://files.catbox.moe/q81mr1.mp4",
+      "tagged_url": "https://files.catbox.moe/q81mr1.mp4#prod=169&slot=criador_1&slug=smartphone-hotwav-a17-pro-max-25",
+      "owner_product_id": 169,
+      "owner_product_title": "Smartphone Hotwav A17 Pro Max 256GB 16GB RAM (4+12GB) Tela 6,75\" 120Hz Android 15 Bateria 5160mAh",
       "slot": "criador_1",
-      "creator_username": "camilamendes_",
-      "uploaded_at": "2026-11-30T19:56:36.777Z"
+      "creator_username": "samarabassanii",
+      "poster": "img/poster-169-c1.webp?v=20261129"
     },
-    "https://files.catbox.moe/vjnjk9.mp4": {
-      "catbox_id": "vjnjk9.mp4",
-      "base_url": "https://files.catbox.moe/vjnjk9.mp4",
-      "tagged_url": "https://files.catbox.moe/vjnjk9.mp4#prod=170&slot=criador_2&slug=vestido-longo-tomara-que-cai",
-      "sha256": "10dfaf415a61558bc0a74c6dd3005e391ea0507ceb7c3d632d00ce705f653a30",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+    "https://files.catbox.moe/5b2a0q.mp4": {
+      "catbox_id": "5b2a0q.mp4",
+      "base_url": "https://files.catbox.moe/5b2a0q.mp4",
+      "tagged_url": "https://files.catbox.moe/5b2a0q.mp4#prod=169&slot=criador_2&slug=smartphone-hotwav-a17-pro-max-25",
+      "owner_product_id": 169,
+      "owner_product_title": "Smartphone Hotwav A17 Pro Max 256GB 16GB RAM (4+12GB) Tela 6,75\" 120Hz Android 15 Bateria 5160mAh",
       "slot": "criador_2",
-      "creator_username": "larissadiniz.br",
-      "uploaded_at": "2026-11-30T19:56:39.288Z"
+      "creator_username": "avivihsantos",
+      "poster": "img/poster-169-c2.webp?v=20261129"
     },
-    "https://files.catbox.moe/rp237c.mp4": {
-      "catbox_id": "rp237c.mp4",
-      "base_url": "https://files.catbox.moe/rp237c.mp4",
-      "tagged_url": "https://files.catbox.moe/rp237c.mp4#prod=170&slot=criador_3&slug=vestido-longo-tomara-que-cai",
-      "sha256": "22574effde0473c9f036c8a005ff1643a7baa30df6804934a32191a3d0233b15",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+    "https://files.catbox.moe/3sldl1.mp4": {
+      "catbox_id": "3sldl1.mp4",
+      "base_url": "https://files.catbox.moe/3sldl1.mp4",
+      "tagged_url": "https://files.catbox.moe/3sldl1.mp4#prod=169&slot=criador_3&slug=smartphone-hotwav-a17-pro-max-25",
+      "owner_product_id": 169,
+      "owner_product_title": "Smartphone Hotwav A17 Pro Max 256GB 16GB RAM (4+12GB) Tela 6,75\" 120Hz Android 15 Bateria 5160mAh",
       "slot": "criador_3",
-      "creator_username": "biancacastro_",
-      "uploaded_at": "2026-11-30T19:56:41.326Z"
+      "creator_username": "beatrizewelster",
+      "poster": "img/poster-169-c3.webp?v=20261129"
     },
-    "https://files.catbox.moe/xvr05b.mp4": {
-      "catbox_id": "xvr05b.mp4",
-      "base_url": "https://files.catbox.moe/xvr05b.mp4",
-      "tagged_url": "https://files.catbox.moe/xvr05b.mp4#prod=170&slot=criador_4&slug=vestido-longo-tomara-que-cai",
-      "sha256": "150e385d816c8926708f0fa14468f131c44f6d74d668207d736d90913a34eb8e",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+    "https://files.catbox.moe/wtsv7j.mp4": {
+      "catbox_id": "wtsv7j.mp4",
+      "base_url": "https://files.catbox.moe/wtsv7j.mp4",
+      "tagged_url": "https://files.catbox.moe/wtsv7j.mp4#prod=169&slot=criador_4&slug=smartphone-hotwav-a17-pro-max-25",
+      "owner_product_id": 169,
+      "owner_product_title": "Smartphone Hotwav A17 Pro Max 256GB 16GB RAM (4+12GB) Tela 6,75\" 120Hz Android 15 Bateria 5160mAh",
       "slot": "criador_4",
-      "creator_username": "gabisantana.v",
-      "uploaded_at": "2026-11-30T19:56:43.925Z"
+      "creator_username": "josianebzrr",
+      "poster": "img/poster-169-c4.webp?v=20261129"
     },
-    "https://files.catbox.moe/8blu2q.mp4": {
-      "catbox_id": "8blu2q.mp4",
-      "base_url": "https://files.catbox.moe/8blu2q.mp4",
-      "tagged_url": "https://files.catbox.moe/8blu2q.mp4#prod=170&slot=criador_5&slug=vestido-longo-tomara-que-cai",
-      "sha256": "248435150061fc2ebbb4dff3aaad16891be01f7db30d394f8cdc9c86ff8b96e2",
+    "https://files.catbox.moe/pi56y3.mp4": {
+      "catbox_id": "pi56y3.mp4",
+      "base_url": "https://files.catbox.moe/pi56y3.mp4",
+      "tagged_url": "https://files.catbox.moe/pi56y3.mp4#prod=170&slot=descricao&slug=kit-120-canetas-touch-ponta-dupl",
       "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+      "owner_product_title": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura",
+      "slot": "descricao",
+      "poster": "img/poster-170-desc.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/tdad7f.mp4": {
+      "catbox_id": "tdad7f.mp4",
+      "base_url": "https://files.catbox.moe/tdad7f.mp4",
+      "tagged_url": "https://files.catbox.moe/tdad7f.mp4#prod=170&slot=criador_1&slug=kit-120-canetas-touch-ponta-dupl",
+      "owner_product_id": 170,
+      "owner_product_title": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura",
+      "slot": "criador_1",
+      "creator_username": "@dudaentrepaginass",
+      "poster": "img/poster-170-c1.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/sbmys2.mp4": {
+      "catbox_id": "sbmys2.mp4",
+      "base_url": "https://files.catbox.moe/sbmys2.mp4",
+      "tagged_url": "https://files.catbox.moe/sbmys2.mp4#prod=170&slot=criador_2&slug=kit-120-canetas-touch-ponta-dupl",
+      "owner_product_id": 170,
+      "owner_product_title": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura",
+      "slot": "criador_2",
+      "creator_username": "@julianaaliende",
+      "poster": "img/poster-170-c2.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/8ldxqg.mp4": {
+      "catbox_id": "8ldxqg.mp4",
+      "base_url": "https://files.catbox.moe/8ldxqg.mp4",
+      "tagged_url": "https://files.catbox.moe/8ldxqg.mp4#prod=170&slot=criador_3&slug=kit-120-canetas-touch-ponta-dupl",
+      "owner_product_id": 170,
+      "owner_product_title": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura",
+      "slot": "criador_3",
+      "creator_username": "@fps.condessa",
+      "poster": "img/poster-170-c3.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/sl6vsz.mp4": {
+      "catbox_id": "sl6vsz.mp4",
+      "base_url": "https://files.catbox.moe/sl6vsz.mp4",
+      "tagged_url": "https://files.catbox.moe/sl6vsz.mp4#prod=170&slot=criador_4&slug=kit-120-canetas-touch-ponta-dupl",
+      "owner_product_id": 170,
+      "owner_product_title": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura",
+      "slot": "criador_4",
+      "creator_username": "@nathicoloring",
+      "poster": "img/poster-170-c4.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/mfj5nl.mp4": {
+      "catbox_id": "mfj5nl.mp4",
+      "base_url": "https://files.catbox.moe/mfj5nl.mp4",
+      "tagged_url": "https://files.catbox.moe/mfj5nl.mp4#prod=170&slot=criador_5&slug=kit-120-canetas-touch-ponta-dupl",
+      "owner_product_id": 170,
+      "owner_product_title": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura",
       "slot": "criador_5",
-      "creator_username": "isabelaferraz_",
-      "uploaded_at": "2026-11-30T19:56:46.001Z"
+      "creator_username": "@jssica.pereira93",
+      "poster": "img/poster-170-c6.jpg?v=20261203"
     },
-    "https://files.catbox.moe/3qmfhu.mp4": {
-      "catbox_id": "3qmfhu.mp4",
-      "base_url": "https://files.catbox.moe/3qmfhu.mp4",
-      "tagged_url": "https://files.catbox.moe/3qmfhu.mp4#prod=170&slot=criador_6&slug=vestido-longo-tomara-que-cai",
-      "sha256": "6752140f3712d8c0e30d3f908d7d82e0b867bd8e1c598399c6dcd09df8ef4610",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+    "https://files.catbox.moe/rhzlvx.mp4": {
+      "catbox_id": "rhzlvx.mp4",
+      "base_url": "https://files.catbox.moe/rhzlvx.mp4",
+      "tagged_url": "https://files.catbox.moe/rhzlvx.mp4#prod=171&slot=descricao&slug=perfume-arabe-masculino-lattafa-",
+      "owner_product_id": 171,
+      "owner_product_title": "Perfume Árabe Masculino Lattafa Asad Eau de Parfum 100ml Original Lacrado",
+      "slot": "descricao",
+      "poster": "img/poster-171-desc.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/3t7ozx.mp4": {
+      "catbox_id": "3t7ozx.mp4",
+      "base_url": "https://files.catbox.moe/3t7ozx.mp4",
+      "tagged_url": "https://files.catbox.moe/3t7ozx.mp4#prod=171&slot=criador_1&slug=perfume-arabe-masculino-lattafa-",
+      "owner_product_id": 171,
+      "owner_product_title": "Perfume Árabe Masculino Lattafa Asad Eau de Parfum 100ml Original Lacrado",
+      "slot": "criador_1",
+      "creator_username": "@luisjordao_",
+      "poster": "img/poster-171-c1.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/8k95ib.mp4": {
+      "catbox_id": "8k95ib.mp4",
+      "base_url": "https://files.catbox.moe/8k95ib.mp4",
+      "tagged_url": "https://files.catbox.moe/8k95ib.mp4#prod=171&slot=criador_2&slug=perfume-arabe-masculino-lattafa-",
+      "owner_product_id": 171,
+      "owner_product_title": "Perfume Árabe Masculino Lattafa Asad Eau de Parfum 100ml Original Lacrado",
+      "slot": "criador_2",
+      "creator_username": "@matheusueta",
+      "poster": "img/poster-171-c2.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/3z2340.mp4": {
+      "catbox_id": "3z2340.mp4",
+      "base_url": "https://files.catbox.moe/3z2340.mp4",
+      "tagged_url": "https://files.catbox.moe/3z2340.mp4#prod=171&slot=criador_3&slug=perfume-arabe-masculino-lattafa-",
+      "owner_product_id": 171,
+      "owner_product_title": "Perfume Árabe Masculino Lattafa Asad Eau de Parfum 100ml Original Lacrado",
+      "slot": "criador_3",
+      "creator_username": "@marinadealcantara_",
+      "poster": "img/poster-171-c3.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/4t85mc.mp4": {
+      "catbox_id": "4t85mc.mp4",
+      "base_url": "https://files.catbox.moe/4t85mc.mp4",
+      "tagged_url": "https://files.catbox.moe/4t85mc.mp4#prod=171&slot=criador_4&slug=perfume-arabe-masculino-lattafa-",
+      "owner_product_id": 171,
+      "owner_product_title": "Perfume Árabe Masculino Lattafa Asad Eau de Parfum 100ml Original Lacrado",
+      "slot": "criador_4",
+      "creator_username": "@raphaonobre",
+      "poster": "img/poster-171-c4.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/d2qmrx.mp4": {
+      "catbox_id": "d2qmrx.mp4",
+      "base_url": "https://files.catbox.moe/d2qmrx.mp4",
+      "tagged_url": "https://files.catbox.moe/d2qmrx.mp4#prod=171&slot=criador_5&slug=perfume-arabe-masculino-lattafa-",
+      "owner_product_id": 171,
+      "owner_product_title": "Perfume Árabe Masculino Lattafa Asad Eau de Parfum 100ml Original Lacrado",
+      "slot": "criador_5",
+      "creator_username": "@drpimenta",
+      "poster": "img/poster-171-c5.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/a48o0j.mp4": {
+      "catbox_id": "a48o0j.mp4",
+      "base_url": "https://files.catbox.moe/a48o0j.mp4",
+      "tagged_url": "https://files.catbox.moe/a48o0j.mp4#prod=171&slot=criador_6&slug=perfume-arabe-masculino-lattafa-",
+      "owner_product_id": 171,
+      "owner_product_title": "Perfume Árabe Masculino Lattafa Asad Eau de Parfum 100ml Original Lacrado",
       "slot": "criador_6",
-      "creator_username": "mariana.prado",
-      "uploaded_at": "2026-11-30T19:56:48.734Z"
+      "creator_username": "@raffaelpaloschi",
+      "poster": "img/poster-171-c7.jpg?v=20261203"
     },
-    "https://files.catbox.moe/xoovpg.mp4": {
-      "catbox_id": "xoovpg.mp4",
-      "base_url": "https://files.catbox.moe/xoovpg.mp4",
-      "tagged_url": "https://files.catbox.moe/xoovpg.mp4#prod=170&slot=criador_7&slug=vestido-longo-tomara-que-cai",
-      "sha256": "8e9a0f4c89ce7a888c1d94a3e34cc26d83aae5ca5b1e7340c5a2c83103280089",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+    "https://files.catbox.moe/8krbam.mp4": {
+      "catbox_id": "8krbam.mp4",
+      "base_url": "https://files.catbox.moe/8krbam.mp4",
+      "tagged_url": "https://files.catbox.moe/8krbam.mp4#prod=172&slot=descricao&slug=arvore-de-natal-pinheiro-nevada-",
+      "owner_product_id": 172,
+      "owner_product_title": "Árvore de Natal Pinheiro Nevada Cheia 1,80m Luxo 400 Galhos Base Ferro",
+      "slot": "descricao",
+      "poster": "img/poster-172-desc.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/q73et0.mp4": {
+      "catbox_id": "q73et0.mp4",
+      "base_url": "https://files.catbox.moe/q73et0.mp4",
+      "tagged_url": "https://files.catbox.moe/q73et0.mp4#prod=172&slot=criador_1&slug=arvore-de-natal-pinheiro-nevada-",
+      "owner_product_id": 172,
+      "owner_product_title": "Árvore de Natal Pinheiro Nevada Cheia 1,80m Luxo 400 Galhos Base Ferro",
+      "slot": "criador_1",
+      "creator_username": "@reinertjoice",
+      "poster": "img/poster-172-c1.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/ezphem.mp4": {
+      "catbox_id": "ezphem.mp4",
+      "base_url": "https://files.catbox.moe/ezphem.mp4",
+      "tagged_url": "https://files.catbox.moe/ezphem.mp4#prod=172&slot=criador_2&slug=arvore-de-natal-pinheiro-nevada-",
+      "owner_product_id": 172,
+      "owner_product_title": "Árvore de Natal Pinheiro Nevada Cheia 1,80m Luxo 400 Galhos Base Ferro",
+      "slot": "criador_2",
+      "creator_username": "@grazybacellar",
+      "poster": "img/poster-172-c2.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/cxku77.mp4": {
+      "catbox_id": "cxku77.mp4",
+      "base_url": "https://files.catbox.moe/cxku77.mp4",
+      "tagged_url": "https://files.catbox.moe/cxku77.mp4#prod=172&slot=criador_3&slug=arvore-de-natal-pinheiro-nevada-",
+      "owner_product_id": 172,
+      "owner_product_title": "Árvore de Natal Pinheiro Nevada Cheia 1,80m Luxo 400 Galhos Base Ferro",
+      "slot": "criador_3",
+      "creator_username": "@nails.janaoliveira",
+      "poster": "img/poster-172-c3.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/tgmtzu.mp4": {
+      "catbox_id": "tgmtzu.mp4",
+      "base_url": "https://files.catbox.moe/tgmtzu.mp4",
+      "tagged_url": "https://files.catbox.moe/tgmtzu.mp4#prod=172&slot=criador_4&slug=arvore-de-natal-pinheiro-nevada-",
+      "owner_product_id": 172,
+      "owner_product_title": "Árvore de Natal Pinheiro Nevada Cheia 1,80m Luxo 400 Galhos Base Ferro",
+      "slot": "criador_4",
+      "creator_username": "@eu.fendi",
+      "poster": "img/poster-172-c4.jpg?v=20261203"
+    },
+    "https://files.catbox.moe/shn14l.mp4": {
+      "catbox_id": "shn14l.mp4",
+      "base_url": "https://files.catbox.moe/shn14l.mp4",
+      "tagged_url": "https://files.catbox.moe/shn14l.mp4#prod=173&slot=descricao&slug=apple-iphone-15-128gb-5g-tela-su",
+      "owner_product_id": 173,
+      "owner_product_title": "Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1\" Dynamic Island Câmera 48MP USB-C",
+      "slot": "descricao",
+      "poster": "img/poster-173-desc.jpg?v=20261204b"
+    },
+    "https://files.catbox.moe/szi65a.mp4": {
+      "catbox_id": "szi65a.mp4",
+      "base_url": "https://files.catbox.moe/szi65a.mp4",
+      "tagged_url": "https://files.catbox.moe/szi65a.mp4#prod=173&slot=criador_1&slug=apple-iphone-15-128gb-5g-tela-su",
+      "owner_product_id": 173,
+      "owner_product_title": "Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1\" Dynamic Island Câmera 48MP USB-C",
+      "slot": "criador_1",
+      "creator_username": "@sarahsorelli",
+      "poster": "img/poster-173-c1.jpg?v=20261204b"
+    },
+    "https://files.catbox.moe/e3xwey.mp4": {
+      "catbox_id": "e3xwey.mp4",
+      "base_url": "https://files.catbox.moe/e3xwey.mp4",
+      "tagged_url": "https://files.catbox.moe/e3xwey.mp4#prod=173&slot=criador_2&slug=apple-iphone-15-128gb-5g-tela-su",
+      "owner_product_id": 173,
+      "owner_product_title": "Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1\" Dynamic Island Câmera 48MP USB-C",
+      "slot": "criador_2",
+      "creator_username": "@vhillaryc",
+      "poster": "img/poster-173-c2.jpg?v=20261204b"
+    },
+    "https://files.catbox.moe/ofw341.mp4": {
+      "catbox_id": "ofw341.mp4",
+      "base_url": "https://files.catbox.moe/ofw341.mp4",
+      "tagged_url": "https://files.catbox.moe/ofw341.mp4#prod=173&slot=criador_3&slug=apple-iphone-15-128gb-5g-tela-su",
+      "owner_product_id": 173,
+      "owner_product_title": "Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1\" Dynamic Island Câmera 48MP USB-C",
+      "slot": "criador_3",
+      "creator_username": "@euingridmorais",
+      "poster": "img/poster-173-c3.jpg?v=20261204b"
+    },
+    "https://files.catbox.moe/smqrxi.mp4": {
+      "catbox_id": "smqrxi.mp4",
+      "base_url": "https://files.catbox.moe/smqrxi.mp4",
+      "tagged_url": "https://files.catbox.moe/smqrxi.mp4#prod=173&slot=criador_4&slug=apple-iphone-15-128gb-5g-tela-su",
+      "owner_product_id": 173,
+      "owner_product_title": "Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1\" Dynamic Island Câmera 48MP USB-C",
+      "slot": "criador_4",
+      "creator_username": "@emilly_holanda3",
+      "poster": "img/poster-173-c4.jpg?v=20261204b"
+    },
+    "https://files.catbox.moe/lmyf7r.mp4": {
+      "catbox_id": "lmyf7r.mp4",
+      "base_url": "https://files.catbox.moe/lmyf7r.mp4",
+      "tagged_url": "https://files.catbox.moe/lmyf7r.mp4#prod=173&slot=criador_5&slug=apple-iphone-15-128gb-5g-tela-su",
+      "owner_product_id": 173,
+      "owner_product_title": "Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1\" Dynamic Island Câmera 48MP USB-C",
+      "slot": "criador_5",
+      "creator_username": "@uandersonxavierr",
+      "poster": "img/poster-173-c5.jpg?v=20261204b"
+    },
+    "https://files.catbox.moe/z0hkxk.mp4": {
+      "catbox_id": "z0hkxk.mp4",
+      "base_url": "https://files.catbox.moe/z0hkxk.mp4",
+      "tagged_url": "https://files.catbox.moe/z0hkxk.mp4#prod=173&slot=criador_6&slug=apple-iphone-15-128gb-5g-tela-su",
+      "owner_product_id": 173,
+      "owner_product_title": "Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1\" Dynamic Island Câmera 48MP USB-C",
+      "slot": "criador_6",
+      "creator_username": "@eugiuliagrosso",
+      "poster": "img/poster-173-c6.jpg?v=20261204b"
+    },
+    "https://files.catbox.moe/te7hey.mp4": {
+      "catbox_id": "te7hey.mp4",
+      "base_url": "https://files.catbox.moe/te7hey.mp4",
+      "tagged_url": "https://files.catbox.moe/te7hey.mp4#prod=173&slot=criador_7&slug=apple-iphone-15-128gb-5g-tela-su",
+      "owner_product_id": 173,
+      "owner_product_title": "Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1\" Dynamic Island Câmera 48MP USB-C",
       "slot": "criador_7",
-      "creator_username": "thaisnogueira_",
-      "uploaded_at": "2026-11-30T19:56:52.516Z"
+      "creator_username": "@biairam",
+      "poster": "img/poster-173-c7.jpg?v=20261204b"
     },
-    "https://files.catbox.moe/8gmcg1.mp4": {
-      "catbox_id": "8gmcg1.mp4",
-      "base_url": "https://files.catbox.moe/8gmcg1.mp4",
-      "tagged_url": "https://files.catbox.moe/8gmcg1.mp4#prod=170&slot=criador_8&slug=vestido-longo-tomara-que-cai",
-      "sha256": "7d17f29b67e66c93f96cdb1cc57790251f0b140f02f53906c25cf6a638eed25c",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
+    "https://files.catbox.moe/1b5mfi.mp4": {
+      "catbox_id": "1b5mfi.mp4",
+      "base_url": "https://files.catbox.moe/1b5mfi.mp4",
+      "tagged_url": "https://files.catbox.moe/1b5mfi.mp4#prod=173&slot=criador_8&slug=apple-iphone-15-128gb-5g-tela-su",
+      "owner_product_id": 173,
+      "owner_product_title": "Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1\" Dynamic Island Câmera 48MP USB-C",
       "slot": "criador_8",
-      "creator_username": "julianacosta.m",
-      "uploaded_at": "2026-11-30T19:56:54.619Z"
+      "creator_username": "@secret._laraoo",
+      "poster": "img/poster-173-c8.jpg?v=20261204b"
+    },
+    "https://files.catbox.moe/d3t1bs.mp4": {
+      "catbox_id": "d3t1bs.mp4",
+      "base_url": "https://files.catbox.moe/d3t1bs.mp4",
+      "tagged_url": "https://files.catbox.moe/d3t1bs.mp4#prod=173&slot=criador_9&slug=apple-iphone-15-128gb-5g-tela-su",
+      "owner_product_id": 173,
+      "owner_product_title": "Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1\" Dynamic Island Câmera 48MP USB-C",
+      "slot": "criador_9",
+      "creator_username": "@_jussaradiasaguiar",
+      "poster": "img/poster-173-c9.jpg?v=20261204b"
     }
   },
   "conflicts_detected": [],
   "stats": {
-    "total_unique_catbox_videos": 607,
-    "total_desc_videos": 99,
-    "total_creator_videos_slots": 508,
-    "products_with_creators": 96,
+    "total_unique_catbox_videos": 640,
+    "total_desc_videos": 104,
+    "total_creator_videos_slots": 536,
+    "products_with_creators": 101,
     "conflicts_count": 0
-  },
-  "hashes": {
-    "fe940f58d683d008da78543a6282106146d0b2eae2201eee6f1f7efcde9cf4c8": {
-      "catbox_id": "c2z17c.mp4",
-      "base_url": "https://files.catbox.moe/c2z17c.mp4",
-      "tagged_url": "https://files.catbox.moe/c2z17c.mp4#prod=170&slot=descricao&slug=vestido-longo-tomara-que-cai",
-      "sha256": "fe940f58d683d008da78543a6282106146d0b2eae2201eee6f1f7efcde9cf4c8",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
-      "slot": "descricao",
-      "creator_username": "",
-      "uploaded_at": "2026-11-30T19:56:34.389Z"
-    },
-    "9a6b70558aa1302bdb7389049b9027e6b7c91f6a872a2133d0dbf906e4f5efd2": {
-      "catbox_id": "f96f0f.mp4",
-      "base_url": "https://files.catbox.moe/f96f0f.mp4",
-      "tagged_url": "https://files.catbox.moe/f96f0f.mp4#prod=170&slot=criador_1&slug=vestido-longo-tomara-que-cai",
-      "sha256": "9a6b70558aa1302bdb7389049b9027e6b7c91f6a872a2133d0dbf906e4f5efd2",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
-      "slot": "criador_1",
-      "creator_username": "camilamendes_",
-      "uploaded_at": "2026-11-30T19:56:36.777Z"
-    },
-    "10dfaf415a61558bc0a74c6dd3005e391ea0507ceb7c3d632d00ce705f653a30": {
-      "catbox_id": "vjnjk9.mp4",
-      "base_url": "https://files.catbox.moe/vjnjk9.mp4",
-      "tagged_url": "https://files.catbox.moe/vjnjk9.mp4#prod=170&slot=criador_2&slug=vestido-longo-tomara-que-cai",
-      "sha256": "10dfaf415a61558bc0a74c6dd3005e391ea0507ceb7c3d632d00ce705f653a30",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
-      "slot": "criador_2",
-      "creator_username": "larissadiniz.br",
-      "uploaded_at": "2026-11-30T19:56:39.288Z"
-    },
-    "22574effde0473c9f036c8a005ff1643a7baa30df6804934a32191a3d0233b15": {
-      "catbox_id": "rp237c.mp4",
-      "base_url": "https://files.catbox.moe/rp237c.mp4",
-      "tagged_url": "https://files.catbox.moe/rp237c.mp4#prod=170&slot=criador_3&slug=vestido-longo-tomara-que-cai",
-      "sha256": "22574effde0473c9f036c8a005ff1643a7baa30df6804934a32191a3d0233b15",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
-      "slot": "criador_3",
-      "creator_username": "biancacastro_",
-      "uploaded_at": "2026-11-30T19:56:41.326Z"
-    },
-    "150e385d816c8926708f0fa14468f131c44f6d74d668207d736d90913a34eb8e": {
-      "catbox_id": "xvr05b.mp4",
-      "base_url": "https://files.catbox.moe/xvr05b.mp4",
-      "tagged_url": "https://files.catbox.moe/xvr05b.mp4#prod=170&slot=criador_4&slug=vestido-longo-tomara-que-cai",
-      "sha256": "150e385d816c8926708f0fa14468f131c44f6d74d668207d736d90913a34eb8e",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
-      "slot": "criador_4",
-      "creator_username": "gabisantana.v",
-      "uploaded_at": "2026-11-30T19:56:43.925Z"
-    },
-    "248435150061fc2ebbb4dff3aaad16891be01f7db30d394f8cdc9c86ff8b96e2": {
-      "catbox_id": "8blu2q.mp4",
-      "base_url": "https://files.catbox.moe/8blu2q.mp4",
-      "tagged_url": "https://files.catbox.moe/8blu2q.mp4#prod=170&slot=criador_5&slug=vestido-longo-tomara-que-cai",
-      "sha256": "248435150061fc2ebbb4dff3aaad16891be01f7db30d394f8cdc9c86ff8b96e2",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
-      "slot": "criador_5",
-      "creator_username": "isabelaferraz_",
-      "uploaded_at": "2026-11-30T19:56:46.001Z"
-    },
-    "6752140f3712d8c0e30d3f908d7d82e0b867bd8e1c598399c6dcd09df8ef4610": {
-      "catbox_id": "3qmfhu.mp4",
-      "base_url": "https://files.catbox.moe/3qmfhu.mp4",
-      "tagged_url": "https://files.catbox.moe/3qmfhu.mp4#prod=170&slot=criador_6&slug=vestido-longo-tomara-que-cai",
-      "sha256": "6752140f3712d8c0e30d3f908d7d82e0b867bd8e1c598399c6dcd09df8ef4610",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
-      "slot": "criador_6",
-      "creator_username": "mariana.prado",
-      "uploaded_at": "2026-11-30T19:56:48.734Z"
-    },
-    "8e9a0f4c89ce7a888c1d94a3e34cc26d83aae5ca5b1e7340c5a2c83103280089": {
-      "catbox_id": "xoovpg.mp4",
-      "base_url": "https://files.catbox.moe/xoovpg.mp4",
-      "tagged_url": "https://files.catbox.moe/xoovpg.mp4#prod=170&slot=criador_7&slug=vestido-longo-tomara-que-cai",
-      "sha256": "8e9a0f4c89ce7a888c1d94a3e34cc26d83aae5ca5b1e7340c5a2c83103280089",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
-      "slot": "criador_7",
-      "creator_username": "thaisnogueira_",
-      "uploaded_at": "2026-11-30T19:56:52.516Z"
-    },
-    "7d17f29b67e66c93f96cdb1cc57790251f0b140f02f53906c25cf6a638eed25c": {
-      "catbox_id": "8gmcg1.mp4",
-      "base_url": "https://files.catbox.moe/8gmcg1.mp4",
-      "tagged_url": "https://files.catbox.moe/8gmcg1.mp4#prod=170&slot=criador_8&slug=vestido-longo-tomara-que-cai",
-      "sha256": "7d17f29b67e66c93f96cdb1cc57790251f0b140f02f53906c25cf6a638eed25c",
-      "owner_product_id": 170,
-      "owner_product_title": "Vestido Longo Tomara Que Caia Strass Íris",
-      "slot": "criador_8",
-      "creator_username": "julianacosta.m",
-      "uploaded_at": "2026-11-30T19:56:54.619Z"
-    }
   }
 }

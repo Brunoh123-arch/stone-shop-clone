@@ -10,9 +10,9 @@
   if (window.__roletaTikTokLoaded) return;
   window.__roletaTikTokLoaded = true;
 
-  var DISC_NORMAL = '/img/roleta-disco-20.png?v=20261202d';
-  var DISC_WIN = '/img/roleta-disco-20-win.png?v=20261202d';
-  var GO_CENTER = '/img/roleta-centro-go-20.png?v=20261202d';
+  var DISC_NORMAL = '/img/roleta-disco-20.png?v=20261212_hd';
+  var DISC_WIN = '/img/roleta-disco-20-win.png?v=20261212_hd';
+  var GO_CENTER = '/img/roleta-centro-go-20.png?v=20261212_hd';
 
   try {
     var p1 = new Image(); p1.src = DISC_WIN;
@@ -633,25 +633,25 @@
       var isProductPage = path.indexOf('produto-') !== -1 || /\/produto\/\d+/i.test(path);
       if (!isProductPage) return false;
 
-      if (localStorage.getItem('tiktok_roleta_concluida_v20d') === 'true') return false;
-      if (sessionStorage.getItem('tiktok_roleta_vista_v20d') === 'true') return false;
+      if (localStorage.getItem('tiktok_roleta_concluida_v20hd') === 'true') return false;
+      if (sessionStorage.getItem('tiktok_roleta_vista_v20hd') === 'true') return false;
     } catch (e) {
       return false;
     }
     return true;
   }
 
-  // Sincroniza flags da versão atual (v20d) para que o usuário veja imediatamente a versão nova!
+  // Sincroniza flags da versão atual (v20hd) para que o usuário veja imediatamente a versão nova!
   var _origAbrir = abrirRoleta;
   abrirRoleta = function () {
-    try { sessionStorage.setItem('tiktok_roleta_vista_v20d', 'true'); } catch (e) {}
+    try { sessionStorage.setItem('tiktok_roleta_vista_v20hd', 'true'); } catch (e) {}
     _origAbrir();
   };
   var _origFechar = window.roletaFecharModal;
   window.roletaFecharModal = function () {
     try {
-      sessionStorage.setItem('tiktok_roleta_vista_v20d', 'true');
-      if (hasSpun) localStorage.setItem('tiktok_roleta_concluida_v20d', 'true');
+      sessionStorage.setItem('tiktok_roleta_vista_v20hd', 'true');
+      if (hasSpun) localStorage.setItem('tiktok_roleta_concluida_v20hd', 'true');
     } catch (e) {}
     _origFechar();
   };

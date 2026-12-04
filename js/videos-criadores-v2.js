@@ -228,7 +228,7 @@
     avatar: "../img/creators-chinelo/creator-104-9.jpg",
     poster: "../img/posters-chinelo/poster-chinelo-criadora9.jpg",
     video: "https://files.catbox.moe/rp1qiy.mp4",
-    desc: "O chinelo personalizado com strass viral que combina conforto e muito brilho.✨✨✨✨✨✨✨ #tiktokshopbr1111 #viral #chinelo"
+    desc: "O chinelo personalizado com strass viral que combina conforto e muito brilho.✨✨✨✨✨✨✨ #tiktokshopbr1212 #viral #chinelo"
   },
   {
     name: "Tatiane Kelly",
@@ -260,7 +260,7 @@
     avatar: "../img/creators-chinelo/creator-104-13.jpg",
     poster: "../img/posters-chinelo/poster-chinelo-criadora13.jpg",
     video: "https://files.catbox.moe/z0xcjk.mp4",
-    desc: "Simplesmente apaixonada em cada detalhe desse chinelo com strass ✨✨✨✨✨ #tiktokshopbr1111 #viral #moda #chinelo"
+    desc: "Simplesmente apaixonada em cada detalhe desse chinelo com strass ✨✨✨✨✨ #tiktokshopbr1212 #viral #moda #chinelo"
   },
   {
     name: "Karina Farias",
@@ -657,7 +657,7 @@
       poster: "../videosprodutos/posters/poster-produto-108-criadora9.jpg",
       video: "https://files.catbox.moe/gdsx0f.mp4",
       startTime: 0.2,
-      desc: "Escova Secadora 5 em 1 com Íons negativos. Secador, Modelador e Alisador  #tiktokshopbr1111 #tiktokshopbr1212 #blackfridayentiktokshop #modelador #escovasecador"
+      desc: "Escova Secadora 5 em 1 com Íons negativos. Secador, Modelador e Alisador  #tiktokshopbr1212 #tiktokshopbr1212 #1212tiktokshop #modelador #escovasecador"
     },
   {
       name: "Nina ♡ UGC",
@@ -1062,7 +1062,7 @@
       poster: "../videosprodutos/posters/poster-produto-109-criadora20.jpg",
       video: "https://files.catbox.moe/b3lfo3.mp4",
       startTime: 0.2,
-      desc: "Modelador de Cachos Cacheador  #tiktokshopbr1111 #cachos #modelador #modeladordecachos #cabelo "
+      desc: "Modelador de Cachos Cacheador  #tiktokshopbr1212 #cachos #modelador #modeladordecachos #cabelo "
     },
   {
       name: "Dani Rodrigues",
@@ -1503,7 +1503,7 @@
       poster: "../videosprodutos/posters/poster-produto-116.jpg",
       video: "https://files.catbox.moe/db3r4b.mp4",
       startTime: 0.2,
-      desc: "🚨🔥 OLHA O PREÇO! O TIKTOK SURTOU! 🤯📺 Smart TV Multi Roku 32 DLED com preço de Black Friday! #EsquentaBlackFriday #SmartTVMulti #RokuTV #TikTokShop"
+      desc: "🚨🔥 OLHA O PREÇO! O TIKTOK SURTOU! 🤯📺 Smart TV Multi Roku 32 DLED com preço do 12.12! #Oferta1212 #SmartTVMulti #RokuTV #TikTokShop"
     }
   ];
 
@@ -1638,7 +1638,7 @@
       poster: "../videosprodutos/posters/poster-produto-119-c3.jpg",
       video: "https://files.catbox.moe/fz7mye.mp4",
       startTime: 0.2,
-      desc: "Mega economia de fraldas no esquenta Black Friday! Comprei o fardo hiper e ganhei pacote de lenços umedecidos! Corre que vai esgotar rápido! 🏃‍♀️💨 #TikTokShop #Huggies #Achadinhos"
+      desc: "Mega economia de fraldas no Liquidação 12.12! Comprei o fardo hiper e ganhei pacote de lenços umedecidos! Corre que vai esgotar rápido! 🏃‍♀️💨 #TikTokShop #Huggies #Achadinhos"
     },
     {
       name: "Lidi indica",
@@ -2444,7 +2444,7 @@
     "Gente, transformei meu quarto num cinema! A imagem no teto deitado na cama é surreal de perfeita! 🍿🎬",
     "Chegou em 3 dias aqui em Curitiba! Já veio com Netflix e YouTube instalado, foi só colocar a senha do Wi-Fi.",
     "Conectei minha caixinha de som Bluetooth nele e o som ficou potente demais!",
-    "Pelo amor de Deus, por esse preço promocional do 11.11 não tem como não comprar. Vale cada centavo!",
+    "Pelo amor de Deus, por esse preço promocional do 12.12 não tem como não comprar. Vale cada centavo!",
     "Dá pra espelhar o iPhone e Android sem fio de boa, roda vídeo do TikTok e jogos lisinho.",
     "A rotação de 180 graus é genial, você vira pra qualquer parede ou pro teto e o foco ajusta na hora.",
     "Minha esposa amou, agora a gente assiste série toda noite deitadinho no teto do quarto kkkk 😍",

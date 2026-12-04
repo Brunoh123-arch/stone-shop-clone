@@ -1116,7 +1116,7 @@
             ];
           } else if (contextType === 'kitmondial136') {
             return [
-              { avatar: originalItem.avatar, user: originalItem.username, isCreator: true, text: 'Gente, esse kit da Mondial com liquidificador 550W + batedeira 400W + copo medidor + espátula por R$ 99,90 na Black Friday é loucura! Corre antes de acabar 🔥🖤', date: 'Há 1 hora', likes: 134, liked: false },
+              { avatar: originalItem.avatar, user: originalItem.username, isCreator: true, text: 'Gente, esse kit da Mondial com liquidificador 550W + batedeira 400W + copo medidor + espátula por R$ 99,90 no 12.12 é loucura! Corre antes de acabar 🔥🖤', date: 'Há 1 hora', likes: 134, liked: false },
               { avatar: isPagesDir ? '../img/reviews-avatars/mulheres_validadas/mulher_44.jpg' : 'img/reviews-avatars/mulheres_validadas/mulher_44.jpg', user: 'claudia_cozinha', text: 'Comprei ontem no PIX e já despacharam! Só a batedeira no shopping tá 140 reais 😍', date: 'Há 30 min', likes: 52, liked: false }
             ];
           } else if (contextType === 'cortinaled138') {

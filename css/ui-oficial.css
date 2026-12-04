@@ -95,14 +95,14 @@
 }
 
 /* ==========================================================================
-   STONE SHOP — UI OFICIAL PERMANENTE (DECALQUE BLACK FRIDAY + PLAYER 16:9)
+   STONE SHOP — UI OFICIAL PERMANENTE (DECALQUE 12.12 LIQUIDAÇÃO + PLAYER 16:9)
    Single Source of Truth — Carregado pelo Modelo Único Permanente
    ========================================================================== */
 
-/* 1. BANNER OFICIAL BLACK FRIDAY (1:1 COM REFERÊNCIA TIKTOK SHOP) */
+/* 1. BANNER OFICIAL 12.12 LIQUIDAÇÃO (1:1 COM REFERÊNCIA TIKTOK SHOP) */
 .price-section.price-section-bf {
-  background-color: #fe1648 !important;
-  background-image: url('../decalque/decalque-blackfriday.png?v=20261123_bf_v1') !important;
+  background-color: #ef1442 !important;
+  background-image: url('../decalque/decalque-1212.png?v=20261212_v1') !important;
   background-size: 100% 100% !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
@@ -212,13 +212,7 @@
 }
 
 .price-section.price-section-bf .bf-coupon-icon {
-  width: clamp(14.5px, 4.1vw, 16px) !important;
-  height: auto !important;
-  align-self: baseline !important;
-  transform: translateY(1px) !important;
-  margin-left: 3.5px !important;
-  flex-shrink: 0 !important;
-  opacity: 1 !important;
+  display: none !important;
 }
 
 .price-section.price-section-bf .price-original {
@@ -686,7 +680,7 @@
 /* ==========================================================================
    5.5 RECOMENDAÇÕES / "VOCÊ TAMBÉM PODE GOSTAR" — PARIDADE CIRÚRGICA 1:1 REF
        (Full-bleed #f5f5f5 sem bordas brancas laterais, título alinhado a 8.5px,
-        grid 2 colunas com padding 7.5px e gap 6.5px, badge Black Friday inline)
+        grid 2 colunas com padding 7.5px e gap 6.5px, badge 12.12 inline)
    ========================================================================== */
 .related-section {
   background: #f5f5f5 !important;

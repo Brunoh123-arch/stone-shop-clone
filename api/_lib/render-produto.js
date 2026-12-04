@@ -4,7 +4,7 @@ const produtosRegistry = require('../../data/produtos/index');
 const { getOfficialProduct, getAllProductOverrides } = require('./store-state');
 const { getPublicPixelsSync, getPixelsVersion } = require('./pixels-store');
 
-const ASSET_VERSION = '20261130_tt_oficial_1to1_v62';
+const ASSET_VERSION = '20261204_tt_1212_oficial_v65';
 const TEMPLATE_PATH = path.join(__dirname, '..', '..', 'templates', 'produto-modelo.html');
 
 let cachedTemplate = null;
@@ -232,7 +232,7 @@ function renderRelated(related) {
     const showBf = (idx === 0 || idx === 1 || idx % 3 === 0) && firstWord.length <= 14;
     const ratio = idx === 3 ? '3 / 4' : '1 / 1';
     const bfBadge = showBf
-      ? `<img alt="Black Friday" class="badge-1111" decoding="async" loading="lazy" src="/img/badge-blackfriday.png"/>`
+      ? `<img alt="12.12" class="badge-1111" decoding="async" loading="lazy" src="/img/badge-12-12.png?v=20261212"/>`
       : '';
     return `<a class="related-card" href="${escapeHtml(r.href)}">
             <div class="related-img-wrapper" style="aspect-ratio:${ratio};">

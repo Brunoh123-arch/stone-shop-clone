@@ -23,7 +23,7 @@ let configStore = {
   oferta_timer_minutos: 30,
   pessoas_olhando_min: 34,
   pessoas_olhando_max: 68,
-  cupom_texto: "Black Friday - 12 de nov – 3 de dez",
+  cupom_texto: "12.12 Liquidação - 4 de dec – 13 de dec",
   cupom_valor: "R$ 30,00",
   cupom_porcentagem: 74,
   frete_gratis: true,

@@ -146,13 +146,13 @@
     const price = getEffectivePrice(prod);
     const priceStr = formatBRL(price);
     const origStr = prod.price_original_str || (prod.preco_antigo ? formatBRL(prod.preco_antigo) : '');
-    const disc = prod.discount_pct ? `${prod.discount_pct}% OFF` : (prod.discount_badge || 'OFERTA BLACK FRIDAY');
+    const disc = prod.discount_pct ? `${prod.discount_pct}% OFF` : (prod.discount_badge || 'OFERTA 12.12 LIQUIDAÇÃO');
     const utm = buildUtmUrl(prod, videoIdx);
     const { current } = getSelectedVideo(prod);
 
     const headline = `🔥 ${disc} HOJE: ${prod.title.slice(0, 48)}${prod.title.length > 48 ? '...' : ''}`;
     const primaryText = [
-      `😱 Susto no preço Black Friday! ${prod.title}`,
+      `😱 Susto no preço 12.12! ${prod.title}`,
       origStr ? `De ${origStr} por apenas ${priceStr} no PIX (Frete Grátis Brasil 🇧🇷)` : `Por apenas ${priceStr} no PIX com Frete Grátis Brasil 🇧🇷`,
       `✅ Envio rápido com rastreio · Últimas unidades do lote promocional!`,
       `👇 Garanta o seu agora antes que acabe:`,
@@ -1258,7 +1258,7 @@
       <!-- CHIPS DE FILTRO -->
       <div class="ads-chips-bar" id="adsFilterChips">
         ${editedCount > 0 ? `<button type="button" class="ads-chip ${adsFilterChip === 'edited' ? 'active' : ''}" data-chip="edited" onclick="window.setAdsFilterChip('edited', this)">🔥 Prontos Editados c/ Preço (${editedCount})</button>` : ''}
-        <button type="button" class="ads-chip ${adsFilterChip === 'new_bf' ? 'active' : ''}" data-chip="new_bf" onclick="window.setAdsFilterChip('new_bf', this)">Lançamentos Black Friday (${newBfCount})</button>
+        <button type="button" class="ads-chip ${adsFilterChip === 'new_bf' ? 'active' : ''}" data-chip="new_bf" onclick="window.setAdsFilterChip('new_bf', this)">Lançamentos 12.12 (${newBfCount})</button>
         <button type="button" class="ads-chip ${adsFilterChip === 'all' ? 'active' : ''}" data-chip="all" onclick="window.setAdsFilterChip('all', this)">Todos os Produtos (${totalWithVids})</button>
         <button type="button" class="ads-chip" data-chip="running" onclick="window.setAdsFilterChip('running', this)">Rodando Ads</button>
         <button type="button" class="ads-chip" data-chip="testing" onclick="window.setAdsFilterChip('testing', this)">Em Teste</button>

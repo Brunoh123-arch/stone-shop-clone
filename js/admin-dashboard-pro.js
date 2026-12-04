@@ -447,7 +447,7 @@
     const avgHealth = (dashManifest && dashManifest.avg_health_score) || 88;
 
     // Dados do Gráfico de Barras Arredondadas Azul:
-    // Se houver tráfego real na janela, mostra barras de tráfego por hora; caso contrário mostra os 8 lançamentos Black Friday (qtd de vídeos Ads prontos)
+    // Se houver tráfego real na janela, mostra barras de tráfego por hora; caso contrário mostra os 8 lançamentos 12.12 (qtd de vídeos Ads prontos)
     const hasLiveSeries = (tel.series || []).some((s) => (s.allowed || 0) + (s.blocked || 0) > 0);
     let barItems = [];
     let barTitle = 'Desempenho & Tráfego';
@@ -461,7 +461,7 @@
         tooltip: `${s.label} — Permitidos: ${s.allowed} | Bloqueados: ${s.blocked}`,
       }));
     } else {
-      barTitle = 'Criativos Ads — Novos Black Friday';
+      barTitle = 'Criativos Ads — Novos 12.12';
       barSub = 'Vídeos MP4 prontos por lançamento (clique na barra p/ abrir)';
       barItems = prods.slice(0, 8).reverse().map((p) => {
         const vCount = (p.video && p.video.src ? 1 : 0) + (p.creators_count || 0);
@@ -587,7 +587,7 @@
             <div class="bd-bridge-ico">✓</div>
             <div>
               <div class="bd-bridge-num">${totalProds}<span class="bd-bridge-unit">produtos</span></div>
-              <div class="bd-bridge-note"><em>${newBfCount} novos Black Friday</em> com saúde média de ${avgHealth}% no catálogo.</div>
+              <div class="bd-bridge-note"><em>${newBfCount} novos 12.12</em> com saúde média de ${avgHealth}% no catálogo.</div>
             </div>
           </div>
 
