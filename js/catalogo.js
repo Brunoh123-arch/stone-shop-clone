@@ -1,5 +1,8 @@
 // Catálogo gerado automaticamente — usa apenas imagens estáticas (não vídeo)
 const CATALOGO_PRODUTOS = [
+  {id:172,nome:"Árvore de Natal Pinheiro Nevada Cheia 1,80m Luxo 400 Galhos Base Ferro",preco:47.9,precoOrig:'249,90',desc:81,vendidos:3890,img:"../img/produto-172-slide-1.webp"},
+  {id:171,nome:"Perfume Árabe Masculino Lattafa Asad Eau de Parfum 100ml Original Lacrado",preco:39.9,precoOrig:'289,90',desc:86,vendidos:6340,img:"../img/produto-171-slide-1.webp"},
+  {id:170,nome:"Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura",preco:37.9,precoOrig:'169,90',desc:78,vendidos:4820,img:"../img/produto-170-slide-1.webp"},
   {id:169,nome:"Smartphone Hotwav A17 Pro Max 256GB 16GB RAM (4+12GB) Tela 6,75\" 120Hz Android 15 Bateria 5160mAh",preco:67.9,precoOrig:\'1.169,00\',desc:94,vendidos:4820,img:"../img/a17-169-slide-1.webp"},
   {id:168,nome:"Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W — Limpeza Pesada Sem Químicos",preco:167.9,precoOrig:'899,90',desc:81,vendidos:4380,img:"../img/karcher-168-slide-1.webp"},
   {id:167,nome:"Redutor de Assento Sanitário Infantil c/ Escada Dobrável, Alças de Apoio e Pés Antiderrapantes",preco:29.89,precoOrig:'109,90',desc:73,vendidos:6810,img:"../img/redutor-167-slide-1.webp"},

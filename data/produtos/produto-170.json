@@ -1,0 +1,501 @@
+{
+  "id": "170",
+  "title": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura - Stone Shop",
+  "meta_description": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura com desconto especial de Queima de Natal e Frete Grátis na Stone Shop.",
+  "product_title": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura",
+  "slider_imgs": [
+    {
+      "src": "../img/produto-170-slide-1.webp",
+      "alt": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura - Foto 1"
+    },
+    {
+      "src": "../img/produto-170-slide-2.webp",
+      "alt": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura - Foto 2"
+    },
+    {
+      "src": "../img/produto-170-slide-3.webp",
+      "alt": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura - Foto 3"
+    },
+    {
+      "src": "../img/produto-170-slide-4.webp",
+      "alt": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura - Foto 4"
+    },
+    {
+      "src": "../img/produto-170-slide-5.webp",
+      "alt": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura - Foto 5"
+    },
+    {
+      "src": "../img/produto-170-slide-6.webp",
+      "alt": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura - Foto 6"
+    }
+  ],
+  "discount_badge": "-78%",
+  "price_int": "37",
+  "price_cents": ",90",
+  "price_original": "R$ 169,90",
+  "installment_text": "3x R$ 12,63",
+  "installment_highlight": "sem juros",
+  "coupon_main": "Cupom Queima de Natal Aplicado",
+  "coupon_bonus": "Frete Grátis",
+  "rating_score": "4.9",
+  "rating_count": "(412)",
+  "sold_count": "4820 vendidos on-line",
+  "frete_original": "R$ 24,90",
+  "reviews_header": "Avaliações dos clientes (412)",
+  "reviews_avg": "4.9",
+  "reviews": [
+    {
+      "name": "M**a C**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_28.jpg",
+      "stars": 5,
+      "date": "02/12",
+      "variation": "Kit 120 Cores + 1 Livro Bobbie",
+      "date_line": "02/12 · Variação: Kit 120 Cores + 1 Livro Bobbie",
+      "comment": "Comprei pro presente de Natal da minha filha e ela já abriu antes da hora kkk as 120 cores são lindas demais!",
+      "photos": [
+        "../img/review-170-c1-1.webp",
+        "../img/review-170-c1-2.webp"
+      ]
+    },
+    {
+      "name": "A**a P**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_29.jpg",
+      "stars": 5,
+      "date": "01/12",
+      "variation": "Kit 120 Cores + 2 Livros",
+      "date_line": "01/12 · Variação: Kit 120 Cores + 2 Livros",
+      "comment": "Ponta: traço preciso.\nUso: pintura de desenhos.\nÓtimas canetinhas chegou bem rápido chegou certinho.",
+      "photos": [
+        "../img/review-170-c2-1.webp",
+        "../img/review-170-c2-2.webp"
+      ]
+    },
+    {
+      "name": "J**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
+      "stars": 5,
+      "date": "30/11",
+      "variation": "Kit 120 Cores + 1 Livro Bobbie",
+      "date_line": "30/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
+      "comment": "Uso: colorir algumas impressões.\nPonta: traço preciso e firme.\nRecomendo a todos do ml de olhos fechados.",
+      "photos": [
+        "../img/review-170-c3-1.webp",
+        "../img/review-170-c3-2.webp"
+      ]
+    },
+    {
+      "name": "L**a O**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_30.jpg",
+      "stars": 5,
+      "date": "29/11",
+      "variation": "Kit 120 Cores + 2 Livros",
+      "date_line": "29/11 · Variação: Kit 120 Cores + 2 Livros",
+      "comment": "Ponta: bom.\nUso: desenhar e pintar.\nGostei. Algumas vieram estouradas.",
+      "photos": [
+        "../img/review-170-c4-1.webp",
+        "../img/review-170-c4-2.webp"
+      ]
+    },
+    {
+      "name": "B**a R**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_31.jpg",
+      "stars": 5,
+      "date": "28/11",
+      "variation": "Kit 120 Cores + 1 Livro Bobbie",
+      "date_line": "28/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
+      "comment": "Uso: colorir.\nPonta: é necessário aprender a controlar o traço pois a tinta escorre um pouco.\nCumpre com o que promete, o custo benefício é satisfatório.",
+      "photos": [
+        "../img/review-170-c5-1.webp"
+      ]
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_32.jpg",
+      "stars": 5,
+      "date": "27/11",
+      "variation": "Kit 120 Cores + 2 Livros",
+      "date_line": "27/11 · Variação: Kit 120 Cores + 2 Livros",
+      "comment": "Ótimo produto.",
+      "photos": [
+        "../img/review-170-c6-1.webp",
+        "../img/review-170-c6-2.webp"
+      ]
+    },
+    {
+      "name": "F**a L**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_33.jpg",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Kit 120 Cores + 1 Livro Bobbie",
+      "date_line": "25/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
+      "comment": "Muito bom e de excelente qualidade.",
+      "photos": [
+        "../img/review-170-c7-1.webp",
+        "../img/review-170-c7-2.webp"
+      ]
+    },
+    {
+      "name": "G**a C**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_34.jpg",
+      "stars": 4,
+      "date": "24/11",
+      "variation": "Kit 120 Cores + 2 Livros",
+      "date_line": "24/11 · Variação: Kit 120 Cores + 2 Livros",
+      "comment": "Ameii, chegou perfeitamente, recomendo super ❤️❤️❤️.",
+      "photos": [
+        "../img/review-170-c8-1.webp",
+        "../img/review-170-c8-2.webp"
+      ]
+    },
+    {
+      "name": "P**a S**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_35.jpg",
+      "stars": 5,
+      "date": "22/11",
+      "variation": "Kit 120 Cores + 1 Livro Bobbie",
+      "date_line": "22/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
+      "comment": "Muito fofos, capa duro, holográficas, ameiii!!!.",
+      "photos": [
+        "../img/review-170-c9-1.webp",
+        "../img/review-170-c9-2.webp"
+      ]
+    },
+    {
+      "name": "R**a A**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_36.jpg",
+      "stars": 5,
+      "date": "20/11",
+      "variation": "Kit 120 Cores + 2 Livros",
+      "date_line": "20/11 · Variação: Kit 120 Cores + 2 Livros",
+      "comment": "Parece ser muito boas, agora é testar todas e ver se estão todas pegando.",
+      "photos": [
+        "../img/review-170-c10-1.webp",
+        "../img/review-170-c10-2.webp"
+      ]
+    },
+    {
+      "name": "T**a F**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_37.jpg",
+      "stars": 5,
+      "date": "19/11",
+      "variation": "Kit 120 Cores + 1 Livro Bobbie",
+      "date_line": "19/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
+      "comment": "Achei bom, veio apenas 4 cantes secas (essas que deixei foto).",
+      "photos": [
+        "../img/review-170-c11-1.webp",
+        "../img/review-170-c11-2.webp"
+      ]
+    },
+    {
+      "name": "V**a N**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_38.jpg",
+      "stars": 5,
+      "date": "18/11",
+      "variation": "Kit 120 Cores + 2 Livros",
+      "date_line": "18/11 · Variação: Kit 120 Cores + 2 Livros",
+      "comment": "Uso: desenhos.\nChegou no dia previsto. As cores são fortes e a textura é muito boa, so soltam tinta um pouco demais mas quando seca fica a coisa mais linda, testei todas as cores e tanto as duas pontas que cada uma vem, e todas estão pegando perfeitamente. So passa a tinta pro outro lado do papel por soltar mt tinta, mas a qualidade das cores e os tons são perfeitos!.",
+      "photos": [
+        "../img/review-170-c12-1.webp",
+        "../img/review-170-c12-2.webp"
+      ]
+    },
+    {
+      "name": "K**a B**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_39.jpg",
+      "stars": 5,
+      "date": "16/11",
+      "variation": "Kit 120 Cores + 1 Livro Bobbie",
+      "date_line": "16/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
+      "comment": "Tinta: muito boa!.\nUso: desenhar e brincar.\nSuper indico.",
+      "photos": [
+        "../img/review-170-c13-1.webp",
+        "../img/review-170-c13-2.webp"
+      ]
+    },
+    {
+      "name": "D**a M**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "Kit 120 Cores + 2 Livros",
+      "date_line": "15/11 · Variação: Kit 120 Cores + 2 Livros",
+      "comment": "Tinta: cores fortes e secagem rápido.\nPonta: traço, precisão.\nProduto muito bom qualidade boa mesmo!.",
+      "photos": [
+        "../img/review-170-c14-1.webp",
+        "../img/review-170-c14-2.webp"
+      ]
+    },
+    {
+      "name": "E**a P**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_40.jpg",
+      "stars": 4,
+      "date": "13/11",
+      "variation": "Kit 120 Cores + 1 Livro Bobbie",
+      "date_line": "13/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
+      "comment": "Ponta: traços finos e precisos , a ponta quadrada ainda nao me adaptei,mais e questão de prática.\nTinta: cores vivas , seca rapido , porem usem outra folha por baixo, por ser a base de alcool ela passa um pouco pro outro lado.\nChegou rapido , canetinhas muito boas cores vivas , e forte , gostei muito.",
+      "photos": [
+        "../img/review-170-c15-1.webp",
+        "../img/review-170-c15-2.webp"
+      ]
+    },
+    {
+      "name": "L**a R**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_41.jpg",
+      "stars": 5,
+      "date": "11/11",
+      "variation": "Kit 120 Cores + 2 Livros",
+      "date_line": "11/11 · Variação: Kit 120 Cores + 2 Livros",
+      "comment": "Uso: desenhar.\nTinta: cores.\nPara um artista é um produto que contribui para as criações em diversos tons.",
+      "photos": [
+        "../img/review-170-c16-1.webp",
+        "../img/review-170-c16-2.webp"
+      ]
+    },
+    {
+      "name": "S**a C**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_42.jpg",
+      "stars": 5,
+      "date": "10/11",
+      "variation": "Kit 120 Cores + 1 Livro Bobbie",
+      "date_line": "10/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
+      "comment": "Comprei pro presente de Natal da minha filha e ela já abriu antes da hora kkk as 120 cores são lindas demais!",
+      "photos": []
+    },
+    {
+      "name": "N**a V**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_43.jpg",
+      "stars": 5,
+      "date": "09/11",
+      "variation": "Kit 120 Cores + 2 Livros",
+      "date_line": "09/11 · Variação: Kit 120 Cores + 2 Livros",
+      "comment": "O estojo vem bem cheio e todas as canetas riscam super macio, o livro Bobbie Goods tem folha grossinha.",
+      "photos": []
+    },
+    {
+      "name": "I**a T**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_44.jpg",
+      "stars": 5,
+      "date": "07/11",
+      "variation": "Kit 120 Cores + 1 Livro Bobbie",
+      "date_line": "07/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
+      "comment": "Chegou muito bem embalado, paguei com o cupom de Natal e valeu muito a pena!",
+      "photos": []
+    },
+    {
+      "name": "M**a L**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_45.jpg",
+      "stars": 5,
+      "date": "05/11",
+      "variation": "Kit 120 Cores + 1 Livro Bobbie",
+      "date_line": "05/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
+      "comment": "Comprei dois kits pra dar de amigo oculto e natal, pontas perfeitas e cores vivas.",
+      "photos": []
+    },
+    {
+      "name": "B**a G**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_46.jpg",
+      "stars": 5,
+      "date": "04/11",
+      "variation": "Kit 120 Cores + 2 Livros",
+      "date_line": "04/11 · Variação: Kit 120 Cores + 2 Livros",
+      "comment": "A entrega foi rápida e as canetinhas vieram todas funcionando, recomendo demais.",
+      "photos": []
+    },
+    {
+      "name": "C**a D**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_47.jpg",
+      "stars": 5,
+      "date": "03/11",
+      "variation": "Kit 120 Cores + 1 Livro Bobbie",
+      "date_line": "03/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
+      "comment": "Minha sobrinha pirou quando viu o estojo de 120 cores + livrinho, presente sem erro.",
+      "photos": []
+    }
+  ],
+  "details": [
+    {
+      "label": "Quantidade de Cores",
+      "value": "120 Marcadores Permanentes",
+      "hidden": false
+    },
+    {
+      "label": "Pontas",
+      "value": "Dupla (Chanfrada 6mm + Fina 1mm)",
+      "hidden": false
+    },
+    {
+      "label": "Acompanha",
+      "value": "Bolsa Preta c/ Zíper + Livro Bobbie Goods Capa Dura",
+      "hidden": false
+    },
+    {
+      "label": "Tinta",
+      "value": "Secagem Rápida à Base de Álcool",
+      "hidden": true
+    },
+    {
+      "label": "Indicação",
+      "value": "Bobbie Goods, Desenho, Mangá e Presente",
+      "hidden": true
+    }
+  ],
+  "video": {
+    "src": "https://files.catbox.moe/pi56y3.mp4",
+    "poster": "../img/poster-170-desc.jpg?v=20261203",
+    "duration": "0:59",
+    "catbox_id": "pi56y3"
+  },
+  "size_guide_html": "",
+  "description_html": "<p><strong>Kit Completo 120 Canetas Touch Ponta Dupla + Livro de Colorir Bobbie Goods Capa Dura</strong> — o presente mais desejado do Natal para soltar a criatividade sem borrar a folha!</p>\n<ul>\n<li><strong>120 Cores Vibrantes:</strong> estojo organizador preto com zíper e alça, tampas numeradas para achar cada tom rápido.</li>\n<li><strong>Ponta Dupla Profissional:</strong> ponta chanfrada para preencher grandes áreas + ponta fina de precisão para contornos e detalhes.</li>\n<li><strong>Livro Bobbie Goods Capa Dura:</strong> folhas de alta gramatura ideais para marcadores Touch sem vazar com facilidade.</li>\n</ul>",
+  "related": [
+    {
+      "href": "produto-112.html",
+      "img": "../img/produto-112-patinho-1.jpg",
+      "alt": "Brinquedo Pista Montanha-Russa de Patinhos",
+      "name": "Brinquedo Pista Montanha-Russa de Patinhos com Escada Musical e Luzes Led",
+      "price": "R$ 16,73",
+      "price_original": "R$ 89,90",
+      "discount": "-81%",
+      "sold": "3914 vendidos"
+    },
+    {
+      "href": "produto-124.html",
+      "img": "../img/livro-interativo-slide-1.webp",
+      "alt": "Livro Infantil Interativo Bilíngue Falante",
+      "name": "Livro Infantil Interativo Bilíngue Falante com Som ao Toque",
+      "price": "R$ 21,89",
+      "price_original": "R$ 99,90",
+      "discount": "-78%",
+      "sold": "2453 vendidos"
+    }
+  ],
+  "produto_atual": {
+    "id": 170,
+    "nome": "Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura",
+    "preco": 37.9,
+    "preco_antigo": 169.9,
+    "price": 37.9,
+    "precoOrig": "169,90",
+    "desc": 78,
+    "vendidos": 4820,
+    "categoria": "Papelaria",
+    "img": "../img/produto-170-slide-1.webp",
+    "imagens": [
+      "../img/produto-170-slide-1.webp",
+      "../img/produto-170-slide-2.webp",
+      "../img/produto-170-slide-3.webp",
+      "../img/produto-170-slide-4.webp",
+      "../img/produto-170-slide-5.webp",
+      "../img/produto-170-slide-6.webp"
+    ],
+    "installmentText": "3x R$ 12,63 sem juros",
+    "shipping": "Frete grátis",
+    "store": "Stone Shop",
+    "rating": 4.9,
+    "sales": "4820 vendidos on-line",
+    "variacoes": {
+      "cor": {
+        "com_imagem": true,
+        "label": "Kit",
+        "opcoes": [
+          {
+            "imagem": "../img/produto-170-var-1.webp",
+            "nome": "Kit 120 Cores + 1 Livro Bobbie"
+          },
+          {
+            "imagem": "../img/produto-170-var-2.webp",
+            "nome": "Kit 120 Cores + 2 Livros"
+          }
+        ]
+      }
+    }
+  },
+  "extra_scripts": [],
+  "creator_context": "papelaria",
+  "creators": [
+    {
+      "name": "Dudinha",
+      "username": "@dudaentrepaginass",
+      "avatar": "../img/avatars-dez/av_170_00.jpg?v=20261203",
+      "poster": "../img/poster-170-c1.jpg?v=20261203",
+      "video": "https://files.catbox.moe/tdad7f.mp4",
+      "catbox_id": "tdad7f",
+      "startTime": 0,
+      "likes": 2828,
+      "commentsCount": 103,
+      "saves": 382,
+      "shares": 133,
+      "description": "Organizei minhas 120 canetinhas touch e fiz o swatch de cores! Vem ver essa explosão de cores 🎨💕  #unboxing #touch #canetinhas #fy"
+    },
+    {
+      "name": "Juliana Aliende",
+      "username": "@julianaaliende",
+      "avatar": "../img/avatars-dez/av_170_01.jpg?v=20261203",
+      "poster": "../img/poster-170-c2.jpg?v=20261203",
+      "video": "https://files.catbox.moe/sbmys2.mp4",
+      "catbox_id": "sbmys2",
+      "startTime": 0,
+      "likes": 5361,
+      "commentsCount": 137,
+      "saves": 492,
+      "shares": 79,
+      "description": "Duvido vc comentar COR de olhos fechados sem errar! 🤓"
+    },
+    {
+      "name": "𝐶𝑂𝑁𝐷𝐸𝑆𝑆𝐴👑",
+      "username": "@fps.condessa",
+      "avatar": "../img/avatars-dez/av_170_02.jpg?v=20261203",
+      "poster": "../img/poster-170-c3.jpg?v=20261203",
+      "video": "https://files.catbox.moe/8ldxqg.mp4",
+      "catbox_id": "8ldxqg",
+      "startTime": 0,
+      "likes": 4836,
+      "commentsCount": 47,
+      "saves": 1022,
+      "shares": 114,
+      "description": "Kit 120 canetas touch perfeitas ✨ muitas cores para fazer degradê #bobbiegoodscoloringbook #canetastouch #colorir "
+    },
+    {
+      "name": "Nathi Coloring ✨🩷",
+      "username": "@nathicoloring",
+      "avatar": "../img/avatars-dez/av_170_03.jpg?v=20261203",
+      "poster": "../img/poster-170-c4.jpg?v=20261203",
+      "video": "https://files.catbox.moe/sl6vsz.mp4",
+      "catbox_id": "sl6vsz",
+      "startTime": 0,
+      "likes": 115,
+      "commentsCount": 15,
+      "saves": 10,
+      "shares": 6,
+      "description": "Kit de canetas touch 120 cores 😍 Mal posso esperar pra usar esse novo kit com vocês! #canetasbobbiegoods #canetastouch #CapCut "
+    },
+    {
+      "name": "aline_indica",
+      "username": "@aline_variedades",
+      "avatar": "../img/avatars-dez/av_170_08.jpg?v=20261203",
+      "poster": "../img/poster-170-c5.jpg?v=20261203",
+      "video": "https://files.catbox.moe/n2xcmd.mp4",
+      "catbox_id": "n2xcmd",
+      "startTime": 0,
+      "likes": 217,
+      "commentsCount": 16,
+      "saves": 29,
+      "shares": 48,
+      "description": "Chegaram as Canetinhas Touch 120 Cores – perfeitas para quem ama desenhar, colorir e dar vida às ideias! ✅ 120 cores vibrantes par"
+    },
+    {
+      "name": "Jéssica Pereira",
+      "username": "@jssica.pereira93",
+      "avatar": "../img/avatars-dez/av_170_13.jpg?v=20261203",
+      "poster": "../img/poster-170-c6.jpg?v=20261203",
+      "video": "https://files.catbox.moe/mfj5nl.mp4",
+      "catbox_id": "mfj5nl",
+      "startTime": 0,
+      "likes": 2,
+      "commentsCount": 45,
+      "saves": 180,
+      "shares": 60,
+      "description": "POV: você encontra o kit de papelaria que faltava na sua coleção! 🥹💖 São 120 canetinhas touch para colorir livros, personalizar de"
+    }
+  ]
+}
