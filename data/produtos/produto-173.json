@@ -6,23 +6,27 @@
   "slider_imgs": [
     {
       "src": "../img/produto-173-slide-1.webp",
-      "alt": "Apple iPhone 15 128GB - Foto 1"
+      "alt": "Apple iPhone 15 128GB - Cores Oficiais"
     },
     {
       "src": "../img/produto-173-slide-2.webp",
-      "alt": "Apple iPhone 15 128GB - Foto 2"
+      "alt": "Apple iPhone 15 128GB Preto"
     },
     {
       "src": "../img/produto-173-slide-3.webp",
-      "alt": "Apple iPhone 15 128GB - Foto 3"
+      "alt": "Apple iPhone 15 128GB Rosa"
     },
     {
       "src": "../img/produto-173-slide-4.webp",
-      "alt": "Apple iPhone 15 128GB - Foto 4"
+      "alt": "Apple iPhone 15 128GB Azul"
     },
     {
       "src": "../img/produto-173-slide-5.webp",
-      "alt": "Apple iPhone 15 128GB - Foto 5"
+      "alt": "Apple iPhone 15 128GB Verde"
+    },
+    {
+      "src": "../img/produto-173-slide-6.webp",
+      "alt": "Apple iPhone 15 128GB Amarelo"
     }
   ],
   "discount_badge": "-98%",
@@ -45,33 +49,36 @@
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_17.jpg",
       "stars": 5,
       "date": "03/12",
-      "variation": "128GB Preto",
-      "date_line": "03/12 · Variação: 128GB Preto",
-      "comment": "Chegou lacradinho na caixa original com cabo USB-C, aparelho lindo demais!",
+      "variation": "128GB Rosa",
+      "date_line": "03/12 · Variação: 128GB Rosa",
+      "comment": "Simplesmente sensacional!!! Meu primeiro iPhone, decidi sair do Android e estou amando! Celular original, funcionando perfeitamente, sem contar esse rosa que é lindo demais! Chegou super rápido, comprem sem medo.",
       "photos": [
-        "../img/review-173-c1-1.webp"
-      ]
-    },
-    {
-      "name": "J**a M**s",
-      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_18.jpg",
-      "stars": 5,
-      "date": "02/12",
-      "variation": "128GB Preto",
-      "date_line": "02/12 · Variação: 128GB Preto",
-      "comment": "Tudo original e funcionando 100%, câmera de 48MP é outro nível.",
-      "photos": [
-        "../img/review-173-c2-1.webp"
+        "../img/review-173-c1-1.webp",
+        "../img/review-173-c1-2.webp",
+        "../img/review-173-c1-3.webp"
       ]
     },
     {
       "name": "R**o S**a",
       "avatar": "../img/avatars-smartwatch/creator-135-nicolas.jpg",
       "stars": 5,
+      "date": "02/12",
+      "variation": "128GB Preto",
+      "date_line": "02/12 · Variação: 128GB Preto",
+      "comment": "Produto sem palavras, muito bom! Preto fosco lindo demais, chegou lacradinho na caixa original.",
+      "photos": [
+        "../img/review-173-c2-1.webp",
+        "../img/review-173-c2-2.webp"
+      ]
+    },
+    {
+      "name": "J**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_18.jpg",
+      "stars": 5,
       "date": "01/12",
       "variation": "128GB Azul",
       "date_line": "01/12 · Variação: 128GB Azul",
-      "comment": "Esse azul claro pessoalmente é perfeito, entrega super rápida!",
+      "comment": "Tela: ele é um azul bemmm clarinho, e não é um celular pesado.\nCâmera: a câmera é ótima!!\nChegou mais rápido do que eu imaginava! Veio tudo certinho, bem embalado, bateria em 100% e muito bonito.",
       "photos": [
         "../img/review-173-c3-1.webp"
       ]
@@ -83,9 +90,10 @@
       "date": "30/11",
       "variation": "128GB Preto",
       "date_line": "30/11 · Variação: 128GB Preto",
-      "comment": "Já configurei e passei tudo do meu celular antigo, bateria dura o dia inteiro.",
+      "comment": "Ele é bem leve, ótimo pra usar com uma mão só. É meu primeiro iPhone, já coloquei meu chip da TIM e configurei tudo rapidinho. Chegou na data certinha!",
       "photos": [
-        "../img/review-173-c4-1.webp"
+        "../img/review-173-c4-1.webp",
+        "../img/review-173-c4-2.webp"
       ]
     },
     {
@@ -93,9 +101,9 @@
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg",
       "stars": 5,
       "date": "29/11",
-      "variation": "128GB Preto",
-      "date_line": "29/11 · Variação: 128GB Preto",
-      "comment": "Peguei na Queima de Natal pro meu filho e veio impecável, lacre intacto.",
+      "variation": "128GB Rosa",
+      "date_line": "29/11 · Variação: 128GB Rosa",
+      "comment": "O iPhone é simplesmente perfeito, câmera, tudo! A bateria dura umas 10h mexendo direto e em menos de 1h carrega com o cabo USB-C original da Apple. Zero arrependimento!",
       "photos": [
         "../img/review-173-c5-1.webp"
       ]
@@ -105,181 +113,219 @@
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_20.jpg",
       "stars": 5,
       "date": "28/11",
-      "variation": "128GB Preto",
-      "date_line": "28/11 · Variação: 128GB Preto",
-      "comment": "Acabamento fosco atrás é lindo demais, zero arrependimento!",
-      "photos": [
-        "../img/review-173-c6-1.webp"
-      ]
-    },
-    {
-      "name": "L**s F**a",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg",
-      "stars": 4,
-      "date": "27/11",
       "variation": "128GB Azul",
-      "date_line": "27/11 · Variação: 128GB Azul",
-      "comment": "Chegaram os dois que comprei de presente de Natal aqui em casa, tudo certinho.",
+      "date_line": "28/11 · Variação: 128GB Azul",
+      "comment": "Simplesmente lindo! Já coloquei capinha transparente pra mostrar esse azul clarinho maravilhoso.",
       "photos": [
-        "../img/review-173-c7-1.webp"
+        "../img/review-173-c6-1.webp",
+        "../img/review-173-c6-2.webp"
       ]
     },
     {
       "name": "B**a A**s",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_21.jpg",
       "stars": 5,
-      "date": "25/11",
-      "variation": "128GB Azul",
-      "date_line": "25/11 · Variação: 128GB Azul",
-      "comment": "O azul é maravilhoso e veio muito bem embalado, paguei com o cupom da roleta.",
+      "date": "27/11",
+      "variation": "128GB Rosa",
+      "date_line": "27/11 · Variação: 128GB Rosa",
+      "comment": "Estou amando essa troca do Android pelo iPhone 15, acho que eu não poderia ter escolhido um modelo melhor e mais lindo, simplesmente apaixonada 🥰😻.",
       "photos": [
-        "../img/review-173-c8-1.webp"
+        "../img/review-173-c7-1.webp"
+      ]
+    },
+    {
+      "name": "L**s F**a",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_7.jpg",
+      "stars": 5,
+      "date": "26/11",
+      "variation": "128GB Azul",
+      "date_line": "26/11 · Variação: 128GB Azul",
+      "comment": "Meu primeiro iPhone! Esse iPhone 15 é fantástico, acabamento impecável e a qualidade das câmeras é tremenda.",
+      "photos": [
+        "../img/review-173-c8-1.webp",
+        "../img/review-173-c8-2.webp",
+        "../img/review-173-c8-3.webp"
       ]
     },
     {
       "name": "T**a R**s",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_22.jpg",
       "stars": 5,
-      "date": "24/11",
-      "variation": "128GB Preto",
-      "date_line": "24/11 · Variação: 128GB Preto",
-      "comment": "Tela com Dynamic Island e brilho absurdo no sol, melhor compra do ano.",
+      "date": "25/11",
+      "variation": "128GB Azul",
+      "date_line": "25/11 · Variação: 128GB Azul",
+      "comment": "Design: tudo original, lacrado.\nTela: brilho incrível e tamanho perfeito na mão.",
       "photos": [
-        "../img/review-173-c9-1.webp"
+        "../img/review-173-c9-1.webp",
+        "../img/review-173-c9-2.webp"
       ]
     },
     {
       "name": "G**a N**s",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_23.jpg",
       "stars": 5,
-      "date": "22/11",
+      "date": "24/11",
       "variation": "128GB Azul",
-      "date_line": "22/11 · Variação: 128GB Azul",
-      "comment": "Câmera absurda e super leve na mão, recomendo demais a loja!",
+      "date_line": "24/11 · Variação: 128GB Azul",
+      "comment": "Chegou certinho, cor azul certinha, lacre da caixa intacto e tudo funcionando perfeitamente.",
       "photos": [
-        "../img/review-173-c10-1.webp"
+        "../img/review-173-c10-1.webp",
+        "../img/review-173-c10-2.webp"
       ]
     },
     {
       "name": "K**a L**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_24.jpg",
       "stars": 5,
-      "date": "20/11",
-      "variation": "128GB Preto",
-      "date_line": "20/11 · Variação: 128GB Preto",
-      "comment": "Lateral arredondada super confortável, original com garantia Apple ativa.",
+      "date": "22/11",
+      "variation": "128GB Rosa",
+      "date_line": "22/11 · Variação: 128GB Rosa",
+      "comment": "Saí do 8 Plus para o 15 Rosa e tô simplesmente apaixonadaaa 😭 A bateria é surreal, não trava de jeito nenhum mesmo com vários apps abertos. Sem falar que essa cor é lindíssima!",
       "photos": [
-        "../img/review-173-c11-1.webp"
+        "../img/review-173-c11-1.webp",
+        "../img/review-173-c11-2.webp"
       ]
     },
     {
       "name": "S**a P**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_25.jpg",
       "stars": 5,
-      "date": "03/12",
+      "date": "21/11",
       "variation": "128GB Azul",
-      "date_line": "03/12 · Variação: 128GB Azul",
-      "comment": "Comprei pra dar de presente de Natal pra minha esposa, ela chorou quando abriu!",
-      "photos": []
+      "date_line": "21/11 · Variação: 128GB Azul",
+      "comment": "Câmera: excelente para fotos e vídeos.\nDesign: peguei esse pelo tamanho confortável e por já ser entrada USB-C. Está ótimo!",
+      "photos": [
+        "../img/review-173-c12-1.webp",
+        "../img/review-173-c12-2.webp"
+      ]
     },
     {
       "name": "D**a C**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_26.jpg",
+      "stars": 4,
+      "date": "20/11",
+      "variation": "128GB Azul",
+      "date_line": "20/11 · Variação: 128GB Azul",
+      "comment": "Veio lacrado com o cabo USB-C trançado original e chavinha do chip dentro da caixa. Foi presente pro meu marido e ele amou demais!",
+      "photos": [
+        "../img/review-173-c13-1.webp",
+        "../img/review-173-c13-2.webp"
+      ]
+    },
+    {
+      "name": "J**a M**s",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_11.jpg",
       "stars": 5,
-      "date": "02/12",
-      "variation": "128GB Preto",
-      "date_line": "02/12 · Variação: 128GB Preto",
-      "comment": "Chegou em 3 dias úteis aqui em SP, tudo lacrado com nota.",
-      "photos": []
+      "date": "19/11",
+      "variation": "128GB Azul",
+      "date_line": "19/11 · Variação: 128GB Azul",
+      "comment": "Apaixonado com meu iPhone 15! Som estéreo alto e Dynamic Island ajuda demais no dia a dia.",
+      "photos": [
+        "../img/review-173-c14-1.webp",
+        "../img/review-173-c14-2.webp"
+      ]
+    },
+    {
+      "name": "P**a F**s",
+      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_12.jpg",
+      "stars": 5,
+      "date": "18/11",
+      "variation": "128GB Verde",
+      "date_line": "18/11 · Variação: 128GB Verde",
+      "comment": "Minha filha ficou muito satisfeita! Esse verde clarinho é lindo, aparelho original, veio na caixa lacrado com manuais tudo certinho.",
+      "photos": [
+        "../img/review-173-c15-1.webp",
+        "../img/review-173-c15-2.webp"
+      ]
     },
     {
       "name": "N**a G**s",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_27.jpg",
       "stars": 5,
-      "date": "01/12",
-      "variation": "128GB Preto",
-      "date_line": "01/12 · Variação: 128GB Preto",
-      "comment": "Saí de um XR pro 15 e a diferença na tela e câmera é absurda.",
+      "date": "17/11",
+      "variation": "128GB Rosa",
+      "date_line": "17/11 · Variação: 128GB Rosa",
+      "comment": "Bateria dura o dia todo e a tela tem cores vibrantes e muito nítidas. Estou usando há duas semanas, está perfeito! Me arrependo de não ter comprado antes.",
       "photos": []
     },
     {
       "name": "V**a O**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_28.jpg",
       "stars": 5,
-      "date": "30/11",
-      "variation": "128GB Azul",
-      "date_line": "30/11 · Variação: 128GB Azul",
-      "comment": "USB-C facilitou demais a vida, uso o mesmo cabo pra tudo agora.",
+      "date": "16/11",
+      "variation": "128GB Preto",
+      "date_line": "16/11 · Variação: 128GB Preto",
+      "comment": "Comprem sem medo, ele vem lacrado! O tamanho de 6,1 polegadas é ótimo e já vem com o cabo USB-C trançado original na caixa.",
       "photos": []
     },
     {
       "name": "I**s R**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_29.jpg",
-      "stars": 4,
-      "date": "29/11",
-      "variation": "128GB Preto",
-      "date_line": "29/11 · Variação: 128GB Preto",
-      "comment": "Comprei com o desconto de Queima de Natal e chegou direitinho, nota 10.",
+      "stars": 5,
+      "date": "15/11",
+      "variation": "128GB Azul",
+      "date_line": "15/11 · Variação: 128GB Azul",
+      "comment": "Não esquenta como diziam, é um aparelho muito bonito, comprei na cor azul e estou apaixonada. Bateria dura tranquilo mais de um dia.",
+      "photos": []
+    },
+    {
+      "name": "L**s F**a",
+      "avatar": "../img/reviews-avatars/tiktok_real/tt_avatar_161.jpg",
+      "stars": 5,
+      "date": "14/11",
+      "variation": "128GB Rosa",
+      "date_line": "14/11 · Variação: 128GB Rosa",
+      "comment": "Dei de presente pra minha esposa e ela ficou encantada! A qualidade da câmera de 48MP à noite é impressionante.",
       "photos": []
     },
     {
       "name": "E**e S**s",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
       "stars": 5,
-      "date": "28/11",
-      "variation": "128GB Azul",
-      "date_line": "28/11 · Variação: 128GB Azul",
-      "comment": "Bateria aguenta tranquilamente o dia todo usando WhatsApp e Instagram.",
+      "date": "13/11",
+      "variation": "128GB Verde",
+      "date_line": "13/11 · Variação: 128GB Verde",
+      "comment": "Câmera impecável e zoom 2x maravilhoso. Ativei o eSIM em dois minutos sem dor de cabeça.",
       "photos": []
     },
     {
       "name": "H**a T**s",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_30.jpg",
-      "stars": 5,
-      "date": "27/11",
-      "variation": "128GB Preto",
-      "date_line": "27/11 · Variação: 128GB Preto",
-      "comment": "Muito bem protegido na caixa, sem nenhum risco. Já indiquei pra família.",
+      "stars": 4,
+      "date": "12/11",
+      "variation": "128GB Amarelo",
+      "date_line": "12/11 · Variação: 128GB Amarelo",
+      "comment": "Esse amarelinho pastel pessoalmente é a coisa mais delicada! Aparelho leve, rápido e 100% original.",
       "photos": []
     },
     {
       "name": "Y**m R**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_31.jpg",
       "stars": 5,
-      "date": "25/11",
-      "variation": "128GB Azul",
-      "date_line": "25/11 · Variação: 128GB Azul",
-      "comment": "Aparelho original, ativei o eSIM em 2 minutos sem dor de cabeça.",
+      "date": "10/11",
+      "variation": "128GB Preto",
+      "date_line": "10/11 · Variação: 128GB Preto",
+      "comment": "Excelente celular, rápido, bonito e funcional. Carregamento rápido e bateria aguenta o dia todo com folga.",
       "photos": []
     },
     {
       "name": "L**a V**a",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_32.jpg",
       "stars": 5,
-      "date": "24/11",
-      "variation": "128GB Preto",
-      "date_line": "24/11 · Variação: 128GB Preto",
-      "comment": "Som estéreo muito alto e nítido, tela OLED perfeita.",
+      "date": "08/11",
+      "variation": "128GB Rosa",
+      "date_line": "08/11 · Variação: 128GB Rosa",
+      "comment": "Peguei na promoção de Natal e chegou super bem embalado, garantia Apple de 1 ano ativou na hora que liguei!",
       "photos": []
     },
     {
       "name": "C**a B**o",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_33.jpg",
       "stars": 5,
-      "date": "22/11",
+      "date": "06/11",
       "variation": "128GB Azul",
-      "date_line": "22/11 · Variação: 128GB Azul",
-      "comment": "Melhor custo-benefício pra quem quer iPhone novo pro fim de ano.",
-      "photos": []
-    },
-    {
-      "name": "J**a M**s",
-      "avatar": "../img/reviews-avatars/tiktok_cdn_real/tt_cdn_11.jpg",
-      "stars": 5,
-      "date": "20/11",
-      "variation": "128GB Preto",
-      "date_line": "20/11 · Variação: 128GB Preto",
-      "comment": "Entrega antes do prazo e atendimento excelente, recomendo!",
+      "date_line": "06/11 · Variação: 128GB Azul",
+      "comment": "Melhor telefone que já tive, sair do Android pro iPhone 15 foi a melhor escolha. Tela OLED perfeita mesmo debaixo de sol forte.",
       "photos": []
     }
   ],
@@ -311,10 +357,10 @@
     }
   ],
   "video": {
-    "src": "https://files.catbox.moe/ee8yft.mp4",
-    "poster": "../img/poster-173-desc.jpg?v=20261204",
-    "duration": "0:59",
-    "catbox_id": "ee8yft"
+    "src": "https://files.catbox.moe/shn14l.mp4",
+    "poster": "../img/poster-173-desc.jpg?v=20261204b",
+    "duration": "1:07",
+    "catbox_id": "shn14l"
   },
   "size_guide_html": "",
   "description_html": "<p><strong>Apple iPhone 15 128GB 5G</strong> — tela Super Retina XDR de 6,1\" com Dynamic Island, câmera principal de 48MP com fotos em altíssima resolução e conector universal USB-C.</p>\n<ul>\n<li><strong>Dynamic Island:</strong> acompanhe alertas e atividades ao vivo direto no topo da tela.</li>\n<li><strong>Câmera Grande-Angular de 48MP:</strong> retratos automáticos de última geração com foco e nitidez impressionantes mesmo à noite.</li>\n<li><strong>Chip A16 Bionic + USB-C:</strong> desempenho fluido para jogos, vídeos e recarga prática com cabo USB-C incluso na caixa.</li>\n</ul>",
@@ -356,7 +402,8 @@
       "../img/produto-173-slide-2.webp",
       "../img/produto-173-slide-3.webp",
       "../img/produto-173-slide-4.webp",
-      "../img/produto-173-slide-5.webp"
+      "../img/produto-173-slide-5.webp",
+      "../img/produto-173-slide-6.webp"
     ],
     "installmentText": "3x R$ 22,63 sem juros",
     "shipping": "Frete grátis",
@@ -369,12 +416,24 @@
         "label": "Cor",
         "opcoes": [
           {
-            "imagem": "../img/produto-173-var-1.webp",
+            "imagem": "../img/produto-173-var-preto.webp",
             "nome": "128GB Preto"
           },
           {
-            "imagem": "../img/produto-173-var-2.webp",
+            "imagem": "../img/produto-173-var-rosa.webp",
+            "nome": "128GB Rosa"
+          },
+          {
+            "imagem": "../img/produto-173-var-azul.webp",
             "nome": "128GB Azul"
+          },
+          {
+            "imagem": "../img/produto-173-var-verde.webp",
+            "nome": "128GB Verde"
+          },
+          {
+            "imagem": "../img/produto-173-var-amarelo.webp",
+            "nome": "128GB Amarelo"
           }
         ]
       }
@@ -384,102 +443,130 @@
   "creator_context": "eletronicos",
   "creators": [
     {
-      "name": "Savannah Marie 🤍",
-      "username": "@savannahhh.mariee",
-      "avatar": "../img/avatars-dez/av_173_01.jpg?v=20261204",
-      "poster": "../img/poster-173-c2.jpg?v=20261204",
-      "video": "https://files.catbox.moe/syv5vd.mp4",
-      "catbox_id": "syv5vd",
+      "name": "sarah",
+      "username": "@sarahsorelli",
+      "avatar": "../img/avatars-dez/av_173_br_v10.jpg?v=20261204b",
+      "poster": "../img/poster-173-c1.jpg?v=20261204b",
+      "video": "https://files.catbox.moe/szi65a.mp4",
+      "catbox_id": "szi65a",
       "startTime": 0,
-      "likes": 696156,
-      "commentsCount": 2233,
-      "saves": 50968,
-      "shares": 33649,
-      "description": "Pink iPhone 15 unboxing!! If this is not the most Savannah Marie coded iPhone ever! #pinkiphone15 #pinkiphone #asmrunboxing #iphon"
+      "likes": 2949,
+      "commentsCount": 28,
+      "saves": 276,
+      "shares": 120,
+      "description": "mais uma conquista 🤞🏼✨🖤 #iphone15 #unboxing #conquista"
     },
     {
-      "name": "𝑹𝒐𝒙𝒂𝒏𝒂 𝑬𝒎𝒊𝒍𝒊𝒂",
-      "username": "@rxmilis",
-      "avatar": "../img/avatars-dez/av_173_02.jpg?v=20261204",
-      "poster": "../img/poster-173-c3.jpg?v=20261204",
-      "video": "https://files.catbox.moe/9s48n2.mp4",
-      "catbox_id": "9s48n2",
+      "name": "victoriahillary",
+      "username": "@vhillaryc",
+      "avatar": "../img/avatars-dez/av_173_br_v22.jpg?v=20261204b",
+      "poster": "../img/poster-173-c2.jpg?v=20261204b",
+      "video": "https://files.catbox.moe/e3xwey.mp4",
+      "catbox_id": "e3xwey",
       "startTime": 0,
-      "likes": 76280,
-      "commentsCount": 301,
-      "saves": 6204,
-      "shares": 3007,
-      "description": "#unboxingasmr #iphone15 #iphoneunboxing #blue #asmr "
+      "likes": 12449,
+      "commentsCount": 185,
+      "saves": 594,
+      "shares": 192,
+      "description": "Lindooo eu tô apaixonada 🩵 #iphone15 #unboxingiphone #iphone"
     },
     {
-      "name": "Fernanda",
-      "username": "@fernandaaa_oliv",
-      "avatar": "../img/avatars-dez/av_173_03.jpg?v=20261204",
-      "poster": "../img/poster-173-c4.jpg?v=20261204",
-      "video": "https://files.catbox.moe/4je9vm.mp4",
-      "catbox_id": "4je9vm",
+      "name": "Ingrid Morais",
+      "username": "@euingridmorais",
+      "avatar": "../img/avatars-dez/av_173_br_v00.jpg?v=20261204b",
+      "poster": "../img/poster-173-c3.jpg?v=20261204b",
+      "video": "https://files.catbox.moe/ofw341.mp4",
+      "catbox_id": "ofw341",
       "startTime": 0,
-      "likes": 31044,
-      "commentsCount": 167,
-      "saves": 1473,
-      "shares": 286,
-      "description": "Meu novo companheiro, obrigada por tudo meu Deus🩷🥹 #iphone15 #unboxing #vaiprofy #iphone #fypage "
+      "likes": 70280,
+      "commentsCount": 479,
+      "saves": 3716,
+      "shares": 1382,
+      "description": "iPhone 15 rosa lacradinho 🎀🩷 #unboxing #iphone15 #apple #deslacre"
     },
     {
-      "name": "Mah!~",
-      "username": "@clarinha.lvx",
-      "avatar": "../img/avatars-dez/av_173_05.jpg?v=20261204",
-      "poster": "../img/poster-173-c5.jpg?v=20261204",
-      "video": "https://files.catbox.moe/6tf3gu.mp4",
-      "catbox_id": "6tf3gu",
+      "name": "VITÓRIA",
+      "username": "@emilly_holanda3",
+      "avatar": "../img/avatars-dez/av_173_br_v15.jpg?v=20261204b",
+      "poster": "../img/poster-173-c4.jpg?v=20261204b",
+      "video": "https://files.catbox.moe/smqrxi.mp4",
+      "catbox_id": "smqrxi",
       "startTime": 0,
-      "likes": 15836,
-      "commentsCount": 202,
-      "saves": 715,
-      "shares": 97,
-      "description": "unboxing do meu celular novo🩵🥹😭#fyyyyyyyyyyyyyyyyyyy #foyoupage #conquista #iphone15 #vaiprofycaramba "
+      "likes": 26613,
+      "commentsCount": 248,
+      "saves": 1132,
+      "shares": 709,
+      "description": "Fui lá e lancei o iPhone 15 verde 💚✨ #iphone15 #verde #conquista"
     },
     {
-      "name": "Tuane Sangy (Anne)",
-      "username": "@tuanesangy",
-      "avatar": "../img/avatars-dez/av_173_06.jpg?v=20261204",
-      "poster": "../img/poster-173-c6.jpg?v=20261204",
-      "video": "https://files.catbox.moe/q5ctfn.mp4",
-      "catbox_id": "q5ctfn",
+      "name": "Wanderson Xavier",
+      "username": "@uandersonxavierr",
+      "avatar": "../img/avatars-dez/av_173_br_v11.jpg?v=20261204b",
+      "poster": "../img/poster-173-c5.jpg?v=20261204b",
+      "video": "https://files.catbox.moe/lmyf7r.mp4",
+      "catbox_id": "lmyf7r",
       "startTime": 0,
-      "likes": 1148,
-      "commentsCount": 48,
-      "saves": 62,
-      "shares": 24,
-      "description": "Comprei meu primeiro iphone numa promoção da Amazon e deu tudo certo 🤩✨️ #iphone #unboxing #iphone15 #amazon #primeiroiphone "
+      "likes": 2855,
+      "commentsCount": 49,
+      "saves": 152,
+      "shares": 32,
+      "description": "Depois de 5 meses de uso, assim está meu iPhone 15 preto 🖤 #iphone15"
     },
     {
-      "name": "Vitória Taques | UGC",
-      "username": "@vitoriatmsugc",
-      "avatar": "../img/avatars-dez/av_173_07.jpg?v=20261204",
-      "poster": "../img/poster-173-c7.jpg?v=20261204",
-      "video": "https://files.catbox.moe/czrpji.mp4",
-      "catbox_id": "czrpji",
+      "name": "eugiuliagrosso",
+      "username": "@eugiuliagrosso",
+      "avatar": "../img/avatars-dez/av_173_br_v12.jpg?v=20261204b",
+      "poster": "../img/poster-173-c6.jpg?v=20261204b",
+      "video": "https://files.catbox.moe/z0hkxk.mp4",
+      "catbox_id": "z0hkxk",
       "startTime": 0,
-      "likes": 35312,
-      "commentsCount": 335,
-      "saves": 1532,
-      "shares": 339,
-      "description": "• UNBOXING - Meu iPhone 15  #unboxing #iphone15 #iphoneazul "
+      "likes": 24436,
+      "commentsCount": 407,
+      "saves": 1211,
+      "shares": 170,
+      "description": "vocês não têm NOÇÃO do quanto estou feliz amigas!! 🥹💕✨ #unboxing #iphone15"
     },
     {
-      "name": "Caroline | StudyTok 📚",
-      "username": "@studycaroline",
-      "avatar": "../img/avatars-dez/av_173_10.jpg?v=20261204",
-      "poster": "../img/poster-173-c8.jpg?v=20261204",
-      "video": "https://files.catbox.moe/jjntic.mp4",
-      "catbox_id": "jjntic",
+      "name": "Bibia Airam",
+      "username": "@biairam",
+      "avatar": "../img/avatars-dez/av_173_br_v14.jpg?v=20261204b",
+      "poster": "../img/poster-173-c7.jpg?v=20261204b",
+      "video": "https://files.catbox.moe/te7hey.mp4",
+      "catbox_id": "te7hey",
       "startTime": 0,
-      "likes": 17027,
-      "commentsCount": 77,
-      "saves": 1139,
-      "shares": 599,
-      "description": "Unboxing iPhone 15 in blue 🩵✨ #iphone #iphone15 #blue #apple "
+      "likes": 33328,
+      "commentsCount": 325,
+      "saves": 2991,
+      "shares": 461,
+      "description": "Unboxing do meu celular novo 🦋💙 #iphone15 #azul #unboxing"
+    },
+    {
+      "name": "Lara💯condições",
+      "username": "@secret._laraoo",
+      "avatar": "../img/avatars-dez/av_173_br_v03.jpg?v=20261204b",
+      "poster": "../img/poster-173-c8.jpg?v=20261204b",
+      "video": "https://files.catbox.moe/1b5mfi.mp4",
+      "catbox_id": "1b5mfi",
+      "startTime": 0,
+      "likes": 49608,
+      "commentsCount": 208,
+      "saves": 3748,
+      "shares": 2158,
+      "description": "Acabei de pegar meu iPhone 15 rosa 🩷✨ #iphone15 #iphone #conquista"
+    },
+    {
+      "name": "Avó do Matteo💚✨",
+      "username": "@_jussaradiasaguiar",
+      "avatar": "../img/avatars-dez/av_173_br_v19.jpg?v=20261204b",
+      "poster": "../img/poster-173-c9.jpg?v=20261204b",
+      "video": "https://files.catbox.moe/d3t1bs.mp4",
+      "catbox_id": "d3t1bs",
+      "startTime": 0,
+      "likes": 5015,
+      "commentsCount": 84,
+      "saves": 295,
+      "shares": 156,
+      "description": "Comprei meu iPhone 15 na cor verde 💚✨ #iphone15 #verde #apple"
     }
   ]
 }
