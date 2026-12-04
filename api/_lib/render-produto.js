@@ -4,7 +4,7 @@ const produtosRegistry = require('../../data/produtos/index');
 const { getOfficialProduct, getAllProductOverrides } = require('./store-state');
 const { getPublicPixelsSync, getPixelsVersion } = require('./pixels-store');
 
-const ASSET_VERSION = '20261204_tt_1212_oficial_v65';
+const ASSET_VERSION = '20261204_tt_1212_fast_v66';
 const TEMPLATE_PATH = path.join(__dirname, '..', '..', 'templates', 'produto-modelo.html');
 
 let cachedTemplate = null;
@@ -278,6 +278,123 @@ function renderExtraScripts(extraScripts) {
     .join('\n');
 }
 
+function renderOpcoesInline(produtoAtual, sliderImgs) {
+  const pa = produtoAtual || {};
+  const imgsReais = [];
+  const temVariacoes = pa.variacoes && Object.keys(pa.variacoes).length > 0;
+
+  if (temVariacoes) {
+    Object.values(pa.variacoes).forEach((v) => {
+      if (v && Array.isArray(v.opcoes)) {
+        v.opcoes.forEach((o) => {
+          if (o && typeof o === 'object' && o.imagem && !imgsReais.includes(o.imagem)) {
+            imgsReais.push(o.imagem);
+          }
+        });
+      }
+    });
+  }
+
+  if (imgsReais.length === 0) {
+    const srcList = Array.isArray(pa.imagens) && pa.imagens.length > 0
+      ? pa.imagens
+      : (Array.isArray(sliderImgs) ? sliderImgs.map((s) => s && s.src).filter(Boolean) : []);
+    srcList.forEach((im) => {
+      if (im && !/\.(mp4|webm|ogg|mov)$/i.test(im) && !imgsReais.includes(im)) {
+        imgsReais.push(im);
+      }
+    });
+    if (imgsReais.length === 0 && pa.img && !/\.(mp4|webm|ogg|mov)$/i.test(pa.img)) {
+      imgsReais.push(pa.img);
+    }
+  }
+
+  const formatVarGroupCount = (key, grp) => {
+    const len = Array.isArray(grp && grp.opcoes) ? grp.opcoes.length : 0;
+    if (!len) return '';
+    const ref = `${key || ''} ${(grp && grp.label) || ''}`.toLowerCase();
+    if (/cor/.test(ref)) return len === 1 ? '1 cor' : `${len} cores`;
+    if (/numera/.test(ref)) return len === 1 ? '1 numeração' : `${len} numerações`;
+    if (/tamanh/.test(ref)) return len === 1 ? '1 tamanho' : `${len} tamanhos`;
+    if (/voltag/.test(ref)) return len === 1 ? '1 voltagem' : `${len} voltagens`;
+    if (/mem[oó]r|armazen/.test(ref)) return len === 1 ? '1 versão' : `${len} versões`;
+    return len === 1 ? '1 opção' : `${len} opções`;
+  };
+
+  let opcoesCountText = 'Opções disponíveis';
+  if (temVariacoes) {
+    const entries = Object.entries(pa.variacoes).filter(([, g]) => g && Array.isArray(g.opcoes) && g.opcoes.length > 0);
+    if (entries.length > 1) {
+      const relevantes = entries.filter(([, g]) => g.opcoes.length > 1);
+      const usar = relevantes.length > 0 ? relevantes : [entries[0]];
+      if (usar.length === 1) {
+        const [k, g] = usar[0];
+        const txt = formatVarGroupCount(k, g);
+        opcoesCountText = g.opcoes.length === 1 ? `${txt} disponível` : `${txt} disponíveis`;
+      } else {
+        opcoesCountText = usar.map(([k, g]) => formatVarGroupCount(k, g)).filter(Boolean).join(' · ');
+      }
+    } else if (entries.length === 1) {
+      const len = entries[0][1].opcoes.length;
+      opcoesCountText = len === 1 ? '1 opção disponível' : `${len} opções disponíveis`;
+    }
+  } else if (imgsReais.length > 0) {
+    const cnt = imgsReais.length > 1 ? Math.min(imgsReais.length, 3) : 1;
+    opcoesCountText = cnt === 1 ? '1 opção disponível' : `${cnt} opções disponíveis`;
+  }
+
+  const thumbs = imgsReais.slice(0, 4);
+  const thumbsHtml = thumbs.length > 0
+    ? `<div style="display:flex; gap:4px; align-items:center;">${thumbs.map((src) =>
+        `<div style="width:34px; height:34px; border-radius:4px; border:1px solid #e8e8e8; background:#f0f0f0; overflow:hidden; flex-shrink:0;"><img alt="" decoding="sync" fetchpriority="high" loading="eager" src="${escapeHtml(src)}" style="width:100%; height:100%; object-fit:cover; display:block;"/></div>`
+      ).join('')}</div>`
+    : '';
+
+  return {
+    html: `${thumbsHtml}<span class="info-row-title">${escapeHtml(opcoesCountText)}</span>`,
+    preloadImgs: thumbs,
+  };
+}
+
+function renderCreatorsSsr(creators) {
+  if (!Array.isArray(creators) || creators.length === 0) return { html: '', preloadPosters: [] };
+  const total = creators.length;
+  const countBadge = total >= 12 ? `${total}+` : String(total);
+  const preloadPosters = [];
+
+  const cardsHtml = creators.map((c, i) => {
+    const vidSrc = escapeHtml(c.video || '');
+    const posterSrc = escapeHtml(c.poster || c.avatar || '');
+    const avatarSrc = escapeHtml(c.avatar || '../img/creators-avatars/creator-1.jpg');
+    const nameTxt = escapeHtml(c.name || c.username || 'Criador');
+    const isEager = i < 4;
+    if (i < 3 && c.poster) preloadPosters.push(c.poster);
+    const posterImgHtml = posterSrc
+      ? `<img alt="" class="creator-poster-img" decoding="async" ${isEager ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} src="${posterSrc}" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; pointer-events:none; z-index:0;"/>`
+      : '';
+    return `<div class="creator-card" data-video-id="${i}">
+            ${posterImgHtml}
+            <video class="creator-preview-vid" data-src="${vidSrc}" ${posterSrc ? `poster="${posterSrc}"` : ''} muted="" loop="" playsinline="" webkit-playsinline="" preload="none" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; pointer-events:none; z-index:1; opacity:0; transition:opacity 0.18s ease;"></video>
+            <div style="position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(180deg, rgba(0,0,0,0.15) 0%, transparent 40%, rgba(0,0,0,0.75) 100%); pointer-events:none; z-index:2;"></div>
+            <div style="position:absolute; top:8px; left:8px; width:22px; height:22px; background:rgba(0,0,0,0.45); backdrop-filter:blur(4px); border-radius:50%; display:flex; align-items:center; justify-content:center; z-index:3; pointer-events:none;">
+              <svg viewbox="0 0 24 24" style="fill:#fff; width:10px; height:10px; margin-left:1px;"><path d="M8 5v14l11-7z"></path></svg>
+            </div>
+            <div style="position:absolute; bottom:0; left:0; width:100%; padding:6px; display:flex; align-items:center; gap:5px; z-index:3; box-sizing:border-box; pointer-events:none;">
+              <img alt="" decoding="async" loading="${isEager ? 'eager' : 'lazy'}" src="${avatarSrc}" style="width:18px; height:18px; border-radius:50%; object-fit:cover; border:1px solid #fff; flex-shrink:0;" onerror="this.src='../img/creators-avatars/creator-1.jpg'"/>
+              <span style="font-size:10px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; text-shadow:0 1px 2px rgba(0,0,0,0.8);">${nameTxt}</span>
+            </div>
+          </div>`;
+  }).join('\n          ');
+
+  return {
+    html: `<h3 class="creators-title">Vídeos de criadores (${escapeHtml(countBadge)})</h3>
+        <div class="creators-carousel" id="creators-carousel-list">
+          ${cardsHtml}
+        </div>`,
+    preloadPosters,
+  };
+}
+
 function getProductData(id) {
   return getOfficialProduct(id);
 }
@@ -429,14 +546,30 @@ function renderProdutoFromData(data, options = {}) {
   const safeCreatorsCtx = escapeHtml(data.creator_context || 'general');
   const safePublicPixelsJson = JSON.stringify(getPublicPixelsSync()).replace(/</g, '\\u003c');
 
-  const firstImgSrc = (Array.isArray(data.slider_imgs) && data.slider_imgs[0] && data.slider_imgs[0].src)
-    ? `<link as="image" fetchpriority="high" href="${escapeHtml(data.slider_imgs[0].src)}" rel="preload"/>`
-    : '';
+  const opcoesSsr = renderOpcoesInline(produtoAtualHydrated, data.slider_imgs);
+  const creatorsSsr = renderCreatorsSsr(data.creators);
+
+  const preloadLinks = [];
+  if (Array.isArray(data.slider_imgs) && data.slider_imgs[0] && data.slider_imgs[0].src) {
+    preloadLinks.push(`<link as="image" fetchpriority="high" href="${escapeHtml(data.slider_imgs[0].src)}" rel="preload"/>`);
+  }
+  const seenPreload = new Set(preloadLinks);
+  [...opcoesSsr.preloadImgs, ...creatorsSsr.preloadPosters].forEach((src) => {
+    if (!src) return;
+    const tag = `<link as="image" href="${escapeHtml(src)}" rel="preload"/>`;
+    if (!seenPreload.has(tag)) {
+      seenPreload.add(tag);
+      preloadLinks.push(tag);
+    }
+  });
+  const firstImgSrc = preloadLinks.join('\n  ');
 
   const replacements = {
     '{{ASSET_VERSION}}': ASSET_VERSION,
     '{{PUBLIC_PIXELS_JSON}}': safePublicPixelsJson,
     '{{HERO_IMAGE_PRELOAD}}': firstImgSrc,
+    '{{OPCOES_INLINE_HTML}}': opcoesSsr.html,
+    '{{CREATORS_SSR_HTML}}': creatorsSsr.html,
     '{{TITLE}}': escapeHtml(data.title || `${data.product_title} - Stone Shop`),
     '{{META_DESCRIPTION}}': escapeHtml(data.meta_description || data.product_title || ''),
     '{{SLIDER_IMGS_HTML}}': renderSliderImgs(data.slider_imgs, data.product_title || ''),

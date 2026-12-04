@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T03:21:46Z",
+  "updated_at": "2026-12-04T22:15:00Z",
   "note": "Vídeos editados EXCLUSIVOS do painel /videos-ads (TikTok Sans Bold + Preço + Setas iOS). NÃO alteram os vídeos limpos da loja.",
   "items": {
     "168": [
@@ -208,34 +208,132 @@
     ],
     "173": [
       {
-        "url": "https://files.catbox.moe/z74d47.mp4",
-        "catbox_id": "z74d47.mp4",
-        "poster": "img/poster-173-c1.jpg",
-        "duration": "24.0s",
+        "url": "https://files.catbox.moe/82n82n.mp4",
+        "catbox_id": "82n82n.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-173-v1.jpg?v=20261212",
+        "duration": "18.0s",
         "headline": "iPhone 15 128GB Rosa no 12.12 🔥",
         "price_str": "R$ 67,90",
-        "campaign": "12.12 Liquidação",
-        "pos_note": "Criativo campeão BR #1 (Rosa) pronto p/ TikTok Ads"
+        "campaign": "12.12",
+        "pos_note": "Texto original do topo 100% removido (crop 23%) · Copy POV nativa 12.12"
       },
       {
-        "url": "https://files.catbox.moe/l7bwai.mp4",
-        "catbox_id": "l7bwai.mp4",
-        "poster": "img/poster-173-c5.jpg",
-        "duration": "28.0s",
-        "headline": "iPhone 15 128GB Azul no 12.12 ⚡",
+        "url": "https://files.catbox.moe/tqhnkm.mp4",
+        "catbox_id": "tqhnkm.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-173-v2.jpg?v=20261212",
+        "duration": "18.0s",
+        "headline": "iPhone 15 128GB Unboxing no 12.12 ⚡",
         "price_str": "R$ 67,90",
-        "campaign": "12.12 Liquidação",
-        "pos_note": "Criativo campeão BR #2 (Azul) pronto p/ TikTok Ads"
+        "campaign": "12.12",
+        "pos_note": "Corte em 3.3s sem texto original · Copy POV nativa 12.12"
       },
       {
-        "url": "https://files.catbox.moe/n9tib2.mp4",
-        "catbox_id": "n9tib2.mp4",
-        "poster": "img/poster-173-desc.jpg",
-        "duration": "32.0s",
+        "url": "https://files.catbox.moe/z2noh6.mp4",
+        "catbox_id": "z2noh6.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-173-v3.jpg?v=20261212",
+        "duration": "18.0s",
         "headline": "iPhone 15 128GB Preto no 12.12 🔥",
         "price_str": "R$ 67,90",
-        "campaign": "12.12 Liquidação",
-        "pos_note": "Criativo campeão BR #3 (Preto) pronto p/ TikTok Ads"
+        "campaign": "12.12",
+        "pos_note": "Corte em 5.8s sem texto original · Copy POV nativa 12.12"
+      }
+    ],
+    "169": [
+      {
+        "url": "https://files.catbox.moe/bvh179.mp4",
+        "catbox_id": "bvh179.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-169-v1.jpg?v=20261212",
+        "duration": "16.0s",
+        "headline": "Hotwav A17 Pro Max 256GB Unboxing 12.12 🔥",
+        "price_str": "R$ 67,90",
+        "campaign": "12.12",
+        "pos_note": "Unboxing limpo sem texto original · Copy POV nativa"
+      }
+    ],
+    "171": [
+      {
+        "url": "https://files.catbox.moe/vss3yt.mp4",
+        "catbox_id": "vss3yt.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-171-v2.jpg?v=20261212",
+        "duration": "16.0s",
+        "headline": "Perfume Árabe Lattafa Asad 100ml 12.12 ⚡",
+        "price_str": "R$ 39,90",
+        "campaign": "12.12",
+        "pos_note": "Review masculino 100% limpo · Copy POV nativa"
+      },
+      {
+        "url": "https://files.catbox.moe/1964p6.mp4",
+        "catbox_id": "1964p6.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-171-v1.jpg?v=20261212",
+        "duration": "16.0s",
+        "headline": "Perfume Árabe Lattafa Asad Lacre 12.12 🔥",
+        "price_str": "R$ 39,90",
+        "campaign": "12.12",
+        "pos_note": "Unboxing com luva 100% limpo · Copy POV nativa"
+      }
+    ],
+    "172": [
+      {
+        "url": "https://files.catbox.moe/d0wy79.mp4",
+        "catbox_id": "d0wy79.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-172-v2.jpg?v=20261212",
+        "duration": "16.0s",
+        "headline": "Árvore de Natal Nevada 1,80m Unboxing 12.12 🎄",
+        "price_str": "R$ 47,90",
+        "campaign": "12.12",
+        "pos_note": "Abrindo caixa 100% limpo · Copy POV nativa"
+      },
+      {
+        "url": "https://files.catbox.moe/arvewp.mp4",
+        "catbox_id": "arvewp.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-172-v1.jpg?v=20261212",
+        "duration": "16.0s",
+        "headline": "Árvore de Natal Nevada 1,80m Montando 12.12 🎄",
+        "price_str": "R$ 47,90",
+        "campaign": "12.12",
+        "pos_note": "Montagem real 100% limpa · Copy POV nativa"
+      },
+      {
+        "url": "https://files.catbox.moe/9yxolx.mp4",
+        "catbox_id": "9yxolx.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-172-v3.jpg?v=20261212",
+        "duration": "14.0s",
+        "headline": "Árvore de Natal Nevada 1,80m no 12.12 🎄",
+        "price_str": "R$ 47,90",
+        "campaign": "12.12",
+        "pos_note": "Corte em 6.0s sem tarja amarela · Copy POV nativa 12.12"
+      }
+    ],
+    "170": [
+      {
+        "url": "https://files.catbox.moe/4d7saa.mp4",
+        "catbox_id": "4d7saa.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-170-v3.jpg?v=20261212",
+        "duration": "16.0s",
+        "headline": "Kit 120 Canetas Pintando Bobbie Goods 12.12 🎁",
+        "price_str": "R$ 37,90",
+        "campaign": "12.12",
+        "pos_note": "Teste real limpo sem texto original · Copy POV nativa"
+      },
+      {
+        "url": "https://files.catbox.moe/6itguc.mp4",
+        "catbox_id": "6itguc.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-170-v2.jpg?v=20261212",
+        "duration": "16.0s",
+        "headline": "Kit 120 Canetas Estojo Completo 12.12 ✨",
+        "price_str": "R$ 37,90",
+        "campaign": "12.12",
+        "pos_note": "Close das cores limpo sem texto original · Copy POV nativa"
+      },
+      {
+        "url": "https://files.catbox.moe/0d1fr9.mp4",
+        "catbox_id": "0d1fr9.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-170-v1.jpg?v=20261212",
+        "duration": "16.0s",
+        "headline": "Kit 120 Canetas Touch + Bobbie Goods 12.12 ✨",
+        "price_str": "R$ 37,90",
+        "campaign": "12.12",
+        "pos_note": "Unboxing limpo sem texto original · Copy POV nativa"
       }
     ]
   }

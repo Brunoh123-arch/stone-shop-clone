@@ -1774,6 +1774,43 @@
   margin-left: -16px !important;
   margin-right: -16px !important;
   padding: 14px 0 14px 16px !important;
+  background: #ffffff !important;
+  border-bottom: 8px solid #f5f5f5 !important;
+  box-sizing: border-box !important;
+}
+.product-info .creators-section:empty {
+  display: none !important;
+  padding: 0 !important;
+  border: none !important;
+}
+.product-info .creators-section .creators-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #161823;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.2px;
+}
+.product-info .creators-section .creators-carousel {
+  display: flex !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  padding: 0 14px 4px 0 !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+}
+.product-info .creators-section .creators-carousel::-webkit-scrollbar {
+  display: none;
+}
+.product-info .creators-section .creator-card {
+  flex: 0 0 104px !important;
+  width: 104px !important;
+  height: 148px !important;
+  border-radius: 8px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+  background: #161823 !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08) !important;
 }
 
 /* 10.6 Bottom Bar Oficial (58px + Compre / Preço de oferta R$) */

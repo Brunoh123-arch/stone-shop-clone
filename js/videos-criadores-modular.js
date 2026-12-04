@@ -1670,12 +1670,13 @@
         const avatarLoading = i < 4 ? 'eager' : 'lazy';
         const cardHtml = `
           <div class="creator-card" data-video-id="${i}">
-            <video class="creator-preview-vid" data-src="${item.video}" poster="${item.poster}" muted loop playsinline webkit-playsinline preload="none" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; pointer-events: none;"></video>
-            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, transparent 40%, rgba(0,0,0,0.75) 100%); pointer-events: none;"></div>
-            <div style="position: absolute; top: 8px; left: 8px; width: 22px; height: 22px; background: rgba(0,0,0,0.45); backdrop-filter: blur(4px); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2; pointer-events: none;">
+            ${item.poster ? `<img class="creator-poster-img" src="${item.poster}" alt="" loading="${avatarLoading}" ${i < 4 ? 'fetchpriority="high"' : ''} decoding="async" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; pointer-events:none; z-index:0;">` : ''}
+            <video class="creator-preview-vid" data-src="${item.video}" poster="${item.poster}" muted loop playsinline webkit-playsinline preload="none" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1; opacity: 0; transition: opacity 0.18s ease;"></video>
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, transparent 40%, rgba(0,0,0,0.75) 100%); pointer-events: none; z-index: 2;"></div>
+            <div style="position: absolute; top: 8px; left: 8px; width: 22px; height: 22px; background: rgba(0,0,0,0.45); backdrop-filter: blur(4px); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 3; pointer-events: none;">
               <svg viewBox="0 0 24 24" style="fill: #fff; width: 10px; height: 10px; margin-left: 1px;"><path d="M8 5v14l11-7z"/></svg>
             </div>
-            <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 6px; display: flex; align-items: center; gap: 5px; z-index: 2; box-sizing: border-box; pointer-events: none;">
+            <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 6px; display: flex; align-items: center; gap: 5px; z-index: 3; box-sizing: border-box; pointer-events: none;">
               <img src="${item.avatar}" alt="" loading="${avatarLoading}" decoding="async" style="width: 18px; height: 18px; border-radius: 50%; object-fit: cover; border: 1px solid #fff; flex-shrink: 0;" onerror="this.src='../img/creators-avatars/creator-1.jpg'">
               <span style="font-size: 10px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">${item.name}</span>
             </div>
@@ -1713,6 +1714,12 @@
 
     function hydrateAndPlayPreview(v) {
       if (!v) return;
+      if (!v.dataset.revealBound) {
+        v.dataset.revealBound = '1';
+        const showVid = () => { v.style.opacity = '1'; };
+        v.addEventListener('playing', showVid, { once: true });
+        v.addEventListener('loadeddata', showVid, { once: true });
+      }
       if (!v.getAttribute('src') && v.dataset.src) {
         v.preload = 'metadata';
         v.src = v.dataset.src;
@@ -1722,7 +1729,7 @@
       if (p !== undefined) p.catch(() => {});
     }
 
-    // Hidrata vídeos SOMENTE quando a seção de criadores entra perto da tela e após o carregamento crítico das imagens
+    // Hidrata vídeos imediatamente ao se aproximar da tela (sem esperar window.load!)
     function bindLazyCreatorPreviews() {
       if ('IntersectionObserver' in window) {
         const vidObserver = new IntersectionObserver((entries) => {
@@ -1735,22 +1742,22 @@
               v.pause();
             }
           });
-        }, { rootMargin: '180px 100px', threshold: 0.05 });
+        }, { rootMargin: '550px 220px', threshold: 0.01 });
 
         allCards.forEach(card => vidObserver.observe(card));
       } else {
         allCards.forEach((card, idx) => {
-          if (idx < 2) {
+          if (idx < 3) {
             hydrateAndPlayPreview(card.querySelector('video.creator-preview-vid'));
           }
         });
       }
     }
 
-    if (document.readyState === 'complete') {
-      setTimeout(bindLazyCreatorPreviews, 120);
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(bindLazyCreatorPreviews);
     } else {
-      window.addEventListener('load', () => setTimeout(bindLazyCreatorPreviews, 120), { once: true });
+      bindLazyCreatorPreviews();
     }
 
   }

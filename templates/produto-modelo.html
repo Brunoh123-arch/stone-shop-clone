@@ -16,7 +16,9 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" name="viewport"/>
   <title>{{TITLE}}</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon-tiktok.svg"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon-tiktok.svg?v=20261212"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261212"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261212"/>
   <meta content="{{META_DESCRIPTION}}" name="description"/>
   {{HERO_IMAGE_PRELOAD}}
   <link as="font" crossorigin="" href="../fonts/tt-pro-400.ttf" rel="preload" type="font/ttf"/>
@@ -26,6 +28,7 @@
   <link href="../css/style.css?v={{ASSET_VERSION}}" rel="stylesheet"/>
   <link href="../css/ui-oficial.css?v={{ASSET_VERSION}}" rel="stylesheet"/>
   <link crossorigin="" href="https://files.catbox.moe" rel="preconnect"/>
+  <link href="https://files.catbox.moe" rel="dns-prefetch"/>
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
@@ -177,7 +180,7 @@
               </svg>
             </div>
             <div class="info-row-opcoes-content" style="display:flex; align-items:center; gap:8px;">
-              <span class="info-row-title">Opções disponíveis</span>
+              {{OPCOES_INLINE_HTML}}
             </div>
           </div>
           <span class="info-row-arrow"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 24 24" width="14"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
@@ -232,8 +235,8 @@
         <script>(function(){try{var k='tt_cupom_20off_claimed_v1';if(localStorage.getItem(k)==='1'||document.cookie.indexOf(k+'=1')!==-1){var b=document.getElementById('tt-ofertas-claim-btn');if(b){b.classList.add('is-claimed');b.textContent='Resgatado';b.setAttribute('aria-disabled','true');b.disabled=true;}}}catch(e){}})();</script>
       </div>
 
-      <!-- VÍDEOS DE CRIADORES OFICIAL TIKTOK SHOP (VAZIO NO HTML — ZERO FLICKER) -->
-      <div class="creators-section" id="creators-section"></div>
+      <!-- VÍDEOS DE CRIADORES OFICIAL TIKTOK SHOP (SSR ZERO-DELAY) -->
+      <div class="creators-section" id="creators-section">{{CREATORS_SSR_HTML}}</div>
 
       <!-- AVALIAÇÕES DOS CLIENTES (1:1 TIKTOK SHOP — ZERO FLICKER SSR) -->
       <div class="reviews-section">
