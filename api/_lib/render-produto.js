@@ -4,7 +4,7 @@ const produtosRegistry = require('../../data/produtos/index');
 const { getOfficialProduct, getAllProductOverrides } = require('./store-state');
 const { getPublicPixelsSync, getPixelsVersion } = require('./pixels-store');
 
-const ASSET_VERSION = '20261205_tt_1212_v84';
+const ASSET_VERSION = '20261205_tt_1212_v85';
 const TEMPLATE_PATH = path.join(__dirname, '..', '..', 'templates', 'produto-modelo.html');
 
 let cachedTemplate = null;
