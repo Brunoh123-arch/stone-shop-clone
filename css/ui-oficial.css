@@ -1171,6 +1171,7 @@
   font-weight: 600 !important;
   letter-spacing: 0px !important;
   line-height: 1 !important;
+  display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   box-sizing: border-box !important;
@@ -1213,6 +1214,7 @@
   font-weight: 600 !important;
   letter-spacing: 0px !important;
   line-height: 1 !important;
+  display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   margin: 0 !important;
