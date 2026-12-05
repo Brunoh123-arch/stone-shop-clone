@@ -1127,18 +1127,21 @@
 
 .header-icon-btn .cart-badge {
   position: absolute !important;
-  top: 2px !important;
-  right: -7px !important;
-  min-width: 16px !important;
-  height: 16px !important;
+  top: 0px !important;
+  right: -6px !important;
+  margin: 0 !important;
+  transform: none !important;
+  min-width: 17px !important;
+  height: 17px !important;
   padding: 0 4px !important;
   border-radius: 999px !important;
   background: #fe2c55 !important;
   color: #ffffff !important;
   border: 1.5px solid #ffffff !important;
-  font-size: 10.5px !important;
+  font-size: 10px !important;
   font-weight: 700 !important;
   line-height: 1 !important;
+  text-align: center !important;
   align-items: center !important;
   justify-content: center !important;
   box-sizing: border-box !important;
