@@ -1,6 +1,11 @@
 {
   "framework": null,
   "cleanUrls": true,
+  "functions": {
+    "api/serve.js": {
+      "includeFiles": "{templates/**,fake.html,admin.html,subir-ads.html,data/produtos/**}"
+    }
+  },
   "redirects": [
     { "source": "/painel", "destination": "/admin", "permanent": true }
   ],

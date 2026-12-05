@@ -373,7 +373,9 @@ module.exports = async function handler(req, res) {
       html = _cachedIndexHtml;
     } else {
       try {
-        const realPath = path.join(__dirname, '..', 'index.html');
+        const realPath = fs.existsSync(path.join(__dirname, '..', 'templates', 'index.html'))
+          ? path.join(__dirname, '..', 'templates', 'index.html')
+          : path.join(__dirname, '..', 'index.html');
         if (fs.existsSync(realPath)) {
           html = fs.readFileSync(realPath, 'utf8');
           if (process.env.NODE_ENV === 'production') _cachedIndexHtml = html;

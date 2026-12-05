@@ -307,7 +307,10 @@ for (const id of ids) {
 
 // 2.7 Garantir que nenhum produto redirecionado (302) sobrou listado na vitrine (catalogo.js / index.html)
 const catSrc = fs.readFileSync(path.join(ROOT, 'js', 'catalogo.js'), 'utf8');
-const idxSrc = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const idxPath = fs.existsSync(path.join(ROOT, 'templates', 'index.html'))
+  ? path.join(ROOT, 'templates', 'index.html')
+  : path.join(ROOT, 'index.html');
+const idxSrc = fs.readFileSync(idxPath, 'utf8');
 for (const id of ids) {
   const f = path.join(ROOT, 'data', 'produtos', `produto-${id}.json`);
   if (!fs.existsSync(f)) continue;
