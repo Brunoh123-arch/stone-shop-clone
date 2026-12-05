@@ -592,12 +592,19 @@
         padding: 0 !important;
       }
       .tt-drawer-count-row {
+        position: relative !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
         gap: 5px !important;
-        padding: 6px 16px 10px 16px !important;
+        padding: 12px 44px 10px 44px !important;
         flex-shrink: 0 !important;
+      }
+      .tt-drawer-count-row .tt-drawer-close {
+        position: absolute !important;
+        right: 14px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
       }
       .tt-drawer-title {
         font-size: 13.5px !important;
@@ -876,7 +883,7 @@
               {
                 avatar: isPagesDir ? '../img/reviews-avatars/mulheres_validadas/mulher_4.jpg' : 'img/reviews-avatars/mulheres_validadas/mulher_4.jpg',
                 user: 'ju_costa',
-                text: 'Comprei pelo carrinho laranja e chegou em 3 dias aqui em Curitiba! Amei muito ❤️',
+                text: 'Comprei aqui pela loja e chegou em 3 dias aqui em Curitiba! Amei muito ❤️',
                 date: 'Ontem',
                 likes: 15,
                 liked: false
@@ -1823,19 +1830,6 @@
           </div>
 
           <div class="tt-left-info">
-            <div class="tt-product-anchor" id="tt-product-anchor">
-              <div class="tt-anchor-cart-badge">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 4h2.2l1.9 9.5a1.5 1.5 0 0 0 1.48 1.2h7.9a1.5 1.5 0 0 0 1.46-1.15L19.8 6.8H6.1"></path>
-                  <circle cx="9.2" cy="18.6" r="1.4" fill="#ffffff" stroke="none"></circle>
-                  <circle cx="16.4" cy="18.6" r="1.4" fill="#ffffff" stroke="none"></circle>
-                </svg>
-              </div>
-              <div class="tt-anchor-lines">
-                <div class="tt-anchor-line1"><span class="tt-anchor-title" id="tt-anchor-title">Loja - Produto Oficial</span></div>
-                <div class="tt-anchor-line2">Frete grátis · Devoluções gratuitas</div>
-              </div>
-            </div>
             <div class="tt-username-row">
               <div class="tt-username" id="tt-display-name">Criador</div>
               <span class="tt-post-date" id="tt-display-date">· 11-18</span>
@@ -1853,24 +1847,6 @@
         </div>
 
         <div class="tt-comments-drawer" id="tt-comments-drawer">
-          <div class="tt-drawer-shop-bar">
-            <div class="tt-drawer-shop-left" id="tt-drawer-shop-link">
-              <div class="tt-drawer-shop-cart">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 4h2.2l1.9 9.5a1.5 1.5 0 0 0 1.48 1.2h7.9a1.5 1.5 0 0 0 1.46-1.15L19.8 6.8H6.1"></path>
-                  <circle cx="9.2" cy="18.6" r="1.4" fill="#ffffff" stroke="none"></circle>
-                  <circle cx="16.4" cy="18.6" r="1.4" fill="#ffffff" stroke="none"></circle>
-                </svg>
-              </div>
-              <div class="tt-drawer-shop-texts">
-                <span class="tt-drawer-shop-name" id="tt-drawer-shop-name">Shop·Produto Oficial</span>
-                <span class="tt-drawer-shop-sold" id="tt-drawer-shop-sold">3842 vendidos</span>
-              </div>
-            </div>
-            <button class="tt-drawer-close" id="tt-drawer-close" type="button" aria-label="Fechar comentários">
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-          </div>
           <div class="tt-drawer-count-row">
             <span class="tt-drawer-title" id="tt-drawer-title">94 comentários</span>
             <svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="#161823" stroke-width="1.5" stroke-linecap="round">
@@ -1878,6 +1854,9 @@
               <line x1="1.5" y1="7" x2="9.5" y2="7"></line>
               <line x1="1.5" y1="10.5" x2="6.2" y2="10.5"></line>
             </svg>
+            <button class="tt-drawer-close" id="tt-drawer-close" type="button" aria-label="Fechar comentários">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
           </div>
           <div class="tt-drawer-list" id="tt-drawer-comments-list"></div>
           <div class="tt-comment-input-bar">

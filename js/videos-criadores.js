@@ -6023,7 +6023,7 @@ switch (prodId) {
               {
                 avatar: isPagesDir ? '../img/reviews-avatars/mulheres_validadas/mulher_4.jpg' : 'img/reviews-avatars/mulheres_validadas/mulher_4.jpg',
                 user: 'ju_costa',
-                text: 'Comprei pelo carrinho laranja e chegou em 3 dias aqui em Curitiba! Amei muito ❤️',
+                text: 'Comprei aqui pela loja e chegou em 3 dias aqui em Curitiba! Amei muito ❤️',
                 date: 'Ontem',
                 likes: 15,
                 liked: false
@@ -6483,11 +6483,6 @@ switch (prodId) {
           <div class="tt-left-info">
             <div class="tt-username" id="tt-display-name">@tiktokshop</div>
             <div class="tt-desc" id="tt-display-desc">Review oficial do produto</div>
-            <div class="tt-product-anchor" id="tt-product-anchor">
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="#ffb800" style="flex-shrink:0;"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12z"/></svg>
-              <span class="tt-anchor-title" id="tt-anchor-title">Produto Oficial</span>
-              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#fff" stroke-width="2.5" style="flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg>
-            </div>
           </div>
 
           <div class="tt-comments-drawer" id="tt-comments-drawer">
