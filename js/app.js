@@ -2482,7 +2482,7 @@ function openVariacaoModal(produto, fluxo = 'cart', onConfirm) {
 
       <!-- BANNER OFICIAL TIKTOK SHOP - 12.12 LIQUIDAÇÃO -->
       <div class="var-modal-banner-bf" style="padding: 6px 16px 12px 16px; width: 100%; box-sizing: border-box;">
-        <img src="/decalque/banner-modal-1212.png?v=20261212" alt="12.12 Liquidação - 4 de dec – 13 de dec" style="width: 100%; aspect-ratio: 954 / 97; height: auto; display: block; border-radius: 10px; object-fit: cover;">
+        <img src="${BANNER_1111_MODAL_DATA_URI}" decoding="sync" alt="12.12 Liquidação - 4 de dec – 13 de dec" style="width: 100%; aspect-ratio: 954 / 97; height: auto; display: block; border-radius: 10px; object-fit: cover;">
       </div>
 
       <div class="var-modal-body">
