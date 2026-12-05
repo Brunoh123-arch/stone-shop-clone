@@ -264,6 +264,7 @@
             document.documentElement.classList.remove('tt-captcha-locked');
             if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
             if (lockStyle && lockStyle.parentNode) lockStyle.parentNode.removeChild(lockStyle);
+            try { window.dispatchEvent(new CustomEvent('tt:captcha-verified')); } catch (e) {}
           }, 360);
         } else {
           statusEl.textContent = 'Tente novamente';

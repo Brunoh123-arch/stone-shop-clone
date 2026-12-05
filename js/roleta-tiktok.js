@@ -633,32 +633,51 @@
       var isProductPage = path.indexOf('produto-') !== -1 || /\/produto\/\d+/i.test(path);
       if (!isProductPage) return false;
 
-      if (localStorage.getItem('tiktok_roleta_concluida_v20hd') === 'true') return false;
-      if (sessionStorage.getItem('tiktok_roleta_vista_v20hd') === 'true') return false;
+      if (localStorage.getItem('tiktok_roleta_concluida_v20real') === 'true') return false;
+      if (sessionStorage.getItem('tiktok_roleta_vista_v20real') === 'true') return false;
     } catch (e) {
       return false;
     }
     return true;
   }
 
-  // Sincroniza flags da versão atual (v20hd) para que o usuário veja imediatamente a versão nova!
+  // Sincroniza flags da versão atual (v20real) e aguarda o Puzzle Captcha finalizar antes de abrir!
   var _origAbrir = abrirRoleta;
   abrirRoleta = function () {
-    try { sessionStorage.setItem('tiktok_roleta_vista_v20hd', 'true'); } catch (e) {}
+    try { sessionStorage.setItem('tiktok_roleta_vista_v20real', 'true'); } catch (e) {}
     _origAbrir();
   };
   var _origFechar = window.roletaFecharModal;
   window.roletaFecharModal = function () {
     try {
-      sessionStorage.setItem('tiktok_roleta_vista_v20hd', 'true');
-      if (hasSpun) localStorage.setItem('tiktok_roleta_concluida_v20hd', 'true');
+      sessionStorage.setItem('tiktok_roleta_vista_v20real', 'true');
+      if (hasSpun) localStorage.setItem('tiktok_roleta_concluida_v20real', 'true');
     } catch (e) {}
     _origFechar();
   };
 
-  setTimeout(function () {
-    if (deveAutoAbrir()) abrirRoleta();
-  }, 400);
+  function agendarAberturaRoleta() {
+    if (!deveAutoAbrir()) return;
+    var captchaAtivo =
+      document.documentElement.classList.contains('tt-captcha-locked') ||
+      Boolean(document.getElementById('tt-captcha-backdrop'));
+    if (captchaAtivo) {
+      var jaDisparou = false;
+      window.addEventListener('tt:captcha-verified', function () {
+        if (jaDisparou) return;
+        jaDisparou = true;
+        setTimeout(function () {
+          if (deveAutoAbrir()) abrirRoleta();
+        }, 350);
+      });
+      return;
+    }
+    setTimeout(function () {
+      if (deveAutoAbrir()) abrirRoleta();
+    }, 400);
+  }
+
+  agendarAberturaRoleta();
 
   window.abrirRoletaTikTok = function () {
     var stepWheel = document.getElementById('roleta-step-wheel');
