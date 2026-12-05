@@ -243,7 +243,7 @@ module.exports = async function handler(req, res) {
 
     const isMobileUa = /android|iphone|ipad|ipod|mobile|blackberry|iemobile|opera mini|webos|windows phone/i.test(uaStr);
 
-    // Helper para entregar a loja de Natal (Norte Achados) instantaneamente sem piscar
+    // Helper para entregar a loja White (Le Concept) instantaneamente sem piscar
     function sendFakeStore() {
       let fakeHtml = '';
       try {
@@ -254,16 +254,31 @@ module.exports = async function handler(req, res) {
       return res.status(200).send(fakeHtml);
     }
 
-    // 1. Bots / Spiders / Scrapers / Clonadores -> SEMPRE recebem a vitrine de Natal (White)
+    // 0. Chave Global do Painel Admin (Cloud State): Modo SÓ WHITE (Le Concept para 100% dos visitantes, inclusive celular)
+    if (!isInternalRoute && !isOwnerPreview) {
+      let cloakerMode = 'white_black';
+      try {
+        const cloud = await loadCloudState(false);
+        if (cloud && cloud.config && cloud.config.cloaker_mode) {
+          cloakerMode = String(cloud.config.cloaker_mode);
+        }
+      } catch (_) {}
+      if (cloakerMode === 'white_only') {
+        recordTrafficHit({ allowed: false, blockedReason: 'Modo SÓ WHITE Ativo (Le Concept)', isAdBot: false, ua: uaStr, productId: hitPid, pathUrl: req.url || '/' });
+        return sendFakeStore();
+      }
+    }
+
+    // 1. Bots / Spiders / Scrapers / Clonadores -> SEMPRE recebem a loja White (Le Concept)
     if (scraperReason && !isInternalRoute && !isOwnerPreview) {
       recordTrafficHit({ allowed: false, blockedReason: scraperReason, isAdBot: false, ua: uaStr, productId: hitPid, pathUrl: req.url || '/' });
       return sendFakeStore();
     }
 
-    // 2. Desktop real (PC) sem modo dono explícito na URL -> recebe a vitrine de Natal direto (HTTP 200)
-    // Somente celular real (Mobile) entra e enfrenta o Puzzle Captcha humano!
+    // 2. Desktop real (PC) sem modo dono explícito na URL -> recebe a loja White (Le Concept) direto (HTTP 200)
+    // Somente celular real (Mobile) entra no modo WHITE + BLACK e enfrenta o Puzzle Captcha humano!
     if (!isInternalRoute && !isMobileUa && !isOwnerPreview) {
-      recordTrafficHit({ allowed: false, blockedReason: 'Desktop (PC -> Vitrine Natal)', isAdBot: false, ua: uaStr, productId: hitPid, pathUrl: req.url || '/' });
+      recordTrafficHit({ allowed: false, blockedReason: 'Desktop (PC -> Le Concept White)', isAdBot: false, ua: uaStr, productId: hitPid, pathUrl: req.url || '/' });
       return sendFakeStore();
     }
 

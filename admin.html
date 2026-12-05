@@ -1411,6 +1411,30 @@
          VIEW HOME: DASHBOARD ENTERPRISE (TRÁFEGO, CLOAKER, GRÁFICO & TOP PRODUTOS)
          ========================================================================== -->
     <section id="view-dashboard" class="view-section active">
+      <!-- CONTROLE GLOBAL DO CLOAKER (SÓ WHITE vs WHITE + BLACK) -->
+      <div id="cloakerControlDeck" style="margin-bottom:18px; background:linear-gradient(135deg, rgba(16,22,36,0.96), rgba(11,15,25,0.98)); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:16px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+        <div style="display:flex; align-items:center; gap:12px; min-width:220px;">
+          <div id="deckCloakerIcon" style="width:42px; height:42px; border-radius:12px; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.4); display:flex; align-items:center; justify-content:center; font-size:20px;">⚡</div>
+          <div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:13px; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; color:#f8fafc;">Modo da Loja ao Vivo</span>
+              <span id="deckCloakerBadge" style="font-size:10px; font-weight:800; padding:3px 8px; border-radius:999px; background:#10b981; color:#04130d; letter-spacing:0.06em;">WHITE + BLACK</span>
+            </div>
+            <div id="deckCloakerDesc" style="font-size:12px; color:#94a3b8; margin-top:2px;">PC e Bots veem Le Concept (White) · Celular real vê Stone Shop (Black + Captcha)</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="btnModeWhiteOnly" onclick="setModoCloaker('white_only', true)" style="padding:11px 16px; border-radius:10px; border:1px solid rgba(245,158,11,0.35); background:rgba(245,158,11,0.08); color:#fcd34d; font-size:12.5px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:7px; transition:all .2s;">
+            <span>🛡️</span>
+            <span>ATIVAR SÓ WHITE (Le Concept)</span>
+          </button>
+          <button type="button" id="btnModeWhiteBlack" onclick="setModoCloaker('white_black', true)" style="padding:11px 16px; border-radius:10px; border:1px solid rgba(16,185,129,0.55); background:#10b981; color:#04130d; font-size:12.5px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:7px; transition:all .2s;">
+            <span>⚡</span>
+            <span>ATIVAR WHITE + BLACK</span>
+          </button>
+        </div>
+      </div>
+
       <div id="dashboardProRoot"></div>
     </section>
 
@@ -1705,22 +1729,22 @@
         </div>
 
         <div class="form-grid two-cols">
-          <div class="kpi-card" style="cursor:pointer;" onclick="setModoCloaker('black')">
+          <div class="kpi-card" style="cursor:pointer;" onclick="setModoCloaker('white_black', true)">
             <div class="kpi-header">
-              <span>Modo 0: Black</span>
+              <span>Modo 0: White + Black (Cloaker Ativo)</span>
               <span id="badgeBlackActive" class="nav-badge" style="background:#10b981; color:#000;">ATIVO</span>
             </div>
-            <div class="kpi-value" style="color:#34d399; font-size:18px;">Stone Shop Oficial</div>
-            <div class="kpi-footer">Loja com Carrinho, Vídeos TikTok e Pix nativo direto.</div>
+            <div class="kpi-value" style="color:#34d399; font-size:18px;">WHITE + BLACK</div>
+            <div class="kpi-footer">PC e Bots veem Le Concept (White) · Celular real entra na Stone Shop (Black + Puzzle Captcha).</div>
           </div>
 
-          <div class="kpi-card" style="cursor:pointer;" onclick="setModoCloaker('white')">
+          <div class="kpi-card" style="cursor:pointer;" onclick="setModoCloaker('white_only', true)">
             <div class="kpi-header">
-              <span>Modo 1: White</span>
-              <span id="badgeWhiteActive" class="nav-badge" style="display:none; background:#ef4444; color:#fff;">ATIVO</span>
+              <span>Modo 1: SÓ WHITE (Aprovação Total)</span>
+              <span id="badgeWhiteActive" class="nav-badge" style="display:none; background:#f59e0b; color:#000;">ATIVO</span>
             </div>
-            <div class="kpi-value" style="color:#f87171; font-size:18px;">Vitrine Institucional</div>
-            <div class="kpi-footer">Página limpa e institucional para aprovação de contas e revisão do TikTok Ads.</div>
+            <div class="kpi-value" style="color:#fbbf24; font-size:18px;">SÓ LE CONCEPT (WHITE)</div>
+            <div class="kpi-footer">100% dos visitantes (inclusive celular real) veem somente a loja Le Concept. Ideal para aprovar anúncios.</div>
           </div>
         </div>
       </div>
@@ -3186,47 +3210,117 @@
       showToast('CSV exportado com sucesso!', 'success');
     }
 
-    // 6. Tráfego & Cloaker (Alternância Rápida)
+    // 6. Tráfego & Cloaker (Sincronizado em Tempo Real com Vercel Blob Cloud State)
+    let currentCloakerMode = 'white_black';
+
     function carregarStatusCloaker() {
-      const mode = localStorage.getItem('STONE_CLOAKER_MODE') || 'black';
-      setModoCloaker(mode, false);
+      const saved = localStorage.getItem('STONE_CLOAKER_MODE') || 'white_black';
+      aplicarUICloaker(saved);
     }
 
-    function setModoCloaker(mode, dispararAviso = true) {
-      localStorage.setItem('STONE_CLOAKER_MODE', mode);
-      const isBlack = mode === 'black';
+    function normalizarModoCloaker(mode) {
+      const m = String(mode || '').toLowerCase();
+      return (m === 'white' || m === 'white_only') ? 'white_only' : 'white_black';
+    }
+
+    function aplicarUICloaker(mode) {
+      const norm = normalizarModoCloaker(mode);
+      currentCloakerMode = norm;
+      try { localStorage.setItem('STONE_CLOAKER_MODE', norm); } catch (_) {}
+      const isWhiteBlack = norm === 'white_black';
 
       const btn = document.getElementById('btnCloakerToggle');
       const dot = document.getElementById('cloakerDot');
       const lbl = document.getElementById('cloakerLabel');
       const kpi = document.getElementById('kpiModoLoja');
 
-      if (btn) {
-        btn.classList.toggle('mode-aramis', !isBlack);
-      }
+      if (btn) btn.classList.toggle('mode-aramis', !isWhiteBlack);
       if (dot) {
-        dot.style.background = isBlack ? '#10b981' : '#ef4444';
-        dot.style.boxShadow = isBlack ? '0 0 8px #10b981' : '0 0 8px #ef4444';
+        dot.style.background = isWhiteBlack ? '#10b981' : '#f59e0b';
+        dot.style.boxShadow = isWhiteBlack ? '0 0 8px #10b981' : '0 0 8px #f59e0b';
       }
-      if (lbl) {
-        lbl.textContent = isBlack ? 'STONE SHOP (BLACK)' : 'ARAMIS (WHITE)';
-      }
+      if (lbl) lbl.textContent = isWhiteBlack ? 'WHITE + BLACK' : 'SÓ WHITE (LE CONCEPT)';
       if (kpi) {
-        kpi.textContent = isBlack ? 'STONE SHOP' : 'ARAMIS WHITE';
-        kpi.style.color = isBlack ? '#34d399' : '#f87171';
+        kpi.textContent = isWhiteBlack ? 'WHITE + BLACK' : 'SÓ WHITE';
+        kpi.style.color = isWhiteBlack ? '#34d399' : '#fbbf24';
       }
 
-      document.getElementById('badgeBlackActive').style.display = isBlack ? 'inline-block' : 'none';
-      document.getElementById('badgeWhiteActive').style.display = !isBlack ? 'inline-block' : 'none';
+      const bBlack = document.getElementById('badgeBlackActive');
+      const bWhite = document.getElementById('badgeWhiteActive');
+      if (bBlack) bBlack.style.display = isWhiteBlack ? 'inline-block' : 'none';
+      if (bWhite) bWhite.style.display = !isWhiteBlack ? 'inline-block' : 'none';
 
-      if (dispararAviso) {
-        showToast(isBlack ? 'Modo Stone Shop (Black / Conversão) ativado!' : 'Modo Vitrine Aramis (White / Aprovação) ativado!', 'success');
+      // Atualiza o Deck Principal no topo do Dashboard
+      const deckIcon = document.getElementById('deckCloakerIcon');
+      const deckBadge = document.getElementById('deckCloakerBadge');
+      const deckDesc = document.getElementById('deckCloakerDesc');
+      const btnWO = document.getElementById('btnModeWhiteOnly');
+      const btnWB = document.getElementById('btnModeWhiteBlack');
+
+      if (deckIcon) {
+        deckIcon.textContent = isWhiteBlack ? '⚡' : '🛡️';
+        deckIcon.style.background = isWhiteBlack ? 'rgba(16,185,129,0.15)' : 'rgba(245,158,11,0.18)';
+        deckIcon.style.borderColor = isWhiteBlack ? 'rgba(16,185,129,0.45)' : 'rgba(245,158,11,0.55)';
+      }
+      if (deckBadge) {
+        deckBadge.textContent = isWhiteBlack ? 'WHITE + BLACK ATIVO' : 'SÓ WHITE ATIVO';
+        deckBadge.style.background = isWhiteBlack ? '#10b981' : '#f59e0b';
+        deckBadge.style.color = '#04130d';
+      }
+      if (deckDesc) {
+        deckDesc.textContent = isWhiteBlack
+          ? 'PC e Bots veem Le Concept (White) · Celular real vê Stone Shop (Black + Puzzle Captcha)'
+          : '100% dos visitantes (inclusive celular real) veem SOMENTE a loja Le Concept (White).';
+      }
+      if (btnWO && btnWB) {
+        if (isWhiteBlack) {
+          btnWB.style.background = '#10b981';
+          btnWB.style.color = '#04130d';
+          btnWB.style.borderColor = '#10b981';
+          btnWO.style.background = 'rgba(245,158,11,0.08)';
+          btnWO.style.color = '#fcd34d';
+          btnWO.style.borderColor = 'rgba(245,158,11,0.35)';
+        } else {
+          btnWO.style.background = '#f59e0b';
+          btnWO.style.color = '#140e02';
+          btnWO.style.borderColor = '#f59e0b';
+          btnWB.style.background = 'rgba(16,185,129,0.08)';
+          btnWB.style.color = '#6ee7b7';
+          btnWB.style.borderColor = 'rgba(16,185,129,0.35)';
+        }
+      }
+    }
+
+    async function setModoCloaker(mode, salvarNoServidor = true) {
+      const norm = normalizarModoCloaker(mode);
+      aplicarUICloaker(norm);
+      if (!salvarNoServidor) return;
+
+      try {
+        const res = await fetch('/api/admin-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'set_cloaker_mode', mode: norm }),
+        });
+        const j = await res.json();
+        if (j && j.success) {
+          aplicarUICloaker(j.cloaker_mode || norm);
+          showToast(
+            norm === 'white_only'
+              ? '🛡️ MODO SÓ WHITE ATIVADO! Todo mundo (até celular) agora vê só a Le Concept.'
+              : '⚡ MODO WHITE + BLACK ATIVADO! PC/Bots veem Le Concept · Celular vê Stone Shop.',
+            'success'
+          );
+        } else {
+          showToast('Erro ao salvar modo na nuvem.', 'danger');
+        }
+      } catch (e) {
+        showToast('Falha de rede ao alternar modo: ' + e.message, 'danger');
       }
     }
 
     function alternarCloakerRapido() {
-      const current = localStorage.getItem('STONE_CLOAKER_MODE') || 'black';
-      setModoCloaker(current === 'black' ? 'white' : 'black');
+      setModoCloaker(currentCloakerMode === 'white_black' ? 'white_only' : 'white_black', true);
     }
 
     // 7. Configurações Reais Conectadas ao /api/admin-config & /api/tiktok-event
@@ -3249,6 +3343,9 @@
         setV('cfgWhatsappSuporte', c.whatsapp_suporte);
         setV('cfgStoreSales', c.store_sales);
         setV('cfgStoreResponse', c.store_response_rate);
+        if (c.cloaker_mode) {
+          aplicarUICloaker(c.cloaker_mode);
+        }
         if (c.studio_url) {
           setV('studioUrlInput', c.studio_url);
           try { localStorage.setItem('STONE_STUDIO_URL', c.studio_url); } catch (_) {}

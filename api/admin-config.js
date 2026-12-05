@@ -37,6 +37,7 @@ let configStore = {
   tiktok_access_token: "ff796e3587fb0da511fb29d4c7845350288534b1",
   tiktok_test_code: "",
   meta_pixel_id: "",
+  cloaker_mode: "white_black",
   studio_url: "https://retailers-reg-page-cheapest.trycloudflare.com/importador?key=e5a96ab16de4649e33f75461",
   catbox_custom_locks: {},
   atualizado_em: new Date().toISOString()
@@ -89,6 +90,25 @@ module.exports = async function handler(req, res) {
         persisted_kv: saved.persisted_kv,
         persistence_mode: saved.persistence_mode,
         updatedAt: saved.updatedAt,
+      });
+    }
+
+    // 0B. Alternar Modo Global do Cloaker na Nuvem ('white_only' = SÓ WHITE Le Concept | 'white_black' = White + Black)
+    if (body.action === "set_cloaker_mode") {
+      const rawMode = String(body.mode || "").trim().toLowerCase();
+      const nextMode = (rawMode === "white" || rawMode === "white_only") ? "white_only" : "white_black";
+      const cloud = (await loadCloudState(true)) || {};
+      if (cloud && cloud.config && typeof cloud.config === "object") {
+        configStore = { ...configStore, ...cloud.config };
+      }
+      configStore.cloaker_mode = nextMode;
+      configStore.atualizado_em = new Date().toISOString();
+      const cloudRes = await saveCloudStatePatch({ config: configStore });
+      return res.status(200).json({
+        success: true,
+        cloaker_mode: nextMode,
+        persisted_cloud: Boolean(cloudRes && cloudRes.persisted),
+        updatedAt: configStore.atualizado_em,
       });
     }
 
