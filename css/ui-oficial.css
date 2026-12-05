@@ -1000,47 +1000,54 @@
    6. HEADER 1:1 TIKTOK SHOP + PILL DO SLIDER (1/9 | Tamanho)
    ========================================================================== */
 .header {
-  height: 54px !important;
-  padding: 0 12px 0 8px !important;
+  height: 52px !important;
+  padding: 0 13px 0 13px !important;
   gap: 0px !important;
   border-bottom: none !important;
   background: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.header .tt-ref-icon {
+  display: block !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  pointer-events: none !important;
 }
 
 .header-back-btn {
-  width: 34px !important;
-  height: 38px !important;
+  width: 24px !important;
+  height: 36px !important;
   padding: 0 !important;
   flex-shrink: 0 !important;
-  color: #111111 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
 }
 
-.header-back-btn svg {
-  width: 27px !important;
-  height: 27px !important;
-  stroke: #111111 !important;
-}
-.header-back-btn svg path,
-.header-back-btn svg polyline {
-  stroke-width: 2.3 !important;
+.header-back-btn .tt-ref-back {
+  width: 14px !important;
+  height: 21px !important;
 }
 
 .header-search-wrapper {
   flex: 1 !important;
   min-width: 0 !important;
-  height: 36px !important;
+  height: 33px !important;
   position: relative !important;
-  margin: 0 12px 0 10px !important;
+  margin: 0 20px 0 18px !important;
 }
 
 .header-search {
   width: 100% !important;
-  height: 36px !important;
+  height: 33px !important;
   background: #f1f1f3 !important;
   border: none !important;
   border-radius: 8px !important;
-  padding: 0 12px 0 38px !important;
-  font-size: 15px !important;
+  padding: 0 10px 0 36px !important;
+  font-size: 14.5px !important;
   font-weight: 400 !important;
   color: #161823 !important;
   text-overflow: ellipsis !important;
@@ -1058,7 +1065,7 @@
 
 .header-search-icon-btn {
   position: absolute !important;
-  left: 11px !important;
+  left: 10px !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
   width: 21px !important;
@@ -1066,7 +1073,6 @@
   padding: 0 !important;
   background: none !important;
   border: none !important;
-  color: #111111 !important;
   pointer-events: auto !important;
   cursor: pointer !important;
   z-index: 3 !important;
@@ -1075,40 +1081,45 @@
   justify-content: center !important;
 }
 
-.header-search-icon-btn svg {
+.header-search-icon-btn .tt-ref-search {
   width: 21px !important;
   height: 21px !important;
-  stroke: #111111 !important;
 }
 
 .header-icons {
   display: flex !important;
   align-items: center !important;
-  gap: 12px !important;
+  gap: 18px !important;
   flex-shrink: 0 !important;
 }
 
 .header-share-btn,
 .header-icon-btn,
 .header-more-btn {
-  width: 32px !important;
-  height: 38px !important;
+  width: auto !important;
+  height: 36px !important;
   padding: 0 !important;
-  color: #111111 !important;
+  background: none !important;
+  border: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   position: relative !important;
 }
 
-.header-share-btn svg,
-.header-icon-btn svg,
-.header-more-btn svg {
-  width: 27px !important;
-  height: 27px !important;
-  flex-shrink: 0 !important;
-  display: block !important;
+.header-share-btn .tt-ref-share {
+  width: 26px !important;
+  height: 25px !important;
 }
-.header-share-btn svg path,
-.header-icon-btn svg path {
-  stroke-width: 2.15 !important;
+
+.header-icon-btn .tt-ref-cart {
+  width: 26px !important;
+  height: 24.5px !important;
+}
+
+.header-more-btn .tt-ref-more {
+  width: 22px !important;
+  height: 11.5px !important;
 }
 
 .header-share-btn .share-dot {
