@@ -1125,6 +1125,27 @@
   height: 23.5px !important;
 }
 
+.header-icon-btn .cart-badge {
+  position: absolute !important;
+  top: 2px !important;
+  right: -7px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  padding: 0 4px !important;
+  border-radius: 999px !important;
+  background: #fe2c55 !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ffffff !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+}
+
 .header-more-btn .tt-ref-more {
   width: 21px !important;
   height: 11px !important;
@@ -1150,7 +1171,6 @@
   font-weight: 600 !important;
   letter-spacing: 0px !important;
   line-height: 1 !important;
-  display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   box-sizing: border-box !important;
@@ -1193,7 +1213,6 @@
   font-weight: 600 !important;
   letter-spacing: 0px !important;
   line-height: 1 !important;
-  display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   margin: 0 !important;
