@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T22:15:00Z",
+  "updated_at": "2026-12-05T00:50:00Z",
   "note": "Vídeos editados EXCLUSIVOS do painel /videos-ads (TikTok Sans Bold + Preço + Setas iOS). NÃO alteram os vídeos limpos da loja.",
   "items": {
     "168": [
@@ -218,24 +218,24 @@
         "pos_note": "Texto original do topo 100% removido (crop 23%) · Copy POV nativa 12.12"
       },
       {
-        "url": "https://files.catbox.moe/tqhnkm.mp4",
-        "catbox_id": "tqhnkm.mp4",
-        "poster": "img/posters-ads/poster-ad-editado-173-v2.jpg?v=20261212",
-        "duration": "18.0s",
-        "headline": "iPhone 15 128GB Unboxing no 12.12 ⚡",
+        "url": "https://files.catbox.moe/sgdd7f.mp4",
+        "catbox_id": "sgdd7f.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-173-v2.jpg?v=20261213",
+        "duration": "20.0s",
+        "headline": "iPhone 15 128GB Azul Abrindo a Caixa 12.12 ⚡",
         "price_str": "R$ 67,90",
         "campaign": "12.12",
-        "pos_note": "Corte em 3.3s sem texto original · Copy POV nativa 12.12"
+        "pos_note": "Texto original de baixo removido (crop 20%) · Copy POV 12.12"
       },
       {
-        "url": "https://files.catbox.moe/z2noh6.mp4",
-        "catbox_id": "z2noh6.mp4",
-        "poster": "img/posters-ads/poster-ad-editado-173-v3.jpg?v=20261212",
-        "duration": "18.0s",
-        "headline": "iPhone 15 128GB Preto no 12.12 🔥",
+        "url": "https://files.catbox.moe/udgqth.mp4",
+        "catbox_id": "udgqth.mp4",
+        "poster": "img/posters-ads/poster-ad-editado-173-v3.jpg?v=20261213",
+        "duration": "20.0s",
+        "headline": "iPhone 15 128GB Preto Unboxing 12.12 🔥",
         "price_str": "R$ 67,90",
         "campaign": "12.12",
-        "pos_note": "Corte em 5.8s sem texto original · Copy POV nativa 12.12"
+        "pos_note": "Texto original do topo removido (crop 20%) · Copy POV 12.12"
       }
     ],
     "169": [
