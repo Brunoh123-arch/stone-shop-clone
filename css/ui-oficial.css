@@ -1000,25 +1000,29 @@
    6. HEADER 1:1 TIKTOK SHOP + PILL DO SLIDER (1/9 | Tamanho)
    ========================================================================== */
 .header {
-  height: 48px !important;
-  padding: 0 8px 0 6px !important;
-  gap: 4px !important;
+  height: 52px !important;
+  padding: 0 10px 0 8px !important;
+  gap: 6px !important;
   border-bottom: none !important;
   background: #ffffff !important;
 }
 
 .header-back-btn {
-  width: 34px !important;
-  height: 36px !important;
+  width: 36px !important;
+  height: 38px !important;
   padding: 0 !important;
   flex-shrink: 0 !important;
   color: #161823 !important;
 }
 
 .header-back-btn svg {
-  width: 25px !important;
-  height: 25px !important;
+  width: 28px !important;
+  height: 28px !important;
   stroke: #161823 !important;
+}
+.header-back-btn svg path,
+.header-back-btn svg polyline {
+  stroke-width: 2.25 !important;
 }
 
 .header-search-wrapper {
@@ -1069,23 +1073,23 @@
 }
 
 .header-search-icon-btn svg {
-  width: 19px !important;
-  height: 19px !important;
+  width: 20px !important;
+  height: 20px !important;
   stroke: #161823 !important;
 }
 
 .header-icons {
   display: flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: 10px !important;
   flex-shrink: 0 !important;
 }
 
 .header-share-btn,
 .header-icon-btn,
 .header-more-btn {
-  width: 34px !important;
-  height: 36px !important;
+  width: 36px !important;
+  height: 38px !important;
   padding: 0 !important;
   color: #161823 !important;
   position: relative !important;
@@ -1094,10 +1098,14 @@
 .header-share-btn svg,
 .header-icon-btn svg,
 .header-more-btn svg {
-  width: 25px !important;
-  height: 25px !important;
+  width: 28px !important;
+  height: 28px !important;
   flex-shrink: 0 !important;
   display: block !important;
+}
+.header-share-btn svg path,
+.header-icon-btn svg path {
+  stroke-width: 2.15 !important;
 }
 
 .header-share-btn .share-dot {
