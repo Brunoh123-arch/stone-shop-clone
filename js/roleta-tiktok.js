@@ -10,9 +10,9 @@
   if (window.__roletaTikTokLoaded) return;
   window.__roletaTikTokLoaded = true;
 
-  var DISC_NORMAL = '/img/roleta-disco-20.png?v=20261204_orig';
-  var DISC_WIN = '/img/roleta-disco-20-win.png?v=20261204_orig';
-  var GO_CENTER = '/img/roleta-centro-go-20.png?v=20261204_orig';
+  var DISC_NORMAL = '/img/roleta-disco-20.png?v=20261204_recorte2';
+  var DISC_WIN = '/img/roleta-disco-20-win.png?v=20261204_recorte2';
+  var GO_CENTER = '/img/roleta-centro-go-20.png?v=20261204_recorte2';
 
   try {
     var p1 = new Image(); p1.src = DISC_WIN;
