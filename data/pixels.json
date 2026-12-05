@@ -1,9 +1,9 @@
 [
   {
     "id": "px_principal",
-    "name": "TikTok Principal (Organizacao Columbo)",
-    "pixel_id": "DC87Q9RC77UE3V3AGSD0",
-    "access_token": "ff796e3587fb0da511fb29d4c7845350288534b1",
+    "name": "TikTok Principal (Stone Shop)",
+    "pixel_id": "DCA67GJC77UD3GENRPR0",
+    "access_token": "81589296513fb1c58a164bd9161c42a1519a8b95",
     "test_event_code": "",
     "active": true,
     "products": []

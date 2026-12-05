@@ -10,7 +10,7 @@
 // paralelo para todos os pixels ativos com o MESMO event_id.
 // =======================================================================
 (function () {
-  const DEFAULT_PIXEL_ID = (typeof localStorage !== 'undefined' && localStorage.getItem('stone_custom_pixel_id')) || 'DC87Q9RC77UE3V3AGSD0';
+  const DEFAULT_PIXEL_ID = (typeof localStorage !== 'undefined' && localStorage.getItem('stone_custom_pixel_id')) || 'DCA67GJC77UD3GENRPR0';
 
   function getInitialPixels() {
     if (Array.isArray(window.__STONE_PIXELS__) && window.__STONE_PIXELS__.length > 0) {

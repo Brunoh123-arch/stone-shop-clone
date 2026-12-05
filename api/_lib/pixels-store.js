@@ -76,8 +76,8 @@ function loadFallbackPixels() {
   } catch (_) {}
 
   // 3. Env var legada única
-  const legacyId = process.env.TIKTOK_PIXEL_ID || 'DC87Q9RC77UE3V3AGSD0';
-  const legacyToken = process.env.TIKTOK_ACCESS_TOKEN || 'ff796e3587fb0da511fb29d4c7845350288534b1';
+  const legacyId = process.env.TIKTOK_PIXEL_ID || 'DCA67GJC77UD3GENRPR0';
+  const legacyToken = process.env.TIKTOK_ACCESS_TOKEN || '81589296513fb1c58a164bd9161c42a1519a8b95';
   return [
     {
       id: 'px_principal',
