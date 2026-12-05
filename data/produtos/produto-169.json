@@ -58,8 +58,7 @@
       "comment": "Gostei, muito estiloso e fotos boas.",
       "photos": [
         "../img/review-169-b1-1.webp",
-        "../img/review-169-b1-2.webp",
-        "../img/review-169-b1-3.webp"
+        "../img/review-169-b1-2.webp"
       ]
     },
     {
@@ -71,7 +70,6 @@
       "date_line": "26/11 · Laranja",
       "comment": "Celular Hotwav A17 Pro Max chegou tudo certo, caixa lacrada e bateria 100%. Tudo certinho!",
       "photos": [
-        "../img/review-169-b2-1.webp",
         "../img/review-169-b2-2.webp"
       ]
     },
@@ -84,9 +82,7 @@
       "date_line": "25/11 · Laranja",
       "comment": "Lindo, e chegou na data certa.",
       "photos": [
-        "../img/review-169-b3-1.webp",
-        "../img/review-169-b3-2.webp",
-        "../img/review-169-b3-3.webp"
+        "../img/review-169-b3-1.webp"
       ]
     },
     {
@@ -139,7 +135,6 @@
       "date_line": "21/11 · Laranja",
       "comment": "Bom funcionamento, e carregamento super recomendo.",
       "photos": [
-        "../img/review-169-b7-1.webp",
         "../img/review-169-b7-2.webp",
         "../img/review-169-b7-3.webp"
       ]
@@ -213,17 +208,21 @@
       "variation": "Laranja",
       "date_line": "14/11 · Laranja",
       "comment": "O celular é lindo, eu amei a estética impecável. As fotos saem bonitas e pelo valor fica lindo usar no dia a dia e gravar conteúdo.",
-      "photos": []
+      "photos": [
+        "../img/review-169-b2-1.webp"
+      ]
     },
     {
       "name": "N**a D**s",
       "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_19.jpg?v=20261129",
       "stars": 4,
       "date": "12/11",
-      "variation": "Prata",
+      "variation": "Laranja",
       "date_line": "12/11 · Prata",
       "comment": "O celular é perfeito amei, só veio com a película de dentro da caixa quebradinha mas ele é perfeito amei o meu.",
-      "photos": []
+      "photos": [
+        "../img/review-169-b3-3.webp"
+      ]
     },
     {
       "name": "R**a T**s",

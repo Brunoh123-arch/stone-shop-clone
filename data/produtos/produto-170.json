@@ -53,7 +53,6 @@
       "date_line": "02/12 · Variação: Kit 120 Cores + 1 Livro Bobbie",
       "comment": "Comprei pro presente de Natal da minha filha e ela já abriu antes da hora kkk as 120 cores são lindas demais!",
       "photos": [
-        "../img/review-170-c1-1.webp",
         "../img/review-170-c1-2.webp"
       ]
     },
@@ -92,8 +91,7 @@
       "date_line": "29/11 · Variação: Kit 120 Cores + 2 Livros",
       "comment": "Ponta: macia e precisa.\nUso: desenhar e pintar.\nGostei demais, as cores no papel ficam lindas!",
       "photos": [
-        "../img/review-170-c4-1.webp",
-        "../img/review-170-c4-2.webp"
+        "../img/review-170-c4-1.webp"
       ]
     },
     {
@@ -130,7 +128,6 @@
       "date_line": "25/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
       "comment": "Muito bom e de excelente qualidade.",
       "photos": [
-        "../img/review-170-c7-1.webp",
         "../img/review-170-c7-2.webp"
       ]
     },
@@ -169,7 +166,6 @@
       "date_line": "20/11 · Variação: Kit 120 Cores + 2 Livros",
       "comment": "Parece ser muito boas, agora é testar todas e ver se estão todas pegando.",
       "photos": [
-        "../img/review-170-c10-1.webp",
         "../img/review-170-c10-2.webp"
       ]
     },
@@ -182,7 +178,6 @@
       "date_line": "19/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
       "comment": "Gostei muito das pontas e os tons pastéis são perfeitos pra pintar detalhes!",
       "photos": [
-        "../img/review-170-c11-1.webp",
         "../img/review-170-c11-2.webp"
       ]
     },
@@ -195,7 +190,6 @@
       "date_line": "18/11 · Variação: Kit 120 Cores + 2 Livros",
       "comment": "Uso: desenhos.\nChegou no dia previsto. As cores são fortes e a textura é muito boa, so soltam tinta um pouco demais mas quando seca fica a coisa mais linda, testei todas as cores e tanto as duas pontas que cada uma vem, e todas estão pegando perfeitamente. So passa a tinta pro outro lado do papel por soltar mt tinta, mas a qualidade das cores e os tons são perfeitos!.",
       "photos": [
-        "../img/review-170-c12-1.webp",
         "../img/review-170-c12-2.webp"
       ]
     },
@@ -221,7 +215,6 @@
       "date_line": "15/11 · Variação: Kit 120 Cores + 2 Livros",
       "comment": "Tinta: cores fortes e secagem rápido.\nPonta: traço, precisão.\nProduto muito bom qualidade boa mesmo!.",
       "photos": [
-        "../img/review-170-c14-1.webp",
         "../img/review-170-c14-2.webp"
       ]
     },
@@ -259,7 +252,9 @@
       "variation": "Kit 120 Cores + 1 Livro Bobbie",
       "date_line": "10/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
       "comment": "Comprei pro presente de Natal da minha filha e ela já abriu antes da hora kkk as 120 cores são lindas demais!",
-      "photos": []
+      "photos": [
+        "../img/review-170-c1-1.webp"
+      ]
     },
     {
       "name": "N**a V**a",
@@ -269,7 +264,9 @@
       "variation": "Kit 120 Cores + 2 Livros",
       "date_line": "09/11 · Variação: Kit 120 Cores + 2 Livros",
       "comment": "O estojo vem bem cheio e todas as canetas riscam super macio, o livro Bobbie Goods tem folha grossinha.",
-      "photos": []
+      "photos": [
+        "../img/review-170-c12-1.webp"
+      ]
     },
     {
       "name": "I**a T**s",
@@ -279,7 +276,9 @@
       "variation": "Kit 120 Cores + 1 Livro Bobbie",
       "date_line": "07/11 · Variação: Kit 120 Cores + 1 Livro Bobbie",
       "comment": "Chegou muito bem embalado, paguei com o cupom de Natal e valeu muito a pena!",
-      "photos": []
+      "photos": [
+        "../img/review-170-c14-1.webp"
+      ]
     },
     {
       "name": "M**a L**a",
