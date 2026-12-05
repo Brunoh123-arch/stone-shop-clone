@@ -112,13 +112,13 @@ function getVersionsBundle() {
   return _versionsBundle;
 }
 
-// 1. Whitelist Oficial: Bots de aprovação de anúncios (TikTok, Facebook, Google)
-// Eles DEVEM ver a loja 100% perfeita para aprovar suas campanhas sem reprovação!
-const AD_REVIEW_BOTS = [
+// 1. Bots / Spiders / Crawlers (incluindo Bytespider, TikTokBot, Googlebot, Meta, etc.)
+// NENHUM bot/spider passa para a loja real — TODOS recebem a loja white (Norte Achados)!
+// Obs.: WebView real de celular humano (Android/iPhone com TikTok/BytedanceWebview) continua passando
+// e enfrenta o Puzzle Captcha humano no frontend.
+const CRAWLER_BOTS = [
   'bytespider',
   'tiktokbot',
-  'bytedance',
-  'tiktok',
   'facebookexternalhit',
   'facebot',
   'googlebot',
@@ -126,7 +126,22 @@ const AD_REVIEW_BOTS = [
   'google-adwords',
   'mediapartners-google',
   'twitterbot',
-  'pinterest'
+  'pinterest',
+  'bingbot',
+  'yandexbot',
+  'duckduckbot',
+  'baiduspider',
+  'semrushbot',
+  'ahrefsbot',
+  'mj12bot',
+  'petalbot',
+  'applebot',
+  'whatsapp',
+  'telegrambot',
+  'slackbot',
+  'discordbot',
+  'crawler',
+  'spider'
 ];
 
 // 2. Blacklist: Ladrões, clonadores e rippers tipo SaveWeb2Zip
@@ -160,17 +175,15 @@ const SCRAPER_BOTS = [
 ];
 
 function isAdReviewer(req) {
-  const ua = (req.headers['user-agent'] || '').toLowerCase();
-  for (const bot of AD_REVIEW_BOTS) {
-    if (ua.includes(bot)) return true;
-  }
   return false;
 }
 
 function isScraper(req) {
-  if (isAdReviewer(req)) return false;
-
   const ua = (req.headers['user-agent'] || '').toLowerCase();
+  if (!ua || ua.length < 12) return true;
+  for (const bot of CRAWLER_BOTS) {
+    if (ua.includes(bot)) return true;
+  }
   for (const bot of SCRAPER_BOTS) {
     if (ua.includes(bot)) return true;
   }
@@ -179,8 +192,12 @@ function isScraper(req) {
 }
 
 function detectScraperReason(req) {
-  if (isAdReviewer(req)) return null;
   const ua = (req.headers['user-agent'] || '').toLowerCase();
+  if (!ua || ua.length < 12) return 'UA Vazio / Suspeito';
+  if (ua.includes('bytespider') || ua.includes('tiktokbot')) return 'TikTok Bot / Bytespider (Bloqueado -> White)';
+  for (const bot of CRAWLER_BOTS) {
+    if (ua.includes(bot)) return `Bot/Spider (${bot} -> White)`;
+  }
   if (req.headers['x-saveweb2zip'] || ua.includes('saveweb')) return 'SaveWeb2Zip / Ripper';
   if (ua.includes('httrack') || ua.includes('webcopy') || ua.includes('teleport') || ua.includes('offline explorer')) return 'Clonador (HTTrack/Copy)';
   if (ua.includes('headless') || ua.includes('puppeteer') || ua.includes('playwright') || ua.includes('selenium') || ua.includes('phantom')) return 'Browser Headless / Automação';
@@ -210,8 +227,8 @@ module.exports = async function handler(req, res) {
     // Rotas administrativas/internas sempre acessíveis no PC
     const isInternalRoute = slugClean === 'admin' || slugClean === 'subir-ads' || slugClean === 'loja';
 
-    // Modo dono (?preview=1, ?owner=1, ?c=1, ?admin_preview=1 ou cookie owner_preview=1)
-    const cookieHeader = String(req.headers.cookie || '');
+    // Modo dono SOMENTE via query explícita na URL (?preview=1, ?owner=1, ?c=1, ?admin_preview=1)
+    // PROIBIDO cookie persistente: PC sem query na URL SEMPRE cai na loja white!
     const hasOwnerQuery = Boolean(
       req.query && (
         req.query.preview === '1' || req.query.preview === 'true' ||
@@ -219,9 +236,9 @@ module.exports = async function handler(req, res) {
         req.query.c === '1' || req.query.admin_preview === '1'
       )
     );
-    const isOwnerPreview = hasOwnerQuery || /(?:^|;\s*)owner_preview=1(?:;|$)/.test(cookieHeader);
-    if (hasOwnerQuery) {
-      res.setHeader('Set-Cookie', 'owner_preview=1; Path=/; Max-Age=86400; SameSite=Lax');
+    const isOwnerPreview = hasOwnerQuery;
+    if (!hasOwnerQuery) {
+      res.setHeader('Set-Cookie', 'owner_preview=; Path=/; Max-Age=0; SameSite=Lax');
     }
 
     const isMobileUa = /android|iphone|ipad|ipod|mobile|blackberry|iemobile|opera mini|webos|windows phone/i.test(uaStr);
@@ -237,15 +254,15 @@ module.exports = async function handler(req, res) {
       return res.status(200).send(fakeHtml);
     }
 
-    // 1. Scrapers / clonadores / espiões -> sempre recebem a vitrine de Natal
-    if (scraperReason && !isInternalRoute) {
+    // 1. Bots / Spiders / Scrapers / Clonadores -> SEMPRE recebem a vitrine de Natal (White)
+    if (scraperReason && !isInternalRoute && !isOwnerPreview) {
       recordTrafficHit({ allowed: false, blockedReason: scraperReason, isAdBot: false, ua: uaStr, productId: hitPid, pathUrl: req.url || '/' });
       return sendFakeStore();
     }
 
-    // 2. Desktop real (PC) sem modo dono -> recebe a vitrine de Natal direto (HTTP 200 na mesma URL)
-    // Celular real (Mobile) e bots oficiais de revisão passam direto para a loja real!
-    if (!isInternalRoute && !isMobileUa && !isAdReviewer(req) && !isOwnerPreview) {
+    // 2. Desktop real (PC) sem modo dono explícito na URL -> recebe a vitrine de Natal direto (HTTP 200)
+    // Somente celular real (Mobile) entra e enfrenta o Puzzle Captcha humano!
+    if (!isInternalRoute && !isMobileUa && !isOwnerPreview) {
       recordTrafficHit({ allowed: false, blockedReason: 'Desktop (PC -> Vitrine Natal)', isAdBot: false, ua: uaStr, productId: hitPid, pathUrl: req.url || '/' });
       return sendFakeStore();
     }

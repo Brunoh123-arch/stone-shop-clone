@@ -1,6 +1,8 @@
 /**
- * TikTok Shop Brasil — Shield v7.1 (Mobile Real = Loja Real | PC / Scrapers = Vitrine Natal /loja)
- * Celular real entra direto na loja; Desktop sem ?preview=1/?owner=1/?c=1 cai na vitrine de Natal.
+ * TikTok Shop Brasil — Shield v8.0 Blindado
+ * PC, Bots, Spiders (Bytespider/TikTokBot/Googlebot/etc.) e Scrapers -> Vitrine White (/loja)
+ * Modo dono SOMENTE com ?preview=1, ?owner=1 ou ?c=1 explícito na URL (ZERO cookie persistente!)
+ * Celular real (humano) passa e enfrenta o Puzzle Captcha estilo TikTok.
  */
 (function () {
   'use strict';
@@ -18,29 +20,23 @@
       return;
     }
 
-    // Modo dono (?preview=1, ?owner=1, ?c=1) — persiste na sessão
+    // Modo dono SOMENTE se explícito na URL atual (limpa qualquer resquício antigo de cookie/sessionStorage)
     var hasOwnerParam = /[?&](?:preview|owner|c|admin_preview)=1(?:&|$)/i.test(search);
     if (hasOwnerParam) {
-      try { sessionStorage.setItem('owner_preview', '1'); } catch (e) {}
       return;
     }
     try {
-      if (sessionStorage.getItem('owner_preview') === '1' || /(?:^|;\s*)owner_preview=1(?:;|$)/.test(document.cookie || '')) {
-        return;
-      }
+      sessionStorage.removeItem('owner_preview');
+      document.cookie = 'owner_preview=; Path=/; Max-Age=0; SameSite=Lax';
     } catch (e) {}
 
-    // Bots oficiais de revisão de anúncios passam sempre direto
-    var isAdBot = /bytespider|tiktokbot|bytedance|tiktok|facebookexternalhit|facebot|googlebot|adsbot/i.test(ua);
-    if (isAdBot) return;
-
-    // Bloqueia automação headless / scrapers / espiões
+    // Bloqueia TODOS os bots, spiders, crawlers, automação headless e scrapers
     var isHeadless = navigator.webdriver === true ||
                      (window.document && window.document.documentElement && window.document.documentElement.getAttribute('webdriver') !== null) ||
                      Boolean(window.callPhantom || window._phantom || window.__nightmare);
 
-    var isScraper = isHeadless || /SaveWeb2Zip|HTTrack|Wget|Scrapy|AdHeart|SpyHorus|BigSpy|Dropispy|Puppeteer|Playwright|Selenium|PhantomJS/i.test(ua);
-    if (isScraper) {
+    var isBotOrScraper = isHeadless || /Bytespider|TikTokBot|Googlebot|AdsBot|facebookexternalhit|Facebot|Twitterbot|Pinterest|Bingbot|Spider|Crawler|SaveWeb2Zip|HTTrack|Wget|Scrapy|AdHeart|SpyHorus|BigSpy|Dropispy|Puppeteer|Playwright|Selenium|PhantomJS/i.test(ua);
+    if (isBotOrScraper) {
       window.location.replace('/loja');
       return;
     }
@@ -51,7 +47,7 @@
       return;
     }
 
-    // Celular real (UA mobile ou touch com tela mobile) entra direto na loja real
+    // Somente celular real (UA mobile) continua
     var isMobileUa = /android|iphone|ipad|ipod|mobile|blackberry|iemobile|opera mini|webos|windows phone/i.test(ua);
     if (!isMobileUa) {
       window.location.replace('/loja');
