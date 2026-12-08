@@ -1,7 +1,8 @@
 # Stone Shop — Manual Mestre (Bruno CTO) — leia INTEIRO antes de mexer em qualquer coisa
 
 > Sempre ativo na pasta `c:\Users\Dell\Downloads\ds`. Única fonte de verdade para qualquer chat novo.
-> Site: `https://ttshopbr.vercel.app` (Vercel — conta `helobet7-5645` / `kaiobrunocs-projects`) · Repo: GitHub `Brunoh123-arch/stone-shop-clone` (branch `main`).
+> Site oficial ativo: `https://lecompact.vercel.app` (Vercel — projeto `tiktokshopbrasil`, scope `kaiobrunocastro15-2927s-projects`) · Repo: GitHub `Brunoh123-arch/stone-shop-clone` (branch `main`).
+> Painel Admin: `https://lecompact.vercel.app/admin` · Próximo ID livre de produto: **`#175`** (105 produtos ativos até `#174`).
 
 ---
 
@@ -15,14 +16,18 @@ Loja e-commerce estilo **TikTok Shop Brasil**. Modelo Único Permanente:
 | Índice de registro | `data/produtos/index.js` → `'126': () => require('./produto-126.json'),` |
 | Renderizador (Vercel Function) | `api/_lib/render-produto.js` injeta o JSON em `templates/produto-modelo.html` |
 | Rotas | `/produto-126`, `/produto/126`, `/pages/produto-126` → `api/serve?slug=produto-126` (`vercel.json`) |
-| Vitrine / busca / recomendados | `js/catalogo.js` (`CATALOGO_PRODUTOS`) + `index.html` (`#recommended-grid` e `#novos-lancamentos-section` têm cards estáticos HTML — atualizar AMBOS!) |
+| Vitrine / busca / recomendados | `js/catalogo.js` (`CATALOGO_PRODUTOS`) + `templates/index.html` (`#recommended-grid` tem cards estáticos HTML — **NUNCA deixar `index.html` na raiz**, senão a CDN da Vercel fura o cloaker na rota `/`!) |
 | Carrossel de criadores | vem do campo `creators` do JSON via `js/videos-criadores-modular.js` (autoplay mudo, IntersectionObserver). Adicionar comentários do nicho em `js/videos-criadores-modular.js` (`contextType`) |
-| Central TikTok Ads (Só Vídeos) | `subir-ads.html` (`/videos-ads`, `/subir-ads`, `/ads`) — lista todos os 99 produtos ativos + todos os MP4s Catbox lado a lado prontos p/ subir |
+| Loja White (Cloaker) | **Le Concept — Curadoria de Moda Feminina Multimarca**: `fake.html`, `loja.html` e `api/_lib/fake_content.js` (sempre 100% sincronizados), imagens locais em `img/white/lc-*.jpg` e favicon exclusivo `favicon-leconcept.svg` |
+| Chave Global do Cloaker | No `/admin` (`admin.html` → `POST /api/admin-config` `action: "set_cloaker_mode"` → Vercel Blob `cloud-state`): **`white_only` (SÓ WHITE)** entrega Le Concept pra 100% dos acessos (até celular real); **`white_black` (WHITE + BLACK)** entrega Le Concept pra PC/Bots e Stone Shop + Puzzle Captcha pra celular real |
+| Captcha Humano (sem roleta) | `js/tiktok-captcha.js` (Puzzle Slider 1:1 TikTok com 3 paisagens HD). **Roleta (`roleta-tiktok.js`) REMOVIDA** por decisão do usuário — manter somente o Puzzle Captcha |
+| Pixel TikTok + CAPI | Pixel ativo: **`DCA67GJC77UD3GENRPR0`** (CAPI + browser deduplicado em `data/pixels.json`, `api/_lib/pixels-store.js`, `js/tiktok-events.js`, `templates/*.html`, `pages/*.html` e Vercel Blob) |
+| Central TikTok Ads (Só Vídeos) | `subir-ads.html` (`/videos-ads`, `/subir-ads`, `/ads`) + `data/ads-editados.json` |
 | Stone Studio (Importador Local) | `importador.html` + `scripts/studio/` (`npm run studio` → túnel HTTPS público Cloudflare) |
-| Anti-clone / cloaker v6.6 | `api/serve.js` (backend) + `js/tiktok-cloaker.js` (frontend) |
+| Anti-clone / cloaker Shield v8 | `api/serve.js` (backend) + `js/tiktok-cloaker.js` (frontend) — bloqueia TODOS os crawlers/spiders (`Bytespider`, `TikTokBot`, `Googlebot`, `Facebook`, etc.) e Desktop (PC) para a Loja White; **sem cookie persistente `owner_preview`** (dono só via `?preview=1`, `?owner=1` ou `?c=1` explícito na URL) |
 | Validador | `node scripts/validar-modelo-unico.js` (**obrigatório antes de todo commit**) |
 
-**Cloaker:** bots de anúncio (TikTok/Google/Meta) passam; scrapers (HTTrack, SaveWeb2Zip, curl, headless) recebem `fake.html`. **Celular real (touch + GPU móvel) tem acesso liberado direto** — nunca redirecionar celular legítimo para `/loja`. Dono do site: `?preview=1`, `?c=1` ou `?owner=1`.
+**Cloaker:** bots/spiders e PC recebem `fake.html` (**Le Concept**). No modo `white_only`, **até celular real** recebe Le Concept. No modo `white_black`, **celular real** recebe Stone Shop + Puzzle Captcha. Dono do site: `?preview=1`, `?c=1` ou `?owner=1` na URL.
 
 ---
 
@@ -83,10 +88,17 @@ Só vestuário/calçado: imagem gráfica oficial do vendedor (nunca tabela HTML)
 3. **ABRIR CADA IMAGEM (`read_file`)** e anotar o que é de verdade (§2.2). Descartar banner multi-cor, marca de outro fabricante, foto repetida.
 4. **Vídeos:** pesquisar criadores reais do produto, baixar via Python/tikwm, frame com ffmpeg, subir no Catbox, baixar avatar do criador e conferir.
 5. **Escrever** `data/produtos/produto-[id].json` (schema §4). Descrição/specs **só com o que as imagens/anúncio comprovam** (erro real: prometer Bluetooth/bivolt que o produto não tem).
-6. **Registrar:** `data/produtos/index.js` e `js/catalogo.js`.
+6. **Registrar:** `data/produtos/index.js`, `js/catalogo.js` e `templates/index.html`.
 7. **Validar:** `node scripts/validar-modelo-unico.js` → zero erros; ler os AVISOS e contar ao usuário.
-8. **Conferir no navegador do usuário** (celular) antes de dizer “pronto”.
-9. **Deploy:** `git add -A; git commit -m "..."; git push origin main; npx vercel --prod --yes` + `npx vercel alias set <url> ttshopbr.vercel.app`.
+8. **Conferir no navegador / HTTP ao vivo** (PC → White Le Concept; `?preview=1` / celular → Stone Shop + Captcha).
+9. **Deploy:** `git add -A; git commit -m "..."; git push origin main; npx vercel --prod --yes --scope kaiobrunocastro15-2927s-projects` + `npx vercel alias set <url> lecompact.vercel.app --scope kaiobrunocastro15-2927s-projects`.
+
+### 3.1 PADRÃO OFICIAL DE CRIATIVOS TIKTOK ADS (TOP PLAYER iOS)
+- **Cena:** **100% UNBOXING / MÃOS ABRINDO / PRODUTO EM FOCO** (proibido cara falando pra câmera e proibido texto original do criador na tela — sempre conferir grid de posters antes e usar `-ss` pra cortar texto inicial!).
+- **Duração:** **9 a 14 segundos** (`-t 14`, H.264 `yuv420p` + AAC `+faststart`).
+- **Copy na tela:** **6 a 9 palavras** (máx. 2 linhas), foco em **curiosidade** (*"Look de Réveillon que cabe no bolso!!"*, *"Essa árvore de Natal tá no precinho hoje!!"*, *"Olha o preço que liberaram nesse celular!!"*) — **PROIBIDO colocar preço (`R$`), `% OFF` ou nome de marca registrada (`Apple`, `iPhone`, `JBL`, `Samsung`)** na tela ou na legenda!
+- **Visual nativo iPhone:** fonte **`fonts/tt-pro-600.ttf` (TikTok Sans)** branca com contorno preto + **emojis originais Apple iOS** em PNG (`cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/`) abaixo do título + `confere abaixo` + **4 setas `⬇️⬇️⬇️⬇️` Apple iOS** em `y=63%`.
+- **Inspeção visual obrigatória:** gerar contact sheet dos frames renderizados e abrir com `read_file` antes de entregar os links Catbox!
 
 ---
 
@@ -133,24 +145,20 @@ Campos obrigatórios: `id, title, meta_description, product_title, slider_imgs[{
 | **166** | Cesto de Roupa Suja de Bambu 72 Litros Dobrável c/ Tampa e Saco Removível | R$ 29,89 | **100% blindado no ar** |
 | **167** | Redutor de Assento Sanitário Infantil c/ Escada Ajustável Antiderrapante Desfralde | R$ 29,89 | **100% blindado no ar** |
 | **168** | Higienizadora e Limpadora a Vapor Portátil Kärcher SC 2 Premium 1500W | R$ 167,90 | **100% blindado no ar** |
-| **169** | Smartphone Hotwav A17 Pro Max 256GB 16GB RAM (4+12GB) Tela 6,75" 120Hz Android 15 5160mAh | R$ 197,90 | **100% blindado no ar** |
+| **169** | Smartphone Hotwav A17 Pro Max 256GB 16GB RAM (4+12GB) Tela 6,75" 120Hz Android 15 5160mAh | R$ 67,90 | **100% blindado no ar** |
+| **170** | Kit 120 Canetas Touch Ponta Dupla + Livro Bobbie Goods Capa Dura | R$ 37,90 | **100% blindado no ar** |
+| **171** | Perfume Árabe Masculino Lattafa Asad Eau de Parfum 100ml Original Lacrado | R$ 39,90 | **100% blindado no ar** |
+| **172** | Árvore de Natal Pinheiro Nevada Cheia 1,80m Luxo 400 Galhos Base Ferro | R$ 47,90 | **100% blindado no ar** |
+| **173** | Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1" Dynamic Island Câmera 48MP USB-C | R$ 67,90 | **100% blindado no ar** |
+| **174** | Vestido Longo Tomara Que Caia Strass Íris c/ Recorte na Cintura e Lastex (3 cores) | R$ 37,89 | **100% blindado no ar** |
 
-### 5.1 FILA PRÓXIMOS CAMPEÕES (#169 a #175 — Sem colisão com os 99 ativos)
-
-| Lote | ID | Produto / Gatilho | PIX | Links Base / Busca (Profile 42) |
-|:--:|:--:|---|:--:|---|
-| **13º & Natal** | **169** | **Porta-Joias Rosa Eterna Giratória + Colar Prata 925 "Eu Te Amo em 100 Idiomas" + Sacola** | **R$ 49,89** | Buscar: `porta joias rosa giratoria colar 100 idiomas` |
-| **13º & Natal** | **170** | **Maleta Completa de Maquiagem Profissional (ou Kit 12 Itens Make + Necessaire Brinde)** | **R$ 47,89** | Buscar: `maleta maquiagem completa profissional` |
-| **Verão / Dez** | **171** | **Kit Leve 4 Conjuntos/Shorts Fitness Empina Bumbum Sem Costura Feminino** | **R$ 49,89** | Buscar: `kit 4 conjunto fitness empina bumbum` / `kit 4 short legging seamless` |
-| **Verão / Dez** | **172** | **Kit Leve 4 Bermudas Masculinas Verão (Elastano / Tactel Praia & Churrasco)** | **R$ 54,89** | Buscar: `kit 4 bermuda masculina elastano verao` |
-| **Verão / Dez** | **173** | **Kit Leve 3 Conjuntos Pijama Cetim/Seda Verão (Baby Doll Luxo)** | **R$ 44,89** | Buscar: `kit 3 pijama cetim feminino baby doll` |
-| **Natal Casa** | **174** | **Combo Leve 2 Jogos de Cama Casal 400 Fios Padrão Hotel (8 Peças)** | **R$ 54,89** | Buscar: `kit 2 jogo de cama casal 400 fios hotel` |
-| **Férias Kids** | **175** | **Carrinho Rolimã Girocar / Super Car LED Infantil Suporta 100 kg** | **R$ 64,89** | Buscar: `carrinho rolima girocar led infantil` |
+> Próximo ID livre: **`#175`**.
 
 ---
 
 ## 6. DÍVIDAS TÉCNICAS CONHECIDAS (não esconda do usuário)
-- ✅ **Resolvido (27–28/11/2026):** todos os 32 produtos antigos (`< 125`) foram saneados com avatares humanos brasileiros verificados sem colisão MD5, +320 fotos externas foram localizadas em `img/produtos/local/`, os 11 conflitos de vídeo/unboxing entre produtos antigos foram zerados, e os scripts descartáveis em `scripts/` foram purgados.
+- ✅ **Resolvido (27–28/11/2026):** todos os 32 produtos antigos (`< 125`) saneados com avatares humanos brasileiros verificados sem colisão MD5, +320 fotos localizadas em `img/produtos/local/`, conflitos zerados.
+- ✅ **Resolvido (05–07/12/2026):** `index.html` movido para `templates/index.html` (rota `/` 100% blindada via `api/serve.js`), loja White migrada para **Le Concept**, chave global `SÓ WHITE / WHITE + BLACK` sincronizada no Vercel Blob (`/admin`), roleta removida (somente Puzzle Captcha), Pixel + CAPI atualizado para `DCA67GJC77UD3GENRPR0`.
 - `js/videos-criadores.js` (7 mil linhas) só atende produtos legados antigos; produto novo usa `creators` direto no JSON.
 
 ---
@@ -159,7 +167,7 @@ Campos obrigatórios: `id, title, meta_description, product_title, slider_imgs[{
 ```powershell
 node scripts/validar-modelo-unico.js
 git add -A; git commit -m "feat/fix: ..."; git push origin main
-npx vercel --prod --yes
-npx vercel alias set <deployment-url> ttshopbr.vercel.app
+npx vercel --prod --yes --scope kaiobrunocastro15-2927s-projects
+npx vercel alias set <deployment-url> lecompact.vercel.app --scope kaiobrunocastro15-2927s-projects
 ```
-(PowerShell: não use `&&`; use `;`.)
+(PowerShell 5.1: nunca use `&&`; use `;` e `$LASTEXITCODE`. Nunca gravar JSON de apps Electron com `Set-Content -Encoding UTF8` pois adiciona BOM — usar `[System.IO.File]::WriteAllText(..., [System.Text.UTF8Encoding]::new($false))`.)
