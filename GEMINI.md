@@ -97,7 +97,7 @@ Só vestuário/calçado: imagem gráfica oficial do vendedor (nunca tabela HTML)
 ### 3.1 PADRÃO OFICIAL DE CRIATIVOS TIKTOK ADS (TOP PLAYER iOS)
 - **Cena:** **100% UNBOXING / MÃOS ABRINDO / PRODUTO EM FOCO** (proibido cara falando pra câmera e proibido texto original do criador na tela — sempre conferir grid de posters antes e usar `-ss` pra cortar texto inicial!).
 - **Duração:** **9 a 14 segundos** (`-t 14`, H.264 `yuv420p` + AAC `+faststart`).
-- **Copy na tela:** **6 a 9 palavras** (máx. 2 linhas), foco em **curiosidade** (*"Look de Réveillon que cabe no bolso!!"*, *"Essa árvore de Natal tá no precinho hoje!!"*, *"Olha o preço que liberaram nesse celular!!"*) — **PROIBIDO colocar preço (`R$`), `% OFF` ou nome de marca registrada (`Apple`, `iPhone`, `JBL`, `Samsung`)** na tela ou na legenda!
+- **Copy na tela:** **6 a 9 palavras** (máx. 2 linhas), foco em **curiosidade** usando apenas os ganchos aprovados (*"[Produto] que cabe no bolso!!"*, *"Esse [produto] tá no precinho hoje!!"*, *"Olha o preço que liberaram nesse [produto]!!"*) — **PROIBIDO usar "no shopping é um absurdo"** e **PROIBIDO colocar preço (`R$`), `% OFF` ou nome de marca registrada (`Apple`, `iPhone`, `JBL`, `Samsung`)** na tela ou na legenda!
 - **Visual nativo iPhone:** fonte **`fonts/tt-pro-600.ttf` (TikTok Sans)** branca com contorno preto + **emojis originais Apple iOS** em PNG (`cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/`) abaixo do título + `confere abaixo` + **4 setas `⬇️⬇️⬇️⬇️` Apple iOS** em `y=63%`.
 - **Inspeção visual obrigatória:** gerar contact sheet dos frames renderizados e abrir com `read_file` antes de entregar os links Catbox!
 
