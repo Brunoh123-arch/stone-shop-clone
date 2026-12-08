@@ -92,6 +92,7 @@ Só vestuário/calçado: imagem gráfica oficial do vendedor (nunca tabela HTML)
 7. **Validar:** `node scripts/validar-modelo-unico.js` → zero erros; ler os AVISOS e contar ao usuário.
 8. **Conferir no navegador / HTTP ao vivo** (PC → White Le Concept; `?preview=1` / celular → Stone Shop + Captcha).
 9. **Deploy:** `git add -A; git commit -m "..."; git push origin main; npx vercel --prod --yes --scope kaiobrunocastro15-2927s-projects` + `npx vercel alias set <url> lecompact.vercel.app --scope kaiobrunocastro15-2927s-projects`.
+10. **Criativo TikTok Ads automático (OBRIGATÓRIO em todo produto novo):** logo após subir o produto, selecionar visualmente a cena **100% unboxing limpa** (zero texto original, zero cara falando) dentre os vídeos do produto, renderizar automaticamente o **criativo Top Player iOS** (9–14s, TikTok Sans + emojis originais Apple iOS + `confere abaixo ⬇️⬇️⬇️⬇️`, sem preço e sem marca), conferir o frame no olho e entregar o **link Catbox do MP4 + link do produto + copy curta** prontos pra subir no TikTok Ads!
 
 ### 3.1 PADRÃO OFICIAL DE CRIATIVOS TIKTOK ADS (TOP PLAYER iOS)
 - **Cena:** **100% UNBOXING / MÃOS ABRINDO / PRODUTO EM FOCO** (proibido cara falando pra câmera e proibido texto original do criador na tela — sempre conferir grid de posters antes e usar `-ss` pra cortar texto inicial!).
