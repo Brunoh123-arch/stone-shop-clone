@@ -724,6 +724,27 @@ function applyDaemonPatch(draftId, body = {}) {
         }
       }
     }
+  } else if (op === 'video_catbox_failed') {
+    const vidId = body.videoId;
+    if (draft.video && draft.video.id === vidId) {
+      // Promote first ready/available reserve or creator video so description video never hangs
+      const replacement = (draft.reserve_videos || []).shift() || (draft.creators || []).shift() || null;
+      draft.video = replacement
+        ? {
+            id: replacement.id,
+            src: replacement.video,
+            poster: replacement.poster,
+            duration: '0:20',
+            catbox_id: replacement.catbox_id || '',
+          }
+        : null;
+    } else {
+      draft.creators = (draft.creators || []).filter((c) => c.id !== vidId);
+      draft.reserve_videos = (draft.reserve_videos || []).filter((c) => c.id !== vidId);
+      if (draft.creators.length < 8 && (draft.reserve_videos || []).length > 0) {
+        draft.creators.push(draft.reserve_videos.shift());
+      }
+    }
   }
 
   saveDraft(draft);

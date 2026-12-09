@@ -28,8 +28,11 @@ test('allocateVerifiedAvatars assigns unique Brazilian avatars with zero BAD_AVA
 });
 
 test('publishDraft rolls back 100% cleanly when validar-modelo-unico.js rejects an incomplete draft', async () => {
+  const homePath = fs.existsSync(path.join(process.cwd(), 'templates', 'index.html'))
+    ? path.join(process.cwd(), 'templates', 'index.html')
+    : path.join(process.cwd(), 'index.html');
   const beforeIndex = fs.readFileSync(path.join(process.cwd(), 'data/produtos/index.js'), 'utf8');
-  const beforeHome = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
+  const beforeHome = fs.readFileSync(homePath, 'utf8');
 
   const badDraft = createDraft({
     targetId: 997,
@@ -45,7 +48,7 @@ test('publishDraft rolls back 100% cleanly when validar-modelo-unico.js rejects 
   assert.ok(Array.isArray(res.errors) && res.errors.length > 0);
   assert.equal(fs.existsSync(path.join(process.cwd(), 'data/produtos/produto-997.json')), false);
   assert.equal(fs.readFileSync(path.join(process.cwd(), 'data/produtos/index.js'), 'utf8'), beforeIndex);
-  assert.equal(fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8'), beforeHome);
+  assert.equal(fs.readFileSync(homePath, 'utf8'), beforeHome);
 
   fs.rmSync(path.join(process.cwd(), '.studio-drafts', badDraft.draftId), { recursive: true, force: true });
 });

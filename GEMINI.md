@@ -2,7 +2,7 @@
 
 > Sempre ativo na pasta `c:\Users\Dell\Downloads\ds`. Única fonte de verdade para qualquer chat novo.
 > Site oficial ativo: `https://lecompact.vercel.app` (Vercel — projeto `tiktokshopbrasil`, scope `kaiobrunocastro15-2927s-projects`) · Repo: GitHub `Brunoh123-arch/stone-shop-clone` (branch `main`).
-> Painel Admin: `https://lecompact.vercel.app/admin` · Próximo ID livre de produto: **`#175`** (105 produtos ativos até `#174`).
+> Painel Admin: `https://lecompact.vercel.app/admin` · Próximo ID livre de produto: **`#176`** (106 produtos ativos até `#175`).
 
 ---
 
@@ -152,8 +152,9 @@ Campos obrigatórios: `id, title, meta_description, product_title, slider_imgs[{
 | **172** | Árvore de Natal Pinheiro Nevada Cheia 1,80m Luxo 400 Galhos Base Ferro | R$ 47,90 | **100% blindado no ar** |
 | **173** | Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1" Dynamic Island Câmera 48MP USB-C | R$ 67,90 | **100% blindado no ar** |
 | **174** | Vestido Longo Tomara Que Caia Strass Íris c/ Recorte na Cintura e Lastex (3 cores) | R$ 37,89 | **100% blindado no ar** |
+| **175** | Mini Fone Bluetooth 5.3 Invisível p/ Dormir de Lado c/ Display LED de Bateria (Bege/Preto) | R$ 24,89 | **100% blindado no ar** |
 
-> Próximo ID livre: **`#175`**.
+> Próximo ID livre: **`#176`**.
 
 ---
 

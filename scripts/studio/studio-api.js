@@ -53,13 +53,73 @@ function parseCookies(cookieHeader) {
 }
 
 function sendJson(res, status, obj, extraHeaders = {}) {
+  if (res.writableEnded) return;
   const body = JSON.stringify(obj);
-  res.writeHead(status, {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store',
-    ...extraHeaders,
-  });
+  if (!res.headersSent) {
+    res.writeHead(status, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...extraHeaders,
+    });
+  }
   res.end(body);
+}
+
+function streamStudioFile(absPath, req, res, contentType, cacheControl = 'no-cache') {
+  let stat;
+  try {
+    stat = fs.statSync(absPath);
+  } catch (_) {
+    res.writeHead(404);
+    res.end('Not found');
+    return;
+  }
+  const ext = path.extname(absPath).toLowerCase();
+  if ((ext === '.mp4' || ext === '.webm') && req.headers.range) {
+    const m = /^bytes=(\d*)-(\d*)$/i.exec(String(req.headers.range).trim());
+    if (!m) {
+      res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
+      res.end();
+      return;
+    }
+    const start = m[1] ? parseInt(m[1], 10) : 0;
+    const end = m[2] ? parseInt(m[2], 10) : stat.size - 1;
+    if (Number.isNaN(start) || Number.isNaN(end) || start < 0 || end < start || start >= stat.size) {
+      res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
+      res.end();
+      return;
+    }
+    const clampedEnd = Math.min(end, stat.size - 1);
+    const stream = fs.createReadStream(absPath, { start, end: clampedEnd });
+    stream.on('error', () => {
+      if (!res.headersSent) res.writeHead(500);
+      res.end();
+    });
+    res.on('close', () => stream.destroy());
+    res.writeHead(206, {
+      'Content-Range': `bytes ${start}-${clampedEnd}/${stat.size}`,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': (clampedEnd - start) + 1,
+      'Content-Type': contentType,
+      'Cache-Control': cacheControl,
+    });
+    stream.pipe(res);
+    return;
+  }
+
+  const stream = fs.createReadStream(absPath);
+  stream.on('error', () => {
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
+  });
+  res.on('close', () => stream.destroy());
+  res.writeHead(200, {
+    'Content-Length': stat.size,
+    'Content-Type': contentType,
+    ...(ext === '.mp4' || ext === '.webm' ? { 'Accept-Ranges': 'bytes' } : {}),
+    'Cache-Control': cacheControl,
+  });
+  stream.pipe(res);
 }
 
 function readJsonBody(req) {
@@ -229,12 +289,11 @@ function handleStudioRequest(req, res) {
       res.end('importador.html not found');
       return true;
     }
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-    fs.createReadStream(htmlPath).pipe(res);
+    streamStudioFile(htmlPath, req, res, 'text/html; charset=utf-8', 'no-store');
     return true;
   }
 
-  // 2. Serve local draft media safely
+  // 2. Serve local draft media safely (with Range 206 + leak-free stream destroy)
   if (req.method === 'GET' && lowerPath.startsWith('/.studio-drafts/')) {
     const rel = pathname.replace(/^\/\.studio-drafts\//i, '');
     const abs = path.resolve(DRAFTS_ROOT, rel);
@@ -244,36 +303,64 @@ function handleStudioRequest(req, res) {
       return true;
     }
     const ext = path.extname(abs).toLowerCase();
-    res.writeHead(200, {
-      'Content-Type': MIME_MAP[ext] || 'application/octet-stream',
-      'Cache-Control': 'no-cache',
-    });
-    fs.createReadStream(abs).pipe(res);
+    streamStudioFile(abs, req, res, MIME_MAP[ext] || 'application/octet-stream', 'no-cache');
+    return true;
+  }
+
+  // 2B. Create quick video-only draft (for standalone TikTok video pulling without a product link)
+  if (req.method === 'POST' && pathname === '/api/studio/quick-video-draft') {
+    readJsonBody(req)
+      .then(async (body) => {
+        const mode = body.mode || 'urls';
+        const query = String(body.query || '').trim();
+        const urls = Array.isArray(body.urls) ? body.urls.filter(Boolean) : [];
+        const label = query ? `Vídeos TikTok: ${query}` : 'Puxada Rápida de Vídeos TikTok';
+        const draft = createDraft({
+          targetId: getNextProductId(),
+          product_title: label,
+          price_pix: 49.89,
+          gender: 'feminino',
+          source_urls: urls,
+          status: 'ready',
+        });
+        const draftDir = path.join(DRAFTS_ROOT, draft.draftId);
+        await callDaemon('POST', '/videos', { draftId: draft.draftId, draftDir, mode, query, urls }, 4500);
+        return sendJson(res, 200, {
+          ok: true,
+          draft,
+          previewUrl: `/api/studio/preview/${draft.draftId}?owner=1`,
+        });
+      })
+      .catch((err) => sendJson(res, 500, { ok: false, error: err.message || 'Falha ao iniciar puxada rápida' }));
     return true;
   }
 
   // 3A. Single-writer atomic daemon delta merge endpoint
   if (req.method === 'POST' && pathname === '/api/studio/internal/patch') {
-    readJsonBody(req).then((body) => {
-      if (!body || !body.draftId) return sendJson(res, 400, { ok: false });
-      const resPatch = applyDaemonPatch(body.draftId, body);
-      if (!resPatch) return sendJson(res, 404, { ok: false });
-      if (body.event) {
-        broadcastDraftEvent(body.draftId, body.event, body.extra || {});
-      }
-      return sendJson(res, 200, { ok: true, draft: resPatch.draft });
-    });
+    readJsonBody(req)
+      .then((body) => {
+        if (!body || !body.draftId) return sendJson(res, 400, { ok: false });
+        const resPatch = applyDaemonPatch(body.draftId, body);
+        if (!resPatch) return sendJson(res, 404, { ok: false });
+        if (body.event) {
+          broadcastDraftEvent(body.draftId, body.event, body.extra || {});
+        }
+        return sendJson(res, 200, { ok: true, draft: resPatch.draft });
+      })
+      .catch((err) => sendJson(res, 500, { ok: false, error: err.message }));
     return true;
   }
 
   // 3B. Internal daemon notification webhook (warnings/status)
   if (req.method === 'POST' && pathname === '/api/studio/internal/notify') {
-    readJsonBody(req).then((body) => {
-      if (body && body.draftId && body.event) {
-        broadcastDraftEvent(body.draftId, body.event, body.payload || {});
-      }
-      sendJson(res, 200, { ok: true });
-    });
+    readJsonBody(req)
+      .then((body) => {
+        if (body && body.draftId && body.event) {
+          broadcastDraftEvent(body.draftId, body.event, body.payload || {});
+        }
+        sendJson(res, 200, { ok: true });
+      })
+      .catch((err) => sendJson(res, 500, { ok: false, error: err.message }));
     return true;
   }
 
@@ -330,13 +417,16 @@ function handleStudioRequest(req, res) {
       }
 
       const draftDir = path.join(DRAFTS_ROOT, draft.draftId);
-      await callDaemon('POST', '/extract', {
+      const daemonRes = await callDaemon('POST', '/extract', {
         draftId: draft.draftId,
         draftDir,
         url1,
         url2,
         autoVideos: body.autoVideos !== false,
-      }, 4000);
+      }, 4500);
+      if (!daemonRes.ok) {
+        return sendJson(res, 503, { ok: false, error: 'Daemon de extração está reiniciando — tente novamente em 3 segundos.' });
+      }
 
       const built = buildProductJsonFromDraft(draft);
       return sendJson(res, 200, {
@@ -345,7 +435,7 @@ function handleStudioRequest(req, res) {
         built,
         previewUrl: `/api/studio/preview/${draft.draftId}?owner=1`,
       });
-    });
+    }).catch((err) => sendJson(res, 500, { ok: false, error: err.message || 'Erro interno na extração' }));
     return true;
   }
 
@@ -469,11 +559,13 @@ function handleStudioRequest(req, res) {
   const pubMatch = pathname.match(/^\/api\/studio\/publish\/([a-zA-Z0-9_-]+)$/);
   if (req.method === 'POST' && pubMatch) {
     const draftId = pubMatch[1];
-    readJsonBody(req).then(async (body) => {
-      await waitForActiveCatboxUploads(draftId, 25000);
-      const out = await publishDraft(draftId, { deploy: body.deploy !== false });
-      return sendJson(res, out.ok ? 200 : 422, out);
-    });
+    readJsonBody(req)
+      .then(async (body) => {
+        await waitForActiveCatboxUploads(draftId, 25000);
+        const out = await publishDraft(draftId, { deploy: body.deploy !== false });
+        return sendJson(res, out.ok ? 200 : 422, out);
+      })
+      .catch((err) => sendJson(res, 500, { ok: false, errors: [err.message || 'Erro ao publicar'] }));
     return true;
   }
 

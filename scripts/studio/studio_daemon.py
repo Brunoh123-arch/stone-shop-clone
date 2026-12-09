@@ -415,6 +415,7 @@ def ensure_profile_42_open(force: bool = False):
                 CHROME_EXE,
                 "--profile-directory=Profile 42",
                 "--mute-audio",
+                "--start-minimized",
                 get_p42_marker_url(),
             ],
             stdout=subprocess.DEVNULL,
@@ -424,15 +425,28 @@ def ensure_profile_42_open(force: bool = False):
         pass
 
 
+def clean_stale_profile_locks(profile_dir: str):
+    if not os.path.isdir(profile_dir):
+        return
+    for lock_name in ("SingletonLock", "SingletonCookie", "SingletonSocket"):
+        lp = os.path.join(profile_dir, lock_name)
+        if os.path.exists(lp):
+            try:
+                os.remove(lp)
+            except Exception:
+                pass
+
+
 class WarmPlaywrightWorker:
-    """Single-thread warm Playwright controller connected to Chrome Profile 42 (with fast persistent fallback + stale-job cancellation)."""
+    """Single-thread warm Playwright controller connected to Chrome Profile 42 (with fast non-blocking fallback + auto-heal)."""
 
     def __init__(self):
         self.tasks = queue.Queue()
         self.is_warm = False
         self.profile42_connected = False
         self.connecting_p42 = False
-        self.force_reconnect_p42 = True
+        self.force_reconnect_p42 = False
+        self.silent_probe_p42 = True
         self.reconnect_timeout_ms = 45000
         self.cdp_browser = None
         self.thread = threading.Thread(target=self._loop, daemon=True)
@@ -440,7 +454,7 @@ class WarmPlaywrightWorker:
 
     def request_profile42_reconnect(self):
         self.force_reconnect_p42 = True
-        self.reconnect_timeout_ms = 60000
+        self.reconnect_timeout_ms = 45000
         self.tasks.put((lambda _p: self.profile42_connected, (), queue.Queue(maxsize=1), None))
 
     def submit(self, fn, *args, timeout=45, job_gen=None):
@@ -509,24 +523,26 @@ class WarmPlaywrightWorker:
         page.route("**/*", _block_media)
         return chosen_ctx, page
 
-    def _connect_cdp_profile42(self, pw, timeout_ms=45000):
+    def _connect_cdp_profile42(self, pw, timeout_ms=45000, spawn_window=True):
         if not os.path.exists(DEVTOOLS_ACTIVE_PORT_FILE):
             return None, None
-        self.connecting_p42 = True
+        self.connecting_p42 = bool(spawn_window)
         try:
-            # Launch the tagged Profile 42 (kaiobrunocastro12@gmail.com) tab BEFORE connecting so we lock strictly to it!
-            ensure_profile_42_open(force=True)
+            if spawn_window:
+                ensure_profile_42_open(force=True)
             lines = open(DEVTOOLS_ACTIVE_PORT_FILE, "r", encoding="utf-8").read().strip().splitlines()
             if len(lines) < 2:
                 return None, None
             ws_url = f"ws://127.0.0.1:{lines[0].strip()}{lines[1].strip()}"
-            print(f"[StudioDaemon] Aguardando autorização CDP Profile 42 (kaiobrunocastro12@gmail.com) ({ws_url}, timeout={timeout_ms}ms)...", flush=True)
+            if spawn_window:
+                print(f"[StudioDaemon] Aguardando autorização CDP Profile 42 (kaiobrunocastro12@gmail.com) ({ws_url}, timeout={timeout_ms}ms)...", flush=True)
             browser = pw.chromium.connect_over_cdp(ws_url, timeout=timeout_ms)
             self.cdp_browser = browser
 
-            chosen_ctx, page = self._pick_p42_page_from_browser(browser, spawn_if_missing=True)
+            chosen_ctx, page = self._pick_p42_page_from_browser(browser, spawn_if_missing=spawn_window)
             if chosen_ctx is None or page is None:
-                print("[StudioDaemon] Aba exclusiva do Profile 42 (kaiobrunocastro12) não localizada — recusando conectar em outro perfil!", flush=True)
+                if spawn_window:
+                    print("[StudioDaemon] Aba exclusiva do Profile 42 (kaiobrunocastro12) não localizada — recusando conectar em outro perfil!", flush=True)
                 return None, None
 
             self.profile42_connected = True
@@ -534,7 +550,8 @@ class WarmPlaywrightWorker:
             print("[StudioDaemon] CONECTADO 24H EXCLUSIVAMENTE AO PROFILE 42 (kaiobrunocastro12@gmail.com)!", flush=True)
             return chosen_ctx, page
         except Exception as e:
-            print(f"[StudioDaemon] CDP Profile 42 aviso: {str(e).splitlines()[0]}", flush=True)
+            if spawn_window:
+                print(f"[StudioDaemon] CDP Profile 42 aviso: {str(e).splitlines()[0]}", flush=True)
             self.profile42_connected = False
             self.cdp_browser = None
             return None, None
@@ -592,15 +609,23 @@ class WarmPlaywrightWorker:
                     from playwright.sync_api import sync_playwright
                     pw = sync_playwright().start()
 
+                if self.silent_probe_p42 and not self.profile42_connected:
+                    self.silent_probe_p42 = False
+                    p42_ctx, p42_page = self._connect_cdp_profile42(pw, timeout_ms=2500, spawn_window=False)
+                    if p42_ctx and p42_page:
+                        ctx = p42_ctx
+                        page = p42_page
+
                 if self.force_reconnect_p42 and not self.profile42_connected:
                     self.force_reconnect_p42 = False
-                    p42_ctx, p42_page = self._connect_cdp_profile42(pw, timeout_ms=self.reconnect_timeout_ms)
+                    p42_ctx, p42_page = self._connect_cdp_profile42(pw, timeout_ms=self.reconnect_timeout_ms, spawn_window=True)
                     if p42_ctx and p42_page:
                         ctx = p42_ctx
                         page = p42_page
 
                 if ctx is None or page is None:
                     os.makedirs(STUDIO_PROFILE_DIR, exist_ok=True)
+                    clean_stale_profile_locks(STUDIO_PROFILE_DIR)
                     launch_args = [
                         "--mute-audio",
                         "--disable-audio-output",
@@ -668,7 +693,13 @@ class WarmPlaywrightWorker:
                 except queue.Full:
                     pass
             except Exception as e:
-                if "Target page, context or browser has been closed" in str(e):
+                err_s = str(e)
+                if any(tok in err_s for tok in ("Target page, context or browser has been closed", "Browser.newContext", "Connection closed", "pipe closed")):
+                    try:
+                        if ctx and not self.profile42_connected:
+                            ctx.close()
+                    except Exception:
+                        pass
                     ctx = None
                     page = None
                     self.profile42_connected = False
@@ -678,7 +709,7 @@ class WarmPlaywrightWorker:
                 except Exception:
                     pass
                 try:
-                    res_q.put_nowait((False, str(e)))
+                    res_q.put_nowait((False, err_s))
                 except queue.Full:
                     pass
 
@@ -1279,7 +1310,7 @@ def _discover_and_scrape_ml_by_query(page, query: str, pre_candidates: list[str]
 
 
 def search_tiktok_videos_http(query: str) -> list[dict]:
-    """Zero-Playwright HTTP DuckDuckGo search (~0.8s) for personal TikTok creator videos."""
+    """Zero-Playwright multi-engine HTTP search (~0.8-1.5s) for personal TikTok creator videos (DDG + Brave/Bing fallback)."""
     ascii_q = strip_accents(query).lower()
     ascii_q = re.sub(r"\blampada\b", "luminaria", ascii_q)
     words = [w for w in ascii_q.split() if len(w) >= 2]
@@ -1291,39 +1322,67 @@ def search_tiktok_videos_http(query: str) -> list[dict]:
         f"tiktok.com video {q_core} review",
     ]))
 
-    def _one_ddg(dq: str) -> list[dict]:
+    def _extract_tt_links(raw_html: str) -> list[dict]:
         out = []
+        matches = (
+            re.findall(r"tiktok\.com%2F%40([^%&\"'<>\s]+)%2Fvideo%2F(\d{15,22})", raw_html, re.I)
+            + re.findall(r"tiktok\.com/@([^/\"'&?<>\s]+)/video/(\d{15,22})", raw_html, re.I)
+        )
+        for uname_raw, vid in matches:
+            uname = urllib.parse.unquote(uname_raw).strip()
+            out.append({"url": f"https://www.tiktok.com/@{uname}/video/{vid}", "username": uname, "video_id": vid})
+        return out
+
+    def _one_ddg(dq: str) -> list[dict]:
         try:
             u = "https://html.duckduckgo.com/html/?q=" + urllib.parse.quote(dq)
             req = urllib.request.Request(u, headers={"User-Agent": DESKTOP_UA, "Accept-Language": "pt-BR,pt;q=0.9"})
             with urllib.request.urlopen(req, timeout=7) as r:
                 dh = r.read().decode("utf-8", "ignore")
-            matches = (
-                re.findall(r"tiktok\.com%2F%40([^%&\"']+)%2Fvideo%2F(\d+)", dh, re.I)
-                + re.findall(r"tiktok\.com/@([^/\"'&?]+)/video/(\d+)", dh, re.I)
-            )
-            for uname_raw, vid in matches:
-                uname = urllib.parse.unquote(uname_raw).strip()
-                out.append({"url": f"https://www.tiktok.com/@{uname}/video/{vid}", "username": uname, "video_id": vid})
+            return _extract_tt_links(dh)
         except Exception:
-            pass
+            return []
+
+    def _fallback_engines(dq: str) -> list[dict]:
+        out = []
+        for base_u in (
+            "https://search.brave.com/search?q=" + urllib.parse.quote(f"site:tiktok.com {dq}"),
+            "https://www.bing.com/search?q=" + urllib.parse.quote(f"site:tiktok.com {dq} video"),
+        ):
+            try:
+                req = urllib.request.Request(base_u, headers={"User-Agent": DESKTOP_UA, "Accept-Language": "pt-BR,pt;q=0.9"})
+                with urllib.request.urlopen(req, timeout=7) as r:
+                    bh = r.read().decode("utf-8", "ignore")
+                out.extend(_extract_tt_links(bh))
+                if len(out) >= 10:
+                    break
+            except Exception:
+                pass
         return out
 
     collected = []
     seen_vids = set()
     seen_users = set()
+
+    def _ingest(items: list[dict]):
+        for it in items:
+            vid = it["video_id"]
+            uname = it["username"].lower()
+            if not vid or vid in seen_vids or uname in seen_users:
+                continue
+            if not is_person_creator_handle(uname, ""):
+                continue
+            seen_vids.add(vid)
+            seen_users.add(uname)
+            collected.append(it)
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         for batch in pool.map(_one_ddg, ddg_queries):
-            for it in batch:
-                vid = it["video_id"]
-                uname = it["username"].lower()
-                if not vid or vid in seen_vids or uname in seen_users:
-                    continue
-                if not is_person_creator_handle(uname, ""):
-                    continue
-                seen_vids.add(vid)
-                seen_users.add(uname)
-                collected.append(it)
+            _ingest(batch)
+
+    if len(collected) < 5 and q_full:
+        _ingest(_fallback_engines(q_full))
+
     return collected[:16]
 
 
@@ -1398,29 +1457,49 @@ def upload_file_to_catbox(filepath: str) -> str | None:
 
     curl_bin = shutil.which("curl.exe") or r"C:\Windows\System32\curl.exe"
     if os.path.exists(curl_bin):
-        for attempt in range(2):
+        for attempt in range(3):
             try:
                 proc = subprocess.run(
                     [
                         curl_bin,
                         "-sS",
                         "--connect-timeout", "10",
-                        "--max-time", "45",
+                        "--max-time", "55",
                         "-F", "reqtype=fileupload",
                         "-F", f"fileToUpload=@{filepath};type=video/mp4",
                         "https://catbox.moe/user/api.php",
                     ],
                     capture_output=True,
                     text=True,
-                    timeout=50,
+                    timeout=60,
                 )
                 out_curl = (proc.stdout or "").strip()
                 if proc.returncode == 0 and out_curl.startswith("https://files.catbox.moe/"):
                     return out_curl
             except Exception as e:
                 print(f"[StudioDaemon] curl Catbox attempt {attempt+1} err: {e}", flush=True)
-            time.sleep(1.2)
+            time.sleep(1.3 * (attempt + 1))
     return None
+
+
+def _download_stream_with_deadline(url: str, dest_path: str, max_total_sec: float = 55.0, max_bytes: int = 85 * 1024 * 1024):
+    t0 = time.monotonic()
+    total = 0
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": DESKTOP_UA, "Referer": "https://www.tiktok.com/"},
+    )
+    with urllib.request.urlopen(req, timeout=18) as resp, open(dest_path, "wb") as out_f:
+        while True:
+            if (time.monotonic() - t0) > max_total_sec:
+                raise TimeoutError(f"Download excedeu {max_total_sec}s")
+            chunk = resp.read(65536)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > max_bytes:
+                raise ValueError("Vídeo excedeu limite máximo de 85MB")
+            out_f.write(chunk)
 
 
 def process_single_video_to_catbox(draft_id: str, draft_dir: str, vid_meta: dict, idx: int):
@@ -1434,16 +1513,29 @@ def process_single_video_to_catbox(draft_id: str, draft_dir: str, vid_meta: dict
     avatar_rel = f"/.studio-drafts/{draft_id}/media/avatar_{vid_id}.jpg"
     avatar_abs = os.path.join(media_dir, f"avatar_{vid_id}.jpg")
 
-    try:
-        req = urllib.request.Request(
-            vid_meta["stream_url"],
-            headers={"User-Agent": DESKTOP_UA, "Referer": "https://www.tiktok.com/"},
+    def _cleanup_temp():
+        for fp in (raw_mp4, final_mp4):
+            try:
+                if os.path.exists(fp):
+                    os.remove(fp)
+            except Exception:
+                pass
+
+    def _mark_failed():
+        _cleanup_temp()
+        patch_node_draft(
+            draft_id,
+            "video_catbox_failed",
+            event_name="video_catbox_done",
+            videoId=vid_meta["id"],
         )
-        with urllib.request.urlopen(req, timeout=45) as resp, open(raw_mp4, "wb") as out_f:
-            shutil.copyfileobj(resp, out_f)
+
+    try:
+        _download_stream_with_deadline(vid_meta["stream_url"], raw_mp4, max_total_sec=55.0)
 
         size_mb = os.path.getsize(raw_mp4) / (1024 * 1024)
-        if size_mb < 0.45:
+        if size_mb < 0.40:
+            _mark_failed()
             return
 
         if size_mb > 35.0 and os.path.exists(FFMPEG_BIN):
@@ -1474,12 +1566,9 @@ def process_single_video_to_catbox(draft_id: str, draft_dir: str, vid_meta: dict
                 im.convert("RGB").resize((200, 200), Image.Resampling.LANCZOS).save(avatar_abs, "JPEG", quality=86)
 
         catbox_url = upload_file_to_catbox(final_mp4)
-        try:
-            os.remove(raw_mp4)
-            os.remove(final_mp4)
-        except Exception:
-            pass
+        _cleanup_temp()
         if not catbox_url:
+            _mark_failed()
             return
 
         catbox_id = catbox_url.split("/")[-1]
@@ -1495,6 +1584,7 @@ def process_single_video_to_catbox(draft_id: str, draft_dir: str, vid_meta: dict
         )
     except Exception as e:
         print(f"[StudioDaemon] video worker err ({vid_id}): {e}", flush=True)
+        _mark_failed()
 
 
 def _map_video_item(inf: dict) -> dict:
@@ -1762,7 +1852,7 @@ def run_extract_pipeline(draft_id: str, draft_dir: str, url1: str, url2: str = "
         vid_thread.start()
 
     # Auto-enrich via DDG HTTP -> direct ML PDP (avoids ML search login wall & aborts immediately if ML requires login)
-    if search_q and not ml_needed_login and not is_gen_stale(job_gen) and (len(merged_slides) < 4 or photo_rev_count < 6 or len(raw_reviews) < 20):
+    if search_q and not ml_needed_login and not is_gen_stale(job_gen) and (len(merged_slides) < 4 or photo_rev_count < 11 or len(raw_reviews) < 20):
         patch_node_draft(
             draft_id,
             "status_update",
@@ -1905,8 +1995,8 @@ def run_extract_pipeline(draft_id: str, draft_dir: str, url1: str, url2: str = "
         else:
             text_reviews.append(entry)
 
-    active_unbox = unboxing_cards[:12]
-    reserve_unbox = unboxing_cards[12:]
+    active_unbox = unboxing_cards[:13]
+    reserve_unbox = unboxing_cards[13:]
     needed_text = max(14, 26 - len(active_unbox))
     active_text = text_reviews[:needed_text]
     reserve_text = text_reviews[needed_text:]
@@ -1946,37 +2036,49 @@ class StudioDaemonHandler(BaseHTTPRequestHandler):
         return
 
     def _send_json(self, code: int, obj: dict):
-        raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
-        self.send_response(code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(raw)))
-        self.end_headers()
-        self.wfile.write(raw)
+        try:
+            raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
+            return
 
     def do_GET(self):
-        if self.path.startswith(P42_ANCHOR_PATH):
-            body = b"<!doctype html><html><head><meta charset='utf-8'><title>Stone Studio - Profile 42</title></head><body style='background:#09090b;color:#6ee7a8;font-family:sans-serif;padding:24px'><h2>Stone Studio conectado 24h no Profile 42 (kaiobrunocastro12@gmail.com)</h2><p>Pode deixar minimizado.</p></body></html>"
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
+        try:
+            if self.path.startswith(P42_ANCHOR_PATH):
+                body = b"<!doctype html><html><head><meta charset='utf-8'><title>Stone Studio - Profile 42</title></head><body style='background:#09090b;color:#6ee7a8;font-family:sans-serif;padding:24px'><h2>Stone Studio conectado 24h no Profile 42 (kaiobrunocastro12@gmail.com)</h2><p>Pode deixar minimizado.</p></body></html>"
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            if self.path.startswith("/health"):
+                return self._send_json(
+                    200,
+                    {
+                        "ok": True,
+                        "browser_warm": _BROWSER.is_warm,
+                        "profile42_connected": _BROWSER.profile42_connected,
+                        "connecting_p42": _BROWSER.connecting_p42,
+                    },
+                )
+            return self._send_json(404, {"ok": False})
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
             return
-        if self.path.startswith("/health"):
-            return self._send_json(
-                200,
-                {
-                    "ok": True,
-                    "browser_warm": _BROWSER.is_warm,
-                    "profile42_connected": _BROWSER.profile42_connected,
-                    "connecting_p42": _BROWSER.connecting_p42,
-                },
-            )
-        return self._send_json(404, {"ok": False})
 
     def do_POST(self):
-        length = int(self.headers.get("Content-Length") or 0)
-        body = json.loads(self.rfile.read(length).decode("utf-8") or "{}") if length else {}
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            raw_body = self.rfile.read(length).decode("utf-8", "ignore") if length else "{}"
+            body = json.loads(raw_body or "{}")
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
+            return
+        except Exception:
+            return self._send_json(400, {"ok": False, "error": "invalid_json"})
 
         if self.path == "/connect-profile42":
             _BROWSER.request_profile42_reconnect()
@@ -2001,6 +2103,11 @@ class StudioDaemonHandler(BaseHTTPRequestHandler):
         return self._send_json(404, {"ok": False})
 
 
+class SafeThreadingHTTPServer(ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+
 def run_server(port: int = 3334):
     try:
         if os.path.exists(LOCAL_STATE_DIR):
@@ -2009,8 +2116,8 @@ def run_server(port: int = 3334):
                     shutil.rmtree(os.path.join(LOCAL_STATE_DIR, entry), ignore_errors=True)
     except Exception:
         pass
-    threading.Thread(target=lambda: _BROWSER.submit(lambda p: True, timeout=80), daemon=True).start()
-    srv = ThreadingHTTPServer(("127.0.0.1", port), StudioDaemonHandler)
+    threading.Thread(target=lambda: _BROWSER.submit(lambda p: True, timeout=25), daemon=True).start()
+    srv = SafeThreadingHTTPServer(("127.0.0.1", port), StudioDaemonHandler)
     print(f"[StudioDaemon] Online em http://127.0.0.1:{port} (warm zero-audio mode)", flush=True)
     srv.serve_forever()
 

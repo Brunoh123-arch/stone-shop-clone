@@ -93,7 +93,7 @@
     }
 
     // Safety watchdog so banner never hangs forever if network drops
-    if (totalElapsed > 75) {
+    if (totalElapsed > 95) {
       finishBannerJob('Extração concluída com os itens disponíveis.', false);
     }
   }
@@ -335,7 +335,7 @@
     let ticks = 0;
     pollTimerId = setInterval(async () => {
       ticks += 1;
-      if (!currentDraft || currentDraft.draftId !== draftId || ticks > 55) {
+      if (!currentDraft || currentDraft.draftId !== draftId || ticks > 100) {
         stopDraftPolling();
         return;
       }
@@ -361,11 +361,33 @@
     }, 1500);
   }
 
+  let sseReconnectTimer = null;
+
   function connectStream(draftId) {
-    if (sseSource) sseSource.close();
+    if (sseReconnectTimer) {
+      clearTimeout(sseReconnectTimer);
+      sseReconnectTimer = null;
+    }
+    if (sseSource) {
+      try { sseSource.close(); } catch (_) {}
+      sseSource = null;
+    }
     const k = encodeURIComponent(getStudioKey());
     sseSource = new EventSource(`/api/studio/stream/${draftId}?key=${k}`);
     startDraftPolling(draftId);
+
+    sseSource.onerror = () => {
+      try { if (sseSource) sseSource.close(); } catch (_) {}
+      sseSource = null;
+      if (currentDraft && currentDraft.draftId === draftId && !sseReconnectTimer) {
+        sseReconnectTimer = setTimeout(() => {
+          sseReconnectTimer = null;
+          if (currentDraft && currentDraft.draftId === draftId) {
+            connectStream(draftId);
+          }
+        }, 2500);
+      }
+    };
 
     const onStage = (ev) => {
       try {
@@ -548,7 +570,7 @@
     document.getElementById('kpiSlidesNum').textContent = String(slides.length);
     document.getElementById('kpiSlidesPill').textContent = slides.length >= 4 ? 'OK' : 'Mín. 4';
 
-    document.getElementById('kpiUnboxNum').innerHTML = `${unboxings.length}<small>/6</small>`;
+    document.getElementById('kpiUnboxNum').innerHTML = `${unboxings.length}<small>/11</small>`;
     document.getElementById('resUnboxCount').textContent = `${(d.reserve_unboxings || []).length} res`;
 
     document.getElementById('kpiVideosNum').textContent = String(totalVids);
@@ -576,7 +598,7 @@
     if (kpiDetSub) kpiDetSub.textContent = descPlain.length >= 120 ? `${detailsArr.length} specs · Desc OK` : 'Descrição e specs';
 
     setChipState('gateSlides', `Fotos ${slides.length}/4`, slides.length >= 4);
-    setChipState('gateUnbox', `Unbox ${unboxings.length}/6`, unboxings.length >= 6);
+    setChipState('gateUnbox', `Unbox ${unboxings.length}/11`, unboxings.length >= 11);
     setChipState('gateReviews', `Reviews ${reviews.length}/20`, reviews.length >= 20);
     setChipState('gateCatbox', `Catbox ${catboxReadyCount}/${totalVids}`, totalVids >= 2 && catboxReadyCount === totalVids);
 
@@ -632,8 +654,8 @@
 
     // Unboxings Grid
     const uPill = document.getElementById('unboxCounterPill');
-    uPill.textContent = `${unboxings.length} / 6 mín`;
-    uPill.className = `st-gate-pill ${unboxings.length >= 6 ? 'ok' : 'warn'}`;
+    uPill.textContent = `${unboxings.length} / 11 mín`;
+    uPill.className = `st-gate-pill ${unboxings.length >= 11 ? 'ok' : 'warn'}`;
     document.getElementById('unboxGrid').innerHTML = unboxings.length ? unboxings.map((u) => `
       <div class="st-media-card">
         <img src="${esc(u.photos[0])}" alt="" loading="lazy" />
@@ -644,19 +666,25 @@
       </div>
     `).join('') : '<div class="st-empty-state">Nenhuma foto de comprador ativa ainda.</div>';
 
-    // Videos Grid
+    // Videos Grid (com Download MP4 direto + Copiar Link Catbox em 1 toque)
+    const descReady = descVid && /catbox\.moe\//i.test(descVid.src || '');
     const descCard = descVid ? `
       <div class="st-vid-card is-desc">
         <img class="st-vid-thumb" referrerpolicy="no-referrer" src="${esc(descVid.poster || '/logo.png')}" alt="" />
         <div class="st-vid-meta">
           <strong style="color:#6ee7a8;">Vídeo Descrição</strong>
-          <span style="color:#a1a1aa;">${/catbox\.moe\//i.test(descVid.src) ? 'Catbox ✓' : 'Subindo...'}</span>
+          <span style="color:${descReady ? '#6ee7a8' : '#fcd34d'};">${descReady ? 'Catbox ✓' : 'Subindo...'}</span>
+          <div style="display:flex; gap:4px; margin-top:4px;">
+            <button type="button" class="st-chip-action" style="flex:1;height:24px;padding:0 6px;font-size:10px;" onclick="window.downloadStudioVideo('${esc(descVid.src)}', 'VIDEO_DESC_${d.targetId || 'TT'}.mp4', this)">⬇️ MP4</button>
+            <button type="button" class="st-chip-action" style="height:24px;padding:0 6px;font-size:10px;" onclick="window.copyStudioVideoUrl('${esc(descVid.src)}')" title="Copiar link do vídeo">📋</button>
+          </div>
         </div>
       </div>
     ` : '';
 
     const vidHtml = descCard + creators.map((c, idx) => {
       const ready = /catbox\.moe\//i.test(c.video || '');
+      const vUrl = c.video || c.stream_url || '';
       return `
         <div class="st-vid-card">
           <img class="st-vid-thumb" referrerpolicy="no-referrer" src="${esc(c.poster || c.avatar || '/logo.png')}" alt="" />
@@ -664,7 +692,9 @@
             <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">@${esc(c.username)}</strong>
             <span style="color:${ready ? '#6ee7a8' : '#fcd34d'};">${ready ? 'Catbox ✓' : 'Subindo...'}</span>
             <div style="display:flex; gap:4px; margin-top:4px;">
-              <button type="button" class="st-chip-action" style="flex:1;height:24px;padding:0 6px;font-size:10px;" onclick="window.saveDraftPatch({ action: 'set_desc_video', index: ${idx} })">Desc</button>
+              <button type="button" class="st-chip-action" style="flex:1;height:24px;padding:0 5px;font-size:10px;" onclick="window.downloadStudioVideo('${esc(vUrl)}', 'VIDEO_${d.targetId || 'TT'}_V${idx + 1}.mp4', this)" title="Baixar MP4 sem marca d'água">⬇️</button>
+              <button type="button" class="st-chip-action" style="height:24px;padding:0 5px;font-size:10px;" onclick="window.copyStudioVideoUrl('${esc(vUrl)}')" title="Copiar link MP4">📋</button>
+              <button type="button" class="st-chip-action" style="height:24px;padding:0 5px;font-size:10px;" onclick="window.saveDraftPatch({ action: 'set_desc_video', index: ${idx} })">Desc</button>
               <button type="button" class="st-var-del" onclick="window.saveDraftPatch({ action: 'remove_creator', index: ${idx} })">✕</button>
             </div>
           </div>
@@ -785,21 +815,84 @@
     window.saveDraftPatch({ variations: vars });
   };
 
+  window.copyStudioVideoUrl = function (url) {
+    if (!url) return toast('Vídeo ainda processando');
+    navigator.clipboard.writeText(url).then(() => toast('📋 Link do vídeo MP4 copiado!')).catch(() => prompt('Copie o link MP4:', url));
+  };
+
+  window.downloadStudioVideo = async function (url, fileName, btnEl) {
+    if (!url) return toast('Vídeo ainda processando');
+    const orig = btnEl ? btnEl.innerHTML : '';
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.innerHTML = '⏳';
+    }
+    try {
+      const resp = await fetch(url, { mode: 'cors' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const blob = await resp.blob();
+      const bUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = bUrl;
+      a.download = fileName || 'video_tiktok.mp4';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(bUrl), 1500);
+      toast(`⬇️ Baixado: ${fileName}`);
+    } catch (_) {
+      window.open(url, '_blank', 'noopener');
+    } finally {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.innerHTML = orig;
+      }
+    }
+  };
+
   window.submitPastedVideos = async function () {
-    if (!currentDraft) return toast('Cole o link do produto primeiro');
     const raw = document.getElementById('pasteVideoUrls').value || '';
     const urls = raw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
     if (!urls.length) return toast('Informe pelo menos 1 link do TikTok');
     document.getElementById('pasteVideoUrls').value = '';
-    startBannerJob(`Baixando ${urls.length} vídeo(s) e subindo pro Catbox...`, Math.max(12, Math.ceil(urls.length / 4) * 14), 78);
+    startBannerJob(`Baixando ${urls.length} vídeo(s) sem marca d'água e subindo pro Catbox...`, Math.max(12, Math.ceil(urls.length / 4) * 14), 78);
+
+    if (!currentDraft) {
+      const qRes = await api('/api/studio/quick-video-draft', 'POST', { mode: 'urls', urls });
+      if (!qRes.ok || !qRes.data.draft) {
+        setBanner((qRes.data && qRes.data.error) || 'Erro ao iniciar puxada de vídeos', true);
+        return;
+      }
+      currentDraft = qRes.data.draft;
+      renderDraftPanels(false);
+      const k = encodeURIComponent(getStudioKey());
+      document.getElementById('studioPhoneIframe').src = `${qRes.data.previewUrl}&key=${k}`;
+      connectStream(currentDraft.draftId);
+      refreshStateHeader();
+      return;
+    }
     await api(`/api/studio/draft/${currentDraft.draftId}/videos`, 'POST', { mode: 'urls', urls });
   };
 
   window.submitSearchVideos = async function () {
-    if (!currentDraft) return toast('Cole o link do produto primeiro');
     const q = document.getElementById('videoSearchQuery').value.trim();
     if (!q) return toast('Digite o termo de busca');
     startBannerJob(`Buscando vídeos no TikTok para "${q}"...`, 22, 65);
+
+    if (!currentDraft) {
+      const qRes = await api('/api/studio/quick-video-draft', 'POST', { mode: 'search', query: q });
+      if (!qRes.ok || !qRes.data.draft) {
+        setBanner((qRes.data && qRes.data.error) || 'Erro ao buscar vídeos', true);
+        return;
+      }
+      currentDraft = qRes.data.draft;
+      renderDraftPanels(false);
+      const k = encodeURIComponent(getStudioKey());
+      document.getElementById('studioPhoneIframe').src = `${qRes.data.previewUrl}&key=${k}`;
+      connectStream(currentDraft.draftId);
+      refreshStateHeader();
+      return;
+    }
     await api(`/api/studio/draft/${currentDraft.draftId}/videos`, 'POST', { mode: 'search', query: q });
   };
 
@@ -925,4 +1018,5 @@
   }
 
   refreshStateHeader();
+  setInterval(refreshStateHeader, 15000);
 })();

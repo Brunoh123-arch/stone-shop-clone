@@ -11,7 +11,8 @@
     "deploy": "node deploy_to_vercel.js",
     "tiktok:videos": "node download_and_extract_tiktok_videos.js",
     "pipeline": "node pipeline_tiktok_shop.js",
-    "studio": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/studio/start-studio.ps1"
+    "studio": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/studio/start-studio.ps1",
+    "studio:bg": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/studio/start-studio.ps1 -Detach"
   },
   "keywords": [
     "ecommerce",

@@ -707,7 +707,7 @@
       <div class="toolbar-top">
         <div class="search-wrap">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="searchInput" type="search" class="search-input" placeholder="Buscar por #ID (ex: 168, 155, 126), nome do produto ou código do vídeo..." oninput="window.renderAll()" />
+          <input id="searchInput" type="search" class="search-input" placeholder="Buscar por #ID (ex: 168, 155, 126), nome do produto ou código do vídeo..." oninput="window.onSearchInputDebounced()" />
         </div>
 
         <select id="categorySelect" class="select-pill" onchange="window.renderAll()">
@@ -865,10 +865,50 @@
         toast(isUploaded(pid) ? `Produto #${pid} marcado como SUBIDO ✓` : `Produto #${pid} voltou p/ fila`);
       };
 
+      let activeVideoStage = null;
+      let searchDebounceTimer = null;
+
+      window.onSearchInputDebounced = function () {
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => {
+          window.renderAll();
+        }, 140);
+      };
+
+      function teardownActiveVideoStage() {
+        if (!activeVideoStage) return;
+        const prevVid = activeVideoStage.querySelector('video');
+        if (prevVid) {
+          try {
+            prevVid.pause();
+            prevVid.removeAttribute('src');
+            prevVid.load();
+          } catch (_) {}
+        }
+        const savedHtml = activeVideoStage._posterHtml;
+        const savedUrl = activeVideoStage._videoUrl;
+        const savedPoster = activeVideoStage._posterUrl;
+        if (savedHtml) {
+          const elRef = activeVideoStage;
+          elRef.innerHTML = savedHtml;
+          elRef.onclick = function () {
+            window.playTileVideo(elRef, savedUrl, savedPoster);
+          };
+        }
+        activeVideoStage = null;
+      }
+
       window.playTileVideo = function (stageEl, url, poster) {
         if (!stageEl || stageEl.querySelector('video')) return;
+        if (activeVideoStage && activeVideoStage !== stageEl) {
+          teardownActiveVideoStage();
+        }
+        stageEl._posterHtml = stageEl.innerHTML;
+        stageEl._videoUrl = url;
+        stageEl._posterUrl = poster;
         stageEl.onclick = null;
-        stageEl.innerHTML = `<video controls autoplay playsinline src="${esc(url)}" poster="${esc(poster)}"></video>`;
+        stageEl.innerHTML = `<video controls autoplay playsinline preload="metadata" src="${esc(url)}" poster="${esc(poster)}"></video>`;
+        activeVideoStage = stageEl;
       };
 
       async function triggerSingleDownload(url, fileName, btnEl) {
@@ -888,10 +928,10 @@
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(bUrl), 10000);
+          setTimeout(() => URL.revokeObjectURL(bUrl), 1500);
           return true;
         } catch (_) {
-          window.open(url, '_blank');
+          window.open(url, '_blank', 'noopener');
           return false;
         } finally {
           if (btnEl) {
@@ -1014,6 +1054,7 @@
       };
 
       window.renderAll = function () {
+        teardownActiveVideoStage();
         const host = document.getElementById('productsHost');
         const list = getFilteredList();
 

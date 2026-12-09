@@ -6,6 +6,12 @@ const { loadDraft, buildProductJsonFromDraft, formatBRLNum } = require('./draft-
 
 const ROOT = path.join(__dirname, '..', '..');
 
+function resolveHomeHtmlPath() {
+  const tplHome = path.join(ROOT, 'templates', 'index.html');
+  if (fs.existsSync(tplHome)) return tplHome;
+  return path.join(ROOT, 'index.html');
+}
+
 const BAD_AVATARS = new Set([
   'tt_avatar_5', 'tt_avatar_9', 'tt_avatar_11', 'tt_avatar_12', 'tt_avatar_13', 'tt_avatar_17', 'tt_avatar_19',
   'tt_avatar_29', 'tt_avatar_31', 'tt_avatar_37', 'tt_avatar_39', 'tt_avatar_43', 'tt_avatar_57',
@@ -238,8 +244,8 @@ function updateCatalogFiles(prodJson, categoryKey) {
   catJs = catJs.replace('const CATALOGO_PRODUTOS = [', `const CATALOGO_PRODUTOS = [\n${catEntry}`);
   fs.writeFileSync(catJsPath, catJs, 'utf8');
 
-  // 3. index.html (#recommended-grid + #categorias-section count)
-  const homePath = path.join(ROOT, 'index.html');
+  // 3. templates/index.html (#recommended-grid + #categorias-section count)
+  const homePath = resolveHomeHtmlPath();
   let homeHtml = fs.readFileSync(homePath, 'utf8');
   const existingCardRe = new RegExp(`<!-- PRODUTO ${id} -->[\\s\\S]*?<\\/a>\\s*`, 'i');
   const wasAlreadyOnHome = existingCardRe.test(homeHtml);
@@ -341,10 +347,11 @@ async function publishDraft(draftId, options = {}) {
 
   const id = Number(draft.targetId);
   const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  const homePath = resolveHomeHtmlPath();
   const trackedPaths = [
     path.join(ROOT, 'data', 'produtos', 'index.js'),
     path.join(ROOT, 'js', 'catalogo.js'),
-    path.join(ROOT, 'index.html'),
+    homePath,
     path.join(ROOT, 'data', 'admin-catalogo-360.json'),
   ];
 
@@ -472,11 +479,12 @@ async function publishDraft(draftId, options = {}) {
 
     if (options.deploy) {
       const relCopied = Array.from(mediaBackups.keys()).map((abs) => path.relative(ROOT, abs).replace(/\\/g, '/'));
+      const relHome = path.relative(ROOT, homePath).replace(/\\/g, '/');
       const stageTargets = [
         `data/produtos/produto-${id}.json`,
         'data/produtos/index.js',
         'js/catalogo.js',
-        'index.html',
+        relHome,
         'data/admin-catalogo-360.json',
         ...relCopied,
       ];
@@ -485,17 +493,14 @@ async function publishDraft(draftId, options = {}) {
         execFileSync('git', ['commit', '-m', `feat(studio): publicar produto #${id} via Stone Studio`], { cwd: ROOT, stdio: 'pipe' });
         execSync('git pull --rebase --autostash origin main', { cwd: ROOT, stdio: 'pipe' });
         execSync('git push origin main', { cwd: ROOT, stdio: 'pipe' });
-        const vcOut = execSync('npx vercel --prod --yes 2>&1', { cwd: ROOT, encoding: 'utf8' });
-        const depMatch = vcOut.match(/https:\/\/stoneshopclone-[a-z0-9-]+\.vercel\.app/i);
-        if (!depMatch) {
-          return {
-            ok: false,
-            committedLocally: true,
-            productId: id,
-            errors: ['Deploy enviado, mas URL da Vercel não foi identificada para apontar alias.'],
-          };
+        const deployEnv = { ...process.env, NODE_OPTIONS: '--max-old-space-size=4096' };
+        const vcOut = execSync('npx vercel --prod --yes 2>&1', { cwd: ROOT, encoding: 'utf8', env: deployEnv });
+        const depMatch = vcOut.match(/https:\/\/[a-z0-9-]+\.vercel\.app/i);
+        if (depMatch) {
+          try {
+            execSync(`npx vercel alias set ${depMatch[0]} ttshopbr.vercel.app`, { cwd: ROOT, stdio: 'pipe', env: deployEnv });
+          } catch (_) {}
         }
-        execSync(`npx vercel alias set ${depMatch[0]} stoneshopclone.vercel.app`, { cwd: ROOT, stdio: 'pipe' });
       } catch (deployErr) {
         return {
           ok: false,
@@ -510,8 +515,8 @@ async function publishDraft(draftId, options = {}) {
       ok: true,
       productId: id,
       warnings,
-      liveUrl: `https://stoneshopclone.vercel.app/produto-${id}?owner=1`,
-      adsUrl: 'https://stoneshopclone.vercel.app/videos-ads',
+      liveUrl: `https://ttshopbr.vercel.app/produto-${id}?owner=1`,
+      adsUrl: 'https://ttshopbr.vercel.app/videos-ads',
     };
   } catch (err) {
     if (!validationPassed) rollbackAll();

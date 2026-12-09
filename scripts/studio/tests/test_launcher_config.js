@@ -16,8 +16,15 @@ test('package.json defines npm run studio and start-studio.ps1 enforces Cloudfla
   assert.match(ps1, /trycloudflare\\?\.com/);
   assert.match(ps1, /\[switch\]\$Detach/);
   assert.match(ps1, /\/health/);
+  assert.match(ps1, /http2/);
 
-  const homeHtml = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
+  const wdPath = path.join(process.cwd(), 'scripts', 'studio', 'studio-watchdog.ps1');
+  assert.equal(fs.existsSync(wdPath), true, 'studio-watchdog.ps1 must exist');
+
+  const homePath = fs.existsSync(path.join(process.cwd(), 'templates', 'index.html'))
+    ? path.join(process.cwd(), 'templates', 'index.html')
+    : path.join(process.cwd(), 'index.html');
+  const homeHtml = fs.readFileSync(homePath, 'utf8');
   const pubJs = fs.readFileSync(path.join(process.cwd(), 'scripts', 'studio', 'publisher.js'), 'utf8');
   assert.doesNotMatch(pubJs, /Automotivo & Ferramentas/);
   assert.match(homeHtml, /Churrasco, Piscina & Lazer/);

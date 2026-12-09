@@ -8,6 +8,89 @@ const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.json', '.svg']);
 const PORT = process.env.PORT || 3333;
 const ROOT = __dirname;
 
+// Blindagem global anti-crash: nenhum erro isolado de stream/socket/URI derruba o servidor
+process.on('uncaughtException', (err) => {
+  console.error('[StoneServer] uncaughtException interceptada:', err && err.stack ? err.stack : err);
+});
+process.on('unhandledRejection', (reason) => {
+  console.error('[StoneServer] unhandledRejection interceptada:', reason);
+});
+
+function pipeFileSafe(filePath, req, res, stat, contentType, cacheHeader, allowGzip = true) {
+  const ext = path.extname(filePath).toLowerCase();
+
+  if ((ext === '.mp4' || ext === '.webm') && req.headers.range) {
+    const m = /^bytes=(\d*)-(\d*)$/i.exec(String(req.headers.range).trim());
+    if (!m) {
+      res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
+      res.end();
+      return;
+    }
+    const start = m[1] ? parseInt(m[1], 10) : 0;
+    const end = m[2] ? parseInt(m[2], 10) : stat.size - 1;
+    if (Number.isNaN(start) || Number.isNaN(end) || start < 0 || end < start || start >= stat.size) {
+      res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
+      res.end();
+      return;
+    }
+    const clampedEnd = Math.min(end, stat.size - 1);
+    const chunksize = (clampedEnd - start) + 1;
+    const stream = fs.createReadStream(filePath, { start, end: clampedEnd });
+    stream.on('error', () => {
+      if (!res.headersSent) res.writeHead(500);
+      res.end();
+    });
+    res.on('close', () => stream.destroy());
+    res.writeHead(206, {
+      'Content-Range': `bytes ${start}-${clampedEnd}/${stat.size}`,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': chunksize,
+      'Content-Type': contentType,
+      'Cache-Control': cacheHeader,
+    });
+    stream.pipe(res);
+    return;
+  }
+
+  const acceptEncoding = req.headers['accept-encoding'] || '';
+  if (allowGzip && COMPRESSIBLE_EXTS.has(ext) && stat.size > 1024 && acceptEncoding.includes('gzip')) {
+    const rawStream = fs.createReadStream(filePath);
+    const gz = zlib.createGzip({ level: 6 });
+    rawStream.on('error', () => {
+      gz.destroy();
+      if (!res.headersSent) res.writeHead(500);
+      res.end();
+    });
+    gz.on('error', () => res.end());
+    res.on('close', () => {
+      rawStream.destroy();
+      gz.destroy();
+    });
+    res.writeHead(200, {
+      'Content-Type': contentType,
+      'Content-Encoding': 'gzip',
+      'Vary': 'Accept-Encoding',
+      'Cache-Control': cacheHeader,
+    });
+    rawStream.pipe(gz).pipe(res);
+    return;
+  }
+
+  const stream = fs.createReadStream(filePath);
+  stream.on('error', () => {
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
+  });
+  res.on('close', () => stream.destroy());
+  res.writeHead(200, {
+    'Content-Length': stat.size,
+    'Content-Type': contentType,
+    ...(ext === '.mp4' || ext === '.webm' ? { 'Accept-Ranges': 'bytes' } : {}),
+    'Cache-Control': cacheHeader,
+  });
+  stream.pipe(res);
+}
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -28,6 +111,7 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
+  try {
   // CORS
   res.setHeader('Access-Control-Allow-Origin', '*');
 
@@ -180,17 +264,26 @@ const server = http.createServer((req, res) => {
     return serveHandler(req, res);
   }
 
-  let reqPath = decodeURIComponent(cleanUrl);
+  let reqPath;
+  try {
+    reqPath = decodeURIComponent(cleanUrl);
+  } catch (_) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('400 Bad Request');
+    return;
+  }
   if (reqPath === '/carrinho') reqPath = '/pages/carrinho.html';
   else if (reqPath === '/resumo' || reqPath === '/checkout') reqPath = '/pages/resumo.html';
   else if (reqPath === '/catalogo-ads' || reqPath === '/todos-produtos') reqPath = '/catalogo-ads.html';
-  else if (reqPath === '/videos-ads' || reqPath === '/ads' || reqPath === '/painel' || reqPath === '/admin') reqPath = '/admin.html';
+  else if (reqPath === '/subir-ads' || reqPath === '/videos-ads' || reqPath === '/ads') reqPath = '/subir-ads.html';
+  else if (reqPath === '/painel' || reqPath === '/admin') reqPath = '/admin.html';
 
   let filePath = path.join(ROOT, reqPath);
 
-  // If path is a directory, look for index.html
+  // If path is a directory, look for index.html (with templates/index.html fallback)
   if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-    filePath = path.join(filePath, 'index.html');
+    const candIdx = path.join(filePath, 'index.html');
+    filePath = fs.existsSync(candIdx) ? candIdx : path.join(ROOT, 'templates', 'index.html');
   }
 
   // If file doesn't exist, try appending .html
@@ -208,51 +301,19 @@ const server = http.createServer((req, res) => {
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
-  // Handle Video Streaming / HTTP Range Requests
-  if (ext === '.mp4' || ext === '.webm') {
-    const range = req.headers.range;
-    if (range) {
-      const parts = range.replace(/bytes=/, '').split('-');
-      const start = parseInt(parts[0], 10);
-      const end = parts[1] ? parseInt(parts[1], 10) : stat.size - 1;
-      const chunksize = (end - start) + 1;
-      const file = fs.createReadStream(filePath, { start, end });
-
-      res.writeHead(206, {
-        'Content-Range': `bytes ${start}-${end}/${stat.size}`,
-        'Accept-Ranges': 'bytes',
-        'Content-Length': chunksize,
-        'Content-Type': contentType
-      });
-      file.pipe(res);
-      return;
-    }
-  }
-
-  // Normal File Serving (com Gzip automático para HTML/CSS/JS/JSON/SVG e cache rápido de mídia/fontes)
   const isImmutableMedia = (ext === '.png' || ext === '.jpg' || ext === '.jpeg' || ext === '.webp' || ext === '.gif' || ext === '.woff' || ext === '.woff2' || ext === '.ttf' || ext === '.ico');
   const cacheHeader = isImmutableMedia
     ? 'public, max-age=31536000, immutable'
     : ((ext === '.css' || ext === '.js') ? 'public, max-age=300' : 'no-cache');
 
-  const acceptEncoding = req.headers['accept-encoding'] || '';
-  if (COMPRESSIBLE_EXTS.has(ext) && stat.size > 1024 && acceptEncoding.includes('gzip')) {
-    res.writeHead(200, {
-      'Content-Type': contentType,
-      'Content-Encoding': 'gzip',
-      'Vary': 'Accept-Encoding',
-      'Cache-Control': cacheHeader
-    });
-    fs.createReadStream(filePath).pipe(zlib.createGzip({ level: 6 })).pipe(res);
-    return;
+  pipeFileSafe(filePath, req, res, stat, contentType, cacheHeader, true);
+  } catch (err) {
+    console.error('[StoneServer] Erro ao processar request:', err && err.message ? err.message : err);
+    if (!res.headersSent) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    }
+    try { res.end('500 Internal Server Error'); } catch (_) {}
   }
-
-  res.writeHead(200, {
-    'Content-Length': stat.size,
-    'Content-Type': contentType,
-    'Cache-Control': cacheHeader
-  });
-  fs.createReadStream(filePath).pipe(res);
 });
 
 server.listen(PORT, () => {
