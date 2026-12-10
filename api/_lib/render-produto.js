@@ -217,8 +217,39 @@ function renderVideo(video) {
         </div>`;
 }
 
-function renderRelated(related) {
-  const safeList = Array.isArray(related) ? related : [];
+function renderRelated(related, currentId) {
+  const safeList = Array.isArray(related) ? [...related] : [];
+  const seenHrefs = new Set(safeList.map(r => String(r.href || '').replace(/^\/?pages\//, '/').replace(/\.html$/, '')));
+  const curNorm = String(currentId || '');
+  if (safeList.length < 12) {
+    const allIds = Object.keys(produtosRegistry)
+      .filter(k => /^\d+$/.test(k) && k !== curNorm)
+      .sort((a, b) => Number(b) - Number(a));
+    for (const pid of allIds) {
+      if (safeList.length >= 12) break;
+      const href = `/produto-${pid}`;
+      if (seenHrefs.has(href)) continue;
+      try {
+        const p = produtosRegistry[pid]();
+        if (!p || !p.produto_atual) continue;
+        seenHrefs.add(href);
+        const precoNum = Number(p.produto_atual.preco || 29.9);
+        const priceStr = 'R$ ' + precoNum.toFixed(2).replace('.', ',');
+        const soldNum = parseInt(String(p.sold_count || '4200').replace(/\D/g, ''), 10) || 4200;
+        const soldStr = soldNum >= 1000 ? `${(soldNum / 1000).toFixed(1).replace('.0', '')} mil vendidos` : `${soldNum} vendidos`;
+        safeList.push({
+          href,
+          img: p.produto_atual.img || (p.slider_imgs && p.slider_imgs[0] && p.slider_imgs[0].src) || '',
+          alt: p.product_title || p.title || '',
+          name: p.product_title || p.title || '',
+          price: priceStr,
+          price_original: p.price_original || '',
+          discount: p.discount_badge || '-75%',
+          sold: soldStr,
+        });
+      } catch (_) {}
+    }
+  }
   const renderOne = (r, idx) => {
     const rawPrice = String(r.price || 'R$ 39,90').replace(/^R\$\s*/i, '').trim();
     const parts = rawPrice.split(',');
@@ -594,7 +625,7 @@ function renderProdutoFromData(data, options = {}) {
     '{{VIDEO_HTML}}': renderVideo(data.video),
     '{{SIZE_GUIDE_HTML}}': lazyfyHtmlImages(data.size_guide_html || ''),
     '{{DESCRIPTION_HTML}}': lazyfyHtmlImages(data.description_html || ''),
-    '{{RELATED_HTML}}': renderRelated(data.related),
+    '{{RELATED_HTML}}': renderRelated(data.related, data.id),
     '{{PRODUTO_ATUAL_JSON}}': safeJson,
     '{{PRODUTO_CRIADORES_JSON}}': safeCreatorsJson,
     '{{PRODUTO_CRIADORES_CTX}}': safeCreatorsCtx,
