@@ -1,0 +1,529 @@
+{
+  "id": "176",
+  "title": "Luminária Projetor Aurora Boreal Luzes do Norte Cubo de Cristal Ondas de Água RGB 16 Cores c/ Controle - Stone Shop",
+  "meta_description": "Luminária Projetor Aurora Boreal / Luzes do Norte Cubo de Cristal com efeito dinâmico de ondas de água em 16 cores RGB, controle remoto e base estilo madeira na Stone Shop.",
+  "product_title": "Luminária Projetor Aurora Boreal Luzes do Norte Cubo de Cristal Ondas de Água RGB 16 Cores c/ Controle Remoto",
+  "slider_imgs": [
+    {
+      "src": "../img/produto-176-slide-1.jpg",
+      "alt": "Luminária Cubo de Cristal Projetor Aurora Boreal c/ Controle Remoto"
+    },
+    {
+      "src": "../img/produto-176-slide-2.jpg",
+      "alt": "Projeção de Ondas de Água RGB em 16 Cores na Parede"
+    },
+    {
+      "src": "../img/produto-176-slide-3.jpg",
+      "alt": "Controle Remoto 16 Cores e 4 Modos de Iluminação"
+    },
+    {
+      "src": "../img/produto-176-slide-4.jpg",
+      "alt": "Luminária Aurora Boreal Ambiente Quarto e Cabo USB"
+    },
+    {
+      "src": "../img/produto-176-slide-5.jpg",
+      "alt": "Cubo de Cristal Base Madeira Controle Touch + Remoto"
+    },
+    {
+      "src": "../img/produto-176-slide-6.jpg",
+      "alt": "Medidas Oficiais Luminária Cubo 11,9cm x 10,3cm"
+    },
+    {
+      "src": "../img/produto-176-slide-7.jpg",
+      "alt": "Projeções Dinâmicas de Ondas do Mar no Quarto"
+    },
+    {
+      "src": "../img/produto-176-slide-8.jpg",
+      "alt": "Modos de Luz e 16 Cores Variadas RGB"
+    }
+  ],
+  "discount_badge": "-79%",
+  "price_int": "24",
+  "price_cents": ",89",
+  "price_original": "R$ 119,90",
+  "installment_text": "2x R$ 12,45",
+  "installment_highlight": "sem juros",
+  "coupon_main": "Cupom Queima de Natal Aplicado",
+  "coupon_bonus": "Frete Grátis",
+  "rating_score": "4.9",
+  "rating_count": "(512)",
+  "sold_count": "6890 vendidos on-line",
+  "frete_original": "R$ 19,90",
+  "reviews_header": "Avaliações dos clientes (512)",
+  "reviews_avg": "4.9",
+  "reviews": [
+    {
+      "name": "A**a C**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_1.jpg",
+      "stars": 5,
+      "date": "08/12",
+      "variation": "Cubo Cristal 16 Cores + Controle (USB)",
+      "date_line": "08/12 · Variação: Cubo Cristal 16 Cores + Controle (USB)",
+      "comment": "Tamanho bom e eficiente, leve e fácil de usar! Boa base, ótimo alcance de luz no quarto inteiro e o controle remoto funciona perfeitamente. Entrega tudo o que promete, adorei!",
+      "photos": [
+        "../img/review-176-c1-1.jpg",
+        "../img/review-176-c1-2.jpg"
+      ]
+    },
+    {
+      "name": "B**a S**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_2.jpg",
+      "stars": 5,
+      "date": "07/12",
+      "variation": "Cubo Cristal 16 Cores + Controle (USB)",
+      "date_line": "07/12 · Variação: Cubo Cristal 16 Cores + Controle (USB)",
+      "comment": "Adorei a luminária! Super colorida, troca de cor sozinha no modo automático e deixa o quarto com clima de cinema. Vale cada centavo!",
+      "photos": [
+        "../img/review-176-c2-1.jpg"
+      ]
+    },
+    {
+      "name": "C**a M**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_3.jpg",
+      "stars": 5,
+      "date": "06/12",
+      "variation": "Cubo Cristal Recarregável Touch + Controle",
+      "date_line": "06/12 · Variação: Cubo Cristal Recarregável Touch + Controle",
+      "comment": "Acabamento em acrílico cristal super bonito, mesmo desligada já decora a mesa. Quando liga à noite o efeito de ondas na parede fica surreal!",
+      "photos": [
+        "../img/review-176-c3-1.jpg"
+      ]
+    },
+    {
+      "name": "D**a R**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_4.jpg",
+      "stars": 5,
+      "date": "05/12",
+      "variation": "Cubo Cristal 16 Cores + Controle (USB)",
+      "date_line": "05/12 · Variação: Cubo Cristal 16 Cores + Controle (USB)",
+      "comment": "Ameeeeeeei!! Olha esse verde na parede do meu quarto, parece aurora boreal de verdade! Chegou super rápido e bem embalada.",
+      "photos": [
+        "../img/review-176-c4-1.jpg"
+      ]
+    },
+    {
+      "name": "E**a L**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_5.jpg",
+      "stars": 5,
+      "date": "04/12",
+      "variation": "Cubo Cristal 16 Cores + Controle (USB)",
+      "date_line": "04/12 · Variação: Cubo Cristal 16 Cores + Controle (USB)",
+      "comment": "Gostei muito! A luz quente dourada deixa o ambiente super aconchegante pra assistir filme à noite. Recomendo demais!",
+      "photos": [
+        "../img/review-176-c5-1.jpg"
+      ]
+    },
+    {
+      "name": "F**a O**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_6.jpg",
+      "stars": 5,
+      "date": "03/12",
+      "variation": "Cubo Cristal Recarregável Touch + Controle",
+      "date_line": "03/12 · Variação: Cubo Cristal Recarregável Touch + Controle",
+      "comment": "Lindo!! Uma das melhores compras que já fiz! Tem 16 cores diferentes no controle e o movimento das ondas relaxa demais na hora de dormir.",
+      "photos": [
+        "../img/review-176-c6-1.jpg",
+        "../img/review-176-c6-2.jpg"
+      ]
+    },
+    {
+      "name": "G**a P**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_7.jpg",
+      "stars": 5,
+      "date": "02/12",
+      "variation": "Cubo Cristal 16 Cores + Controle (USB)",
+      "date_line": "02/12 · Variação: Cubo Cristal 16 Cores + Controle (USB)",
+      "comment": "Iluminação excelente! Olha como o quarto inteiro ficou azul sem precisar acender a luz forte do teto. Não incomoda os olhos, perfeito!",
+      "photos": [
+        "../img/review-176-c7-1.jpg"
+      ]
+    },
+    {
+      "name": "H**a N**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_8.jpg",
+      "stars": 5,
+      "date": "01/12",
+      "variation": "Cubo Cristal 16 Cores + Controle (USB)",
+      "date_line": "01/12 · Variação: Cubo Cristal 16 Cores + Controle (USB)",
+      "comment": "Coloquei do lado do computador no meu setup e ficou sensacional! Super fácil de controlar o brilho e as cores pelo controle remoto.",
+      "photos": [
+        "../img/review-176-c8-1.jpg"
+      ]
+    },
+    {
+      "name": "I**s T**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_9.jpg",
+      "stars": 5,
+      "date": "30/11",
+      "variation": "Cubo Cristal 16 Cores + Controle (USB)",
+      "date_line": "30/11 · Variação: Cubo Cristal 16 Cores + Controle (USB)",
+      "comment": "Chegou direitinho com o cabo USB e controle! Super compacta, cabe em qualquer cantinho da estante e projeta luz na parede toda.",
+      "photos": [
+        "../img/review-176-c9-1.jpg"
+      ]
+    },
+    {
+      "name": "J**a F**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_10.jpg",
+      "stars": 5,
+      "date": "29/11",
+      "variation": "Cubo Cristal Recarregável Touch + Controle",
+      "date_line": "29/11 · Variação: Cubo Cristal Recarregável Touch + Controle",
+      "comment": "O detalhe do cristal é lindo demais, bem pesadinho e resistente! O toque na base pra mudar de cor funciona certinho.",
+      "photos": [
+        "../img/review-176-c10-1.jpg"
+      ]
+    },
+    {
+      "name": "K**a D**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_11.jpg",
+      "stars": 5,
+      "date": "28/11",
+      "variation": "Cubo Cristal Recarregável Touch + Controle",
+      "date_line": "28/11 · Variação: Cubo Cristal Recarregável Touch + Controle",
+      "comment": "Ficou maravilhosa na minha mesa de vidro! Esse tom verde-água com efeito de ondas do mar deixou o quarto outro nível!",
+      "photos": [
+        "../img/review-176-c11-1.jpg"
+      ]
+    },
+    {
+      "name": "L**a G**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_12.jpg",
+      "stars": 5,
+      "date": "27/11",
+      "variation": "Cubo Cristal Recarregável Touch + Controle",
+      "date_line": "27/11 · Variação: Cubo Cristal Recarregável Touch + Controle",
+      "comment": "Comprei pra dar de presente de Natal e já pedi outra pra mim! Todo mundo que entra no quarto pergunta onde comprei.",
+      "photos": []
+    },
+    {
+      "name": "M**a B**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_14.jpg",
+      "stars": 5,
+      "date": "26/11",
+      "variation": "Cubo Cristal 16 Cores + Controle (USB)",
+      "date_line": "26/11 · Variação: Cubo Cristal 16 Cores + Controle (USB)",
+      "comment": "Efeito de aurora boreal lindíssimo, bem silenciosa ao girar e o controle remoto responde de longe. Entrega rápida da Stone Shop!",
+      "photos": []
+    },
+    {
+      "name": "N**a V**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_15.jpg",
+      "stars": 5,
+      "date": "25/11",
+      "variation": "Cubo Cristal Recarregável Touch + Controle",
+      "date_line": "25/11 · Variação: Cubo Cristal Recarregável Touch + Controle",
+      "comment": "Amei os 4 modos de transição de cores! Uso todas as noites pra relaxar antes de dormir, clima super gostoso no quarto.",
+      "photos": []
+    },
+    {
+      "name": "P**a A**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_16.jpg",
+      "stars": 4,
+      "date": "24/11",
+      "variation": "Cubo Cristal 16 Cores + Controle (USB)",
+      "date_line": "24/11 · Variação: Cubo Cristal 16 Cores + Controle (USB)",
+      "comment": "Muito bonita e o efeito de ondas na parede é igualzinho ao vídeo. Recomendo usar ligada na tomada USB pra ficar acesa a noite inteira.",
+      "photos": []
+    },
+    {
+      "name": "R**a C**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_17.jpg",
+      "stars": 5,
+      "date": "23/11",
+      "variation": "Cubo Cristal Recarregável Touch + Controle",
+      "date_line": "23/11 · Variação: Cubo Cristal Recarregável Touch + Controle",
+      "comment": "Pelo preço tá surreal de boa! Vem com controle remoto já com bateria, só ligar e aproveitar as 16 cores.",
+      "photos": []
+    },
+    {
+      "name": "S**a H**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_18.jpg",
+      "stars": 5,
+      "date": "22/11",
+      "variation": "Cubo Cristal 16 Cores + Controle (USB)",
+      "date_line": "22/11 · Variação: Cubo Cristal 16 Cores + Controle (USB)",
+      "comment": "Minha filha amou demais! Agora ela dorme super rápido olhando as ondas coloridas no teto do quarto.",
+      "photos": []
+    },
+    {
+      "name": "T**a R**o",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_19.jpg",
+      "stars": 5,
+      "date": "21/11",
+      "variation": "Cubo Cristal Recarregável Touch + Controle",
+      "date_line": "21/11 · Variação: Cubo Cristal Recarregável Touch + Controle",
+      "comment": "Material bem resistente, base estilo madeira super charmosa e a projeção alcança tanto a parede quanto o teto.",
+      "photos": []
+    },
+    {
+      "name": "V**a M**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_20.jpg",
+      "stars": 5,
+      "date": "20/11",
+      "variation": "Cubo Cristal 16 Cores + Controle (USB)",
+      "date_line": "20/11 · Variação: Cubo Cristal 16 Cores + Controle (USB)",
+      "comment": "Superou minhas expectativas! Fica linda tanto na cor amarela quente quanto no roxo e azul.",
+      "photos": []
+    },
+    {
+      "name": "Y**a S**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_21.jpg",
+      "stars": 4,
+      "date": "19/11",
+      "variation": "Cubo Cristal Recarregável Touch + Controle",
+      "date_line": "19/11 · Variação: Cubo Cristal Recarregável Touch + Controle",
+      "comment": "Chegou antes do prazo e muito bem protegida na caixa. Brilho bem forte e regulável pelo controle.",
+      "photos": []
+    },
+    {
+      "name": "L**e P**s",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_22.jpg",
+      "stars": 5,
+      "date": "18/11",
+      "variation": "Cubo Cristal 16 Cores + Controle (USB)",
+      "date_line": "18/11 · Variação: Cubo Cristal 16 Cores + Controle (USB)",
+      "comment": "Melhor achadinho de decoração pro quarto! Transforma o ambiente na hora, super recomendo!",
+      "photos": []
+    },
+    {
+      "name": "R**e A**a",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_23.jpg",
+      "stars": 5,
+      "date": "17/11",
+      "variation": "Cubo Cristal Recarregável Touch + Controle",
+      "date_line": "17/11 · Variação: Cubo Cristal Recarregável Touch + Controle",
+      "comment": "Perfeita!! Comprei a versão recarregável touch com controle e é super prática pra levar pra sala ou quarto.",
+      "photos": []
+    }
+  ],
+  "details": [
+    {
+      "label": "Cores de Projeção",
+      "value": "16 Cores RGB + 4 Modos Dinâmicos (Fade, Flash, Strobe, Smooth)",
+      "hidden": false
+    },
+    {
+      "label": "Efeito Visual",
+      "value": "Placa interna giratória com projeção 360° de Ondas de Água / Aurora Boreal",
+      "hidden": false
+    },
+    {
+      "label": "Controle",
+      "value": "Controle Remoto sem fio incluso + Controle de intensidade de brilho",
+      "hidden": false
+    },
+    {
+      "label": "Dimensões",
+      "value": "11,9 cm (A) x 10,3 cm (L) x 10,3 cm (P)",
+      "hidden": false
+    },
+    {
+      "label": "Material",
+      "value": "Cúpula em Acrílico Cristal Lapidado + Base estilo Madeira",
+      "hidden": true
+    },
+    {
+      "label": "Alimentação",
+      "value": "Cabo USB 5V (compatível com carregador de celular, PC e power bank)",
+      "hidden": true
+    },
+    {
+      "label": "Indicação",
+      "value": "Quarto, Sala, Setup Gamer, Luz Noturna Relaxante e Presentes",
+      "hidden": true
+    }
+  ],
+  "video": {
+    "src": "https://files.catbox.moe/zius6q.mp4",
+    "poster": "../img/produto-176-video-poster.jpg",
+    "duration": "1:07",
+    "catbox_id": "zius6q"
+  },
+  "size_guide_html": "",
+  "description_html": "<p><strong>Luminária Projetor Aurora Boreal / Luzes do Norte — Transforme qualquer quarto em um cenário de cinema em segundos!</strong></p><p>Com cúpula em acrílico cristal lapidado e mecanismo giratório interno silencioso, ela projeta ondas dinâmicas de luz por toda a parede e o teto, criando um efeito hipnotizante de aurora boreal e ondas do mar.</p><ul><li><strong>16 Cores RGB + Ajuste de Brilho:</strong> alterne entre luz quente aconchegante, azul oceano, roxo, verde aurora boreal e muito mais direto pelo controle remoto.</li><li><strong>4 Modos Dinâmicos de Transição:</strong> deixe as cores mudando suavemente sozinhas para relaxar, assistir filmes ou dormir melhor.</li><li><strong>Design Cubo de Cristal Decorativo:</strong> compacta (11,9 × 10,3 cm) com base estilo madeira — linda até quando está desligada.</li><li><strong>Prática via USB 5V:</strong> conecte em qualquer carregador de celular, notebook ou power bank (versão recarregável também funciona sem fio).</li></ul><p><strong>Conteúdo da embalagem:</strong> 1 Luminária Projetor Cubo de Cristal Aurora Boreal 16 Cores, 1 Controle Remoto e 1 Cabo USB.</p>",
+  "related": [
+    {
+      "href": "/produto-175",
+      "img": "../img/produto-175-slide-1.jpg",
+      "alt": "Mini Fone Invisível",
+      "name": "Mini Fone Bluetooth 5.3 Invisível p/ Dormir c/ Display LED",
+      "price": "R$ 24,89",
+      "price_original": "R$ 119,90",
+      "discount": "-79%",
+      "sold": "5.4 mil vendidos"
+    },
+    {
+      "href": "/produto-174",
+      "img": "../img/produto-174-slide-1.jpg",
+      "alt": "Vestido Longo Strass Íris",
+      "name": "Vestido Longo Tomara Que Caia Strass Íris Festas",
+      "price": "R$ 37,89",
+      "price_original": "R$ 239,90",
+      "discount": "-84%",
+      "sold": "4.2 mil vendidos"
+    },
+    {
+      "href": "/produto-149",
+      "img": "../img/cortina-149-slide-1.webp",
+      "alt": "Cortina Cascata LED",
+      "name": "Cortina Cascata Luminosa 3m x 3m 300 LEDs RGB c/ Controle",
+      "price": "R$ 11,89",
+      "price_original": "R$ 119,90",
+      "discount": "-90%",
+      "sold": "11.4 mil vendidos"
+    },
+    {
+      "href": "/produto-172",
+      "img": "../img/produto-172-slide-1.webp",
+      "alt": "Árvore de Natal 1,80m",
+      "name": "Árvore de Natal Pinheiro Nevada Cheia 1,80m Luxo",
+      "price": "R$ 47,90",
+      "price_original": "R$ 249,90",
+      "discount": "-81%",
+      "sold": "3.8 mil vendidos"
+    }
+  ],
+  "produto_atual": {
+    "id": "176",
+    "nome": "Luminária Projetor Aurora Boreal Luzes do Norte Cubo de Cristal Ondas de Água RGB 16 Cores c/ Controle",
+    "preco": 24.89,
+    "price": 24.89,
+    "preco_antigo": 119.9,
+    "precoOrig": "119,90",
+    "installmentText": "2x R$ 12,45 sem juros",
+    "shipping": "Frete grátis",
+    "store": "Stone Shop",
+    "rating": 4.9,
+    "sales": 6890,
+    "img": "../img/produto-176-slide-1.jpg",
+    "imagens": [
+      "../img/produto-176-slide-1.jpg",
+      "../img/produto-176-slide-2.jpg",
+      "../img/produto-176-slide-3.jpg",
+      "../img/produto-176-slide-4.jpg",
+      "../img/produto-176-slide-5.jpg",
+      "../img/produto-176-slide-6.jpg",
+      "../img/produto-176-slide-7.jpg",
+      "../img/produto-176-slide-8.jpg"
+    ],
+    "variacoes": {
+      "cor": {
+        "com_imagem": true,
+        "label": "Modelo",
+        "opcoes": [
+          {
+            "nome": "Cubo Cristal 16 Cores + Controle (USB)",
+            "imagem": "../img/produto-176-var-usb.jpg"
+          },
+          {
+            "nome": "Cubo Cristal Recarregável Touch + Controle",
+            "imagem": "../img/produto-176-var-touch.jpg"
+          }
+        ]
+      }
+    }
+  },
+  "extra_scripts": [],
+  "creator_context": "casa",
+  "creators": [
+    {
+      "name": "camys",
+      "username": "@httpssnam",
+      "avatar": "../img/reviews-avatars/mulheres_validadas/mulher_29.jpg?v=20261209",
+      "poster": "../img/produto-176-creator-1.jpg?v=20261209",
+      "video": "https://files.catbox.moe/hi26cs.mp4",
+      "catbox_id": "hi26cs",
+      "startTime": 0,
+      "likes": 480,
+      "commentsCount": 21,
+      "saves": 95,
+      "shares": 42,
+      "description": "Luminária projetor Aurora Boreal / Luzes do Norte 16 cores com controle remoto — muda a vibe do quarto inteiro! ✨🌌 #auroraboreal #luminaria #decoracao"
+    },
+    {
+      "name": "Emily Pires",
+      "username": "@milypiress",
+      "avatar": "../img/avatars-aurora176/c2.jpg?v=20261209",
+      "poster": "../img/produto-176-creator-2.jpg?v=20261209",
+      "video": "https://files.catbox.moe/zgjis1.mp4",
+      "catbox_id": "zgjis1",
+      "startTime": 0,
+      "likes": 480,
+      "commentsCount": 21,
+      "saves": 95,
+      "shares": 42,
+      "description": "Luminária projetor Aurora Boreal / Luzes do Norte 16 cores com controle remoto — muda a vibe do quarto inteiro! ✨🌌 #auroraboreal #luminaria #decoracao"
+    },
+    {
+      "name": "Geilza Miranda",
+      "username": "@geilzamirandanails",
+      "avatar": "../img/avatars-aurora176/c4.jpg?v=20261209",
+      "poster": "../img/produto-176-creator-4.jpg?v=20261209",
+      "video": "https://files.catbox.moe/t495jz.mp4",
+      "catbox_id": "t495jz",
+      "startTime": 0,
+      "likes": 480,
+      "commentsCount": 21,
+      "saves": 95,
+      "shares": 42,
+      "description": "Luminária projetor Aurora Boreal / Luzes do Norte 16 cores com controle remoto — muda a vibe do quarto inteiro! ✨🌌 #auroraboreal #luminaria #decoracao"
+    },
+    {
+      "name": "Luna Tatay Rempel",
+      "username": "@lunatatayrempel",
+      "avatar": "../img/avatars-aurora176/c5.jpg?v=20261209",
+      "poster": "../img/produto-176-creator-5.jpg?v=20261209",
+      "video": "https://files.catbox.moe/thdin7.mp4",
+      "catbox_id": "thdin7",
+      "startTime": 0,
+      "likes": 480,
+      "commentsCount": 21,
+      "saves": 95,
+      "shares": 42,
+      "description": "Luminária projetor Aurora Boreal / Luzes do Norte 16 cores com controle remoto — muda a vibe do quarto inteiro! ✨🌌 #auroraboreal #luminaria #decoracao"
+    },
+    {
+      "name": "Kekeu | CASA e DECOR",
+      "username": "@diycomkekeu",
+      "avatar": "../img/avatars-aurora176/c6.jpg?v=20261209",
+      "poster": "../img/produto-176-creator-6.jpg?v=20261209",
+      "video": "https://files.catbox.moe/cbyl84.mp4",
+      "catbox_id": "cbyl84",
+      "startTime": 0,
+      "likes": 480,
+      "commentsCount": 21,
+      "saves": 95,
+      "shares": 42,
+      "description": "Luminária projetor Aurora Boreal / Luzes do Norte 16 cores com controle remoto — muda a vibe do quarto inteiro! ✨🌌 #auroraboreal #luminaria #decoracao"
+    },
+    {
+      "name": "família pimentel",
+      "username": "@.familiapimentel",
+      "avatar": "../img/avatars-aurora176/c7.jpg?v=20261209",
+      "poster": "../img/produto-176-creator-7.jpg?v=20261209",
+      "video": "https://files.catbox.moe/jfxpol.mp4",
+      "catbox_id": "jfxpol",
+      "startTime": 0,
+      "likes": 480,
+      "commentsCount": 21,
+      "saves": 95,
+      "shares": 42,
+      "description": "Luminária projetor Aurora Boreal / Luzes do Norte 16 cores com controle remoto — muda a vibe do quarto inteiro! ✨🌌 #auroraboreal #luminaria #decoracao"
+    },
+    {
+      "name": "𝒦𝒶𝓎𝒶𝓃ℯ 𝒵",
+      "username": "@kayyane.2",
+      "avatar": "../img/avatars-aurora176/c8.jpg?v=20261209",
+      "poster": "../img/produto-176-creator-8.jpg?v=20261209",
+      "video": "https://files.catbox.moe/n3jjh7.mp4",
+      "catbox_id": "n3jjh7",
+      "startTime": 0,
+      "likes": 480,
+      "commentsCount": 21,
+      "saves": 95,
+      "shares": 42,
+      "description": "Luminária projetor Aurora Boreal / Luzes do Norte 16 cores com controle remoto — muda a vibe do quarto inteiro! ✨🌌 #auroraboreal #luminaria #decoracao"
+    }
+  ]
+}

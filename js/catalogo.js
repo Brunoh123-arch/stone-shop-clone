@@ -1,5 +1,6 @@
 // Catálogo gerado automaticamente — usa apenas imagens estáticas (não vídeo)
 const CATALOGO_PRODUTOS = [
+  {id:176,nome:"Luminária Projetor Aurora Boreal Luzes do Norte Cubo de Cristal Ondas de Água RGB 16 Cores c/ Controle Remoto",preco:24.89,precoOrig:'119,90',desc:79,vendidos:6890,img:"../img/produto-176-slide-1.jpg"},
   {id:175,nome:"Mini Fone Bluetooth 5.3 Invisível para Dormir de Lado c/ Display LED de Bateria Ultraleve 3,2g (Não Cai)",preco:24.89,precoOrig:'119,90',desc:79,vendidos:5420,img:"../img/produto-175-slide-1.jpg"},
   {id:174,nome:"Vestido Longo Tomara Que Caia Strass Íris c/ Recorte na Cintura e Lastex Festas Natal & Réveillon",preco:37.89,precoOrig:'239,90',desc:84,vendidos:4280,img:"../img/produto-174-slide-1.jpg"},
   {id:173,nome:"Apple iPhone 15 128GB 5G Tela Super Retina XDR 6,1\" Dynamic Island Câmera 48MP USB-C",preco:67.9,precoOrig:'3.999,00',desc:98,vendidos:8450,img:"../img/produto-173-slide-1.webp"},
